@@ -87,3 +87,23 @@
     (kn-rope a (/ (length a) 2))
     (kn-tie b stages bovers s)
     (for-each (lambda (o) (if (> n (cadr o)) (kn-over a (car o)))) aovers)))
+
+; a rope turned half round the middle of the figure (160 120): the
+; second rope of a knot whose two halves are alike, like the fisherman's
+(define (kn-turn p)
+  (let loop ((p p) (acc '()))
+    (if (null? p) (reverse acc)
+        (loop (cddr p) (cons (- 240 (cadr p)) (cons (- 320 (car p)) acc))))))
+
+; a doubled rope r (both sides laid out from the same end, joined at the
+; far end) cut back to its first k points on each side and joined there
+; by a bight through (x y)
+(define (kn-dbl r k x y)
+  (let ((n (/ (length r) 2)))
+    (let loop ((i (- n 1)) (acc '()))
+      (if (< i 0) acc
+          (loop (- i 1)
+                (cond ((< i k) (cons (kn-x r i) (cons (kn-y r i) acc)))
+                      ((>= i (- n k)) (cons (kn-x r i) (cons (kn-y r i) acc)))
+                      ((= i k) (cons x (cons y acc)))
+                      (else acc)))))))

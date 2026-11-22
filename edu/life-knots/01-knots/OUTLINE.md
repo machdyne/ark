@@ -16,9 +16,20 @@ Every crossing is drawn as the knot's standard diagrams show it (Ashley, *The As
 
 `kn-tie2 a aovers b stages bovers s` ties rope b in steps over rope a (the bends). Hitches on a rail are seen from the front: draw the parts of the rope that go behind first, then the rail (`rect` 'grey with a `frame`), then the front parts again with `kn-over`, last the one on top.
 
-## Status (2026-11-15)
+`kn-turn p` turns a rope half round the figure's middle (the fisherman's knot's second line). `kn-dbl r k x y` cuts a doubled rope back to its first k points on each side, joined by a bight through (x y) (the figure-eight loop's steps).
 
-Written: 01-rope-basics (3), 02-bends/01-02, 03-hitches/01-02, 04-loops/03. Not yet written: `02-bends/03-fishermans-knot.md`, `03-hitches/03-taut-line-hitch.md`, `04-loops/01-bowline.md`, `04-loops/02-figure-eight-loop.md` -- each needs its figure's crossings worked out and checked against a standard diagram first. Note: the sheet bend's figure is the bowline's structure (rope 1's bight is the bowline's collar round the standing part); the figure-eight loop is the figure-eight knot's path drawn doubled.
+A piece laid on top with `kn-over` must reach well past both sides of the rope it covers (about 10 units from the crossing to each end of the piece), or the crossing looks half over, half under. Keep figure content above y 218 when there is a caption.
+
+## Status (2026-11-22)
+
+All 12 lessons written and fact-checked. The last 4 -- `02-bends/03-fishermans-knot.md`, `03-hitches/03-taut-line-hitch.md`, `04-loops/01-bowline.md`, `04-loops/02-figure-eight-loop.md` -- were written and fact-checked 2026-11-22 (the checker worked out each knot's crossings independently and found every figure right). Each figure's crossings were listed first (which strand on top at each, in the order the rope makes them), drawn, and every slider step looked at zoomed in, crossing by crossing:
+
+- Fisherman's knot: two lines, each end an overhand knot round the other line; the second knot is the first turned half round in the plane (same crossings). Following line 1 into its knot: under its own loop's near side, over its own end, over line 2; the loop's far side under line 2 and under its own end; the near side over the standing part; the end under the standing part and out over the far side (its own crossings under, over, under, over, under, over: an overhand knot). Line 2 passes through the loop beside the end, the same way: under the standing part, over the far side.
+- Taut-line hitch (front view, rail at the top): up in front of the rail and behind it; turn 1 over the standing part, behind it; turn 2 over, behind (working toward the rail, inside the loop); the end down past the turns on the outside, over the start of turn 1; turn 3 over the standing part, behind it (outside the loop); tucked under its own part (a half hitch).
+- Bowline (standing part at the top): the small loop's crossing has the end side on top of the standing part; the end comes up under the small loop's bottom and out over its top (up the hole, from behind), passes under the standing part (round behind the tree), comes down over the end side and over the standing part's side just below the crossing, and goes out under the small loop's bottom (down the hole). The end lies inside the big loop. 7 crossings.
+- Figure-eight loop: the stopper lesson's figure-eight path drawn doubled (both parts of the bight over or under together at each of its 4 crossings: 16 crossings), the bight coming out as the loop.
+
+The sheet bend's figure is the bowline's structure (rope 1's bight is the bowline's collar round the standing part).
 
 ## Words
 
