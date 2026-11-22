@@ -7,9 +7,11 @@ an open computer meant to keep working offline for decades. Every
 course is free (CC0) and runs on a 50 MHz FPGA computer with a
 one-bit 640x480 screen.
 
-**Not only on Zeitlos.** We plan a cross-platform version of learn, so
-the same courses will run on ordinary computers, tablets and phones,
-offline as well. A course is plain files -- Markdown words, questions as
+**Not only on Zeitlos.** There is a Linux version of `learn` (in the
+Zeitlos repo type `make linux` in sw/apps/learn) so that the same courses
+will run on ordinary computers, tablets and phones, offline as well.
+
+A course is plain files -- Markdown words, questions as
 data, figures as small Scheme programs -- not tied to one machine, so
 what you write now will reach those devices too. Writing for the
 smallest machine is what keeps the courses light and readable
