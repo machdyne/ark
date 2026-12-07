@@ -1,0 +1,12 @@
+# Output of scripts/build.sh: the assembled distribution and its downloads
+/ark/
+/build/
+ 
+# The Ark Codex unpacked for reading or testing (tar -xJf data/arklite_r2/codex.txz)
+/codex/
+ 
+# Temporary files left by the ark script and editors
+*.swp
+*~
+.DS_Store
+

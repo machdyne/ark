@@ -33,7 +33,7 @@ mkdir -p $ARK/medline
 tar -xvf data/medline-2024-06-15.tgz -C $ARK
 
 # Copy Ark Lite
-cp -R data/arklite $ARK
+cp -R data/arklite_r2 $ARK/arklite
 
 # Copy Ark Scroll
-cp -R data/scroll.gz $ARK
+cp data/scroll-r2.xz $ARK
