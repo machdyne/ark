@@ -6,7 +6,8 @@
 # ZEITLOS is a Zeitlos checkout where `make -C sw/apps/learn web` has
 # been run (it makes sw/apps/learn/web/out/learn.js and learn.wasm).
 # OUT gets the site: OUT/index.html (to edu/learn/) and OUT/edu/learn/,
-# the page, learn and the courses. Run it at the Ark's top.
+# the page, learn and the courses: the Ark's (edu/) and Zeitlos's
+# (sw/data/learn/edu-zeitlos). Run it at the Ark's top.
 set -e
 if [ $# -ne 2 ]; then echo "usage: $0 ZEITLOS OUT" >&2; exit 2; fi
 Z="$1"
@@ -19,7 +20,8 @@ if [ ! -f "$BUILT/learn.wasm" ]; then
 fi
 mkdir -p "$L"
 cp edu/learn/index.html edu/learn/learn-web.js "$BUILT/learn.js" "$BUILT/learn.wasm" "$L/"
-python3 edu/learn/mkdata.py edu "$L/data"
+# the Ark's courses, and Zeitlos's own (about Zeitlos, and learn itself)
+python3 edu/learn/mkdata.py "$L/data" edu=edu edu-zeitlos="$Z/sw/data/learn/edu-zeitlos"
 cat > "$OUT/index.html" <<'EOF'
 <!DOCTYPE html>
 <meta charset="utf-8">

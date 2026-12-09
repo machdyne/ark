@@ -1,9 +1,10 @@
 # The Ark's courses in learn, on GitHub Pages: https://machdyne.github.io/ark/edu/learn/
 #
 # learn is built from the Zeitlos source (make -C sw/apps/learn web) with
-# Ubuntu's Emscripten, the courses are made into the site's data
+# Ubuntu's Emscripten, the courses -- the Ark's edu/ and Zeitlos's
+# sw/data/learn/edu-zeitlos -- are made into the site's data
 # (edu/learn/mkdata.py), and the site is published. It runs when edu/
-# changes, once a week (a newer learn), and by hand (Actions, "Run
+# changes, once a week (a newer learn, newer Zeitlos courses), and by hand (Actions, "Run
 # workflow"). The repo's Settings > Pages > Source must be "GitHub Actions".
 name: learn on the web
 

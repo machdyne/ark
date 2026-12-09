@@ -2,29 +2,40 @@
 //
 // learn.js and learn.wasm are Zeitlos's learn, built for the web
 // (make -C sw/apps/learn web in the Zeitlos source). They read the
-// courses as learn on Zeitlos does, from /opt/ark/edu -- here the
-// folder /ark/edu, made below from data/manifest.json: every course's
-// folders and files, each course.cfg filled in and the rest empty until
-// learn first looks into the course; then its bundle (data/c/...) is
-// fetched and fills them. Learners and progress are /data, kept in the
-// browser (IndexedDB).
+// courses as learn on Zeitlos does, from its packs in /opt/ark (edu, the
+// Ark's; edu-zeitlos, Zeitlos's own) -- here the folder /ark, made below
+// from data/manifest.json: every course's folders and files, each
+// course.cfg filled in and the rest empty until learn first looks into
+// the course; then its bundle (data/c/...) is fetched and fills them.
+// Learners and progress are /data, kept in the browser (IndexedDB).
 
 (function () {
 	'use strict';
 
-	var ROOT = '/ark/edu';
+	var ROOT = '/ark';
 	var params = new URLSearchParams(location.search);
 	var status = document.getElementById('status');
 	var manifest = null;
-	var loaded = {};			// course: its files are here
-	var loading = {};			// course: its fetch, under way
+	var courses = {};			// "pack/course": the manifest's course
+	var loaded = {};			// "pack/course": its files are here
+	var loading = {};			// "pack/course": its fetch, under way
 
 	function say(t) { if (status) status.textContent = t; }
 
 	function courseOf(path) {
 		if (path.indexOf(ROOT + '/') !== 0) return null;
-		var name = path.slice(ROOT.length + 1).split('/')[0];
-		return manifest && manifest.courses[name] ? name : null;
+		var p = path.slice(ROOT.length + 1).split('/');
+		var key = p[0] + '/' + p[1];
+		return p.length > 1 && courses[key] ? key : null;
+	}
+
+	// ?course=ID: the course of that folder's name (the first pack's)
+	function wanted() {
+		var id = params.get('course');
+		if (!id) return null;
+		if (courses[id]) return id;			// pack/course
+		for (var pk in manifest.packs) if (manifest.packs[pk].courses[id]) return pk + '/' + id;
+		return null;
 	}
 
 	function mkdirs(FS, p) {
@@ -37,8 +48,8 @@
 
 	function skeleton(FS) {
 		mkdirs(FS, ROOT);
-		Object.keys(manifest.courses).forEach(function (name) {
-			var c = manifest.courses[name], base = ROOT + '/' + name;
+		Object.keys(courses).forEach(function (name) {
+			var c = courses[name], base = ROOT + '/' + name;
 			mkdirs(FS, base);
 			c.dirs.forEach(function (d) { mkdirs(FS, base + '/' + d); });
 			c.files.forEach(function (f) { FS.writeFile(base + '/' + f, ''); });
@@ -49,7 +60,7 @@
 	function fill(name) {
 		if (loaded[name]) return Promise.resolve(true);
 		if (loading[name]) return loading[name];
-		var c = manifest.courses[name];
+		var c = courses[name];
 		loading[name] = fetch('data/' + c.bundle).then(function (r) {
 			if (!r.ok) throw new Error(c.bundle + ': ' + r.status);
 			return r.json();
@@ -93,7 +104,7 @@
 			if (!name) return false;
 			// the catalogue reads every course.cfg: those are here already
 			if (path === ROOT + '/' + name + '/course.cfg') return false;
-			Module.learnLang = manifest.courses[name].lang;
+			Module.learnLang = courses[name].lang;
 			return !loaded[name];
 		},
 		learnFetch: function (path) {
@@ -119,8 +130,8 @@
 			});
 			skeleton(FS);
 			// ?course=ID: that course opens at once, its files fetched now
-			var want = params.get('course');
-			if (want && manifest.courses[want]) {
+			var want = wanted();
+			if (want) {
 				addRunDependency('learn-course');
 				fill(want).then(function () { removeRunDependency('learn-course'); });
 			}
@@ -136,8 +147,11 @@
 		var a = ['--data', '/data/learn'];
 		if (params.has('light')) a.push('--light');
 		if (params.has('quiet')) a.push('--quiet');
-		var want = params.get('course');
-		a.push(want && manifest.courses[want] ? ROOT + '/' + want : ROOT);
+		// the course to open, if one (its pack with it), then every pack
+		// (a folder of packs)
+		var want = wanted();
+		if (want) a.push(ROOT + '/' + want);
+		a.push(ROOT);
 		return a;
 	}
 
@@ -200,6 +214,9 @@
 		return r.json();
 	}).then(function (m) {
 		manifest = m;
+		Object.keys(m.packs).forEach(function (pk) {
+			Object.keys(m.packs[pk].courses).forEach(function (c) { courses[pk + '/' + c] = m.packs[pk].courses[c]; });
+		});
 		Module.learnArgs = args();
 		say('Loading learn…');
 		var s = document.createElement('script');
