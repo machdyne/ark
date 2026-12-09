@@ -8,11 +8,14 @@ The primary scoring criteria for inclusion are potential offline utility and/or 
 
 ## Distributions
 
-  * Ark Scroll (<= 2MB compressed)
-  * Ark Codex (<= 4MB compressed)
-  * Ark Lite (<= 8MB) (includes Ark Codex)
-  * Ark Medium (<= 4GB) (includes Ark Lite)
-  * Ark Heavy (>= 256GB) (includes Ark Medium) [not yet available]
+| Distribution | Size | Includes | |
+|---|---|---|---|
+| [Ark Scroll](#ark-scroll) | <= 2MB compressed | | one text file |
+| [Ark Codex](#ark-codex) | <= 4MB compressed | | |
+| [Ark Lite](#ark-lite) | <= 8MB | Ark Codex | |
+| [Ark Edu](#ark-edu) | no size limit (about 1.5MB compressed today) | | courses for learn; [read them in your browser](https://machdyne.github.io/ark/edu/learn/) |
+| [Ark Medium](#ark-medium) | <= 4GB | Ark Lite | |
+| [Ark Heavy](#ark-heavy) | >= 256GB | Ark Medium | not yet available |
 
 ### Ark Scroll
 
