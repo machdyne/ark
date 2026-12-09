@@ -1,0 +1,85 @@
+# The Ark's courses in learn, on GitHub Pages: https://machdyne.github.io/ark/edu/learn/
+#
+# learn is built from the Zeitlos source (make -C sw/apps/learn web) with
+# Ubuntu's Emscripten, the courses are made into the site's data
+# (edu/learn/mkdata.py), and the site is published. It runs when edu/
+# changes, once a week (a newer learn), and by hand (Actions, "Run
+# workflow"). The repo's Settings > Pages > Source must be "GitHub Actions".
+name: learn on the web
+
+on:
+  push:
+    branches: [main]
+    paths: ['edu/**', '.github/workflows/learn-pages.yml']
+  schedule:
+    - cron: '23 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: The Ark
+        uses: actions/checkout@v4
+
+      - name: Zeitlos
+        uses: actions/checkout@v4
+        with:
+          repository: machdyne/zeitlos
+          path: zeitlos
+
+      - name: Machdyne Scheme (Zeitlos's sw/ext/ms)
+        run: git -C zeitlos submodule update --init --depth 1 sw/ext/ms
+
+      # Ubuntu's emscripten package: its cache is frozen (a config of our
+      # own unfreezes it), and its SDL2 port's download no longer matches
+      # its hash (SDL 2.0.20 from git instead)
+      - name: Emscripten
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends emscripten
+          python3 - <<'EOF'
+          import os
+          s = open('/usr/share/emscripten/.emscripten').read()
+          s = s.replace('FROZEN_CACHE = True', 'FROZEN_CACHE = False')
+          s += "\nCACHE = '%s/.emcache'\n" % os.environ['HOME']
+          open(os.environ['HOME'] + '/.emscripten', 'w').write(s)
+          EOF
+          git clone --depth 1 -b release-2.0.20 https://github.com/libsdl-org/SDL "$HOME/SDL2-src"
+          echo "EM_CONFIG=$HOME/.emscripten" >> "$GITHUB_ENV"
+          echo "EMCC_LOCAL_PORTS=sdl2=$HOME/SDL2-src" >> "$GITHUB_ENV"
+
+      - name: Emscripten's libraries, kept between runs
+        uses: actions/cache@v4
+        with:
+          path: ~/.emcache
+          key: emcache-ubuntu24-emscripten3.1.6-sdl2.0.20
+
+      - name: learn for the web
+        run: make -C zeitlos/sw/apps/learn web
+
+      - name: The site
+        run: sh edu/learn/mksite.sh zeitlos _site
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}edu/learn/
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>learn · the Ark's courses</title>
+<meta name="description" content="The Ark's courses, read in learn -- the course reader of Zeitlos, an FPGA computer -- in your browser. Free (CC0) courses for offline computers.">
+<meta name="theme-color" content="#181818">
+<style>
+html, body { margin: 0; height: 100%; background: #181818; overflow: hidden; }
+#canvas { display: block; width: 100vw; height: 100vh; height: 100dvh; outline: none; touch-action: none; image-rendering: pixelated; }
+#intro { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: #e6e6e6; font: 15px/1.5 ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace; text-align: center; padding: 24px; }
+#intro div { max-width: 34em; }
+#intro h1 { font-size: 22px; font-weight: bold; margin: 0 0 12px; }
+#intro p { margin: 6px 0; color: #b8b8b8; }
+#intro a { color: #e6e6e6; }
+#status { margin-top: 18px !important; color: #e6e6e6 !important; }
+body.running #intro { display: none; }
+#kbd { display: none; position: fixed; right: 10px; bottom: 34px; width: 44px; height: 36px; border: 1px solid #e6e6e6;
+  border-radius: 4px; background: #000; color: #e6e6e6; font: 20px/34px sans-serif; text-align: center; opacity: .8; }
+body.touch.running #kbd { display: block; }
+#kbd-in { position: fixed; left: 0; bottom: 0; width: 1px; height: 1px; opacity: 0; border: 0; padding: 0; font-size: 16px; }
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0" oncontextmenu="return false"></canvas>
+<div id="intro"><div>
+  <h1>learn</h1>
+  <p>The Ark's courses -- free (CC0) courses written for offline computers --
+  in learn, the course reader of <a href="https://github.com/machdyne/zeitlos">Zeitlos</a>,
+  running here in your browser just as it runs on the machine.</p>
+  <p>The courses are plain text in <a href="https://github.com/machdyne/ark/tree/main/edu">github.com/machdyne/ark</a>.
+  Write one, fix one: see edu/CONTRIBUTING.md.</p>
+  <p id="status">Loading…</p>
+  <noscript><p>learn needs JavaScript and WebAssembly.</p></noscript>
+</div></div>
+<button id="kbd" type="button" aria-label="keyboard">⌨</button>
+<input id="kbd-in" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-hidden="true">
+<script src="learn-web.js"></script>
+</body>
+</html>

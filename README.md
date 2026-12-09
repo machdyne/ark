@@ -4,6 +4,8 @@ Ark is a set of work-in-progress information distributions intended for offline 
 
 The primary scoring criteria for inclusion are potential offline utility and/or historical notability. Inclusion does not necessarily imply endorsement. Please contact us to nominate additional information.
 
+**Ark edu** -- free courses for learn, Zeitlos's course reader -- can be read in your browser: https://machdyne.github.io/ark/edu/learn/ (see `edu/`).
+
 ## Distributions
 
   * Ark Scroll (<= 2MB compressed)

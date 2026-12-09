@@ -5,6 +5,9 @@ Courses for **learn**, the lesson app of
 languages and life skills, for offline computers. Every course is CC0
 and names its authors.
 
+**Read them in your browser:** https://machdyne.github.io/ark/edu/learn/
+-- learn itself, running on the web ([learn/README.md](learn/README.md)).
+
 **Write a course with your spare AI tokens:** pick one from the map,
 send Claude (or your own agent) a two-line prompt, and it writes,
 checks and fact-checks the course for you to submit. See
