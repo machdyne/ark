@@ -4,8 +4,6 @@ Ark is a set of work-in-progress information distributions intended for offline 
 
 The primary scoring criteria for inclusion are potential offline utility and/or historical notability. Inclusion does not necessarily imply endorsement. Please contact us to nominate additional information.
 
-**Ark edu** -- free courses for learn, Zeitlos's course reader -- can be read in your browser: https://machdyne.github.io/ark/edu/learn/ (see `edu/`).
-
 ## Distributions
 
 | Distribution | Size | Includes | |
@@ -16,6 +14,8 @@ The primary scoring criteria for inclusion are potential offline utility and/or 
 | [Ark Edu](#ark-edu) | no size limit (about 1.5MB compressed today) | | courses for learn; [read them in your browser](https://machdyne.github.io/ark/edu/learn/) |
 | [Ark Medium](#ark-medium) | <= 4GB | Ark Lite | |
 | [Ark Heavy](#ark-heavy) | >= 256GB | Ark Medium | not yet available |
+
+**Ark edu** -- free courses for learn, Zeitlos's course reader -- can be read in your browser: https://machdyne.github.io/ark/edu/learn/ (see `edu/`).
 
 ### Ark Scroll
 
