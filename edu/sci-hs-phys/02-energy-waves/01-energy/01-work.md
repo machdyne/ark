@@ -185,3 +185,302 @@ negative work: it slows the box down.
 
 So: work is $W = F d cos(theta)$ in joules, and a force does no work
 when nothing moves or when it acts at right angles to the motion.
+
+# Lecture
+
+## Energy on the move
+
+In physics, energy is what lets something make changes. It can move an
+object, lift it, or warm it.
+
+Energy can pass from one object to another. One way it passes is by
+work.
+
+A force does work on an object when it pushes or pulls the object
+through a displacement. A push alone is not enough: something has to
+move.
+
+```figure
+(still (wv-surface 20 300 160 #f))
+(define x (if (>= (said) 2) (* 30 (mc-mod (seconds) 5)) 0))
+(wv-block (+ 60 x) 120 40 40 'grey "box")
+(if (>= (said) 2) (arrow (+ 20 x) 140 (+ 60 x) 140 'ink 2.5))
+(text 160 40 "energy: what lets a system make changes" 'centre 'small 'bold)
+(if (>= (said) 1) (text 160 64 "work: one way energy passes" 'centre 'small))
+(if (>= (said) 2) (text 160 200 "a force, through a displacement" 'centre 'small))
+```
+
+---
+
+## Force times distance
+
+When the force points along the motion, the work is the force times the
+distance: $W = F d$.
+
+```say
+(say "When the force points along the motion, the work is the force times the distance: W equals F d.")
+```
+
+Push a crate with fifty newtons, and let it move four meters along the
+push. The work is fifty times four: two hundred joules.
+
+A joule is the work of one newton acting through one meter. That is
+about the work of lifting a small apple one meter.
+
+In US units, one joule is about three quarters of a foot-pound.
+
+```figure
+(still (wv-surface 20 300 160 #f))
+(define p (if (>= (said) 1) (clamp (/ (mc-mod (seconds) 6) 4) 0 1) 0))
+(define x (* 4 p))
+(define bx (+ 60 (* 40 x)))
+(wv-block bx 120 40 40 'grey "crate")
+(arrow (- bx 36) 140 bx 140 'ink 2.5)
+(text (- bx 18) 132 "50 N" 'centre 'tiny)
+(math 160 40 "W = F d" 24)
+(if (>= (said) 1)
+  (text 160 196 (string-append "d = " (fmt x 1) " m    W = 50 x " (fmt x 1) " = " (fmt (* 50 x) 0) " J") 'centre 'small 'bold))
+(if (>= (said) 2) (text 160 218 "1 J = 1 N x 1 m" 'centre 'small))
+(if (>= (said) 3) (text 160 236 "1 J = about 0.74 ft lb" 'centre 'tiny))
+```
+
+---
+
+## At an angle
+
+Often a force pulls at an angle. Think of a rope pulled upward on a box
+that slides along the floor.
+
+Only the part of the force along the motion does work. The upward part
+does nothing to move the box along.
+
+The part along the motion is F times the cosine of the angle. So
+$W = F d cos(theta)$.
+
+```say
+(say "The part along the motion is F times the cosine of the angle. So W equals F d cosine theta.")
+```
+
+Watch the angle grow. The rope's force stays a hundred newtons, but the
+work falls from five hundred joules, all the way to zero.
+
+```figure
+(still
+  (wv-surface 20 300 150 #f)
+  (wv-block 100 110 60 40 'grey "box")
+  (text 20 30 "rope force F = 100 N" 'small))
+(define a (if (>= (said) 3) (- 45 (* 45 (cos (/ (* 2 pi (seconds)) 10)))) 30))
+(define d (deg->rad a))
+(define W (* 100 5 (cos d)))
+(define tx (+ 160 (* 90 (cos d))))
+(define ty (- 130 (* 90 (sin d))))
+(arrow 160 130 tx ty 'ink 2)
+(if (>= (said) 1)
+  (begin
+    (arrow 160 130 tx 130 'cool 1.5)
+    (line tx ty tx 130 'grey 1)
+    (text 20 46 "dashed: its part along the motion" 'small)))
+(if (>= (said) 2)
+  (begin
+    (angle-mark 160 130 26 0 a (fmt a 0))
+    (math 160 196 "W = F d cos(theta)" 20)))
+(if (>= (said) 3)
+  (text 160 230 (string-append "F = 100 N, d = 5 m:  W = " (fmt W 0) " J") 'centre 'body 'bold))
+```
+
+---
+
+## A sled, slowly
+
+Let's do one slowly. A rope pulls a sled with a hundred newtons, at
+sixty degrees above the ground. The sled moves five meters.
+
+The cosine of sixty degrees is one half. So only fifty newtons of the
+pull point forward.
+
+Fifty newtons times five meters: two hundred fifty joules.
+
+Two slips are common. Leaving out the angle gives five hundred joules.
+Using the sine instead gives about four hundred thirty-three. With the
+angle measured from the motion, it is the cosine.
+
+```figure
+(still (wv-surface 20 300 220 #f))
+(define sx (+ 40 (* 30 (mc-mod (seconds) 6))))
+(wv-block sx 196 50 24 'grey "sled")
+(arrow (+ sx 50) 208 (+ sx 90) 139 'ink 2)
+(if (>= (said) 1)
+  (begin
+    (arrow (+ sx 50) 208 (+ sx 90) 208 'cool 1.5)
+    (line (+ sx 90) 139 (+ sx 90) 208 'grey 1)))
+(text 16 30 "F = 100 N at 60°,  d = 5 m" 'small)
+(if (>= (said) 1) (text 16 54 "cos 60° = 0.5: 50 N forward" 'small))
+(if (>= (said) 2) (text 16 78 "W = 50 N x 5 m = 250 J" 'body 'bold))
+(if (>= (said) 3)
+  (begin
+    (text 16 104 "not 500 J: the angle left out" 'small)
+    (text 16 120 "not 433 J: the sine" 'small)))
+```
+
+---
+
+## No work at all
+
+The formula shows two ways for a force to do no work at all.
+
+First, nothing moves. Push hard on a wall. The distance is zero, so the
+work is zero. Your muscles tire, but your push does no work on the
+wall.
+
+Second, the force is at right angles to the motion. A waiter carries a
+tray at a steady speed across a level room. The hold is upward, the motion is sideways,
+and the cosine of ninety degrees is zero.
+
+This is the mistake people make: in physics, effort is not work. Work
+needs motion along the force.
+
+```figure
+(define tx (+ 190 (* 20 (mc-mod (seconds) 5))))
+(text 160 30 (if (>= (said) 3) "effort is not work" "two ways to do no work") 'centre 'body 'bold)
+(if (>= (said) 1)
+  (begin
+    (rect 120 70 16 130 'grey)
+    (frame 120 70 16 130 'ink 1.5)
+    (arrow 60 140 118 140 'ink 2.5)
+    (text 89 132 "push" 'centre 'tiny)
+    (text 80 224 "d = 0, so W = 0" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (line (- tx 16) 130 (+ tx 16) 130 'ink 3)
+    (rect (- tx 6) 118 12 12 'grey)
+    (arrow tx 170 tx 133 'ink 2.5)
+    (text tx 182 "hold" 'centre 'tiny)
+    (arrow 190 196 290 196 'cool 1.5)
+    (text 240 224 "90°: cos = 0, W = 0" 'centre 'small)))
+```
+
+---
+
+## Negative work
+
+When a force points against the motion, the angle is a hundred eighty
+degrees. Its cosine is minus one, so the work is negative.
+
+Negative work takes energy away. Friction on a sliding box does
+negative work, and the box slows down.
+
+Throw a ball straight up. As it rises, gravity pulls down, against the
+motion. Gravity does negative work, and the ball slows until it stops.
+
+On the way down, gravity points along the motion. Now its work is
+positive, and the ball speeds up.
+
+```figure
+(still (wv-surface 20 300 210 #f))
+(define t (seconds))
+(define p (mc-mod t 4))
+(define q (min p 2))
+(define bx (+ 40 (* 80 q) (* -20 q q)))
+(define r (mc-mod t 3))
+(define by (- 202 (* 560 (/ r 3) (- 1 (/ r 3)))))
+(define v (- 1 (* 2 (/ r 3))))
+(if (< (said) 2)
+  (begin
+    (wv-block bx 180 36 30 'grey "box")
+    (if (< p 2) (arrow (+ bx 18) 216 (- bx 14) 216 'ink 2))
+    (text 160 40 "against the motion: cos 180° = -1" 'centre 'small 'bold)
+    (if (>= (said) 1) (text 160 64 "friction: W < 0, the box slows" 'centre 'small))))
+(if (>= (said) 2)
+  (begin
+    (circle 160 by 8 'warm)
+    (ring 160 by 8 'ink 1)
+    (mc-vec 172 by 30 270 'ink "g")
+    (mc-vec 148 by (* 40 (abs v)) (if (> v 0) 90 270) 'cool)
+    (text 136 (+ by 4) "v" 'right 'small)
+    (if (> v 0) (text 300 60 "rising: W < 0" 'right 'body 'bold))
+    (if (and (>= (said) 3) (< v 0)) (text 300 60 "falling: W > 0" 'right 'body 'bold))))
+```
+
+---
+
+## Lifting a book, slowly
+
+One more. You lift a two-kilogram book straight up, one and a half
+meters, at a steady speed.
+
+At a steady speed, the net force is zero. So your lift equals the
+book's weight: two times nine point eight, which is nineteen point six
+newtons.
+
+Your force and the motion both point up. The angle is zero, and its
+cosine is one.
+
+So the work is nineteen point six times one point five: twenty-nine
+point four joules. Use the weight in newtons, not the mass in
+kilograms.
+
+```figure
+(still (wv-surface 220 300 184 #f))
+(define by (- 170 (* 60 (clamp (/ (mc-mod (seconds) 5) 4) 0 1))))
+(rect 240 by 40 14 'grey)
+(frame 240 by 40 14 'ink 1.5)
+(text 16 30 "m = 2.0 kg, up 1.5 m, steady" 'small)
+(if (>= (said) 1)
+  (begin
+    (mc-vec 260 by 24 90 'ink "F")
+    (mc-vec 260 (+ by 14) 24 270 'ink "mg")
+    (text 16 54 "F = m g = 2.0 x 9.8 = 19.6 N" 'small)))
+(if (>= (said) 2) (text 16 78 "up and up: cos 0° = 1" 'small))
+(if (>= (said) 3)
+  (begin
+    (text 16 104 "W = 19.6 x 1.5 = 29.4 J" 'body 'bold)
+    (text 16 126 "not 2.0 x 1.5: use newtons" 'small)))
+```
+
+---
+
+## A wagon's handle
+
+You can feel this yourself. Pull a wagon by a long, low handle, and
+most of your pull goes forward.
+
+Lift the handle steeply, and more of your pull just lifts. For the same
+pull over the same distance, less work goes into moving the wagon
+along.
+
+```figure
+(define (wagon y a)
+  (let* ((d (deg->rad a)) (hx (+ 120 (* 80 (cos d)))) (hy (- y 20 (* 80 (sin d)))))
+    (wv-cart 50 y 70 'grey #f)
+    (line 120 (- y 20) hx hy 'ink 2)
+    (arrow hx hy (+ hx (* 0.5 (cos d) 60)) (- hy (* 0.5 (sin d) 60)) 'ink 2)
+    (arrow 120 (+ y 8) (+ 120 (* 80 (cos d))) (+ y 8) 'cool 1.5)
+    (text 300 (- y 4) (string-append (fmt a 0) "°: W = " (fmt (* 100 5 (cos d)) 0) " J") 'right 'small)))
+(wagon 100 20)
+(if (>= (said) 1) (wagon 210 70))
+(caption "100 N pull, 5 m: the dashed part does the work")
+```
+
+---
+
+## In short
+
+Work is $W = F d cos(theta)$, in joules.
+
+```say
+(say "Work is W equals F d cosine theta, in joules.")
+```
+
+A force does no work when nothing moves, or when it acts at right
+angles to the motion.
+
+Against the motion, its work is negative. Now practice.
+
+```figure
+(math 160 50 "W = F d cos(theta)" 26)
+(if (>= (said) 1)
+  (begin
+    (text 160 110 "d = 0: no work" 'centre 'body)
+    (text 160 134 "90°: no work" 'centre 'body)))
+(if (>= (said) 2) (text 160 170 "180°: negative work" 'centre 'body 'bold))
+```

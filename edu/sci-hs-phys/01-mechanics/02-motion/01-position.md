@@ -170,3 +170,282 @@ Now you finish one.
 ---
 
 So position is measured from a reference point with a sign, displacement is the change in position, and distance counts every meter moved.
+
+# Lecture
+
+## From what?
+
+Imagine a friend calls and asks where you are. You say: three hundred
+meters. Three hundred meters from what?
+
+A position only means something once you say where you measure from.
+That place is the reference point. We mark it zero.
+
+In this lesson, things move along one straight line, like a cart on a
+track. So one number, with a sign, is enough to say where something is.
+
+```figure
+(number-line 20 300 170 -10 10 1 5)
+(define x (if (>= (said) 2) (* 7 (sin (/ (* 2 pi (seconds)) 8))) 3))
+(mc-cart (nl-x x) 166 'cool)
+(if (= (said) 0) (text 160 50 "300 m ... from what?" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (line (nl-x 0) 170 (nl-x 0) 112 'ink 2)
+    (text (nl-x 0) 104 "reference point: 0" 'centre 'small)))
+(if (>= (said) 2) (text 160 50 "one line, one number, a sign" 'centre 'body 'bold))
+```
+
+---
+
+## Plus and minus
+
+First, choose one direction to be positive. Here, to the right is plus,
+and to the left is minus.
+
+Watch the cart roll along the track. Its position is how far it is from
+zero, with a sign for the side it is on.
+
+Six meters to the right of zero, it is at plus six. Four meters to the
+left, it is at minus four.
+
+The minus sign does not mean a smaller distance. It means a direction:
+the left side of zero.
+
+```figure
+(number-line 20 300 170 -10 10 1 5)
+(line (nl-x 0) 170 (nl-x 0) 120 'ink 2)
+(text (nl-x 0) 112 "0" 'centre 'small)
+(text 300 112 "+" 'right 'big 'bold)
+(text 20 112 "-" 'big 'bold)
+(define x (if (>= (said) 2)
+  (if (< (mc-mod (seconds) 6) 3) 6 -4)
+  (if (>= (said) 1) (* 8 (sin (/ (* 2 pi (seconds)) 8))) 3)))
+(mc-cart (nl-x x) 166 'cool)
+(if (>= (said) 1)
+  (text 160 50 (string-append "position = " (if (> x 0.5) "+" "") (fmt x 0) " m") 'centre 'body 'bold))
+(if (>= (said) 3) (text 160 76 "minus: the left side of 0" 'centre 'small))
+```
+
+---
+
+## Zero is a choice
+
+Here are a home and a shop on one street. The shop is three hundred
+meters east of the home.
+
+Measure from the home, with east as plus. The shop is at plus three
+hundred meters.
+
+Now measure from the shop instead. The shop is at zero, and the home is
+at minus three hundred.
+
+Nothing moved. Only the zero moved. So always say which reference point
+you are using.
+
+```figure
+(still
+  (line 20 150 300 150 'ink 2)
+  (frame 66 126 28 24 'ink 1.5)
+  (poly '(62 126 80 112 98 126) 'ink)
+  (text 80 168 "home" 'centre 'small)
+  (frame 224 126 32 24 'ink 1.5)
+  (rect 220 120 40 6 'grey)
+  (text 240 168 "shop" 'centre 'small)
+  (text 300 140 "east +" 'right 'tiny))
+(define z (if (>= (said) 2) 240 80))
+(if (= (said) 0)
+  (begin
+    (arrow 96 200 222 200 'ink 1.5)
+    (text 160 194 "300 m east" 'centre 'small)))
+(if (>= (said) 1)
+  (begin
+    (line z 140 z 160 'ink 3)
+    (text 160 40 (if (>= (said) 2) "measured from the shop" "measured from home") 'centre 'body 'bold)
+    (text 80 194 (if (>= (said) 2) "-300 m" "0 m") 'centre 'body)
+    (text 240 194 (if (>= (said) 2) "0 m" "+300 m") 'centre 'body)))
+(if (>= (said) 3) (text 160 226 "nothing moved: only the zero" 'centre 'small 'bold))
+```
+
+---
+
+## Displacement
+
+Now let something move. Its displacement is its change in position:
+where it ends, minus where it started.
+
+In symbols, $Delta x = x_f - x_i$.
+
+```say
+(say "In symbols, delta x equals x f minus x i.")
+```
+
+Delta, a Greek letter, means change in. x f is the final position, and
+x i is the initial one, where it began.
+
+A positive displacement means the object ended up to the right of where
+it began. A negative one means it ended up to the left.
+
+```figure
+(number-line 20 300 170 -10 10 1 5)
+(define p (mc-mod (seconds) 6))
+(define x (+ -3 (* 8 (clamp (/ p 4) 0 1))))
+(line (nl-x -3) 160 (nl-x -3) 180 'ink 2)
+(text (nl-x -3) 118 "start" 'centre 'small)
+(mc-cart (nl-x x) 166 'cool)
+(if (>= (said) 1) (math 160 46 "Delta x = x_f - x_i" 22))
+(if (>= (said) 2)
+  (begin
+    (line (nl-x 5) 160 (nl-x 5) 180 'ink 2)
+    (text (nl-x 5) 118 "end" 'centre 'small)
+    (if (> x -2.5) (arrow (nl-x -3) 100 (nl-x x) 100 'ink 2))))
+(if (>= (said) 3) (text 160 226 "ends to the right: + ; to the left: -" 'centre 'small 'bold))
+```
+
+---
+
+## A sign to watch
+
+A cart starts at minus three meters and ends at plus five. What is its
+displacement?
+
+End minus start: five, minus minus three.
+
+Taking away a negative is the same as adding. Five plus three is eight.
+The displacement is plus eight meters.
+
+A common slip is to add the two positions and get two. But look at the
+track. The cart rolled three meters to reach zero, then five more. That
+is eight.
+
+```figure
+(number-line 20 300 190 -10 10 1 5)
+(nl-mark -3 'cool "start")
+(nl-mark 5 'warm "end")
+(text 20 34 "start -3 m, end +5 m" 'body)
+(if (>= (said) 1) (text 20 58 "5 - (-3)" 'body))
+(if (>= (said) 2) (text 20 82 "= 5 + 3 = +8 m" 'body 'bold))
+(if (>= (said) 3)
+  (begin
+    (nl-jump -3 0 'ink "3 m")
+    (nl-jump 0 5 'ink "5 m")
+    (text 300 82 "not -3 + 5 = 2" 'right 'small)))
+```
+
+---
+
+## Distance
+
+Distance is something else. It counts every meter the object moves,
+whichever way it goes. It is never negative.
+
+A dog runs from zero out to plus six meters. Then it turns and trots
+back to plus two.
+
+It ran six meters out and four meters back. That is ten meters of
+distance.
+
+But it ended only two meters from where it started. Its displacement is
+plus two meters.
+
+```figure
+(number-line 20 300 170 -2 8 1 2)
+(define p (mc-mod (seconds) 7))
+(define x (if (< p 3) (* 2 p) (if (< p 5) (- 6 (* 2 (- p 3))) 2)))
+(define d (if (< p 3) (* 2 p) (if (< p 5) (+ 6 (* 2 (- p 3))) 10)))
+(circle (nl-x x) 158 7 'warm)
+(ring (nl-x x) 158 7 'ink 1)
+(if (>= (said) 1)
+  (begin
+    (nl-jump 0 6 'ink "+6 m")
+    (arrow (nl-x 6) 200 (nl-x 2) 200 'ink 2)
+    (text (nl-x 4) 218 "back 4 m" 'centre 'small)))
+(if (>= (said) 2) (text 20 36 (string-append "distance so far: " (fmt d 0) " m") 'body))
+(if (>= (said) 3) (text 20 60 "displacement at the end: +2 m" 'body 'bold))
+```
+
+---
+
+## There and back
+
+Take it further. A swimmer swims fifty meters across a pool, and fifty
+meters back.
+
+She has swum a hundred meters. That is her distance.
+
+But she ends exactly where she began. Her displacement is zero.
+
+So distance can be far more than displacement. It can never be less: no
+path is shorter than the straight line from start to end.
+
+```figure
+(still
+  (frame 40 96 240 48 'ink 2)
+  (line 40 120 280 120 'grey 1)
+  (text 40 164 "0 m" 'centre 'small)
+  (text 280 164 "50 m" 'centre 'small))
+(define p (mc-mod (seconds) 8))
+(define s (if (< p 4) (* 12.5 p) (- 100 (* 12.5 p))))
+(define sx (+ 40 (* 4.8 s)))
+(circle sx 120 6 'cool)
+(ring sx 120 6 'ink 1)
+(if (>= (said) 1) (text 160 46 (string-append "distance: " (fmt (* 12.5 p) 0) " m") 'centre 'body))
+(if (>= (said) 2) (text 160 70 (string-append "displacement: " (fmt s 0) " m") 'centre 'body 'bold))
+(if (>= (said) 3) (text 160 210 "distance is never less than displacement" 'centre 'small 'bold))
+```
+
+---
+
+## Every day
+
+You meet both every day. A car's odometer counts distance. It goes up
+whether you drive to the shop or back home again.
+
+A map that says the shop is three hundred meters east gives a
+displacement: a size, and a direction from you.
+
+Soon, speed will be built from distance, and velocity from
+displacement. Keeping the two apart now makes that easy.
+
+```figure
+(define t (seconds))
+(frame 30 60 120 40 'ink 2)
+(text 90 50 "odometer" 'centre 'small)
+(text 90 88 (string-append (fmt (+ 1200 (floor (* 10 t))) 0) " m") 'centre 'big 'bold)
+(text 90 120 "counts distance" 'centre 'small)
+(if (>= (said) 1)
+  (begin
+    (circle 190 160 5 'ink)
+    (text 190 182 "you" 'centre 'small)
+    (arrow 190 160 290 160 'ink 2.5)
+    (text 240 150 "300 m east" 'centre 'small)
+    (text 240 198 "a size and a direction" 'centre 'tiny)))
+(if (>= (said) 2) (text 160 228 "speed: distance   velocity: displacement" 'centre 'small 'bold))
+```
+
+---
+
+## In short
+
+Position is how far something is from the reference point, with a sign
+for the side.
+
+Displacement is the change in position: the end minus the start.
+
+Distance counts every meter moved, whichever way. Now try them
+yourself.
+
+```figure
+(number-line 30 290 200 -2 8 1 2)
+(text 160 40 "position: from 0, with a sign" 'centre 'body)
+(nl-mark 0 'cool "start")
+(if (>= (said) 1)
+  (begin
+    (text 160 70 "displacement = end - start" 'centre 'body 'bold)
+    (nl-mark 2 'warm "end")))
+(if (>= (said) 2)
+  (begin
+    (text 160 100 "distance: every meter moved" 'centre 'body)
+    (nl-jump 0 6 'ink "6 m")
+    (nl-jump 6 2 'ink "4 m")))
+```
