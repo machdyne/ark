@@ -28,12 +28,19 @@ import subprocess
 import sys
 
 
+PICTURE_EXT = ('.png', '.jpg', '.jpeg', '.gif', '.webp', '.tif', '.tiff', '.bmp')
+
+
 def files_of(course_dir):
     out = []
     for root, dirs, files in os.walk(course_dir):
         dirs[:] = sorted(d for d in dirs if not d.startswith('.'))
         for f in sorted(files):
-            if f.startswith('.'):
+            if f.startswith('.') or f == 'voice-report.txt':
+                continue
+            # a picture's original: learn draws its .lpi (tools/learn/pics.py in Zeitlos)
+            stem, ext = os.path.splitext(f)
+            if ext.lower() in PICTURE_EXT and stem + '.lpi' in files:
                 continue
             full = os.path.join(root, f)
             out.append(os.path.relpath(full, course_dir).replace(os.sep, '/'))

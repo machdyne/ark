@@ -170,3 +170,337 @@ close.
 
 So: for small swings $T = 2 pi sqrt(L/g)$; the period grows with the
 square root of the length and does not depend on the mass.
+
+# Lecture
+
+## A clock that swings
+
+A pendulum clock keeps time with a swinging weight. Each swing takes
+very nearly the same time, so counting swings measures time.
+
+What sets that time? And what can you change to make a pendulum faster
+or slower? That is what this lecture is about.
+
+```figure
+(still (wv-surface 110 210 20 #t))
+(define t (seconds))
+(wv-pendulum 160 20 150 (wv-swing 10 2 t) 10 'warm)
+(text 160 215 (string-append "swings one way: " (fmt (floor t) 0) "   (1 s each)") 'centre 'small)
+```
+
+---
+
+## A simple pendulum
+
+A simple pendulum is a small, heavy bob hanging from a light string or
+rod that does not stretch.
+
+Its length, L, is measured from the pivot, where it hangs, to the
+center of the bob.
+
+Pull the bob aside and let go. It swings back and forth about its
+lowest point.
+
+```figure
+(still (wv-surface 110 210 20 #t))
+(define t (seconds))
+(define a (if (>= (said) 2) (wv-swing 12 2.4 t) 0))
+(wv-pendulum 160 20 150 a 10 'warm)
+(if (< (said) 2)
+  (begin
+    (text 172 34 "pivot" 'small)
+    (text 178 178 "bob" 'small)
+    (text 152 100 "string" 'right 'small)))
+(if (= (said) 1)
+  (begin
+    (line 205 20 205 170 'ink 1)
+    (line 199 20 211 20 'ink 1)
+    (line 199 170 211 170 'ink 1)
+    (text 214 100 "L" 'body 'bold)))
+(if (>= (said) 2)
+  (begin
+    (line 160 186 160 198 'grey 1)
+    (text 160 212 "lowest point" 'centre 'tiny)))
+```
+
+---
+
+## Gravity pulls it back
+
+Pull the bob aside. Gravity pulls it straight down. But the string
+holds it on its arc, so only part of that pull can move it.
+
+That part points along the arc, back toward the lowest point. It is a
+restoring force.
+
+The farther the bob is pulled aside, the bigger that part. For small
+swings it grows very nearly in step with the distance, so the pendulum
+moves in very nearly simple harmonic motion.
+
+```figure
+(still
+  (wv-surface 110 210 20 #t)
+  (line 160 20 160 190 'grey 1))
+(define t (seconds))
+(define a (wv-swing 25 3 t))
+(define d (deg->rad a))
+(define bx (+ 160 (* 150 (sin d))))
+(define by (+ 20 (* 150 (cos d))))
+(wv-pendulum 160 20 150 a 9 'warm)
+(arrow bx by bx (+ by 40) 'ink 2)
+(text (+ bx 6) (+ by 40) "gravity" 'tiny)
+(if (and (>= (said) 1) (> (abs a) 2))
+  (arrow bx by (- bx (* 40 (sin d) (cos d))) (+ by (* 40 (sin d) (sin d))) 'warm 2.5))
+(if (>= (said) 1) (text 20 40 "along the arc: back" 'small))
+(if (>= (said) 2) (text 160 234 "farther aside: a bigger pull back" 'centre 'small 'bold))
+```
+
+---
+
+## The formula
+
+For small swings, the period of a simple pendulum is
+$T = 2 pi sqrt(L/g)$.
+
+```say
+(say "For small swings, the period of a simple pendulum is: T equals two pi times the square root of L over g.")
+```
+
+L is the length in meters. g is the strength of gravity, 9.8 meters per
+second squared.
+
+It looks like the spring's formula, with L in place of m, and g in
+place of k. A longer pendulum swings more slowly. Stronger gravity
+pulls the bob back harder, so it swings faster.
+
+Here are two pendulums, in real time. One is 1 meter long, with a
+period of about 2 seconds. The other is a quarter of a meter long, with
+a period of about 1 second.
+
+A playground swing is a pendulum too. One 2.5 meters long has a period
+of about 3.2 seconds.
+
+```figure
+(still
+  (math 160 24 "T = 2 pi sqrt(L/g)")
+  (wv-surface 60 260 50 #t))
+(define t (seconds))
+(wv-pendulum 100 50 140 (wv-swing 10 (* 2 pi (sqrt (/ 1 9.8))) t) 8 'warm)
+(wv-pendulum 220 50 35 (wv-swing 10 (* 2 pi (sqrt (/ 0.25 9.8))) t) 8 'warm)
+(if (= (said) 1) (text 160 228 "g = 9.8 m/s^2" 'centre 'small))
+(if (= (said) 2) (text 160 228 "longer: slower    stronger gravity: faster" 'centre 'small))
+(if (>= (said) 3)
+  (begin
+    (text 100 215 "1 m: T = 2.0 s" 'centre 'small)
+    (text 220 120 "0.25 m: T = 1.0 s" 'centre 'small)))
+(if (>= (said) 4) (text 160 234 "a swing, 2.5 m: T = 3.2 s" 'centre 'small 'bold))
+```
+
+---
+
+## The mass does not matter
+
+Notice what is missing from the formula: the mass of the bob.
+
+A heavier bob feels a bigger pull from gravity. But it is also harder
+to speed up, by just the same factor. The two effects cancel.
+
+So a light bob and a heavy one, on strings of the same length, swing
+side by side.
+
+It is tempting to think the heavy one should swing faster, because
+heavy things fall faster. But with the air ignored, heavy and light
+things fall the same way.
+
+```figure
+(still (wv-surface 60 260 20 #t))
+(define t (seconds))
+(define a (wv-swing 12 (* 2 pi (sqrt (/ 1 9.8))) t))
+(wv-pendulum 110 20 150 a 5 'warm)
+(wv-pendulum 210 20 150 a 13 'warm)
+(text 110 205 "0.1 kg" 'centre 'small)
+(text 210 205 "1.0 kg" 'centre 'small)
+(if (>= (said) 2) (text 160 228 "same length, same period" 'centre 'body 'bold))
+```
+
+---
+
+## Finding the law in data
+
+Suppose you did not know the formula. A simulation timed pendulums of
+different lengths and masses.
+
+Changing the mass did nothing. A 1 meter pendulum took 2.01 seconds,
+whether its bob was 0.2, 0.5 or 1 kilogram.
+
+Changing the length did matter. A quarter of a meter gave 1 second. 1
+meter gave 2.01 seconds. Four times the length gave only twice the
+period.
+
+So the period grows with the square root of the length. Square each
+period and divide by its length, and every row gives about 4.0. That
+number is 4 pi squared over g.
+
+```figure
+(still
+  (graph 50 30 230 150 0 2.2 0 3)
+  (graph-axes 0.5 1 "L (m)" "T (s)"))
+(graph 50 30 230 150 0 2.2 0 3)
+(if (>= (said) 1)
+  (begin
+    (plot-point 1 2.01 'warm)
+    (text 160 215 "0.2, 0.5 and 1.0 kg: all 2.01 s" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (plot-point 0.25 1.00 'warm)
+    (plot-point 0.5 1.42 'warm)
+    (plot-point 2 2.84 'warm)))
+(if (>= (said) 3)
+  (begin
+    (plot (lambda (l) (* 2 pi (sqrt (/ l 9.8)))) 'ink 1)
+    (text 160 233 "T^2 / L = about 4.0 = 4 pi^2 / g" 'centre 'small 'bold)))
+```
+
+---
+
+## Small swings only
+
+The formula has a limit. It is for small swings, up to about 15
+degrees each side.
+
+Larger swings take a little longer than the formula says. Pull a
+pendulum back 60 degrees, and it is a little slower.
+
+An ideal spring's period does not depend on the amplitude. A pendulum's does, a
+little, once its swings are large. That is why a pendulum clock keeps
+good time only if its swing stays small and steady.
+
+```figure
+(still
+  (wv-surface 110 210 30 #t)
+  (wedge 160 30 150 255 285 'grey)
+  (text 160 205 "up to 15 degrees: the formula holds" 'centre 'small))
+(define t (seconds))
+(wv-pendulum 160 30 140 (wv-swing 12 2.4 t) 8 'warm)
+(if (>= (said) 1)
+  (begin
+    (line 160 30 (+ 160 (* 150 (cos (deg->rad 330)))) (- 30 (* 150 (sin (deg->rad 330)))) 'cool 1.5)
+    (line 160 30 (+ 160 (* 150 (cos (deg->rad 210)))) (- 30 (* 150 (sin (deg->rad 210)))) 'cool 1.5)
+    (text 310 130 "60 degrees:" 'right 'small)
+    (text 310 144 "a little slower" 'right 'small)))
+(if (>= (said) 2) (text 160 230 "keep a clock's swing small" 'centre 'body 'bold))
+```
+
+---
+
+## A clock, slowly
+
+Here is an example, worked slowly. A pendulum clock needs a period of
+exactly 2 seconds. How long must its pendulum be?
+
+Turn the formula around. Square both sides, and T squared equals 4 pi
+squared L over g. So L equals g T squared, over 4 pi squared.
+
+Put in the numbers: 9.8 times 4, over 39.48. That is 0.993 meters.
+
+Just under 1 meter. Each swing one way then takes 1 second, so the
+clock can tick once a second.
+
+```figure
+(still (wv-surface 230 300 20 #t))
+(define t (seconds))
+(wv-pendulum 265 20 140 (wv-swing 8 2 t) 9 'warm)
+(text 20 40 "T = 2.00 s.  L = ?" 'body)
+(if (>= (said) 1)
+  (begin
+    (text 20 75 "T^2 = 4 pi^2 L / g" 'body)
+    (text 20 100 "L = g T^2 / (4 pi^2)" 'body)))
+(if (>= (said) 2)
+  (begin
+    (text 20 135 "L = 9.8 x 4 / 39.48" 'body)
+    (text 20 160 "L = 0.993 m" 'body 'bold)))
+(if (>= (said) 3) (text 265 190 (string-append "ticks: " (fmt (floor t) 0)) 'centre 'small))
+```
+
+---
+
+## On the Moon
+
+Now take a 1 meter pendulum to the Moon. Gravity there is much weaker:
+g is about 1.6 meters per second squared.
+
+Weaker gravity pulls the bob back more gently, so it swings more
+slowly. 2 pi times the square root of 1 over 1.6 is about 5 seconds.
+
+On Earth, 2 seconds. On the Moon, 5. It is the same pendulum. A
+pendulum's period depends on gravity as well as on its length.
+
+```figure
+(still
+  (wv-surface 40 140 20 #t)
+  (wv-surface 180 280 20 #t)
+  (text 90 190 "Earth, g = 9.8" 'centre 'small)
+  (text 230 190 "Moon, g = 1.6" 'centre 'small))
+(define t (seconds))
+(wv-pendulum 90 20 130 (wv-swing 12 (* 2 pi (sqrt (/ 1 9.8))) t) 9 'warm)
+(wv-pendulum 230 20 130 (wv-swing 12 (* 2 pi (sqrt (/ 1 1.6))) t) 9 'warm)
+(if (>= (said) 1) (text 230 208 "T = 5.0 s" 'centre 'small 'bold))
+(if (>= (said) 2) (text 90 208 "T = 2.0 s" 'centre 'small 'bold))
+```
+
+---
+
+## Half the period
+
+One last puzzle. You want a pendulum to swing twice as fast, with half
+its period. Should you make it half as long?
+
+No. The period goes with the square root of the length. Half the length
+gives about 0.71 of the period.
+
+To halve the period, make the pendulum a quarter as long. The square
+root of a quarter is a half.
+
+```figure
+(still (wv-surface 30 290 20 #t))
+(define t (seconds))
+(define (p x L role)
+  (wv-pendulum x 20 (* 140 L) (wv-swing 10 (* 2 pi (sqrt (/ L 9.8))) t) 8 role))
+(p 70 1 'grey)
+(p 160 0.5 (if (= (said) 1) 'warm 'grey))
+(p 250 0.25 (if (>= (said) 2) 'warm 'grey))
+(text 70 190 "1 m: 2.0 s" 'centre 'small)
+(text 160 190 "0.5 m: 1.4 s" 'centre 'small)
+(text 250 190 "0.25 m: 1.0 s" 'centre 'small)
+(if (= (said) 1) (text 160 220 "half the length: not half the period" 'centre 'small 'bold))
+(if (>= (said) 2) (text 160 220 "a quarter of the length: half the period" 'centre 'small 'bold))
+```
+
+---
+
+## In short
+
+A simple pendulum, swinging through small angles, has a period T equal
+to 2 pi times the square root of L over g.
+
+A longer pendulum swings more slowly, by the square root of its length.
+Weaker gravity makes it slower too.
+
+The mass of the bob makes no difference. And the formula holds for
+small swings, up to about 15 degrees.
+
+```figure
+(still
+  (math 160 40 "T = 2 pi sqrt(L/g)" 28)
+  (wv-surface 230 290 80 #t))
+(define t (seconds))
+(wv-pendulum 260 80 100 (wv-swing 10 2 t) 8 'warm)
+(if (>= (said) 1)
+  (begin
+    (text 20 110 "longer: slower" 'body)
+    (text 20 135 "weaker gravity: slower" 'body)))
+(if (>= (said) 2)
+  (begin
+    (text 20 160 "mass: no effect" 'body)
+    (text 20 185 "small swings only" 'body 'bold)))
+```
