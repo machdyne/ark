@@ -136,3 +136,238 @@ $4 + 3 * 5$: multiply first, 3 × 5 = 15. Then 4 + 15 = 19.
 ```
 
 So: an expression names a number and has no equal sign; you find its value with the order of operations.
+
+# Lecture
+
+## Names for numbers
+
+A number can have many names. Twelve, a dozen, and 10 plus 2 all name
+the same number.
+
+In math, a name like 10 plus 2 is called an expression. It is numbers
+joined by signs such as plus, minus, times and divide.
+
+An expression has no equal sign. It names a number, but it does not
+say anything about it.
+
+```figure
+(still (text 160 40 "names for 12" 'centre 'body 'bold))
+(text 160 85 "twelve     a dozen" 'centre 'body)
+(if (>= (said) 1)
+  (begin
+    (text 160 125 "10 + 2" 'centre 'big 'bold)
+    (text 160 145 "an expression" 'centre 'small)))
+(if (>= (said) 2) (text 160 200 "no equal sign" 'centre 'body))
+```
+
+---
+
+## Expression or equation?
+
+Here are two lines. The first is four plus three times five.
+
+The second is the same, but with "equals 19" at the end. That makes it
+an equation.
+
+An equation is like a full sentence. It says that two things are
+equal. An expression is more like a name, all by itself.
+
+So look for the equal sign. If it has one, it is an equation. If not,
+it is an expression.
+
+```figure
+(still
+  (text 60 80 "4 + 3 × 5" 'left 'big 'bold)
+  (text 60 140 "4 + 3 × 5 = 19" 'left 'big 'bold))
+(if (>= (said) 0) (text 220 80 "expression" 'left 'small))
+(if (>= (said) 1)
+  (begin
+    (text 220 140 "equation" 'left 'small)
+    (frame 156 120 18 26 'ink 2)))
+(if (>= (said) 2) (text 160 190 "an equation says: these are equal" 'centre 'small))
+(if (>= (said) 3) (text 160 220 "look for the = sign" 'centre 'body 'bold))
+```
+
+---
+
+## Numerical expressions
+
+An expression made of only numbers and signs is a numerical
+expression. Later you will meet expressions with letters, but not yet.
+
+Every numerical expression has a value: the number it names.
+
+For example, 18 divided by 3, plus 2, has the value 8. Divide first to
+get 6, then add 2.
+
+```figure
+(still (text 160 50 "18 ÷ 3 + 2" 'centre 'big 'bold))
+(if (>= (said) 1) (text 160 90 "its value: the number it names" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (text 160 135 "6 + 2" 'centre 'big)
+    (text 160 180 "8" 'centre 'big 'bold)))
+```
+
+---
+
+## Two answers?
+
+Now find the value of four plus three times five. Two friends try it.
+
+One adds first. 4 and 3 make 7, and 7 times 5 is 35.
+
+The other multiplies first. 3 times 5 is 15, and 4 plus 15 is 19.
+
+They cannot both be right! An expression must name just one number. So
+everyone follows the same rule.
+
+```figure
+(still (text 160 36 "4 + 3 × 5" 'centre 'big 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 80 80 "add first" 'centre 'small)
+    (text 80 110 "7 × 5" 'centre 'body)
+    (text 80 140 "35" 'centre 'big)))
+(if (>= (said) 2)
+  (begin
+    (text 240 80 "multiply first" 'centre 'small)
+    (text 240 110 "4 + 15" 'centre 'body)
+    (text 240 140 "19" 'centre 'big)))
+(if (>= (said) 3) (text 160 200 "one rule for everyone" 'centre 'body 'bold))
+```
+
+---
+
+## The order of operations
+
+The rule is called the order of operations.
+
+First, work out anything in parentheses.
+
+Next, multiply and divide, going from left to right.
+
+Last, add and subtract, going from left to right.
+
+```figure
+(still (text 160 36 "the order of operations" 'centre 'body 'bold))
+(if (>= (said) 1) (text 40 85 "1  ( ) parentheses" 'left 'body))
+(if (>= (said) 2) (text 40 125 "2  × and ÷, left to right" 'left 'body))
+(if (>= (said) 3) (text 40 165 "3  + and -, left to right" 'left 'body))
+```
+
+---
+
+## Step by step
+
+So, back to four plus three times five. There are no parentheses.
+
+Multiply first. 3 times 5 is 15. Now the expression is 4 plus 15.
+
+Then add: 4 plus 15 is 19.
+
+So $4 + 3 * 5 = 19$.
+
+```say
+(say "So four plus three times five equals nineteen.")
+```
+
+```figure
+(still (text 160 50 "4 + 3 × 5" 'centre 'big 'bold))
+(if (>= (said) 1)
+  (begin
+    (frame 152 30 56 28 'ink 2)
+    (text 160 100 "4 + 15" 'centre 'big)))
+(if (>= (said) 2) (text 160 150 "19" 'centre 'big 'bold))
+(if (>= (said) 3) (text 160 205 "4 + 3 × 5 = 19" 'centre 'body 'bold))
+```
+
+---
+
+## Left to right
+
+When an expression has only plus and minus, go from left to right. Try
+ten minus six, plus one.
+
+Ten minus 6 is 4. Then 4 plus 1 is 5.
+
+A common slip is to add the 6 and the 1 first. That gives 10 minus 7,
+which is 3. That is not the value. Left to right gives 5.
+
+```figure
+(still (text 160 50 "10 - 6 + 1" 'centre 'big 'bold))
+(arrow 90 68 230 68 'ink 1.5)
+(if (>= (said) 1)
+  (begin
+    (text 160 105 "4 + 1" 'centre 'big)
+    (text 160 140 "5" 'centre 'big 'bold)))
+(if (>= (said) 2) (text 160 185 "not 10 - 7 = 3" 'centre 'body))
+```
+
+---
+
+## An example, slowly
+
+Let us find the value of 20 minus 12 divided by 4, plus 1.
+
+There are no parentheses. So divide first: 12 divided by 4 is 3.
+
+Now it is 20 minus 3, plus 1. Only minus and plus are left, so go left
+to right.
+
+Twenty minus 3 is 17. Then 17 plus 1 is 18. The value is 18.
+
+```figure
+(still (text 160 40 "20 - 12 ÷ 4 + 1" 'centre 'big 'bold))
+(if (>= (said) 1) (text 160 80 "12 ÷ 4 = 3" 'centre 'body))
+(if (>= (said) 2) (text 160 120 "20 - 3 + 1" 'centre 'big))
+(if (>= (said) 3)
+  (begin
+    (text 160 160 "17 + 1" 'centre 'big)
+    (text 160 205 "18" 'centre 'big 'bold)))
+```
+
+---
+
+## At the shop
+
+Why multiply first? Think about a shop. You buy a pen for 4 dollars,
+and 3 notebooks at 5 dollars each.
+
+The notebooks cost 3 times 5, which is 15 dollars. Add the pen, and the
+total is 19 dollars.
+
+That is four plus three times five. The rule matches what really
+happens: the times part is worked out first.
+
+```figure
+(still
+  (frame 30 40 50 60 'ink 1.5)
+  (text 55 120 "$4" 'centre 'body 'bold)
+  (for-range 0 3 (lambda (i) (frame (+ 130 (* 55 i)) 40 45 60 'ink 1.5)))
+  (text 210 120 "3 × $5" 'centre 'body 'bold))
+(if (>= (said) 1) (text 160 165 "4 + 15 = 19 dollars" 'centre 'body))
+(if (>= (said) 2) (text 160 205 "4 + 3 × 5 = 19" 'centre 'big 'bold))
+```
+
+---
+
+## In short
+
+An expression names a number. It has no equal sign. An equation has
+one.
+
+To find the value, use the order of operations: parentheses, then
+times and divide, then plus and minus.
+
+Work left to right inside each step.
+
+```figure
+(still (text 160 40 "expression: no = sign" 'centre 'body))
+(if (>= (said) 1)
+  (begin
+    (text 160 90 "( ) first" 'centre 'body)
+    (text 160 115 "then × and ÷" 'centre 'body)
+    (text 160 140 "then + and -" 'centre 'body)))
+(if (>= (said) 2) (text 160 185 "left to right in each step" 'centre 'body 'bold))
+```

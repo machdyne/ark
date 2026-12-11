@@ -122,3 +122,174 @@ Now one for you.
 ```
 
 A cube with edges 1/2 unit is 1/8 cubic unit, and a cube with edges 1/3 unit is 1/27 cubic unit, because 8 or 27 of them fill a unit cube.
+
+# Lecture
+
+## The unit cube
+
+Here is a cube. Each of its edges is 1 unit long. It is called a unit
+cube.
+
+Its volume, the space it fills, is 1 cubic unit. We measure volume by
+counting cubes like this one.
+
+But what if the cubes are smaller than 1 unit? Then each one is a
+fraction of a cubic unit. Let's find out which fraction.
+
+```figure
+(m6p4-box 90 200 1 1 1 120)
+(text 82 144 "1 unit" 'right 'small)
+(if (>= (said) 1) (text 160 228 "1 cubic unit" 'centre 'body 'bold))
+(if (>= (said) 2) (text 10 40 "smaller cubes?" 'left 'small))
+```
+
+---
+
+## Cut each edge in half
+
+Cut each edge of the unit cube in half. The cube splits into small
+cubes. Each small cube has edges one half unit long.
+
+How many are there? Look at the front layer. It is 2 across and 2 up.
+That is 4.
+
+But there is a back layer too, with 4 more. So there are 8 small cubes.
+
+```figure
+(define w (if (>= (said) 2) 2 1))
+(if (>= (said) 1)
+  (m6p4-box 30 200 2 w 2 60)
+  (m6p4-box 30 200 2 2 2 60))
+(text 90 222 "edges: 1/2 unit" 'centre 'small)
+(if (>= (said) 1) (text 262 60 (if (= w 1) "front: 4" "2 layers: 8") 'centre 'body 'bold))
+```
+
+---
+
+## One eighth each
+
+8 equal small cubes fill the unit cube exactly. There are no gaps and
+no overlaps.
+
+So each small cube is one eighth of a cubic unit.
+
+You can also multiply the three edges. One half times one half times
+one half is one eighth.
+
+```figure
+(m6p4-box 30 200 2 2 2 60)
+(text 262 60 "8 fill 1" 'centre 'body 'bold)
+(if (>= (said) 1) (math 262 110 "each = 1/8" 18))
+(if (>= (said) 2) (math 160 226 "(1/2) * (1/2) * (1/2) = 1/8" 16))
+```
+
+---
+
+## Why not one half?
+
+Here is the big trap. Its edges are one half, so some people think its
+volume is one half too.
+
+But watch. Cut the cube in half one way: you get halves. Cut again the
+second way: quarters. Cut the third way: eighths.
+
+Halving every edge halves the cube three times. So it is one eighth,
+not one half.
+
+```figure
+(define k (if (>= (said) 1) (min 3 (+ 1 (floor (/ (seconds) 1.5)))) 0))
+(m6p4-boxo 30 200 2 2 2 60)
+(if (= k 0) (m6p4-box 30 200 1 1 1 60))
+(if (= k 1) (m6p4-box 30 200 1 2 2 60))
+(if (= k 2) (m6p4-box 30 200 1 2 1 60))
+(if (= k 3) (m6p4-box 30 200 1 1 1 60))
+(if (= k 0)
+  (begin
+    (text 262 60 "edge 1/2:" 'centre 'small 'bold)
+    (text 262 78 "volume 1/2?" 'centre 'small 'bold))
+  (text 262 60 (cond ((= k 1) "halves") ((= k 2) "quarters") (else "eighths")) 'centre 'body 'bold))
+(if (>= (said) 2) (text 160 228 "halved 3 times: 1/8" 'centre 'body 'bold))
+```
+
+---
+
+## Thirds
+
+Now cut each edge into 3 equal parts. The small cubes have edges one
+third unit long.
+
+Each layer is 3 across and 3 up: 9 cubes. And there are 3 layers. So
+there are 27 small cubes.
+
+Each one is one twenty-seventh of a cubic unit. One third times one
+third times one third.
+
+```figure
+(m6p4-box 30 200 3 (if (>= (said) 1) 3 1) 3 40)
+(text 90 222 "edges: 1/3 unit" 'centre 'small)
+(if (>= (said) 1) (text 262 60 "9 x 3 = 27" 'centre 'body 'bold))
+(if (>= (said) 2) (math 262 110 "each = 1/27" 18))
+```
+
+---
+
+## Do not stop at one layer
+
+Watch for one more slip. Some people count just one layer, 9 cubes, and
+say each cube is one ninth.
+
+But one ninth is only two edges multiplied. A cube has three edges to
+multiply: across, up and back.
+
+So always count every layer.
+
+```figure
+(m6p4-box 30 200 3 1 3 40)
+(text 250 60 "one layer: 9" 'centre 'small)
+(if (>= (said) 1) (math 240 110 "(1/3) * (1/3) = 1/9" 16))
+(if (>= (said) 2) (text 160 228 "across, up and back" 'centre 'body 'bold))
+```
+
+---
+
+## An example, slowly
+
+What is the volume of 3 cubes with edges one half unit long?
+
+One such cube is one eighth of a cubic unit.
+
+3 of them is 3 times one eighth. That is three eighths of a cubic unit.
+
+Check with the picture: 3 of the 8 small cubes fill three eighths of the
+unit cube.
+
+```figure
+(m6p4-boxo 30 200 2 2 2 60)
+(m6p4-box 30 200 2 1 1 60)
+(m6p4-box 30 140 1 1 1 60)
+(if (>= (said) 1) (math 262 60 "1 cube = 1/8" 16))
+(if (>= (said) 2) (math 262 110 "3 * (1/8) = 3/8" 16))
+```
+
+---
+
+## In short
+
+Cut each edge of a unit cube in half, and 8 small cubes fill it. So
+each is one eighth of a cubic unit.
+
+Cut each edge into thirds, and 27 fill it. So each is one twenty-seventh.
+
+To check, multiply the three edges. And count every layer.
+
+```figure
+(m6p4-box 30 190 2 2 2 40)
+(m6p4-box 180 190 3 3 3 26)
+(math 90 220 "1/8" 18)
+(math 230 220 "1/27" 18)
+(if (>= (said) 2) (text 160 40 "multiply the three edges" 'centre 'body 'bold))
+```
+
+```sources
+(source "Common Core State Standards for Mathematics (2010), Grade 6, 6.G.A.2: find the volume of a right rectangular prism with fractional edge lengths by packing it with unit cubes of the appropriate unit fraction edge lengths")
+```

@@ -185,3 +185,222 @@ $$ 6 * (1/8) = 6/8 = 3/4 $$
 ```
 
 To divide a fraction by a fraction, ask how many groups of the divisor fit in the dividend.
+
+# Lecture
+
+## Slices of a cake
+
+There are three fourths of a cake left. You cut it into slices. Each
+slice is one eighth of the whole cake.
+
+How many slices do you get?
+
+That is a division question. You are asking how many eighths fit in
+three fourths.
+
+```figure
+(still (text 160 26 "3/4 of a cake, in slices of 1/8" 'centre 'small 'bold))
+(frac-circle 160 120 70 4 3 'warm)
+(if (>= (said) 1)
+  (for-range 0 8 (lambda (i)
+    (line 160 120 (+ 160 (* 70 (sin (* i (/ pi 4))))) (- 120 (* 70 (cos (* i (/ pi 4))))) 'ink 1))))
+(if (>= (said) 2) (text 160 222 "how many 1/8s fit in 3/4?" 'centre 'small 'bold))
+```
+
+---
+
+## What division asks
+
+Start with whole numbers. 12 divided by 3 asks: how many 3s fit in 12?
+
+Make groups of 3 from 12 dots. You get 4 groups. So 12 divided by 3 is
+4.
+
+Fractions work the same way. Three fourths divided by one eighth asks:
+how many eighths fit in three fourths?
+
+```figure
+(define (grp g)
+  (frame (+ 30 (* g 66)) 50 60 30 'grey 1)
+  (for-range 0 3 (lambda (i) (circle (+ 44 (* g 66) (* 16 i)) 65 5 'ink))))
+(if (>= (said) 1)
+  (begin
+    (for-range 0 4 grp)
+    (text 160 115 "12 / 3 = 4 groups" 'centre 'body 'bold))
+  (for-range 0 12 (lambda (i) (circle (+ 44 (* 22 i)) 65 5 'ink))))
+(text 160 30 "how many 3s fit in 12?" 'centre 'small)
+(if (>= (said) 2) (math 160 180 "(3/4) ÷ (1/8) = ?" 22))
+```
+
+---
+
+## Fitting eighths
+
+The top bar shows three fourths. The bar below is the same whole, cut
+into eighths.
+
+Three fourths is the same as six eighths. Line them up and see.
+
+So six eighths fit. Three fourths divided by one eighth is 6.
+
+```figure
+(frac-bar-at 40 40 240 26 4 3 'warm)
+(text 290 58 "3/4" 'left 'small)
+(if (>= (said) 1)
+  (begin
+    (m6p2-fit 40 100 240 1 8 6 1)
+    (text 290 118 "1/8s" 'left 'small)
+    (line 220 70 220 96 'ink 1)))
+(if (>= (said) 2) (math 160 210 "(3/4) ÷ (1/8) = 6" 22))
+```
+
+---
+
+## Jumps on a line
+
+A number line shows the same idea. Start at 0 and jump by one sixth.
+
+How many jumps reach one half? One, two, three.
+
+So one half divided by one sixth is 3. One half is the same as three
+sixths.
+
+```figure
+(m6p2-line 30 290 150 1 6 'frac)
+(define j (if (>= (said) 1) (min 3 (floor (/ (seconds) 0.8))) 0))
+(if (>= j 1) (nl-jump 0 (/ 1 6) 'cool "1"))
+(if (>= j 2) (nl-jump (/ 1 6) (/ 2 6) 'cool "2"))
+(if (>= j 3) (nl-jump (/ 2 6) (/ 3 6) 'cool "3"))
+(text 160 40 "jumps of 1/6 to reach 1/2" 'centre 'small 'bold)
+(if (>= (said) 2) (math 160 220 "(1/2) ÷ (1/6) = 3" 20))
+```
+
+---
+
+## Bigger groups
+
+The groups do not have to be one part. How many three eighths fit in
+three fourths?
+
+Three fourths is 6 eighths. One group is 3 eighths.
+
+Two groups of 3 eighths make 6 eighths. So the answer is 2.
+
+```figure
+(frac-bar-at 40 40 240 26 4 3 'warm)
+(text 290 58 "3/4" 'left 'small)
+(if (>= (said) 1) (m6p2-fit 40 100 240 1 8 6 3))
+(if (>= (said) 1) (text 290 118 "3/8s" 'left 'small))
+(if (>= (said) 2) (math 160 210 "(3/4) ÷ (3/8) = 2" 22))
+```
+
+---
+
+## A bigger answer
+
+Look back. Three fourths divided by one eighth is 6. And 6 is much
+bigger than three fourths!
+
+That is right. The groups are small, so many of them fit.
+
+When you divide by a fraction less than 1, the answer is bigger than
+the number you started with. (That is if you start with a number more
+than 0.)
+
+```figure
+(math 160 50 "(3/4) ÷ (1/8) = 6" 22)
+(if (>= (said) 0) (text 160 90 "6 is bigger than 3/4" 'centre 'small))
+(if (>= (said) 1)
+  (begin
+    (frac-bar-at 40 120 240 22 8 0 'cool)
+    (text 160 165 "small groups: many fit" 'centre 'small)))
+(if (>= (said) 2) (text 160 205 "divide by less than 1: a bigger answer" 'centre 'small 'bold))
+```
+
+---
+
+## Not the same as times
+
+Here is a common slip. Some people multiply three fourths by one eighth.
+That gives three thirty-seconds, a tiny piece.
+
+But the question is how many fit. Six slices fit in the cake, not a tiny
+piece of one.
+
+So always ask: how many groups of this fit in that?
+
+```figure
+(math 160 50 "(3/4) * (1/8) = 3/32" 20)
+(if (>= (said) 0) (text 160 86 "a tiny piece: not a count" 'centre 'small))
+(if (>= (said) 1)
+  (begin
+    (math 160 130 "(3/4) ÷ (1/8) = 6" 20)
+    (text 160 166 "six slices fit" 'centre 'small)))
+(if (>= (said) 2) (text 160 210 "how many groups fit?" 'centre 'body 'bold))
+```
+
+---
+
+## Check by multiplying
+
+You can check a division by multiplying. If six eighths fit in three
+fourths, then 6 groups of one eighth should make three fourths.
+
+6 times one eighth is six eighths. And six eighths is three fourths. It
+checks.
+
+So: the answer times the group size gives back what you started with.
+
+```figure
+(text 160 40 "6 groups of 1/8" 'centre 'small 'bold)
+(m6p2-fit 40 60 240 1 8 6 1)
+(if (>= (said) 1) (math 160 160 "6 * (1/8) = 6/8 = 3/4" 22))
+(if (>= (said) 2) (text 160 210 "answer x group size = start" 'centre 'small 'bold))
+```
+
+---
+
+## An example, slowly
+
+Find five sixths divided by one twelfth.
+
+The question is: how many twelfths fit in five sixths?
+
+Write five sixths in twelfths. Double the top and the bottom: ten
+twelfths.
+
+Ten twelfths is 10 pieces of one twelfth. So the answer is 10.
+
+Check: 10 times one twelfth is ten twelfths, which is five sixths.
+
+```figure
+(math 160 34 "(5/6) ÷ (1/12) = ?" 20)
+(if (>= (said) 1) (text 160 64 "how many 1/12s fit in 5/6?" 'centre 'small))
+(if (>= (said) 2) (math 160 100 "5/6 = 10/12" 20))
+(if (>= (said) 3)
+  (begin
+    (frac-bar-at 40 130 240 24 12 10 'warm)
+    (math 160 190 "(5/6) ÷ (1/12) = 10" 20)))
+(if (>= (said) 4) (math 160 226 "10 * (1/12) = 5/6" 16))
+```
+
+---
+
+## In short
+
+To divide by a fraction, ask how many groups of it fit.
+
+Write both in the same parts, and count the groups. Check by
+multiplying.
+
+And when the groups are small, the answer can be bigger than what you
+started with.
+
+```figure
+(text 160 50 "how many groups fit?" 'centre 'big 'bold)
+(if (>= (said) 1)
+  (begin
+    (text 160 100 "the same parts, then count" 'centre 'body)
+    (text 160 130 "check: answer x group = start" 'centre 'small)))
+(if (>= (said) 2) (text 160 180 "small groups: a big answer" 'centre 'body 'bold))
+```

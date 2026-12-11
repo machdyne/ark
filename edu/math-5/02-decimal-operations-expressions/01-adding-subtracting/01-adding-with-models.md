@@ -197,3 +197,236 @@ $$ 0.75 + 0.48 = 1.23 $$
 ```
 
 So: to add decimals, join tenths with tenths and hundredths with hundredths, and regroup 10 hundredths as 1 tenth.
+
+# Lecture
+
+## Two prices
+
+You buy a pear for 45 cents and a juice box for 38 cents. In dollars,
+that is 0.45 and 0.38.
+
+How much do you spend in all? You need to add two decimals.
+
+A picture can help you see what adding decimals really means.
+
+```figure
+(still
+  (frame 40 50 100 60 'ink 1.5)
+  (frame 180 50 100 60 'ink 1.5)
+  (text 90 40 "pear" 'centre 'small)
+  (text 230 40 "juice" 'centre 'small)
+  (text 90 88 "$0.45" 'centre 'big 'bold)
+  (text 230 88 "$0.38" 'centre 'big 'bold))
+(if (>= (said) 1) (text 160 160 "0.45 + 0.38 = ?" 'centre 'big 'bold))
+```
+
+---
+
+## The hundredths square
+
+Here is a square cut into 100 small squares. The whole square is 1.
+
+Each column is one tenth of the square. There are 10 columns.
+
+Each small square is one hundredth. There are 100 of them.
+
+```figure
+(still (m5p2-hund 100 20 12 0 'warm))
+(text 160 175 "1 whole" 'centre 'body 'bold)
+(if (>= (said) 1)
+  (begin
+    (frame 100 20 12 120 'ink 3)
+    (text 160 200 "1 column = 1 tenth = 0.1" 'centre 'body)))
+(if (>= (said) 2)
+  (begin
+    (frame 208 128 12 12 'ink 3)
+    (text 160 225 "1 square = 1 hundredth = 0.01" 'centre 'body)))
+```
+
+---
+
+## Like with like
+
+Let us add 0.23 and 0.41. First shade 0.23: 2 columns and 3 more
+squares.
+
+Then shade 0.41 in another way: 4 more columns and 1 more square.
+
+Count the columns: 2 and 4 make 6 tenths. Count the extra squares: 3
+and 1 make 4 hundredths.
+
+So the sum is 6 tenths and 4 hundredths, which is zero point six four.
+Tenths join tenths. Hundredths join hundredths.
+
+```figure
+(still
+  (m5p2-hund2 30 20 12 23 41 'warm 'cool)
+  (rect 170 32 14 14 'warm) (frame 170 32 14 14 'ink 1)
+  (rect 170 72 14 14 'cool) (frame 170 72 14 14 'ink 1)
+  (text 192 44 "0.23" 'left 'body 'bold)
+  (text 192 84 "0.41" 'left 'body 'bold))
+(if (>= (said) 2)
+  (begin
+    (text 160 170 "tenths: 2 + 4 = 6" 'centre 'body)
+    (text 160 192 "hundredths: 3 + 1 = 4" 'centre 'body)))
+(if (>= (said) 3) (text 160 225 "0.23 + 0.41 = 0.64" 'centre 'big 'bold))
+```
+
+---
+
+## Ten hundredths make a tenth
+
+Now add 0.45 and 0.38. Tenths: 4 and 3 make 7 tenths.
+
+Hundredths: 5 and 8 make 13 hundredths. That is more than 10!
+
+Ten hundredths fill one whole column. So 13 hundredths is 1 tenth and
+3 hundredths. Now there are 8 tenths.
+
+So $0.45 + 0.38 = 0.83$.
+
+```say
+(say "So zero point four five plus zero point three eight equals zero point eight three.")
+```
+
+```figure
+(still
+  (m5p2-hund2 30 20 12 45 38 'warm 'cool)
+  (rect 170 32 14 14 'warm) (frame 170 32 14 14 'ink 1)
+  (rect 170 72 14 14 'cool) (frame 170 72 14 14 'ink 1)
+  (text 192 44 "0.45" 'left 'body 'bold)
+  (text 192 84 "0.38" 'left 'body 'bold))
+(text 160 170 "tenths: 4 + 3 = 7" 'centre 'body)
+(if (>= (said) 1) (text 160 192 "hundredths: 5 + 8 = 13" 'centre 'body))
+(if (>= (said) 2)
+  (begin
+    (frame 30 20 96 120 'ink 3)
+    (text 170 120 "8 full columns" 'left 'small)
+    (text 170 134 "and 3 squares" 'left 'small)))
+(if (>= (said) 3) (text 160 225 "0.45 + 0.38 = 0.83" 'centre 'big 'bold))
+```
+
+---
+
+## A common slip
+
+Here is a slip to watch for. Try 0.6 plus 0.25.
+
+Some people add the 6 to the 5, because both are last digits. But the 6
+is 6 tenths, and the 5 is 5 hundredths. They are not the same kind.
+
+Think of 0.6 as zero point six zero: 6 tenths and 0 hundredths. Now
+join place by place. Tenths: 6 and 2 make 8. Hundredths: 0 and 5 make 5.
+
+The sum is zero point eight five.
+
+```figure
+(still
+  (m5p2-hund2 30 20 12 60 25 'warm 'cool)
+  (rect 170 32 14 14 'warm) (frame 170 32 14 14 'ink 1)
+  (rect 170 72 14 14 'cool) (frame 170 72 14 14 'ink 1)
+  (text 192 44 "0.6" 'left 'body 'bold)
+  (text 192 84 "0.25" 'left 'body 'bold))
+(if (>= (said) 1) (text 160 170 "not 6 + 5: tenths and hundredths" 'centre 'small))
+(if (>= (said) 2) (text 160 195 "0.6 = 0.60" 'centre 'body))
+(if (>= (said) 3) (text 160 225 "0.6 + 0.25 = 0.85" 'centre 'big 'bold))
+```
+
+---
+
+## More than one whole
+
+Sometimes the sum fills more than one square. Try 0.75 plus 0.48.
+
+Hundredths: 5 and 8 make 13. That is 1 tenth and 3 hundredths.
+
+Tenths: 7 and 4 and the 1 more make 12 tenths. Ten tenths fill a whole
+square, so 12 tenths is 1 whole and 2 tenths.
+
+The sum is one point two three: one whole square, and 23 hundredths
+more.
+
+```figure
+(still
+  (m5p2-hund 20 30 12 100 'warm)
+  (m5p2-hund 170 30 12 23 'warm))
+(text 160 20 "0.75 + 0.48" 'centre 'body 'bold)
+(if (>= (said) 1) (text 160 175 "hundredths: 13 = 1 tenth + 3" 'centre 'small))
+(if (>= (said) 2) (text 160 195 "tenths: 12 = 1 whole + 2 tenths" 'centre 'small))
+(if (>= (said) 3)
+  (begin
+    (label 80 225 "1" 'big 'bold)
+    (label 230 225 "0.23" 'big 'bold)))
+```
+
+---
+
+## An example, slowly
+
+Let us add 0.56 and 0.29 on a square.
+
+Shade 56 hundredths: 5 columns and 6 squares.
+
+Now shade 29 more. Hundredths: 6 and 9 make 15. That is 1 more column
+and 5 squares.
+
+Tenths: 5 and 2 and that 1 more make 8 full columns. So the sum is zero
+point eight five.
+
+```figure
+(define a (if (>= (said) 1) 56 0))
+(define b (if (>= (said) 2) 29 0))
+(m5p2-hund2 30 20 12 a b 'warm 'cool)
+(text 170 44 "0.56 + 0.29" 'left 'body 'bold)
+(if (>= (said) 2) (text 170 84 "6 + 9 = 15" 'left 'small))
+(if (>= (said) 3)
+  (begin
+    (text 170 104 "8 columns, 5 more" 'left 'small)
+    (text 160 190 "0.56 + 0.29 = 0.85" 'centre 'big 'bold)))
+```
+
+---
+
+## Pennies and dimes
+
+Back to the shop. A dime is one tenth of a dollar. A penny is one
+hundredth.
+
+You paid 4 dimes and 5 pennies, then 3 dimes and 8 pennies. That is 7
+dimes and 13 pennies.
+
+Trade 10 pennies for a dime. Now you have 8 dimes and 3 pennies: 83
+cents in all. That trade is the same as filling a column.
+
+```figure
+(still
+  (text 160 30 "dimes: tenths    pennies: hundredths" 'centre 'small))
+(if (>= (said) 1)
+  (begin
+    (for-range 0 7 (lambda (i) (circle (+ 30 (* 22 i)) 80 9 'grey)))
+    (for-range 0 13 (lambda (i) (circle (+ 30 (* 18 i)) 115 6 'ink)))))
+(if (>= (said) 2)
+  (begin
+    (frame 20 104 178 22 'ink 1.5)
+    (arrow 200 115 230 90 'ink 1.5)
+    (circle 245 80 9 'grey)
+    (text 160 175 "8 dimes, 3 pennies = $0.83" 'centre 'body 'bold)))
+```
+
+---
+
+## In short
+
+To add decimals, join tenths with tenths and hundredths with
+hundredths.
+
+When there are 10 hundredths or more, trade 10 of them for 1 tenth.
+
+When there are 10 tenths or more, trade 10 of them for 1 whole.
+
+```figure
+(still (m5p2-hund2 100 20 12 45 38 'warm 'cool))
+(text 160 175 "join like places" 'centre 'body)
+(if (>= (said) 1) (text 160 198 "10 hundredths = 1 tenth" 'centre 'body))
+(if (>= (said) 2) (text 160 222 "10 tenths = 1 whole" 'centre 'body))
+```

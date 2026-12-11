@@ -147,3 +147,221 @@ is far from the estimate, check your work.
 
 So: round each factor to its greatest place, multiply the digits, then
 write the zeros for the powers of ten.
+
+# Lecture
+
+## About how many?
+
+A school orders 47 boxes of paper. Each box holds 382 sheets.
+
+How many sheets is that? You could multiply 382 by 47. That takes some
+work.
+
+Often you only need to know about how many. That is an estimate, and
+you can find it in your head.
+
+```figure
+(still
+  (for-range 0 6 (lambda (i)
+    (frame (+ 30 (* 44 i)) 60 38 38 'ink 1.5)
+    (text (+ 49 (* 44 i)) 83 "382" 'centre 'tiny)))
+  (text 300 83 "..." 'right 'body)
+  (text 160 130 "47 boxes, 382 sheets in each" 'centre 'small))
+(if (>= (said) 1) (text 160 170 "382 × 47 = ?" 'centre 'big 'bold))
+(if (>= (said) 2) (text 160 210 "about how many?" 'centre 'body))
+```
+
+---
+
+## Round each factor
+
+Step one is to round each factor to its greatest place.
+
+The greatest place of 382 is the hundreds. So 382 is somewhere between
+300 and 400.
+
+Its tens digit is 8, which is 5 or more. So 382 rounds up to 400.
+
+The greatest place of 47 is the tens. Its ones digit is 7, so 47 rounds
+up to 50.
+
+```figure
+(still
+  (text 160 20 "round to the greatest place" 'centre 'body 'bold)
+  (m5p1-nl 30 290 80 300 400 10 50 0)
+  (m5p1-nl 30 290 170 40 50 1 5 0))
+(if (>= (said) 1) (begin (dot 243.2 80 'ink) (text 243.2 66 "382" 'centre 'small 'bold)))
+(if (>= (said) 2)
+  (begin
+    (arrow 243 48 288 48 'ink 1.5)
+    (text 288 40 "about 400" 'right 'small)))
+(if (>= (said) 3)
+  (begin
+    (dot 212 170 'ink)
+    (text 212 156 "47" 'centre 'small 'bold)
+    (arrow 212 138 288 138 'ink 1.5)
+    (text 288 130 "about 50" 'right 'small)))
+```
+
+---
+
+## The front digits
+
+Now multiply 400 by 50. Start with the digits that are not zero.
+
+That is 4 times 5, which is 20.
+
+That part is easy in your head. But 20 is not the answer yet. The
+zeros still count.
+
+```figure
+(still (text 160 60 "400 × 50" 'centre 'big 'bold))
+(if (>= (said) 1) (text 160 120 "4 × 5 = 20" 'centre 'big))
+(if (>= (said) 2) (text 160 180 "now the zeros ..." 'centre 'body))
+```
+
+---
+
+## Count the zeros
+
+Think of 400 as 4 hundreds, and 50 as 5 tens.
+
+Hundreds times tens makes thousands, because 100 times 10 is 1,000.
+
+So the answer is 20 thousands. Write 20, then three zeros: one for
+each zero in the factors.
+
+So $400 * 50 = 20000$.
+
+```say
+(say "So four hundred times fifty equals twenty thousand.")
+```
+
+```figure
+(still (text 160 40 "400 × 50" 'centre 'big 'bold))
+(text 160 80 "4 hundreds × 5 tens" 'centre 'body)
+(if (>= (said) 1) (text 160 110 "100 × 10 = 1,000" 'centre 'body))
+(if (>= (said) 2) (text 160 150 "20, then 3 zeros" 'centre 'body))
+(if (>= (said) 3) (text 160 200 "400 × 50 = 20,000" 'centre 'big 'bold))
+```
+
+---
+
+## A picture of it
+
+Here is a rectangle 400 by 50. Its area is the product, 20,000.
+
+Inside it is the real rectangle, 382 by 47. It is a little smaller.
+
+Its area is 17,954. The estimate, 20,000, is close. Close is all an
+estimate needs to be.
+
+```figure
+(still
+  (frame 40 40 240 120 'ink 2)
+  (text 160 32 "400" 'centre 'body 'bold)
+  (text 34 105 "50" 'right 'body 'bold))
+(text 160 190 "400 × 50 = 20,000" 'centre 'body)
+(if (>= (said) 1)
+  (begin
+    (rect 40 40 229 113 'grey)
+    (frame 40 40 229 113 'ink 1)
+    (rect 108 86 84 22 'paper)
+    (text 150 102 "382 × 47" 'centre 'body 'bold)))
+(if (>= (said) 2) (text 160 215 "382 × 47 = 17,954" 'centre 'body 'bold))
+```
+
+---
+
+## Watch the zeros
+
+Here is a trap. Try 500 times 40.
+
+Five times 4 is 20. The factors have three zeros, so write three more.
+
+The answer is 20,000. It has four zeros. The extra one comes from 5
+times 4, which is 20.
+
+Some people see four zeros, think they made a mistake, and drop one.
+Do not! 500 times 40 is 20,000.
+
+```figure
+(still (text 160 40 "500 × 40" 'centre 'big 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 160 85 "5 × 4 = 20" 'centre 'body)
+    (text 160 110 "3 zeros in the factors" 'centre 'body)))
+(if (>= (said) 2)
+  (begin
+    (text 160 160 "20,000" 'centre 'big 'bold)
+    (text 160 182 "20 from 5 × 4, then 3 zeros" 'centre 'small)))
+(if (>= (said) 3) (text 160 220 "not 2,000" 'centre 'body))
+```
+
+---
+
+## Is it right?
+
+An estimate also checks your work. Mia works out 289 times 61. She
+gets 1,763.
+
+Estimate first. 289 is about 300, and 61 is about 60. And 300 times 60
+is 18,000.
+
+Her answer is far too small, so she should work it again. The real
+answer is 17,629, close to the estimate.
+
+```figure
+(still (m5p1-nl 30 280 140 0 20000 2000 10000 0))
+(dot 52 140 'ink)
+(text 52 120 "Mia: 1,763" 'centre 'small)
+(if (>= (said) 1)
+  (begin
+    (dot 255 140 'ink)
+    (text 255 120 "about 18,000" 'centre 'small 'bold)))
+(if (>= (said) 2)
+  (begin
+    (dot 250 140 'grey)
+    (text 160 200 "far apart: work it again!" 'centre 'body 'bold)))
+```
+
+---
+
+## An example, slowly
+
+Let us estimate 4,190 times 26.
+
+First round. The hundreds digit of 4,190 is 1, so it rounds down. It
+is about 4,000. And 26 rounds up to 30.
+
+Multiply the front digits: 4 times 3 is 12.
+
+Now the zeros. 4,000 has three, and 30 has one. That makes four zeros.
+
+So the estimate is 12 with four zeros after it: 120,000.
+
+```figure
+(still (text 160 34 "4,190 × 26" 'centre 'big 'bold))
+(if (>= (said) 1) (text 160 70 "about 4,000 × 30" 'centre 'body))
+(if (>= (said) 2) (text 160 100 "4 × 3 = 12" 'centre 'body))
+(if (>= (said) 3) (text 160 130 "3 zeros + 1 zero = 4 zeros" 'centre 'body))
+(if (>= (said) 4) (text 160 180 "about 120,000" 'centre 'big 'bold))
+```
+
+---
+
+## In short
+
+Round each factor to its greatest place.
+
+Multiply the digits that are not zero.
+
+Then write one zero for each zero in the rounded factors. Use the
+estimate to check exact answers.
+
+```figure
+(still (text 160 36 "382 × 47" 'centre 'big 'bold))
+(text 160 80 "about 400 × 50" 'centre 'body)
+(if (>= (said) 1) (text 160 115 "4 × 5 = 20" 'centre 'body))
+(if (>= (said) 2) (text 160 160 "20,000" 'centre 'big 'bold))
+```

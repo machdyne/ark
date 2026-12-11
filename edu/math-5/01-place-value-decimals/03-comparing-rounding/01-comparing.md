@@ -150,3 +150,231 @@ matter.
 
 So: line up the decimal points and compare from the greatest place; the
 first place that differs decides.
+
+# Lecture
+
+## Which is more?
+
+Two pumpkins are weighed. One weighs 3.462 kilograms. The other weighs
+3.458 kilograms. Which one is heavier?
+
+Both numbers start with three point four. They look almost the same.
+
+You need a careful way to tell which is more. It works for any two
+decimals.
+
+```figure
+(still
+  (text 160 40 "which is heavier?" 'centre 'body 'bold)
+  (circle 90 110 34 'grey)
+  (circle 230 110 34 'grey)
+  (text 90 175 "3.462 kg" 'centre 'big 'bold)
+  (text 230 175 "3.458 kg" 'centre 'big 'bold))
+(if (>= (said) 1) (text 160 215 "both start with 3.4" 'centre 'body))
+```
+
+---
+
+## Line up the points
+
+First, write one number under the other. Line them up by their decimal
+points.
+
+Now each place sits right over the same place. Ones are over ones.
+Tenths are over tenths.
+
+Then start at the left, at the greatest place, and move right one place
+at a time.
+
+```figure
+(still
+  (m5p1-chart 20 3.462 0 -3 -3 99)
+  (m5p1-chart 100 3.458 0 -3 -3 99))
+(if (>= (said) 1) (line 104 20 104 164 'ink 3))
+(if (>= (said) 2)
+  (begin
+    (arrow 60 196 260 196 'ink 1.5)
+    (text 160 220 "start at the greatest place" 'centre 'body)))
+```
+
+---
+
+## Place by place
+
+Ones: 3 and 3. They are the same, so move right.
+
+Tenths: 4 and 4. The same again, so move right.
+
+Hundredths: 6 and 5. They differ! 6 hundredths is more than 5
+hundredths.
+
+So 3.462 is greater. That first difference decides. We never needed
+the thousandths.
+
+```figure
+(still
+  (m5p1-chart 20 3.462 0 -3 -3 99)
+  (m5p1-chart 100 3.458 0 -3 -3 99))
+(define k (max -2 (- 0 (said))))
+(frame (- (m5p1-cx k 0 -3) 28) 20 56 64 'ink 3)
+(frame (- (m5p1-cx k 0 -3) 28) 100 56 64 'ink 3)
+(text 160 192 (list-ref '("ones: same" "tenths: same" "hundredths: 6 > 5" "3.462 > 3.458") (min 3 (said))) 'centre 'big 'bold)
+```
+
+---
+
+## The greatest place goes first
+
+Now try 5.1 and 4.999. The second number has lots of nines. It looks
+big.
+
+But start at the greatest place. 5 ones is more than 4 ones. The
+contest is over right there.
+
+So 5.1 is greater. A big digit in a small place can never beat a bigger
+digit in a greater place.
+
+```figure
+(still
+  (m5p1-chart 20 5.1 0 -3 -1 99)
+  (m5p1-chart 100 4.999 0 -3 -3 99))
+(if (>= (said) 1)
+  (begin
+    (frame (- (m5p1-cx 0 0 -3) 28) 20 56 64 'ink 3)
+    (frame (- (m5p1-cx 0 0 -3) 28) 100 56 64 'ink 3)
+    (text 160 192 "ones: 5 > 4" 'centre 'big 'bold)))
+(if (>= (said) 2) (text 160 222 "5.1 > 4.999" 'centre 'body 'bold))
+```
+
+---
+
+## More digits is not more
+
+Here is a slip some people make. They think the number with more
+digits is greater. Look at 2.1 and 2.099.
+
+A zero at the end of a decimal changes nothing. So 2.1 is the same as
+two point one zero zero.
+
+Now compare. Ones: 2 and 2. Tenths: 1 and 0. So 2.1 is greater, even
+though it is shorter.
+
+```figure
+(still
+  (m5p1-chart 20 2.1 0 -3 -1 99)
+  (m5p1-chart 100 2.099 0 -3 -3 99))
+(if (>= (said) 1)
+  (begin
+    (label (m5p1-cx -2 0 -3) 74 "0" 'big)
+    (label (m5p1-cx -3 0 -3) 74 "0" 'big)
+    (text 160 192 "2.1 = 2.100" 'centre 'body)))
+(if (>= (said) 2)
+  (begin
+    (frame (- (m5p1-cx -1 0 -3) 28) 20 56 64 'ink 3)
+    (frame (- (m5p1-cx -1 0 -3) 28) 100 56 64 'ink 3)
+    (text 160 220 "tenths: 1 > 0, so 2.1 > 2.099" 'centre 'body 'bold)))
+```
+
+---
+
+## The signs
+
+We write the answer with a sign. The sign has a wide side and a point.
+
+The wide side opens toward the greater number. The point faces the
+smaller one.
+
+So we write $3.462 > 3.458$.
+
+```say
+(say "So we write three point four six two is greater than three point four five eight.")
+```
+
+Read from the left, it says "is greater than". Turn it around, and it
+says "is less than".
+
+```figure
+(still (text 160 40 "the wide side faces the greater number" 'centre 'small))
+(math 160 100 ">" 48)
+(if (>= (said) 1)
+  (begin
+    (text 100 150 "greater" 'centre 'body)
+    (text 220 150 "smaller" 'centre 'body)))
+(if (>= (said) 2) (math 160 190 "3.462 > 3.458" 24))
+(if (>= (said) 3) (math 160 225 "3.458 < 3.462" 20))
+```
+
+---
+
+## An example, slowly
+
+Let us compare 12.64 and 12.604. Line them up by the points.
+
+Tens: 1 and 1. Ones: 2 and 2. Tenths: 6 and 6. All the same so far.
+
+Hundredths: 4 and 0. Here they differ, and 4 is more than 0.
+
+So 12.64 is greater than 12.604. The 4 thousandths at the end come too
+late to matter.
+
+```figure
+(still
+  (m5p1-chart 20 12.64 1 -3 -2 99)
+  (m5p1-chart 100 12.604 1 -3 -3 99))
+(if (>= (said) 1)
+  (begin
+    (frame (- (m5p1-cx 1 1 -3) 28) 20 168 64 'ink 2)
+    (frame (- (m5p1-cx 1 1 -3) 28) 100 168 64 'ink 2)))
+(if (>= (said) 2)
+  (begin
+    (frame (- (m5p1-cx -2 1 -3) 28) 20 56 64 'ink 3)
+    (frame (- (m5p1-cx -2 1 -3) 28) 100 56 64 'ink 3)
+    (text 160 192 "hundredths: 4 > 0" 'centre 'body)))
+(if (>= (said) 3) (text 160 222 "12.64 > 12.604" 'centre 'big 'bold))
+```
+
+---
+
+## Racing times
+
+In many races, times are shown to the hundredth of a second. Here the
+smaller number wins.
+
+One runner takes 10.25 seconds. Another takes 10.3 seconds.
+
+Tens and ones are the same. Tenths: 2 and 3. So 10.25 is less, and the
+first runner was faster.
+
+```figure
+(still
+  (text 160 40 "the smaller time wins" 'centre 'body 'bold)
+  (line 60 150 290 150 'ink 1.5))
+(define t (min 1 (/ (seconds) 14)))
+(if (>= (said) 1)
+  (begin
+    (circle (lerp 70 290 (min 1 (* t (/ 10.3 10.25)))) 110 8 'ink)
+    (circle (lerp 70 290 t) 135 8 'grey)
+    (text 52 114 "10.25" 'right 'tiny)
+    (text 52 139 "10.3" 'right 'tiny)
+    (text 160 185 "10.25 s and 10.3 s" 'centre 'body)))
+(if (>= (said) 2) (text 160 215 "tenths: 2 < 3, so 10.25 < 10.3" 'centre 'body 'bold))
+```
+
+---
+
+## In short
+
+Line up the two decimals by their points.
+
+Start at the greatest place. Move right until two digits differ.
+
+That first difference decides. Then write it with a sign that opens
+toward the greater number.
+
+```figure
+(still
+  (m5p1-chart 20 3.462 0 -3 -3 -2)
+  (m5p1-chart 100 3.458 0 -3 -3 -2))
+(if (>= (said) 1) (arrow 60 180 260 180 'ink 1.5))
+(if (>= (said) 2) (math 160 215 "3.462 > 3.458" 24))
+```

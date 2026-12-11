@@ -177,3 +177,205 @@ Now one for you.
 ```
 
 The area of a parallelogram is base times height, $A = bh$, because cutting and moving makes it a rectangle.
+
+# Lecture
+
+## A leaning shape
+
+You know how to find the area of a rectangle. Count the squares, or
+multiply the length by the width.
+
+But what about this shape? It looks like a rectangle that has been
+pushed over. Its sides lean.
+
+It is a parallelogram: a shape with 2 pairs of parallel sides. How much
+space does it cover?
+
+```figure
+(if (= (said) 0)
+  (begin
+    (grid 60 80 6 4 25)
+    (text 135 200 "6 x 4 = 24" 'centre 'small 'bold))
+  (begin
+    (m6p4-shape '(60 180 210 180 260 80 110 80) 'grey)
+    (if (>= (said) 2) (text 160 210 "2 pairs of parallel sides" 'centre 'small))))
+(text 160 40 (if (= (said) 0) "a rectangle" "a parallelogram") 'centre 'body 'bold)
+```
+
+---
+
+## Base and height
+
+Any side can be the base. Here, the bottom side is the base. It is 6
+units long.
+
+The height is the distance straight across, from the base to the
+opposite side. It meets the base at a right angle. The small square
+shows the right angle.
+
+Here, the height is 4 units.
+
+```figure
+(m6p4-shape '(60 180 210 180 260 80 110 80) #f)
+(text 135 198 "base 6" 'centre 'small)
+(if (>= (said) 1)
+  (begin
+    (line 110 80 110 180 'cool 1.5)
+    (m6p4-right 110 180 0)))
+(if (>= (said) 2) (text 116 135 "height 4" 'small 'bold))
+```
+
+---
+
+## Cut and move
+
+Here is the trick. Cut along the height. That cuts off a triangle on
+the left.
+
+Now slide the triangle over to the right side. Watch it go.
+
+It fits exactly. The two pieces make a rectangle!
+
+```figure
+(define t (seconds))
+(define f (if (>= (said) 1) (clamp (/ (- t 1) 2) 0 1) 0))
+(define dx (* 150 f))
+(m6p4-shape '(110 180 210 180 260 80 110 80) #f)
+(poly (list (+ 60 dx) 180 (+ 110 dx) 180 (+ 110 dx) 80) 'warm)
+(path (list (+ 60 dx) 180 (+ 110 dx) 180 (+ 110 dx) 80 (+ 60 dx) 180) 'ink 1.5)
+(line 110 80 110 180 'cool 1.5)
+(if (>= (said) 2) (text 160 215 "a rectangle, 6 by 4" 'centre 'body 'bold))
+```
+
+---
+
+## Nothing lost
+
+The new rectangle is 6 units long and 4 units wide. Its area is 6
+times 4, which is 24 square units.
+
+You did not add anything, and you did not lose anything. You only moved
+a piece.
+
+So the parallelogram has the same area: 24 square units.
+
+```figure
+(grid 110 80 6 4 25)
+(poly '(210 180 260 180 260 80) 'warm)
+(grid 110 80 6 4 25)
+(if (>= (said) 0) (text 185 210 "6 x 4 = 24 square units" 'centre 'small 'bold))
+(if (>= (said) 1) (text 60 60 "only moved" 'centre 'small))
+(if (>= (said) 2) (text 185 40 "parallelogram: 24 too" 'centre 'body 'bold))
+```
+
+---
+
+## The formula
+
+Every parallelogram can be cut and moved like this. The rectangle's
+length is the base. Its width is the height.
+
+So the area is the base times the height: A equals b times h.
+
+You can write it A equals bh. A is the area, b is the base, and h is the
+height.
+
+```figure
+(m6p4-shape '(60 160 210 160 260 70 110 70) #f)
+(line 110 70 110 160 'cool 1.5)
+(m6p4-right 110 160 0)
+(text 135 176 "b" 'centre 'body 'bold)
+(text 118 120 "h" 'body 'bold)
+(if (>= (said) 1) (math 160 215 "A = b * h" 24))
+(if (>= (said) 2) (math 160 36 "A = bh" 24))
+```
+
+---
+
+## The slanted side is not the height
+
+This is the big trap. This parallelogram has a base of 8, slanted sides
+of 5, and a height of 4.
+
+Some people multiply 8 by 5 and get 40. But the slanted side leans. It
+is longer than the distance straight across.
+
+Use the height, at a right angle to the base. The area is 8 times 4,
+which is 32.
+
+```figure
+(m6p4-shape '(50 170 210 170 270 90 110 90) #f)
+(line 110 90 110 170 'cool 1.5)
+(m6p4-right 110 170 0)
+(text 130 188 "8" 'centre 'small)
+(text 116 134 "4" 'small 'bold)
+(text 250 134 "5" 'small)
+(if (>= (said) 1) (text 160 40 "8 x 5 = 40 ?  no" 'centre 'body))
+(if (>= (said) 2) (text 160 220 "8 x 4 = 32" 'centre 'big 'bold))
+```
+
+---
+
+## Leaning does not matter
+
+Now watch a parallelogram lean more and less. Its base stays 6, and its
+height stays 4.
+
+The slanted sides get longer and shorter. But the area never changes.
+
+It is always 6 times 4, which is 24. Only the base and the height
+count.
+
+```figure
+(define s (+ 25 (* 60 (sin (* 0.8 (seconds))))))
+(m6p4-shape (list 60 180 210 180 (+ 210 s) 80 (+ 60 s) 80) 'grey)
+(line 30 80 30 180 'cool 1.5)
+(text 24 135 "4" 'right 'small 'bold)
+(text 135 198 "6" 'centre 'small 'bold)
+(if (>= (said) 1) (text 160 40 "the slant changes" 'centre 'small))
+(if (>= (said) 2) (text 160 225 "area: always 24" 'centre 'body 'bold))
+```
+
+---
+
+## An example, slowly
+
+A garden bed is a parallelogram. Its base is 7.5 meters. Its height is
+4 meters. What is its area?
+
+Use A equals b times h.
+
+7.5 times 4. Think: 7 times 4 is 28, and half of 4 is 2. So it is 30.
+
+The area is 30 square meters. Square meters, because it is an area.
+
+```figure
+(m6p4-shape '(40 160 220 160 270 70 90 70) #f)
+(line 90 70 90 160 'cool 1.5)
+(m6p4-right 90 160 0)
+(text 130 178 "7.5 m" 'centre 'small)
+(text 96 120 "4 m" 'small)
+(if (>= (said) 1) (math 160 36 "A = b * h" 20))
+(if (>= (said) 2) (text 160 205 "7.5 x 4 = 28 + 2 = 30" 'centre 'body))
+(if (>= (said) 3) (text 160 228 "30 square meters" 'centre 'body 'bold))
+```
+
+---
+
+## In short
+
+Cut a triangle off a parallelogram and move it. You get a rectangle with
+the same area.
+
+So the area of a parallelogram is base times height: A equals bh.
+
+The height is at a right angle to the base. Do not use a slanted side
+in its place.
+
+```figure
+(m6p4-shape '(60 160 210 160 260 70 110 70) #f)
+(line 110 70 110 160 'cool 1.5)
+(m6p4-right 110 160 0)
+(math 160 40 "A = bh" 24)
+(if (>= (said) 2) (text 160 200 "height: at a right angle" 'centre 'small 'bold))
+```

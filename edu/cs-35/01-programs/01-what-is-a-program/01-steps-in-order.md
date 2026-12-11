@@ -209,3 +209,215 @@ One may be shorter, or easier to read.
 ```
 
 So: an algorithm is a list of steps in order, and a computer follows a program's instructions exactly.
+
+# Lecture
+
+## A robot on a grid
+
+Here is a robot. It stands on a grid of squares. It starts on the square marked S.
+
+The robot moves one square at a time. R moves it right, and L moves it left. U moves it up, and D moves it down.
+
+The robot cannot think for itself. It only does the steps you give it.
+
+```figure
+(cs1-walk 6 4 0 0 '() 0)
+(if (>= (said) 1)
+  (begin
+    (text 160 172 "R: right     L: left" 'centre 'body)
+    (text 160 194 "U: up     D: down" 'centre 'body)))
+(if (>= (said) 2) (text 160 226 "It only does the steps you give it." 'centre 'small 'bold))
+```
+
+---
+
+## An algorithm
+
+Now give the robot three steps: R, R, D.
+
+Watch it go. First R, one square right. Then R again. Then D, one square down.
+
+A list of steps, in order, that does a job is called an algorithm. It is a big word for a simple idea.
+
+```figure
+(define k (if (>= (said) 1) (min 3 (modulo (floor (seconds)) 5)) 0))
+(cs1-walk 6 4 0 0 '("R" "R" "D") k)
+(text 160 172 "R, R, D" 'centre 'big 'bold)
+(if (>= (said) 1) (text 160 196 (string-append "steps done: " (cs1-n k)) 'centre 'small))
+(if (>= (said) 2) (text 160 226 "algorithm: steps in order for a job" 'centre 'small 'bold))
+```
+
+---
+
+## Order matters
+
+The steps of an algorithm happen in order. The first step comes first. Then comes the next one.
+
+Sometimes the order changes everything. Think of socks and shoes. Socks first, then shoes, works fine.
+
+But shoes first, then socks? That does not work at all!
+
+Each step can need the step before it. You must take a glass before you pour the juice. Pour first, and the juice spills on the table.
+
+```figure
+(still (text 160 34 "Order matters" 'centre 'big 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 40 80 "socks, then shoes" 'body)
+    (text 280 80 "works" 'right 'body 'bold)))
+(if (>= (said) 2)
+  (begin
+    (text 40 116 "shoes, then socks" 'body)
+    (text 280 116 "no!" 'right 'body 'bold)))
+(if (>= (said) 3)
+  (begin
+    (text 40 168 "glass, then pour" 'body)
+    (text 280 168 "works" 'right 'body 'bold)
+    (text 40 204 "pour, then glass" 'body)
+    (text 280 204 "spills!" 'right 'body 'bold)))
+```
+
+---
+
+## Exactly what you say
+
+A computer is like the robot. It follows its steps exactly. It does not guess what you meant.
+
+Say you want the robot to go two squares right, to the shaded square. But by mistake you write R, R, R.
+
+The robot goes three squares. It does what you wrote, not what you wanted.
+
+This is a very common mistake. People think the computer will fix it. It never does.
+
+```figure
+(rect 130 16 28 28 'good)
+(define k (if (>= (said) 2) (min 3 (modulo (floor (seconds)) 5)) 0))
+(cs1-walk 6 4 0 0 '("R" "R" "R") k)
+(if (>= (said) 1)
+  (begin
+    (text 160 170 "you meant: R, R" 'centre 'body)
+    (text 160 192 "you wrote: R, R, R" 'centre 'body 'bold)))
+(if (>= (said) 3) (text 160 226 "The computer does not fix it." 'centre 'small 'bold))
+```
+
+---
+
+## Instructions and programs
+
+One step for a computer is called an instruction.
+
+A program is a list of instructions for a computer. It is written in a way the computer can follow.
+
+Every game and app you use is a program. Someone wrote each step, in order.
+
+```figure
+(still
+  (frame 40 24 150 96 'ink 1.5)
+  (text 54 50 "move right" 'body)
+  (text 54 76 "move right" 'body)
+  (text 54 102 "move down" 'body))
+(arrow 250 46 196 46 'ink 2)
+(text 255 66 "an instruction" 'centre 'small)
+(if (>= (said) 1) (text 115 144 "a program" 'centre 'big 'bold))
+(if (>= (said) 2) (text 160 200 "games and apps are programs too" 'centre 'small))
+```
+
+---
+
+## Reaching a goal
+
+Now the robot has a goal: the shaded square. It is three squares right and two squares down.
+
+This algorithm gets there: R, R, R, D, D. That is five steps.
+
+```figure
+(rect 162 80 28 28 'good)
+(define k (if (>= (said) 1) (min 5 (modulo (floor (seconds)) 7)) 0))
+(cs1-walk 6 4 0 0 '("R" "R" "R" "D" "D") k)
+(text 160 176 "goal: 3 right, 2 down" 'centre 'small)
+(if (>= (said) 1)
+  (begin
+    (text 160 202 "R, R, R, D, D" 'centre 'big 'bold)
+    (text 160 228 (string-append "steps done: " (cs1-n k)) 'centre 'small)))
+```
+
+---
+
+## Another way
+
+Here is a different algorithm: R, D, R, D, R.
+
+It zigzags across the grid. But it ends on the same goal square.
+
+There is often more than one algorithm for a job. Both of these work.
+
+```figure
+(rect 162 80 28 28 'good)
+(define k (min 5 (modulo (floor (seconds)) 7)))
+(cs1-walk 6 4 0 0 '("R" "D" "R" "D" "R") k)
+(text 160 180 "R, D, R, D, R" 'centre 'big 'bold)
+(if (>= (said) 2) (text 160 220 "two algorithms, one goal" 'centre 'body 'bold))
+```
+
+---
+
+## Which is better?
+
+When two algorithms both work, you can compare them.
+
+Here is a third one: R, R, R, R, L, D, D. It goes one square too far right. Then it comes back.
+
+It works too. But it has seven steps, and the first one had five. Two steps are wasted.
+
+A shorter algorithm is often easier to read and to check.
+
+```figure
+(rect 162 80 28 28 'good)
+(define k (if (>= (said) 1) (min 7 (modulo (floor (seconds)) 9)) 0))
+(cs1-walk 6 4 0 0 '("R" "R" "R" "R" "L" "D" "D") k)
+(if (>= (said) 1) (text 160 176 "R, R, R, R, L, D, D" 'centre 'body 'bold))
+(if (>= (said) 2) (text 160 202 "5 steps or 7 steps?" 'centre 'body))
+(if (>= (said) 3) (text 160 228 "shorter is easier to check" 'centre 'small 'bold))
+```
+
+---
+
+## An example, slowly
+
+Let's write one together. The goal is one square right of S and three squares down.
+
+First, how many times must the robot go right? Just once: R.
+
+Next, how many times must it go down? Three times: D, D, D.
+
+Put them in one list, in order: R, D, D, D. Watch the robot follow it.
+
+```figure
+(rect 98 112 28 28 'good)
+(define k (if (>= (said) 3) (min 4 (modulo (floor (seconds)) 6)) 0))
+(cs1-walk 6 4 0 0 '("R" "D" "D" "D") k)
+(if (= (said) 0) (text 160 180 "goal: 1 right, 3 down" 'centre 'body))
+(if (= (said) 1) (text 160 180 "R" 'centre 'big 'bold))
+(if (= (said) 2) (text 160 180 "R   then   D, D, D" 'centre 'big 'bold))
+(if (>= (said) 3) (text 160 180 "R, D, D, D" 'centre 'big 'bold))
+```
+
+---
+
+## In short
+
+An algorithm is a list of steps, in order, that does a job.
+
+A program is a list of instructions for a computer. The computer follows them exactly, even the wrong ones.
+
+Next, you will follow steps and write your own for the robot.
+
+```figure
+(still (text 160 50 "algorithm" 'centre 'big 'bold))
+(text 160 74 "steps in order for a job" 'centre 'small)
+(if (>= (said) 1)
+  (begin
+    (text 160 124 "program" 'centre 'big 'bold)
+    (text 160 148 "instructions for a computer" 'centre 'small)
+    (text 160 190 "followed exactly" 'centre 'body 'bold)))
+```

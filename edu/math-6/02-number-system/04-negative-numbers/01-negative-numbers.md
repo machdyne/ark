@@ -146,3 +146,199 @@ Read -4 as "negative 4". "Minus" is the name of subtracting, as in 7 minus 4. Th
 ```
 
 Negative numbers are less than 0, to the left of 0 on a number line; positive numbers are greater than 0; and 0 is neither.
+
+# Lecture
+
+## A cold night
+
+It is a winter evening, and the thermometer reads 10 degrees. As the
+night goes on, it gets colder.
+
+The temperature drops to 0. But it does not stop there. It keeps
+falling.
+
+By morning, it is 5 degrees below zero. How do you write a number that
+is less than 0?
+
+```figure
+(define t (seconds))
+(define v (if (>= (said) 1) (- 10 (* 15 (min 1 (/ t 6)))) 10))
+(define vv (if (>= (said) 2) -5 v))
+(m6p2-vline 120 30 210 -10 10 1 5 "0 degrees")
+(m6p2-vmark vv 'warm)
+(text 250 60 "degrees" 'centre 'small)
+(text 250 90 (fmt vv 0) 'centre 'big 'bold)
+(if (>= (said) 2) (text 250 150 "5 below zero" 'centre 'small))
+(if (>= (said) 2) (text 250 180 "how to write it?" 'centre 'small 'bold))
+```
+
+---
+
+## Negative numbers
+
+You write it with a dash in front: negative 5. A number less than 0 is
+called a negative number.
+
+On a number line, negative numbers are to the left of 0. Negative 5 is
+5 steps to the left.
+
+Each step to the left is 1 less: negative 1, negative 2, negative 3, and
+so on. The line goes on forever.
+
+```figure
+(number-line 30 290 130 -6 6 1 2)
+(text 160 50 "-5" 'centre 'big 'bold)
+(if (>= (said) 1)
+  (begin
+    (nl-mark -5 'warm "-5")
+    (nl-mark 0 'paper "0")))
+(if (>= (said) 2)
+  (begin
+    (nl-jump 0 -1 'cool "-1")
+    (nl-jump -1 -2 'cool "-1")
+    (nl-jump -2 -3 'cool "-1")
+    (arrow 40 190 20 190 'ink 1.5)
+    (text 60 194 "forever" 'left 'tiny)))
+```
+
+---
+
+## Positive numbers and 0
+
+Numbers greater than 0 are positive. They are to the right of 0.
+
+You could write positive 5 with a plus sign in front. But most of the
+time, you just write 5.
+
+And 0 itself? It is neither positive nor negative. It is the place
+where the negatives end and the positives begin.
+
+```figure
+(number-line 30 290 120 -6 6 1 2)
+(if (>= (said) 0)
+  (begin
+    (rect (nl-x 0.15) 80 (- (nl-x 6) (nl-x 0.15)) 12 'cool)
+    (text (nl-x 3) 70 "positive" 'centre 'small 'bold)))
+(if (>= (said) 1) (text (nl-x 5) 160 "+5 = 5" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (rect (nl-x -6) 80 (- (nl-x -0.15) (nl-x -6)) 12 'warm)
+    (text (nl-x -3) 70 "negative" 'centre 'small 'bold)
+    (nl-mark 0 'paper "0")
+    (text 160 205 "0 is neither" 'centre 'body 'bold)))
+```
+
+---
+
+## Negative, not minus
+
+When you see a dash in front of 5, read it as "negative 5". Some people
+say "minus 5", but that is a different idea.
+
+Minus is the name for taking away, as in 7 minus 4. That is an action.
+
+The dash in front of a number on its own tells you where the number is:
+below 0.
+
+```figure
+(text 160 60 "-5   \"negative 5\"" 'centre 'big 'bold)
+(if (>= (said) 1) (text 160 120 "7 - 4   \"7 minus 4\"" 'centre 'body))
+(if (>= (said) 1) (text 160 142 "taking away" 'centre 'small))
+(if (>= (said) 2) (text 160 200 "-5 on its own: below 0" 'centre 'small 'bold))
+```
+
+---
+
+## Below the street
+
+Negative numbers are useful whenever there is a zero to count from.
+
+In a parking garage, the street is level 0. Floors above are 1, 2 and
+3.
+
+Floors under the street are negative. One level down is negative 1. Two
+levels down is negative 2.
+
+```figure
+(m6p2-vline 120 30 200 -2 3 1 1 "street")
+(define (floor-box v)
+  (frame 190 (- (m6p2-vy v) 12) 80 24 'grey 1))
+(for-range 0 4 (lambda (k) (floor-box k)))
+(if (>= (said) 1) (m6p2-vmark 2 'cool "above"))
+(if (>= (said) 2)
+  (begin
+    (floor-box -1) (floor-box -2)
+    (m6p2-vmark -2 'warm "2 down")))
+```
+
+---
+
+## Count the steps
+
+Here is a common slip. Point A is 3 steps left of 0. Some people count
+the ticks and say negative 4. Count the steps, not the ticks.
+
+Another: what is 2 steps to the right of negative 5? Going right, the
+numbers get bigger. Negative 4, then negative 3.
+
+So the answer is negative 3, not negative 7. Negative 7 is to the left.
+
+```figure
+(number-line 30 290 110 -8 2 1 1)
+(nl-mark -3 'warm "A")
+(if (>= (said) 1)
+  (begin
+    (nl-mark -5 'cool "")
+    (nl-jump -5 -4 'ink "1")
+    (nl-jump -4 -3 'ink "2")))
+(if (>= (said) 2) (text 160 200 "right: bigger    left: smaller" 'centre 'small 'bold))
+```
+
+---
+
+## An example, slowly
+
+A diver swims 12 feet below the surface of a lake. The surface is 0.
+What number gives the diver's place?
+
+Above the surface would be positive. The surface is 0.
+
+Below the surface is less than 0. 12 feet below is negative 12.
+
+```figure
+(still
+  (rect 120 70 160 150 'sky)
+  (line 40 70 280 70 'ink 2)
+  (text 270 62 "surface: 0" 'right 'small))
+(define y (+ 70 (* 120 (min 1 (/ (seconds) 4)))))
+(circle 200 y 7 'ink)
+(line 200 y 215 (- y 6) 'ink 2)
+(if (>= (said) 2)
+  (begin
+    (line 112 70 112 190 'ink 1)
+    (line 106 190 118 190 'ink 1)
+    (text 104 194 "-12 feet" 'right 'small 'bold)))
+```
+
+---
+
+## In short
+
+Negative numbers are less than 0. You write them with a dash in front
+and read them as "negative".
+
+They sit to the left of 0 on a number line, or below 0 on a
+thermometer.
+
+Positive numbers are greater than 0. And 0 is neither.
+
+```figure
+(number-line 30 290 120 -6 6 1 2)
+(nl-mark -4 'warm "-4")
+(if (>= (said) 1) (text 90 70 "less than 0" 'centre 'small 'bold))
+(if (>= (said) 2)
+  (begin
+    (nl-mark 4 'cool "4")
+    (text 230 70 "greater than 0" 'centre 'small 'bold)
+    (text 160 190 "0: neither" 'centre 'body 'bold)))
+```

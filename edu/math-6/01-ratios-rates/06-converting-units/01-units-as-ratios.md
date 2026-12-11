@@ -127,3 +127,202 @@ Now one to finish: how many hours are 180 minutes?
 ```
 
 So: a conversion fact is a ratio, so you can convert with a ratio table or a double number line.
+
+# Lecture
+
+## A foot and its inches
+
+Look at a ruler that is 1 foot long. It is marked into 12 inches.
+
+So 1 foot is 12 inches. That is a ratio: 1 foot for every 12 inches,
+or 1 : 12.
+
+Every length works this way. For each foot, there are 12 inches.
+
+```figure
+(still
+  (frame 30 80 260 30 'ink 2)
+  (for-range 1 12 (lambda (i) (line (+ 30 (* i (/ 260 12))) 80 (+ 30 (* i (/ 260 12))) 95 'ink 1))))
+(text 160 60 "1 foot" 'centre 'body 'bold)
+(if (>= (said) 0)
+  (for-range 0 12 (lambda (i) (text (+ 30 (* (+ i 0.5) (/ 260 12))) 130 (fmt (+ i 1) 0) 'centre 'tiny))))
+(if (>= (said) 1) (text 160 170 "1 foot : 12 inches" 'centre 'big 'bold))
+(if (>= (said) 2) (text 160 210 "12 inches for every foot" 'centre 'small))
+```
+
+---
+
+## A table of feet
+
+Since it is a ratio, you can make a ratio table. Feet go on top, inches
+below.
+
+1 foot is 12 inches. 2 feet are 24 inches. 3 feet are 36.
+
+So 4 feet are 4 times 12 inches. That is 48 inches.
+
+```figure
+(m6p1-table 20 80 70 42
+  (cond ((>= (said) 2) '(("feet" "1" "2" "3" "4" "5") ("inches" "12" "24" "36" "48" "60")))
+        ((>= (said) 1) '(("feet" "1" "2" "3") ("inches" "12" "24" "36")))
+        (else '(("feet" "1") ("inches" "12")))))
+(if (>= (said) 2) (m6p1-hop 20 132 70 42 0 3 1 "x 4"))
+```
+
+---
+
+## The other way
+
+Now go back. How many feet are 72 inches?
+
+72 inches is 6 groups of 12 inches. So it is 6 feet.
+
+To go from inches to feet, you divide by 12.
+
+```figure
+(m6p1-tapes 60 70 40 '(("72 in" 6 "12")))
+(if (>= (said) 1)
+  (begin
+    (for-range 0 6 (lambda (i) (text (+ 80 (* 40 i)) 120 (fmt (+ i 1) 0) 'centre 'small 'bold)))
+    (text 160 150 "6 groups of 12 inches = 6 feet" 'centre 'small)))
+(if (>= (said) 2) (text 160 195 "inches to feet: divide by 12" 'centre 'body 'bold))
+```
+
+---
+
+## Does it make sense?
+
+Here is a common slip. Someone multiplies 72 by 12 and says 864
+feet. That is far too many.
+
+A foot is longer than an inch. So a length has fewer feet than inches.
+
+So ask yourself: should the number get bigger or smaller? Bigger unit,
+smaller number.
+
+```figure
+(still
+  (rect 30 60 260 14 'grey)
+  (text 160 52 "72 inches" 'centre 'small))
+(if (>= (said) 0) (text 160 110 "72 x 12 = 864 feet?" 'centre 'body))
+(if (>= (said) 1)
+  (begin
+    (for-range 0 6 (lambda (i) (frame (+ 30 (* i (/ 260 6))) 80 (/ 260 6) 14 'ink 1.5)))
+    (text 160 140 "a foot is longer: fewer feet" 'centre 'small)))
+(if (>= (said) 2) (text 160 190 "bigger unit, smaller number" 'centre 'body 'bold))
+```
+
+---
+
+## On a double number line
+
+You can also use a double number line. Here, yards are on top and feet
+are below. 1 yard is 3 feet.
+
+Every step of 1 yard on top is a step of 3 feet below. The ticks line
+up.
+
+How many yards are 12 feet? Find 12 on the feet line, and read above
+it: 4 yards.
+
+```figure
+(define t (modulo (seconds) 7))
+(define k (min 4 (/ t 1.2)))
+(m6p1-dnl 80 290 80 5 "yards" "feet" '("0" "1" "2" "3" "4" "5") '("0" "3" "6" "9" "12" "15"))
+(if (>= (said) 1)
+  (begin
+    (circle (lerp 80 290 (/ k 5)) 80 5 'warm)
+    (circle (lerp 80 290 (/ k 5)) 130 5 'warm)))
+(if (>= (said) 2)
+  (begin
+    (ring (lerp 80 290 0.8) 130 10 'ink 2)
+    (ring (lerp 80 290 0.8) 80 10 'ink 2)
+    (text 160 222 "12 feet = 4 yards" 'centre 'body 'bold)))
+```
+
+---
+
+## Every conversion is a ratio
+
+Every conversion fact is a ratio. 1 pound is 16 ounces. 1 gallon is 4
+quarts.
+
+1 kilogram is 1,000 grams. And 1 hour is 60 minutes.
+
+Write the ratio with the units in the order you need. Then use a table
+or a double number line, just as you did with feet.
+
+```figure
+(text 160 50 "1 pound : 16 ounces" 'centre 'body)
+(text 160 78 "1 gallon : 4 quarts" 'centre 'body)
+(if (>= (said) 1)
+  (begin
+    (text 160 106 "1 kilogram : 1,000 grams" 'centre 'body)
+    (text 160 134 "1 hour : 60 minutes" 'centre 'body)))
+(if (>= (said) 2) (text 160 190 "a table or a double number line" 'centre 'small 'bold))
+```
+
+---
+
+## An example, slowly
+
+How many ounces are in 3 pounds?
+
+First, write the ratio: 1 pound to 16 ounces.
+
+3 pounds is 3 times 1 pound. So multiply both by 3.
+
+16 times 3 is 48. So 3 pounds are 48 ounces.
+
+Check: a pound is bigger than an ounce, so there should be more
+ounces. 48 is more than 3. Good.
+
+```figure
+(text 20 34 "3 pounds = ? ounces" 'body 'bold)
+(if (>= (said) 1) (m6p1-table 40 60 90 70 (if (>= (said) 3) '(("pounds" "1" "3") ("ounces" "16" "48")) '(("pounds" "1" "3") ("ounces" "16" "?")))))
+(if (>= (said) 2)
+  (begin
+    (m6p1-hop 40 60 90 70 0 1 -1 "x 3")
+    (m6p1-hop 40 112 90 70 0 1 1 "x 3")))
+(if (>= (said) 4) (text 160 200 "smaller unit, bigger number: 48" 'centre 'small))
+```
+
+---
+
+## One more: minutes
+
+How many hours are 180 minutes?
+
+The ratio is 1 hour to 60 minutes. 180 is 60 times 3.
+
+So 180 minutes is 3 hours.
+
+An hour is longer than a minute, so the number of hours is smaller.
+That checks out.
+
+```figure
+(text 160 40 "180 minutes = ? hours" 'centre 'body 'bold)
+(if (>= (said) 1) (m6p1-tapes 60 80 70 '(("min" 3 "60"))))
+(if (>= (said) 2) (text 160 150 "3 hours" 'centre 'big 'bold))
+(if (>= (said) 3) (text 160 190 "bigger unit, smaller number" 'centre 'small))
+```
+
+---
+
+## In short
+
+A conversion fact is a ratio, like 1 foot to 12 inches.
+
+So you can convert with a ratio table or a double number line.
+
+And always check: a bigger unit means a smaller number of them.
+
+```figure
+(text 160 60 "1 foot : 12 inches" 'centre 'big 'bold)
+(if (>= (said) 1) (text 160 110 "ratio table, double number line" 'centre 'body))
+(if (>= (said) 2) (text 160 160 "bigger unit, smaller number" 'centre 'body 'bold))
+```
+
+```sources
+(source "NIST Handbook 44, Appendix C: General Tables of Units of Measurement, units of length, liquid volume, weight and mass")
+```

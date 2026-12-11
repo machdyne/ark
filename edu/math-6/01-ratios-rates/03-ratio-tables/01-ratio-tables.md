@@ -129,3 +129,187 @@ Now one to finish: the same recipe with 30 eggs.
 ```
 
 So: a ratio table lists equivalent ratios; make columns by multiplying both quantities by the same number, or by adding two columns.
+
+# Lecture
+
+## Mixing green
+
+You mix green paint from 2 cups of yellow and 3 cups of blue. That is
+one batch.
+
+But one batch will not paint a whole wall. You need more paint, and it
+must be the same green.
+
+How much yellow and blue do you need? A ratio table keeps track.
+
+```figure
+(still (text 160 30 "one batch of green" 'centre 'body 'bold))
+(m6p1-tapes 110 60 40 '(("yellow" 2 "1") ("blue" 3 "1")))
+(if (>= (said) 1) (text 160 160 "more paint, the same green" 'centre 'small))
+(if (>= (said) 2) (text 160 200 "how much of each?" 'centre 'body 'bold))
+```
+
+---
+
+## Multiply both
+
+Two batches take twice as much of each: 4 cups of yellow and 6 cups of
+blue.
+
+Three batches take 6 and 9. Four batches take 8 and 12.
+
+Write each pair in a column. That is a ratio table. Every column is the
+same green.
+
+```figure
+(define cols
+  (cond ((>= (said) 2) '(("yellow" "2" "4" "6" "8") ("blue" "3" "6" "9" "12")))
+        ((>= (said) 1) '(("yellow" "2" "4" "6") ("blue" "3" "6" "9")))
+        (else '(("yellow" "2" "4") ("blue" "3" "6")))))
+(m6p1-table 30 80 84 44 cols)
+(m6p1-hop 30 80 84 44 0 1 -1 "x 2")
+(if (>= (said) 1) (m6p1-hop 30 132 84 44 0 2 1 "x 3"))
+(if (>= (said) 2) (text 160 205 "every column: the same green" 'centre 'small 'bold))
+```
+
+---
+
+## Why it stays the same
+
+Each column is a whole number of batches. Pour two batches into one
+can, and each batch still has 2 yellow for every 3 blue.
+
+So the share of yellow never changes. In every column, yellow is 2 of
+every 5 cups.
+
+That is what equivalent ratios mean: the same mix, in a bigger or
+smaller amount.
+
+```figure
+(define k (+ 1 (modulo (floor (seconds)) 3)))
+(m6p1-tapes 90 50 (/ 60 k) (list (list "yellow" (* 2 k) "") (list "blue" (* 3 k) "")))
+(text 160 150 (string-append (fmt k 0) " batch" (if (> k 1) "es: " ": ") (fmt (* 2 k) 0) " : " (fmt (* 3 k) 0)) 'centre 'body 'bold)
+(if (>= (said) 1) (text 160 185 "yellow: 2 of every 5 cups" 'centre 'small))
+(if (>= (said) 2) (text 160 215 "the same mix, a different amount" 'centre 'small 'bold))
+```
+
+---
+
+## Adding columns
+
+There is another way to make a column. You can add two columns
+together.
+
+2 : 3 is one batch. 4 : 6 is two batches. Pour them together, and you
+have three batches.
+
+Add the tops: 2 plus 4 is 6. Add the bottoms: 3 plus 6 is 9. So 6 : 9
+is in the table too.
+
+```figure
+(m6p1-table 50 70 84 50 (if (>= (said) 2) '(("yellow" "2" "4" "6") ("blue" "3" "6" "9")) '(("yellow" "2" "4") ("blue" "3" "6"))))
+(if (>= (said) 1)
+  (begin
+    (text 159 160 "1 batch" 'centre 'small)
+    (text 209 160 "2 batches" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (text 259 60 "2 + 4" 'centre 'small)
+    (text 259 140 "3 + 6" 'centre 'small)
+    (text 160 200 "1 batch + 2 batches = 3 batches" 'centre 'small 'bold)))
+```
+
+---
+
+## Counting up the rows
+
+Add the first column again and again. You get 2 : 3, then 4 : 6, then
+6 : 9, then 8 : 12.
+
+Look along each row. The yellow row counts by 2. The blue row counts by
+3.
+
+Each row goes up by its own number. That is the pattern to look for.
+
+```figure
+(define n (+ 2 (modulo (floor (seconds)) 4)))
+(define (up s k)
+  (let loop ((i k) (acc '()))
+    (if (> i 0) (loop (- i 1) (cons (fmt (* s i) 0) acc)) acc)))
+(m6p1-table 20 80 70 42 (list (cons "yellow" (up 2 n)) (cons "blue" (up 3 n))))
+(if (>= (said) 1)
+  (begin
+    (text 160 60 "yellow: + 2 each time" 'centre 'small)
+    (text 160 160 "blue: + 3 each time" 'centre 'small)))
+(if (>= (said) 2) (text 160 205 "each row has its own step" 'centre 'small 'bold))
+```
+
+---
+
+## The trap
+
+Here is a trap. Some people add the same number to both. From 2 : 3,
+they add 2 and get 4 : 5.
+
+But 4 : 5 is not the same green. Look at the bars. 4 : 6 has the same
+share of yellow as 2 : 3. But 4 : 5 has more.
+
+So never add the same number to both. Multiply both by the same number,
+or add whole columns.
+
+```figure
+(define (bar y lab parts sh)
+  (text 80 (+ y 18) lab 'right 'small 'bold)
+  (frac-bar-at 90 y 180 26 parts sh 'accent))
+(bar 50 "2 : 3" 5 2)
+(text 290 68 "+ 2" 'centre 'small)
+(if (>= (said) 1)
+  (begin
+    (bar 100 "4 : 6" 10 4)
+    (bar 150 "4 : 5" 9 4)
+    (text 290 118 "same" 'centre 'small)
+    (text 290 168 "more" 'centre 'small)))
+(if (>= (said) 2) (text 160 215 "multiply both, or add columns" 'centre 'small 'bold))
+```
+
+---
+
+## An example, slowly
+
+A recipe uses 3 eggs for every 4 cups of flour. How much flour goes
+with 30 eggs?
+
+Start the table: 3 eggs, 4 cups.
+
+30 is 3 times 10. So multiply both by 10.
+
+4 times 10 is 40. So 30 eggs go with 40 cups of flour.
+
+A common slip is to add 27 to both, which gives 31 cups. That changes
+the recipe.
+
+```figure
+(m6p1-table 50 80 84 60 (if (>= (said) 3) '(("eggs" "3" "30") ("flour" "4" "40")) '(("eggs" "3" "30") ("flour" "4" "?"))))
+(if (>= (said) 2)
+  (begin
+    (m6p1-hop 50 80 84 60 0 1 -1 "x 10")
+    (m6p1-hop 50 132 84 60 0 1 1 "x 10")))
+(if (>= (said) 4) (text 160 205 "not 4 + 27 = 31" 'centre 'small))
+```
+
+---
+
+## In short
+
+A ratio table lists equivalent ratios. Each column is the same mix.
+
+Make a column by multiplying both numbers by the same number. Or add two
+columns.
+
+Each row grows by its own step. Never add the same number to both rows.
+
+```figure
+(m6p1-table 30 50 84 44 '(("yellow" "2" "4" "6" "8") ("blue" "3" "6" "9" "12")))
+(if (>= (said) 1) (text 160 140 "multiply both, or add columns" 'centre 'body 'bold))
+(if (>= (said) 2) (text 160 180 "never the same number to both" 'centre 'small))
+```

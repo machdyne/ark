@@ -174,3 +174,254 @@ Factors of 42: 1, 2, 3, 6, 7, 14, 21, 42.
 ```
 
 So: list the factors of both numbers, and the greatest number in both lists is the greatest common factor.
+
+# Lecture
+
+## Party bags
+
+Say you have 36 pencils and 48 erasers. You want to make party bags
+that are all the same. Every pencil and every eraser must go in a bag.
+
+How many bags can you make? Two bags works. So does three. But what is
+the most?
+
+The answer is a number that divides 36 and also divides 48. By the
+end, you will know how to find it.
+
+```figure
+(still
+  (text 160 28 "36 pencils, 48 erasers" 'centre 'body 'bold)
+  (dot-array 40 60 4 9 12 'ink)
+  (dot-array 40 130 4 12 12 'cool)
+  (text 200 82 "pencils" 'left 'small)
+  (text 200 152 "erasers" 'left 'small))
+(if (>= (said) 1) (text 160 205 "2 bags? 3 bags? the most?" 'centre 'small))
+(if (>= (said) 2) (text 160 226 "it must divide 36 and 48" 'centre 'small 'bold))
+```
+
+---
+
+## Factor pairs
+
+A factor of a number divides it with nothing left over. 3 is a factor
+of 18, because 18 divided by 3 is 6.
+
+Factors come in pairs. Think of 18 chairs set out in neat rows. You can
+make one row of 18, two rows of 9, or three rows of 6.
+
+So the factors of 18 are 1, 2, 3, 6, 9 and 18. Start at 1 and go up.
+When the pairs meet in the middle, you have them all.
+
+```figure
+(still (text 160 24 "18 chairs in rows" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (dot-array 30 52 1 18 12 'ink)
+    (text 250 56 "1 x 18" 'left 'small)
+    (dot-array 30 84 2 9 12 'ink)
+    (text 250 94 "2 x 9" 'left 'small)
+    (dot-array 30 124 3 6 12 'ink)
+    (text 250 140 "3 x 6" 'left 'small)))
+(if (>= (said) 2)
+  (begin
+    (text 160 192 "factors of 18:" 'centre 'small)
+    (text 160 214 "1, 2, 3, 6, 9, 18" 'centre 'body 'bold)))
+```
+
+---
+
+## Common factors
+
+Now take two numbers, 12 and 18. A common factor is a factor of both.
+
+The factors of 12 are 1, 2, 3, 4, 6 and 12. The factors of 18 are 1,
+2, 3, 6, 9 and 18.
+
+The numbers in both lists are 1, 2, 3 and 6. Those are the common
+factors.
+
+Notice that 1 is always there. 1 divides every whole number.
+
+```figure
+(still (text 160 36 "12 and 18" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (m6p1-table 30 70 30 40 '(("12" "1" "2" "3" "4" "6" "12") ("18" "1" "2" "3" "6" "9" "18"))))
+(if (>= (said) 2)
+  (begin
+    (for-each (lambda (i) (ring (+ 60 (* 40 (+ i 0.5))) 83 11 'ink 1.5)) '(0 1 2 4))
+    (for-each (lambda (i) (ring (+ 60 (* 40 (+ i 0.5))) 109 11 'ink 1.5)) '(0 1 2 3))
+    (text 160 160 "common factors: 1, 2, 3, 6" 'centre 'small 'bold)))
+(if (>= (said) 3) (text 160 190 "1 divides every whole number" 'centre 'small))
+```
+
+---
+
+## The greatest one
+
+The greatest common factor is the greatest number that is a factor of
+both. People call it the GCF for short.
+
+Try 36 and 48. List the factors of each, from small to large.
+
+Ring the numbers in both lists: 1, 2, 3, 4, 6 and 12.
+
+The greatest ringed number is 12. So the GCF of 36 and 48 is 12.
+
+```figure
+(still (text 160 36 "36 and 48" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (m6p1-table 15 60 30 26 '(("36" "1" "2" "3" "4" "6" "9" "12" "18" "36") ("48" "1" "2" "3" "4" "6" "8" "12" "16" "24" "48"))))
+(if (>= (said) 2)
+  (for-each (lambda (i)
+    (ring (+ 45 (* 26 (+ i 0.5))) 73 11 'ink 1.5)
+    (ring (+ 45 (* 26 (+ i 0.5))) 99 11 'ink 1.5)) '(0 1 2 3 4 6)))
+(if (>= (said) 2) (label 160 150 "common: 1, 2, 3, 4, 6, 12" 'small))
+(if (>= (said) 3) (label 160 180 "greatest common factor: 12" 'body 'bold))
+```
+
+---
+
+## Back to the bags
+
+Now the bags. 12 divides 36 and 48, so you can make 12 bags.
+
+Each bag gets 36 divided by 12, which is 3 pencils. It also gets 48
+divided by 12, which is 4 erasers.
+
+Could you make 13 bags, or 16? No. 12 is the greatest number that
+divides both, so 12 bags is the most.
+
+Any time you split two things into equal groups with none left over,
+the GCF tells you the most groups.
+
+```figure
+(define (bag x y)
+  (frame x y 44 40 'grey 1)
+  (for-range 0 3 (lambda (i) (circle (+ x 8 (* 14 i)) (+ y 11) 4 'ink)))
+  (for-range 0 4 (lambda (i) (rect (+ x 3 (* 10 i)) (+ y 22) 8 8 'cool))))
+(define nb (min 12 (+ 1 (floor (* 2 (seconds))))))
+(for-range 0 nb (lambda (k) (bag (+ 18 (* 48 (modulo k 6))) (+ 40 (* 50 (quotient k 6))))))
+(text 160 24 (string-append "bags: " (fmt nb 0)) 'centre 'small 'bold)
+(if (>= (said) 1) (text 160 160 "each bag: 3 pencils, 4 erasers" 'centre 'small))
+(if (>= (said) 2) (text 160 184 "13 bags? 16 bags? No: 12 is the most." 'centre 'small))
+(if (>= (said) 3) (text 160 214 "equal groups, none left: the GCF" 'centre 'small 'bold))
+```
+
+---
+
+## When one divides the other
+
+Sometimes the answer comes fast. Take 12 and 36.
+
+12 is a factor of 36, because 12 times 3 is 36.
+
+No factor of 12 is bigger than 12. So the GCF of 12 and 36 is 12
+itself.
+
+So check first: does the smaller number divide the bigger one? If it
+does, you are done.
+
+```figure
+(still (text 160 30 "12 and 36" 'centre 'body 'bold))
+(m6p1-tapes 70 60 70 (if (>= (said) 1) '(("12" 1 "12") ("36" 3 "12")) '(("12" 1 "12"))))
+(if (>= (said) 2) (text 160 160 "GCF = 12" 'centre 'body 'bold))
+(if (>= (said) 3) (text 160 192 "does the smaller divide the bigger?" 'centre 'small))
+```
+
+---
+
+## Only 1 in common
+
+Some pairs share almost nothing. The factors of 8 are 1, 2, 4 and 8.
+
+The factors of 15 are 1, 3, 5 and 15.
+
+The only number in both lists is 1. So the GCF of 8 and 15 is 1.
+
+It is never less than 1, and never 0, because 1 divides every whole
+number.
+
+```figure
+(still (text 160 36 "8 and 15" 'centre 'body 'bold))
+(m6p1-table 60 70 30 40 (if (>= (said) 1) '(("8" "1" "2" "4" "8") ("15" "1" "3" "5" "15")) '(("8" "1" "2" "4" "8"))))
+(if (>= (said) 2)
+  (begin
+    (ring 110 83 11 'ink 1.5)
+    (ring 110 109 11 'ink 1.5)
+    (text 160 160 "GCF = 1" 'centre 'body 'bold)))
+(if (>= (said) 3) (text 160 190 "never less than 1" 'centre 'small))
+```
+
+---
+
+## The mix-up
+
+Here is a mistake to watch for. For 16 and 24, some people answer 48.
+
+But 48 is a common multiple. 16 and 24 both go into 48. A common factor
+goes the other way: it goes into 16 and into 24.
+
+So a common factor is never bigger than the smaller number. If your
+answer is bigger, look again.
+
+The GCF of 16 and 24 is 8. 8 times 2 is 16, and 8 times 3 is 24.
+
+```figure
+(still
+  (text 100 125 "16" 'centre 'big 'bold)
+  (text 220 125 "24" 'centre 'big 'bold))
+(text 160 55 "48" 'centre 'big 'bold)
+(if (>= (said) 1)
+  (begin
+    (arrow 108 104 150 64 'ink 1.5)
+    (arrow 212 104 170 64 'ink 1.5)
+    (text 190 40 "common multiple" 'left 'small)))
+(if (>= (said) 2) (text 160 232 "a factor is not bigger than 16" 'centre 'small))
+(if (>= (said) 3)
+  (begin
+    (text 160 200 "8" 'centre 'big 'bold)
+    (arrow 150 184 108 136 'ink 1.5)
+    (arrow 170 184 212 136 'ink 1.5)
+    (text 182 204 "common factor" 'left 'small)))
+```
+
+---
+
+## One more, slowly
+
+Find the GCF of 40 and 56.
+
+Factors of 40, in pairs: 1 and 40, 2 and 20, 4 and 10, 5 and 8.
+
+Factors of 56: 1 and 56, 2 and 28, 4 and 14, 7 and 8.
+
+In both lists: 1, 2, 4 and 8. The greatest is 8.
+
+Check: 40 is 8 times 5, and 56 is 8 times 7. It works.
+
+```figure
+(text 20 30 "GCF of 40 and 56?" 'body 'bold)
+(if (>= (said) 1) (text 20 62 "40: 1, 2, 4, 5, 8, 10, 20, 40" 'body))
+(if (>= (said) 2) (text 20 92 "56: 1, 2, 4, 7, 8, 14, 28, 56" 'body))
+(if (>= (said) 3) (text 20 128 "both: 1, 2, 4, 8     GCF = 8" 'body 'bold))
+(if (>= (said) 4) (text 20 164 "40 = 8 x 5     56 = 8 x 7" 'body))
+```
+
+---
+
+## In short
+
+To find the greatest common factor, list the factors of each number.
+Use factor pairs, so you miss none.
+
+Ring the numbers in both lists. The greatest one is the GCF.
+
+It is at least 1, and never more than the smaller number.
+
+```figure
+(text 160 50 "greatest common factor" 'centre 'big 'bold)
+(text 160 90 "1. list the factors of each" 'centre 'body)
+(if (>= (said) 1) (text 160 120 "2. ring the ones in both" 'centre 'body))
+(if (>= (said) 1) (text 160 150 "3. take the greatest" 'centre 'body))
+(if (>= (said) 2) (text 160 195 "at least 1, at most the smaller" 'centre 'small 'bold))
+```
