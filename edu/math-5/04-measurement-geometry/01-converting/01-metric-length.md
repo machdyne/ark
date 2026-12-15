@@ -40,7 +40,7 @@ A centimeter is cut into 10 equal parts. Each part is a **millimeter**. A millim
 
 ## The metric lengths
 
-Each metric length is a meter times a power of ten, or a meter divided by one.
+Each metric length is a meter times a power of ten, or a meter divided by a power of ten.
 
 ```figure
 (m5p4-table 25 30 135 '(("1 of these" "is") ("kilometer" "1,000 meters") ("meter" "100 centimeters") ("meter" "1,000 millimeters") ("centimeter" "10 millimeters")))
@@ -148,3 +148,256 @@ Dividing by 100 moves each digit 2 places to the right.
 ```
 
 To go to a smaller metric unit, multiply by a power of ten; to a bigger one, divide.
+
+# Lecture
+
+## One pencil, three numbers
+
+Here is a pencil. How long is it?
+
+You could say one hundred seventy-five millimeters. Or you could say
+seventeen and a half centimeters.
+
+Or you could say zero point one seven five meters. All three are the
+same length. Only the unit changes, so the number changes.
+
+```figure
+(still
+  (rect 40 60 215 18 'grey)
+  (frame 40 60 215 18 'ink 1.5)
+  (poly '(255 60 285 69 255 78) 'paper)
+  (path '(255 60 285 69 255 78) 'ink 1.5)
+  (ruler 40 90 18 14 2))
+(if (>= (said) 1)
+  (begin
+    (text 160 150 "175 mm" 'centre 'body)
+    (text 160 174 "17.5 cm" 'centre 'body)))
+(if (>= (said) 2)
+  (begin
+    (text 160 198 "0.175 m" 'centre 'body)
+    (text 160 226 "the same length" 'centre 'small 'bold)))
+```
+
+---
+
+## The millimeter
+
+Look closely at one centimeter on a ruler. It is cut into ten equal
+parts.
+
+Each part is a millimeter. We write it with two letters, m and m.
+
+A millimeter is about as thick as a coin. So one centimeter is ten
+millimeters.
+
+```figure
+(number-line 30 290 110 0 10 1 1)
+(rect (nl-x 0) 80 (- (nl-x 10) (nl-x 0)) 14 'grey)
+(frame (nl-x 0) 80 (- (nl-x 10) (nl-x 0)) 14 'ink 1)
+(text 160 64 "1 centimeter" 'centre 'body)
+(if (>= (said) 1) (text 160 150 "each part: 1 millimeter (mm)" 'centre 'body))
+(if (>= (said) 2) (text 160 190 "1 cm = 10 mm" 'centre 'big 'bold))
+```
+
+---
+
+## A family of lengths
+
+The metric lengths are a family. The meter is in the middle.
+
+A kilometer is one thousand meters. That is a walk of ten minutes or
+more.
+
+A meter is one hundred centimeters. It is also one thousand
+millimeters.
+
+And a centimeter is ten millimeters.
+
+```figure
+(define (take l n) (if (or (= n 0) (not (pair? l))) '() (cons (car l) (take (cdr l) (- n 1)))))
+(define rows '(("1 of these" "is") ("kilometer" "1,000 meters") ("meter" "100 centimeters") ("meter" "1,000 millimeters") ("centimeter" "10 millimeters")))
+(m5p4-table 25 40 135 (take rows (list-ref '(1 2 4 5) (min 3 (said)))))
+(caption "Metric lengths")
+```
+
+---
+
+## Powers of ten
+
+Every step in the family is ten, one hundred, or one thousand.
+
+One hundred is ten times ten. We write it as $10^2$.
+
+```say
+(say "One hundred is ten times ten. We write it as ten squared.")
+```
+
+One thousand is ten times ten times ten. We write it as $10^3$.
+
+```say
+(say "One thousand is ten times ten times ten. We write it as ten cubed.")
+```
+
+That is why metric is easy. You never need to multiply by twelve, as
+you do with inches and feet.
+
+```figure
+(still (text 160 50 "10, 100, 1,000" 'centre 'big 'bold))
+(if (>= (said) 1) (math 160 100 "100 = 10 * 10 = 10^2" 18))
+(if (>= (said) 2) (math 160 145 "1000 = 10 * 10 * 10 = 10^3" 18))
+(if (>= (said) 3) (text 160 200 "no 12s, no 3s: just tens" 'centre 'body))
+```
+
+---
+
+## To a smaller unit: multiply
+
+To change to a smaller unit, multiply.
+
+Why? Small units are short. It takes more of them to cover the same
+length. So the number gets bigger.
+
+Two and a half meters is two and a half times one hundred centimeters.
+That is two hundred fifty centimeters.
+
+Watch the digits. Times one hundred moves each digit two places to the
+left.
+
+```figure
+(define k (if (>= (said) 3) (clamp (/ (modulo (seconds) 4) 2) 0 1) (if (>= (said) 2) 1 0)))
+(text 160 26 "big unit to small unit: multiply" 'centre 'small 'bold)
+(if (>= (said) 1)
+  (begin
+    (frac-bar-at 40 40 220 18 3 0 'cool)
+    (frac-bar-at 40 64 220 18 15 0 'cool)
+    (text 268 54 "few" 'small)
+    (text 268 78 "many" 'small)))
+(if (>= (said) 2)
+  (begin
+    (text 60 120 "hundreds" 'centre 'tiny)
+    (text 115 120 "tens" 'centre 'tiny)
+    (text 170 120 "ones" 'centre 'tiny)
+    (text 240 120 "tenths" 'centre 'tiny)
+    (text 200 170 "." 'centre 'big 'bold)
+    (text (lerp 170 60 k) 170 "2" 'centre 'big 'bold)
+    (text (lerp 240 115 k) 170 "5" 'centre 'big 'bold)
+    (if (>= k 1) (text 170 170 "0" 'centre 'big 'bold))
+    (text 160 212 (if (>= k 1) "250 cm" "2.5 m") 'centre 'body)))
+```
+
+---
+
+## To a bigger unit: divide
+
+To change to a bigger unit, divide.
+
+Big units are long. Fewer of them cover the same length. So the number
+gets smaller.
+
+Five centimeters is five divided by one hundred meters. That is five
+hundredths of a meter.
+
+Dividing by one hundred moves each digit two places to the right.
+
+```figure
+(define k (if (>= (said) 3) (clamp (/ (modulo (seconds) 4) 2) 0 1) (if (>= (said) 2) 1 0)))
+(text 160 26 "small unit to big unit: divide" 'centre 'small 'bold)
+(if (>= (said) 1)
+  (begin
+    (frac-bar-at 40 40 220 18 15 0 'cool)
+    (frac-bar-at 40 64 220 18 3 0 'cool)
+    (text 268 54 "many" 'small)
+    (text 268 78 "few" 'small)))
+(if (>= (said) 2)
+  (begin
+    (text 130 120 "ones" 'centre 'tiny)
+    (text 195 120 "tenths" 'centre 'tiny)
+    (text 255 120 "hundredths" 'centre 'tiny)
+    (text 160 170 "." 'centre 'big 'bold)
+    (text (lerp 130 255 k) 170 "5" 'centre 'big 'bold)
+    (if (>= k 1)
+      (begin
+        (text 130 170 "0" 'centre 'big 'bold)
+        (text 195 170 "0" 'centre 'big 'bold)))
+    (text 160 212 (if (>= k 1) "0.05 m" "5 cm") 'centre 'body)))
+```
+
+---
+
+## Ask first
+
+Before you work, ask one question. Is the new unit bigger or smaller?
+
+A smaller unit means a bigger number. A bigger unit means a smaller
+number.
+
+Then count the zeros. A kilometer is one thousand meters. So four point
+two kilometers is four thousand two hundred meters, not four hundred
+twenty.
+
+```figure
+(still (text 160 40 "bigger or smaller unit?" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 160 84 "smaller unit: bigger number" 'centre 'body)
+    (text 160 108 "bigger unit: smaller number" 'centre 'body)))
+(if (>= (said) 2)
+  (begin
+    (text 160 156 "4.2 km = 4,200 m" 'centre 'body 'bold)
+    (text 160 182 "not 420 m" 'centre 'small)
+    (line 125 178 195 178 'bad 2)))
+```
+
+---
+
+## Slowly: the pencil again
+
+Back to the pencil. It is one hundred seventy-five millimeters. How
+many centimeters is that?
+
+Centimeters are bigger, so divide. A centimeter is ten millimeters. One
+hundred seventy-five divided by ten is seventeen point five.
+
+Now meters. A meter is one thousand millimeters. Divide by one thousand
+to get zero point one seven five.
+
+Check it. A pencil is shorter than a meter. So a number less than one
+makes sense.
+
+```figure
+(still
+  (rect 40 30 215 14 'grey)
+  (frame 40 30 215 14 'ink 1.5)
+  (poly '(255 30 285 37 255 44) 'paper)
+  (path '(255 30 285 37 255 44) 'ink 1.5))
+(text 30 80 "175 mm" 'body 'bold)
+(if (>= (said) 1) (text 30 110 "cm: 175 / 10 = 17.5 cm" 'body))
+(if (>= (said) 2) (text 30 140 "m: 175 / 1,000 = 0.175 m" 'body))
+(if (>= (said) 3) (text 30 180 "less than 1 meter: good" 'body 'bold))
+```
+
+---
+
+## In short
+
+The metric lengths are a family linked by ten, one hundred, and one
+thousand.
+
+To change to a smaller unit, multiply. To change to a bigger unit,
+divide.
+
+Count the zeros, and move the digits that many places. Next, you will
+try some yourself.
+
+```figure
+(still (m5p4-table 25 20 135 '(("1 of these" "is") ("kilometer" "1,000 m") ("meter" "100 cm") ("centimeter" "10 mm"))))
+(if (>= (said) 1)
+  (begin
+    (text 160 140 "to smaller: multiply" 'centre 'body)
+    (text 160 164 "to bigger: divide" 'centre 'body)))
+(if (>= (said) 2) (text 160 204 "count the zeros" 'centre 'body 'bold))
+```
+
+```sources
+(source "NIST Handbook 44, Appendix C: General Tables of Units of Measurement, units of length")
+```

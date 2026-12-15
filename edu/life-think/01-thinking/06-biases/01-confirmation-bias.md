@@ -121,3 +121,254 @@ Count the misses as well as the hits.
 
 So: we all notice what agrees with us; ask what would show you wrong,
 and look for it.
+
+# Lecture
+
+## Kit's lucky shoes
+
+Kit has new running shoes, and she is sure they make her faster. She
+can tell you about three great runs in them.
+
+What she cannot tell you about are her slow runs in them. She had some.
+She just did not notice them much, and now she has forgotten them.
+
+Kit is not lying, and she is not foolish. She is doing what everyone
+does. This lesson is about that habit, and how to get round it.
+
+```figure
+(still (text 160 30 "Kit's runs in the new shoes" 'centre 'small 'bold))
+(for-range 0 7
+  (lambda (i)
+    (if (or (= i 1) (= i 3) (= i 5))
+      (rect (+ 46 (* 34 i)) 60 26 26 'ink)
+      (if (= (said) 0)
+        (frame (+ 46 (* 34 i)) 60 26 26 'ink 1)
+        (frame (+ 46 (* 34 i)) 60 26 26 'grey 1)))))
+(text 160 120 "fast runs: she remembers" 'centre 'small)
+(if (>= (said) 1) (text 160 145 "slow runs: forgotten" 'centre 'small))
+(if (>= (said) 2) (text 160 195 "everyone does this" 'centre 'small 'bold))
+```
+
+---
+
+## A bias, not a fault
+
+A cognitive bias is a pattern of thinking that pulls everyone's
+judgment the same way, often without our noticing.
+
+It is not a lack of intelligence. Clever people have the same biases.
+Being clever does not switch them off.
+
+A bias is also different from a plain mistake. Forgetting a capital
+city is a gap in knowledge. A bias is a steady lean, in one direction,
+that we all share.
+
+```figure
+(still
+  (line 60 130 260 110 'ink 1.5)
+  (poly '(160 120 150 140 170 140) 'ink))
+(if (>= (said) 0) (text 160 40 "a steady lean, one way" 'centre 'small 'bold))
+(if (>= (said) 1) (text 160 75 "clever people too" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (text 60 180 "a gap: one-off" 'small)
+    (text 60 200 "a bias: always the same way" 'small)))
+```
+
+---
+
+## Confirmation bias
+
+Confirmation bias is the habit of looking for, noticing and remembering
+what fits what we already believe, and passing over what does not.
+
+It works at every step. We look where we expect to be proved right. We
+notice what agrees. And afterwards, we remember the hits better than
+the misses.
+
+The result feels like evidence. It is not. It is a collection with half
+the cases left out.
+
+```figure
+(still (th-node 160 40 160 "what I believe"))
+(if (>= (said) 1)
+  (begin
+    (text 60 100 "look" 'centre 'small 'bold)
+    (text 160 100 "notice" 'centre 'small 'bold)
+    (text 260 100 "remember" 'centre 'small 'bold)
+    (arrow 84 96 130 96 'ink 1)
+    (arrow 190 96 226 96 'ink 1)
+    (text 160 130 "the hits, not the misses" 'centre 'small)))
+(if (>= (said) 2) (text 160 190 "half the cases left out" 'centre 'small 'bold))
+```
+
+---
+
+## The two, four, six game
+
+The psychologist Peter Wason tested this with a simple game, in a study
+published in 1960.
+
+People were told that the numbers two, four, six fit a secret rule.
+They could try other sets of three numbers, and were told whether each
+set fitted.
+
+Many guessed a rule like "even numbers going up by two". Then they
+tried sets such as eight, ten, twelve. Yes, it fits. Twenty, twenty-two,
+twenty-four. Yes, it fits.
+
+Every test said yes, so they felt sure.
+
+```figure
+(still (text 160 40 "2, 4, 6" 'centre 'big 'bold))
+(if (>= (said) 1) (text 160 70 "fits a secret rule" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (text 160 105 "guess: even, up by 2" 'centre 'small)
+    (text 90 140 "8, 10, 12" 'centre 'small)
+    (text 230 140 "yes" 'centre 'small 'bold)
+    (text 90 165 "20, 22, 24" 'centre 'small)
+    (text 230 165 "yes" 'centre 'small 'bold)))
+(if (>= (said) 3) (text 160 205 "so they felt sure" 'centre 'small))
+```
+
+---
+
+## Tests that could not fail
+
+The rule was simpler: any three numbers in increasing order.
+
+The guess was wrong, but every test agreed with it anyway. That is
+because each test was chosen to fit the guess. Tests like that can
+never show you are wrong.
+
+The useful test is one your guess says should not fit. Try one, two,
+three. Your rule says no. If the answer comes back yes, your rule is
+wrong, and you have learned something.
+
+```figure
+(still (text 160 36 "the rule: going up" 'centre 'small 'bold))
+(text 90 80 "8, 10, 12" 'centre 'small)
+(text 230 80 "yes" 'centre 'small)
+(if (>= (said) 1) (text 160 115 "chosen to fit: cannot fail" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (text 90 160 "1, 2, 3" 'centre 'small 'bold)
+    (text 230 160 "yes!" 'centre 'small 'bold)
+    (text 160 195 "the guess was wrong" 'centre 'small)))
+```
+
+---
+
+## Try to prove yourself wrong
+
+That gives the habit. When you believe something, ask: "What would I
+expect to see if I were wrong?" Then go and look for it.
+
+Look up the best case for the other view, made by someone who holds
+it, not a weak version.
+
+And count the misses as well as the hits. A belief that survives a
+fair count is worth much more than one that was never tested.
+
+```figure
+(still (text 160 50 "What would I see" 'centre 'body 'bold))
+(still (text 160 72 "if I were wrong?" 'centre 'body 'bold))
+(if (>= (said) 1) (text 160 130 "the best case against" 'centre 'small))
+(if (>= (said) 2) (text 160 170 "count misses and hits" 'centre 'small 'bold))
+```
+
+---
+
+## Bo's team, slowly
+
+Bo thinks his team always loses when he watches. How could he test it
+fairly?
+
+First, list every game this season, not just the ones he remembers.
+For each game, write down two things: did he watch, and did they win?
+
+Say, with made-up numbers, he watched six games and they lost three.
+He missed fourteen games and they lost seven.
+
+That is half lost when he watched, and half lost when he did not. The
+shares are the same, so his watching made no difference.
+
+```figure
+(still
+  (text 130 50 "watched" 'centre 'small 'bold)
+  (text 240 50 "not" 'centre 'small 'bold)
+  (text 30 90 "lost" 'small)
+  (text 30 130 "won" 'small)
+  (frame 80 64 210 84 'ink 1)
+  (line 185 64 185 148 'ink 1)
+  (line 80 106 290 106 'ink 1))
+(if (>= (said) 2)
+  (begin
+    (text 130 90 "3" 'centre 'body)
+    (text 130 132 "3" 'centre 'body)
+    (text 240 90 "7" 'centre 'body)
+    (text 240 132 "7" 'centre 'body)))
+(if (>= (said) 3)
+  (begin
+    (text 130 180 "3 of 6: half" 'centre 'small)
+    (text 240 180 "7 of 14: half" 'centre 'small)
+    (text 160 210 "no difference" 'centre 'small 'bold)))
+```
+
+---
+
+## Counting, not remembering
+
+Here is one more. Ash believes a cafe always gets his order wrong.
+
+He could think back to the times it went wrong. But memory picks out
+the cases that fit the belief.
+
+He could ask friends who also dislike the cafe. They may share the
+same lean.
+
+Or he could write down every order for a month, right and wrong, and
+count. Only the count includes the orders that went fine.
+
+```figure
+(still (text 160 36 "\"always wrong\"" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 40 80 "remember" 'small)
+    (text 280 80 "picks hits" 'right 'small)))
+(if (>= (said) 2)
+  (begin
+    (text 40 115 "ask friends" 'small)
+    (text 280 115 "same lean" 'right 'small)))
+(if (>= (said) 3)
+  (begin
+    (text 40 150 "count a month" 'small 'bold)
+    (text 280 150 "fair" 'right 'small 'bold)
+    (text 160 195 "right: __   wrong: __" 'centre 'small)))
+```
+
+---
+
+## What would change my mind?
+
+So the best question against confirmation bias is not "What else
+supports my view?" That is the bias at work.
+
+It is not "Who agrees with me?" either. Agreement feels good, but it
+can come from a shared lean.
+
+The best question is: "What would change my mind?" If you cannot
+answer it, you are not testing your belief, only defending it.
+
+Next, you will practise spotting the bias and choosing fair tests.
+
+```figure
+(still (text 160 50 "\"What else supports me?\"" 'centre 'small))
+(if (>= (said) 1) (text 160 90 "\"Who agrees with me?\"" 'centre 'small))
+(if (>= (said) 2) (text 160 150 "What would change my mind?" 'centre 'body 'bold))
+```
+
+```sources
+(source "Wason, P. C. (1960), \"On the failure to eliminate hypotheses in a conceptual task\", Quarterly Journal of Experimental Psychology 12")
+```

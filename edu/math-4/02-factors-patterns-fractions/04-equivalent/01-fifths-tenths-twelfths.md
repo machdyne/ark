@@ -183,3 +183,199 @@ bigger than a tenth, and a tenth is bigger than a twelfth.
 ```
 
 So: fifths, tenths and twelfths are 5, 10 and 12 equal parts of a whole.
+
+# Lecture
+
+## Parts of a whole
+
+A pizza is cut into 12 equal slices. You eat 5 of them. How much of the pizza did you eat?
+
+You did not eat a whole pizza. You ate part of one. A fraction is a number that names a part of a whole.
+
+Today you will meet three new kinds of parts: fifths, tenths and twelfths.
+
+```figure
+(define k (if (>= (said) 2) 5 (if (= (said) 1) (min 5 (floor (seconds))) 0)))
+(still (frac-circle 160 100 70 12 0 'warm))
+(if (> k 0) (frac-circle 160 100 70 12 k 'warm))
+(if (>= (said) 1) (text 160 200 (string-append (fmt k 0) " of 12 slices") 'centre 'body 'bold))
+```
+
+---
+
+## Fifths
+
+Take a whole bar. Cut it into 5 equal parts.
+
+Each part is one fifth of the whole. You write one fifth as 1 over 5.
+
+Now shade the parts, one at a time. Three parts shaded is three fifths. You write it 3 over 5.
+
+```figure
+(define k (if (>= (said) 2) (min 3 (+ 1 (floor (seconds)))) (if (= (said) 1) 1 0)))
+(frac-bar 1 5 k 'warm (m4p2-s k 5))
+(if (>= (said) 1) (text 160 40 "one part: 1/5" 'centre 'small))
+(if (>= (said) 2) (text 160 200 (string-append (fmt k 0) " fifths") 'centre 'body 'bold))
+```
+
+---
+
+## The top and the bottom
+
+A fraction has two numbers. Each one has a job.
+
+The bottom number is the denominator. It tells how many equal parts the whole is cut into. Here it is 5.
+
+The top number is the numerator. It tells how many of those parts you are counting. Here it is 3.
+
+```figure
+(still (math 90 130 "3/5" 60))
+(if (>= (said) 1)
+  (begin
+    (arrow 180 160 120 160 'ink 1.5)
+    (text 186 164 "equal parts" 'small)
+    (text 186 180 "(denominator)" 'tiny)))
+(if (>= (said) 2)
+  (begin
+    (arrow 180 95 120 95 'ink 1.5)
+    (text 186 99 "parts counted" 'small)
+    (text 186 115 "(numerator)" 'tiny)))
+```
+
+---
+
+## Tenths
+
+Now cut a whole into 10 equal parts. Each part is one tenth.
+
+Seven parts shaded is seven tenths, or 7 over 10.
+
+Keep shading. When all 10 tenths are shaded, you have the whole bar. 10 tenths make 1 whole.
+
+```figure
+(define k (if (>= (said) 2) (min 10 (+ 7 (floor (seconds)))) (if (= (said) 1) 7 0)))
+(frac-bar 1 10 k 'warm (m4p2-s k 10))
+(if (>= (said) 1) (text 160 200 (string-append (fmt k 0) " tenths") 'centre 'body 'bold))
+(if (and (>= (said) 2) (= k 10)) (text 160 225 "10 tenths = 1 whole" 'centre 'small))
+```
+
+---
+
+## Twelfths
+
+Now cut a whole into 12 equal parts. Each part is one twelfth.
+
+These parts are small. Five of them shaded is five twelfths, or 5 over 12.
+
+Just like before, 12 twelfths make 1 whole.
+
+```figure
+(define k (if (>= (said) 1) 5 0))
+(frac-bar 1 12 k 'warm (m4p2-s k 12))
+(text 160 40 "12 equal parts" 'centre 'small)
+(if (>= (said) 1) (text 160 200 "5 twelfths" 'centre 'body 'bold))
+(if (>= (said) 2) (text 160 225 "12 twelfths = 1 whole" 'centre 'small))
+```
+
+---
+
+## The parts must be equal
+
+Here is a mistake people make. They cut a bar into 5 parts, but not equal parts.
+
+Look at this top bar. It has 5 parts. But some are big and some are small. So they are not fifths.
+
+The parts of a fraction must all be the same size. Only then can you name them.
+
+```figure
+(still
+  (frame 40 50 240 36 'ink 2)
+  (line 70 50 70 86 'ink 2)
+  (line 150 50 150 86 'ink 2)
+  (line 180 50 180 86 'ink 2)
+  (line 255 50 255 86 'ink 2))
+(if (>= (said) 1) (text 160 110 "5 parts, but not fifths" 'centre 'small 'bold))
+(if (>= (said) 2)
+  (begin
+    (frac-bar-at 40 140 240 36 5 0 'warm)
+    (text 160 200 "5 equal parts: fifths" 'centre 'small 'bold)))
+```
+
+---
+
+## On a number line
+
+Fractions live on the number line too. Take the line from 0 to 1. Cut it into 5 equal parts.
+
+Each jump is one fifth. Start at 0 and make three jumps.
+
+You land on 3 fifths. The numerator, 3, tells you how many jumps to make.
+
+```figure
+(define n (if (>= (said) 2) 3 (if (= (said) 1) (min 3 (floor (seconds))) 0)))
+(m4p2-line 30 290 110 1 5 'frac)
+(for-range 0 n (lambda (i) (nl-jump (/ i 5) (/ (+ i 1) 5) 'warm "1/5")))
+(if (>= (said) 2)
+  (begin
+    (nl-mark (/ 3 5) 'ink)
+    (text 160 190 "3 jumps: 3/5" 'centre 'body 'bold)))
+```
+
+---
+
+## Which part is bigger?
+
+Look at one fifth, one tenth and one twelfth.
+
+The more parts a whole is cut into, the smaller each part is. So one fifth is the biggest. One twelfth is the smallest.
+
+Do not be fooled by the 12. It is the biggest number, but it makes the smallest part.
+
+```figure
+(frac-bar 0 5 1 'warm "1/5")
+(if (>= (said) 1)
+  (begin
+    (frac-bar 1 10 1 'warm "1/10")
+    (frac-bar 2 12 1 'warm "1/12")))
+(if (>= (said) 2) (caption "more parts, smaller parts"))
+```
+
+---
+
+## An example, slowly
+
+Let's place 5 twelfths on a number line.
+
+The denominator is 12. So cut the line from 0 to 1 into 12 equal parts. Each part is one twelfth.
+
+The numerator is 5. So count 5 jumps from 0.
+
+Mark the point there. That is 5 twelfths.
+
+```figure
+(define n (if (>= (said) 3) 5 (if (= (said) 2) (min 5 (floor (* 1.5 (seconds)))) 0)))
+(if (>= (said) 1) (m4p2-line 30 290 110 1 12 'whole) (m4p2-line 30 290 110 1 1 'whole))
+(for-range 0 n (lambda (i) (nl-jump (/ i 12) (/ (+ i 1) 12) 'warm)))
+(if (>= (said) 3)
+  (begin
+    (nl-mark (/ 5 12) 'ink)
+    (text (nl-x (/ 5 12)) 80 "5/12" 'centre 'body 'bold)))
+(text 160 200 "5/12 on a number line" 'centre 'body)
+```
+
+---
+
+## In short
+
+The denominator tells how many equal parts make the whole. The numerator tells how many parts you count.
+
+Fifths, tenths and twelfths are 5, 10 and 12 equal parts. More parts means smaller parts.
+
+Next, you will practice with pizzas, ribbons and number lines.
+
+```figure
+(still (math 160 80 "3/5" 40))
+(text 160 140 "top: parts counted" 'centre 'small)
+(text 160 160 "bottom: equal parts in the whole" 'centre 'small)
+(if (>= (said) 1) (text 160 200 "more parts, smaller parts" 'centre 'body 'bold))
+```

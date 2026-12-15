@@ -123,3 +123,273 @@ can change a plan: spend less on something, or find more income.
 
 A budget lists income and expenses; income minus expenses is what is
 left over, or how much you are short.
+
+# Lecture
+
+## In, out, and what is left
+
+Money matters can feel complicated. But a budget is simple arithmetic:
+what comes in, what goes out, and what is left.
+
+You do not need to be good at maths to keep one. You need to add up,
+take away, and be honest about the numbers.
+
+```figure
+(still
+  (frame 26 80 74 40 'ink 1.5)
+  (frame 123 80 74 40 'ink 1.5)
+  (frame 220 80 74 40 'ink 1.5)
+  (text 63 104 "comes in" 'centre 'small)
+  (text 160 104 "goes out" 'centre 'small)
+  (text 257 104 "left" 'centre 'small 'bold)
+  (text 111 105 "-" 'centre 'body 'bold)
+  (text 208 105 "=" 'centre 'body 'bold))
+(if (>= (said) 1) (text 160 170 "add, take away, be honest" 'centre 'small))
+```
+
+---
+
+## Income and expenses
+
+Income is money that comes in. Pay from a job, benefits, money from a
+lodger.
+
+An expense is money that goes out. Rent, food, travel, bills.
+
+To sort one, ask a single question: does this money come in, or go
+out? A tax refund paid to you comes in, so it is income. A phone bill
+goes out, so it is an expense.
+
+```figure
+(still
+  (text 90 50 "income" 'centre 'body 'bold)
+  (text 90 80 "pay" 'centre 'small)
+  (text 90 100 "benefits" 'centre 'small)
+  (text 90 120 "a lodger" 'centre 'small))
+(if (>= (said) 1)
+  (begin
+    (text 230 50 "expenses" 'centre 'body 'bold)
+    (text 230 80 "rent" 'centre 'small)
+    (text 230 100 "food" 'centre 'small)
+    (text 230 120 "travel" 'centre 'small)
+    (text 230 140 "bills" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (text 160 184 "a refund paid to you: in" 'centre 'small)
+    (text 160 204 "a phone bill: out" 'centre 'small)))
+```
+
+---
+
+## A plan for a month
+
+A budget is a plan. It lists your income and your expenses for a
+period of time, usually a month.
+
+Then one line does the work: what is left over equals income take away
+expenses.
+
+The point is to see it before the month happens, not after. A plan
+can still be changed.
+
+```figure
+(still
+  (grid 100 36 7 5 17)
+  (text 160 142 "one month" 'centre 'small))
+(if (>= (said) 1) (text 160 176 "left = income - expenses" 'centre 'body 'bold))
+(if (>= (said) 2) (text 160 204 "plan it before, not after" 'centre 'small))
+```
+
+---
+
+## Adding up the expenses
+
+Here is a made-up month. The pay is 2100. The expenses are rent, 950;
+food, 400; bills, 220; travel, 150; and a phone, 40.
+
+Add the expenses: 950 and 400 make 1350. Add 220: 1570. Add
+150: 1720. And add 40: 1760 in all.
+
+```figure
+(define (row y name v)
+  (begin (text 80 y name 'left 'small) (text 200 y v 'right 'small)))
+(still
+  (text 160 36 "pay: 2100" 'centre 'small 'bold)
+  (row 64 "rent" "950")
+  (row 84 "food" "400")
+  (row 104 "bills" "220")
+  (row 124 "travel" "150")
+  (row 144 "phone" "40"))
+(if (>= (said) 1)
+  (begin
+    (text 280 84 "1350" 'right 'tiny)
+    (text 280 104 "1570" 'right 'tiny)
+    (text 280 124 "1720" 'right 'tiny)
+    (text 280 144 "1760" 'right 'tiny)
+    (line 80 154 204 154 'ink 1.5)
+    (text 80 176 "expenses" 'left 'small 'bold)
+    (text 200 176 "1760" 'right 'small 'bold)))
+```
+
+---
+
+## What is left over
+
+Now take the expenses from the income: 2100 take away 1760. That
+leaves 340 for the month.
+
+Two slips are common. One is to stop at 1760 and give that as the
+answer. That is what goes out, not what is left.
+
+The other is to add the expenses to the income. Expenses go out, so
+they are always taken away.
+
+```figure
+(still
+  (text 40 62 "income: 2100" 'left 'small)
+  (rect 40 68 240 26 'grey)
+  (frame 40 68 240 26 'ink 1)
+  (text 40 122 "expenses: 1760" 'left 'small)
+  (rect 40 128 201 26 'cool)
+  (frame 40 128 201 26 'ink 1))
+(frame 241 128 39 26 'warm 2)
+(text 260 176 "left: 340" 'centre 'small 'bold)
+(if (>= (said) 1) (text 100 200 "not 1760" 'centre 'small))
+(if (>= (said) 2) (text 220 200 "take away, never add" 'centre 'small))
+```
+
+---
+
+## Estimate first
+
+Before working it out exactly, make a rough guess. It catches big
+mistakes.
+
+Say the income is 2050, and the expenses are 990, 610 and 180. Round
+them: 2000 take away 1000, 600 and 200. That is about 200 left.
+
+Now exactly. The expenses add to 1780, and 2050 take away 1780 is 270.
+That is close to the guess, so it is probably right.
+
+```figure
+(still
+  (text 30 66 "in" 'left 'small)
+  (text 30 110 "out" 'left 'small)
+  (line 60 140 290 140 'ink 1)
+  (text 30 160 "left" 'left 'small 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 140 42 "rough" 'right 'small 'bold)
+    (text 140 66 "2000" 'right 'small)
+    (text 140 90 "1000" 'right 'small)
+    (text 140 110 "600" 'right 'small)
+    (text 140 130 "200" 'right 'small)
+    (text 140 160 "about 200" 'right 'small 'bold)))
+(if (>= (said) 2)
+  (begin
+    (text 270 42 "exact" 'right 'small 'bold)
+    (text 270 66 "2050" 'right 'small)
+    (text 270 90 "990" 'right 'small)
+    (text 270 110 "610" 'right 'small)
+    (text 270 130 "180" 'right 'small)
+    (text 270 160 "270" 'right 'small 'bold)
+    (text 160 204 "close to the guess" 'centre 'small)))
+```
+
+---
+
+## When you are short
+
+Sometimes the expenses add up to more than the income. Then the answer
+goes below zero.
+
+Say the income is 1500 and the expenses are 1620. Then 1500 take away
+1620 is minus 120. You would be 120 short.
+
+This is the real value of a budget. It shows the gap before it
+happens, while there is still time to change the plan.
+
+```figure
+(still (number-line 40 280 120 -200 200 50 100))
+(text 160 60 "below zero: short" 'centre 'body 'bold)
+(if (>= (said) 1)
+  (begin
+    (nl-mark -120 'bad "-120")
+    (text 160 170 "1500 - 1620 = -120: 120 short" 'centre 'small)))
+(if (>= (said) 2) (text 160 204 "time to change the plan" 'centre 'small 'bold))
+```
+
+---
+
+## Closing a gap
+
+Say a budget is 60 short each month. What fixes it?
+
+Cutting the phone bill by 20 helps, but you would still be 40 short.
+
+Cutting food spending by 80 closes the gap, with 20 to spare. Spending
+more on anything only makes the gap bigger.
+
+```figure
+(still
+  (line 220 46 220 188 'grey 1)
+  (text 90 76 "short" 'right 'small)
+  (rect 100 62 120 22 'warm)
+  (frame 100 62 120 22 'ink 1)
+  (text 226 78 "60" 'left 'small))
+(if (>= (said) 1)
+  (begin
+    (text 90 126 "cut 20" 'right 'small)
+    (rect 100 112 40 22 'good)
+    (frame 100 112 40 22 'ink 1)
+    (text 148 128 "still 40 short" 'left 'small)))
+(if (>= (said) 2)
+  (begin
+    (text 90 176 "cut 80" 'right 'small)
+    (rect 100 162 160 22 'good)
+    (frame 100 162 160 22 'ink 1)
+    (text 180 210 "20 to spare" 'centre 'small 'bold)))
+```
+
+---
+
+## Paying yourself first
+
+Many people put saving into the budget as if it were a bill. It goes
+out first, before anything else.
+
+A common plan is to save a tenth of the income: 10%. On an income of
+2500, that is 250 a month.
+
+Over a year, 250 a month adds up to 3000. Small amounts, kept up,
+grow.
+
+```figure
+(still (text 160 50 "save first, like a bill" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (nu1-strip 40 74 240 36 1 9 'good 'paper)
+    (text 52 130 "save" 'centre 'tiny)
+    (text 52 142 "250" 'centre 'tiny)
+    (text 172 136 "the rest: 2250" 'centre 'small)))
+(if (>= (said) 2) (text 160 186 "12 x 250 = 3000 a year" 'centre 'body 'bold))
+```
+
+---
+
+## In short
+
+A budget lists what comes in and what goes out, for a month.
+
+Income take away expenses is what is left over. If it is below zero,
+that is how much you are short, and the plan needs changing.
+
+Next, the practice: you will add up budgets of your own.
+
+```figure
+(still (text 160 70 "a budget: in, out, left" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 160 110 "left = income - expenses" 'centre 'small)
+    (text 160 132 "below zero: you are short" 'centre 'small)))
+```

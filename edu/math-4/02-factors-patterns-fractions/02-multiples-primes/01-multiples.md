@@ -175,3 +175,191 @@ For 3, 4, 6, 7, 8 and 9, divide.
 
 So: a number is a multiple of another when it divides by it with no
 remainder.
+
+# Lecture
+
+## Counting by fours
+
+Count by fours with me. 4, 8, 12, 16, 20.
+
+On a number line, each count is a jump of 4. Every jump starts where the last one ended. The first jump starts at 0.
+
+The numbers you land on are called the multiples of 4.
+
+```figure
+(define n (min 10 (floor (* 1.2 (seconds)))))
+(number-line 20 300 150 0 42 1 6)
+(if (>= (said) 1)
+  (for-range 0 n (lambda (i) (nl-jump (* i 4) (* (+ i 1) 4) 'ink))))
+(if (>= (said) 2)
+  (for-range 1 (+ n 1) (lambda (i) (circle (nl-x (* i 4)) (nl-y) 3.5 'warm))))
+(text 160 60 "4, 8, 12, 16, 20 ..." 'centre 'big 'bold)
+```
+
+---
+
+## What a multiple is
+
+A multiple of 4 is 4 times a whole number.
+
+4 times 1 is 4. 4 times 2 is 8. 4 times 3 is 12. And it goes on and on, with no end.
+
+So the multiples of a number are what you get when you count by that number.
+
+```figure
+(define n (if (>= (said) 1) (min 6 (+ 1 (floor (seconds)))) 0))
+(text 160 40 "multiples of 4" 'centre 'body 'bold)
+(for-range 0 n
+  (lambda (i)
+    (text 160 (+ 75 (* 22 i)) (string-append "4 × " (fmt (+ i 1) 0) " = " (fmt (* 4 (+ i 1)) 0)) 'centre 'body)))
+(if (>= (said) 2) (text 160 220 "count by 4s" 'centre 'small))
+```
+
+---
+
+## Factors and multiples
+
+Multiples and factors go together.
+
+4 times 3 is 12. So 12 is a multiple of 4. And 4 is a factor of 12.
+
+It is the same fact, read from two sides. Here 4 is the factor. 12 is the multiple.
+
+```figure
+(text 160 70 "4 × 3 = 12" 'centre 'big 'bold)
+(if (>= (said) 1)
+  (begin
+    (text 160 120 "12 is a multiple of 4" 'centre 'body)
+    (text 160 145 "4 is a factor of 12" 'centre 'body)))
+(if (>= (said) 2) (text 160 195 "one fact, two sides" 'centre 'small))
+```
+
+---
+
+## Is it a multiple?
+
+How can you tell if a big number is a multiple? Try this. Is 54 a multiple of 6?
+
+Divide 54 by 6. You get 9, with no remainder.
+
+So 54 is 6 times 9. That means 54 is a multiple of 6.
+
+A number is a multiple of 6 when it divides by 6 with nothing left over.
+
+```figure
+(text 160 50 "54: a multiple of 6?" 'centre 'body 'bold)
+(if (>= (said) 1) (text 160 100 "54 ÷ 6 = 9 R 0" 'centre 'big))
+(if (>= (said) 2) (text 160 145 "54 = 6 × 9" 'centre 'big 'bold))
+(if (>= (said) 3) (text 160 195 "no remainder: yes!" 'centre 'body))
+```
+
+---
+
+## A trap
+
+Here is a mistake people make. They look at the last digit.
+
+Is 18 a multiple of 8? It ends in 8. But 18 divided by 8 is 2 R 2. So it is not.
+
+Is 60 a multiple of 8? It is even, and it ends in 0. But 60 divided by 8 is 7 R 4. Not a multiple either.
+
+For 8, the last digit does not tell you. You have to divide.
+
+```figure
+(if (= (said) 0) (text 160 110 "just look at the last digit?" 'centre 'body))
+(if (>= (said) 1)
+  (begin
+    (text 160 50 "18 ends in 8" 'centre 'body)
+    (text 160 75 "18 ÷ 8 = 2 R 2: no" 'centre 'body 'bold)))
+(if (>= (said) 2)
+  (begin
+    (text 160 120 "60 is even" 'centre 'body)
+    (text 160 145 "60 ÷ 8 = 7 R 4: no" 'centre 'body 'bold)))
+(if (>= (said) 3) (text 160 200 "divide to be sure" 'centre 'big 'bold))
+```
+
+---
+
+## A slant on the chart
+
+Here are the numbers from 1 to 100. The multiples of 9 have rings.
+
+Look at 9, 18, 27, all the way to 81. Each one is one row down and one column to the left. They make a slant.
+
+Why? Adding 9 is like adding 10 and then taking 1 away. Adding 10 moves you down a row. Taking 1 away moves you one to the left.
+
+```figure
+(still (m4p2-hundred 50 6 22 (lambda (n) (if (= 0 (modulo n 9)) 'ring #f))))
+(if (>= (said) 1)
+  (for-range 1 10
+    (lambda (i) (ring (+ 50 (* 22 (- 9 i)) 11) (+ 6 (* 22 (- i 1)) 11) 10 'ink 3))))
+(if (>= (said) 2)
+  (begin
+    (text 296 60 "+10:" 'centre 'tiny)
+    (text 296 72 "down" 'centre 'tiny)
+    (text 296 96 "-1:" 'centre 'tiny)
+    (text 296 108 "left" 'centre 'tiny)))
+```
+
+---
+
+## When the last digit does tell
+
+For a few numbers, the last digit does tell you.
+
+Multiples of 2 end in 0, 2, 4, 6 or 8. Multiples of 5 end in 0 or 5. Multiples of 10 end in 0.
+
+For 3, 4, 6, 7, 8 and 9, the last digit is no help. Divide, and look for a remainder.
+
+```figure
+(if (>= (said) 1)
+  (begin
+    (text 160 50 "2: ends in 0, 2, 4, 6, 8" 'centre 'body)
+    (text 160 80 "5: ends in 0 or 5" 'centre 'body)
+    (text 160 110 "10: ends in 0" 'centre 'body)))
+(if (>= (said) 2)
+  (begin
+    (text 160 160 "3, 4, 6, 7, 8, 9:" 'centre 'body 'bold)
+    (text 160 185 "divide" 'centre 'big 'bold)))
+```
+
+---
+
+## An example, slowly
+
+Is 84 a multiple of 7? Let's find out in small steps.
+
+You know 7 times 10 is 70. Take 70 away from 84. That leaves 14.
+
+And 14 is 7 times 2. So 84 is 7 times 10, plus 7 times 2. That is 7 times 12.
+
+Nothing is left over. So yes, 84 is a multiple of 7.
+
+```figure
+(text 160 35 "84: a multiple of 7?" 'centre 'body 'bold)
+(if (>= (said) 1)
+  (begin
+    (text 160 75 "7 × 10 = 70" 'centre 'body)
+    (text 160 100 "84 - 70 = 14" 'centre 'body)))
+(if (>= (said) 2)
+  (begin
+    (text 160 130 "14 = 7 × 2" 'centre 'body)
+    (text 160 160 "84 = 7 × 12" 'centre 'big 'bold)))
+(if (>= (said) 3) (text 160 205 "no remainder: yes" 'centre 'body))
+```
+
+---
+
+## In short
+
+A multiple of a number is that number times a whole number. You find them by counting.
+
+To test a number, divide. No remainder means it is a multiple.
+
+The last digit only helps for 2, 5 and 10. Next, you will practice.
+
+```figure
+(text 160 60 "multiple = number × whole number" 'centre 'small 'bold)
+(if (>= (said) 1) (text 160 110 "no remainder: a multiple" 'centre 'body))
+(if (>= (said) 2) (text 160 160 "last digit: only 2, 5, 10" 'centre 'body))
+```

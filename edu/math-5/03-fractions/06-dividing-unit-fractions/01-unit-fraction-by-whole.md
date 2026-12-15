@@ -145,3 +145,226 @@ part is $1/8$.
 
 To divide a unit fraction by a whole number, cut each part into that
 many equal parts: $(1/b) ÷ n = 1/(b * n)$.
+
+# Lecture
+
+## What is left
+
+There is one third of a pan of cornbread left. The rest was eaten
+yesterday.
+
+Four friends want to share the third that is left. They want it to be
+fair.
+
+How much of the whole pan does each friend get?
+
+```figure
+(still
+  (rect 120 50 160 100 'grey)
+  (rect 40 50 80 100 'cool)
+  (m5p3-cuts 40 50 240 100 3 'v 2)
+  (frame 40 50 240 100 'ink 2)
+  (text 80 170 "left: 1/3" 'centre 'small 'bold)
+  (text 200 170 "eaten" 'centre 'small))
+(if (>= (said) 1) (text 160 206 "4 friends share the 1/3" 'centre 'body))
+(if (>= (said) 2) (text 160 230 "each gets what part of the pan?" 'centre 'small))
+```
+
+---
+
+## Cut the third
+
+Cut the third into four equal pieces, one for each friend.
+
+Each friend gets one piece. Watch the pieces go to each friend in turn.
+
+But how big is one piece? You need to name it as a part of the whole
+pan.
+
+```figure
+(still
+  (rect 120 50 160 100 'grey)
+  (rect 40 50 80 100 'cool)
+  (m5p3-cuts 40 50 240 100 3 'v 2)
+  (m5p3-cuts 40 50 80 100 4 'h 1)
+  (frame 40 50 240 100 'ink 2))
+(define k (if (>= (said) 1) (modulo (floor (seconds)) 4) 0))
+(rect 42 (+ 51 (* 25 k)) 76 23 'warm)
+(if (>= (said) 1) (text 160 180 (string-append "friend " (fmt (+ k 1) 0)) 'centre 'body))
+(if (>= (said) 2) (text 160 210 "1 piece is what part of the pan?" 'centre 'small 'bold))
+```
+
+---
+
+## Twelve pieces
+
+To name the piece, cut the other two thirds the same way.
+
+Now the whole pan has twelve equal pieces.
+
+Each friend's piece is one of the twelve. So each friend gets one
+twelfth of the pan.
+
+We write it like this: $(1/3) ÷ 4 = 1/12$.
+
+```say
+(say "We write it like this: one third divided by four equals one twelfth.")
+```
+
+```figure
+(still
+  (rect 40 50 80 100 'cool)
+  (m5p3-cuts 40 50 240 100 3 'v 2)
+  (frame 40 50 240 100 'ink 2))
+(rect 42 51 76 23 'warm)
+(if (>= (said) 0) (m5p3-cuts 40 50 240 100 4 'h 1))
+(if (>= (said) 1)
+  (for-range 0 12
+    (lambda (n)
+      (text (+ 80 (* 80 (floor (/ n 4)))) (+ 66 (* 25 (modulo n 4))) (fmt (+ n 1) 0) 'centre 'tiny))))
+(if (>= (said) 2) (text 160 180 "each friend: 1/12 of the pan" 'centre 'body 'bold))
+(if (>= (said) 3) (text 160 212 "1/3 shared by 4 = 1/12" 'centre 'body))
+```
+
+---
+
+## Why twelfths?
+
+There were three thirds. Each third was cut into four. Three times four
+is twelve pieces.
+
+So the bottom numbers multiply. Three times four gives twelfths.
+
+It works the same way every time. One fifth shared by two gives tenths.
+One half shared by three gives sixths.
+
+```figure
+(still
+  (frac-bar-at 40 30 240 28 12 1 'warm)
+  (line 120 26 120 62 'ink 3)
+  (line 200 26 200 62 'ink 3))
+(if (>= (said) 0) (text 160 92 "3 thirds x 4 pieces = 12" 'centre 'body))
+(if (>= (said) 1) (text 160 128 "3 x 4 = 12: twelfths" 'centre 'body 'bold))
+(if (>= (said) 2)
+  (begin
+    (text 160 170 "1/5 shared by 2 = 1/10" 'centre 'body)
+    (text 160 198 "1/2 shared by 3 = 1/6" 'centre 'body)))
+```
+
+---
+
+## Two traps
+
+Some people answer one fourth. But one fourth is a friend's part of the
+third. It is not a part of the whole pan.
+
+Others get a bigger number, like four thirds. But sharing makes each
+piece smaller. Each share must be less than one third.
+
+Look at the bars. One twelfth is much smaller than one third.
+
+```figure
+(still
+  (frac-bar 0 3 1 'cool "1/3"))
+(text 160 80 "1/4 is of the third, not the pan" 'centre 'small)
+(if (>= (said) 1) (text 160 112 "sharing makes it smaller" 'centre 'small 'bold))
+(if (>= (said) 2) (frac-bar 2 12 1 'warm "1/12"))
+```
+
+---
+
+## On a number line
+
+You can see it on a number line, too. Here is one fourth divided by two.
+
+Find the space from zero to one fourth. Cut it into two equal hops.
+
+Each hop is one eighth. So one fourth divided by two is one eighth.
+
+```figure
+(m5p3-line 30 290 120 1 8 'none)
+(math 30 144 "0" 14)
+(math (nl-x 0.25) 144 "1/4" 14)
+(math (nl-x 0.5) 144 "1/2" 14)
+(math 290 144 "1" 14)
+(nl-mark 0.25 'warm)
+(text (nl-x 0.25) 86 "1/4" 'centre 'small 'bold)
+(if (>= (said) 1) (m5p3-hops 2 8 'cool))
+(if (>= (said) 2) (text 160 200 "each hop: 1/8" 'centre 'body 'bold))
+```
+
+---
+
+## One more, slowly
+
+Six children share half a melon. What part of the melon does each child
+get?
+
+Cut the half into six equal pieces.
+
+Cut the other half the same way. Two times six is twelve pieces in the
+whole melon.
+
+Each child gets one piece. That is one twelfth of the melon.
+
+Check it. One twelfth is less than one half. Sharing made it smaller,
+as it should.
+
+```figure
+(if (>= (said) 2)
+  (frac-circle 160 100 70 12 6 'cool)
+  (frac-circle 160 100 70 2 1 'cool))
+(if (= (said) 1)
+  (for-range 1 6
+    (lambda (i)
+      (let ((d (deg->rad (- 90 (* 30 i)))))
+        (line 160 100 (+ 160 (* 70 (cos d))) (- 100 (* 70 (sin d))) 'ink 1)))))
+(if (>= (said) 3)
+  (begin
+    (wedge 160 100 70 90 60 'warm)
+    (ring 160 100 70 'ink 1.5)
+    (text 160 196 "each child: 1/12" 'centre 'body 'bold)))
+(if (>= (said) 4) (text 160 222 "1/12 is less than 1/2" 'centre 'small))
+```
+
+---
+
+## Another way to see it
+
+Here is another way to think about it. Sharing by four is the same as
+taking one fourth.
+
+So one third shared by four is one fourth of one third. And one fourth
+of a third is one twelfth.
+
+```figure
+(still (text 160 70 "share by 4 = take 1/4" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 160 120 "1/3 shared by 4" 'centre 'body)
+    (text 160 146 "= 1/4 of 1/3" 'centre 'body)
+    (text 160 172 "= 1/12" 'centre 'body 'bold)))
+```
+
+---
+
+## In short
+
+When you share a unit fraction, cut each part into as many pieces as
+there are people.
+
+Name each share as a part of the whole. Multiply the bottom number by
+the number of people.
+
+Sharing makes the parts smaller. Next, you will try some yourself.
+
+```figure
+(still
+  (rect 40 30 80 80 'cool)
+  (m5p3-cuts 40 30 240 80 3 'v 2)
+  (m5p3-cuts 40 30 240 80 4 'h 1)
+  (frame 40 30 240 80 'ink 2))
+(rect 42 31 76 18 'warm)
+(if (>= (said) 1) (text 160 150 "1/3 shared by 4: 3 x 4 = 12" 'centre 'body))
+(if (>= (said) 2) (text 160 186 "1/12: smaller than 1/3" 'centre 'body 'bold))
+```

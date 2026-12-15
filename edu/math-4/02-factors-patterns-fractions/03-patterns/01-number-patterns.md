@@ -162,3 +162,201 @@ Add 5."
 
 So: a rule gives the 1st term and how to get each next term. Follow it
 to make the pattern.
+
+# Lecture
+
+## What comes next?
+
+Listen to these numbers. 3, 7, 11, 15. What comes next?
+
+If you said 19, you found the pattern. Each number is 4 more than the one before.
+
+A number pattern grows, or shrinks, by a rule. Today you will make patterns from rules.
+
+```figure
+(text 160 80 "3, 7, 11, 15, ?" 'centre 'big 'bold)
+(if (>= (said) 1)
+  (begin
+    (text 160 130 "19" 'centre 'big 'bold)
+    (text 160 165 "4 more each time" 'centre 'small)))
+(if (>= (said) 2) (text 160 210 "a pattern follows a rule" 'centre 'body))
+```
+
+---
+
+## A rule has two parts
+
+A rule tells you two things. It tells you where to start. And it tells you what to do each time.
+
+"Start at 3. Add 4." That is a rule.
+
+The start is 3. The step is add 4. With just those two parts, you can make the whole pattern.
+
+```figure
+(text 160 60 "Start at 3. Add 4." 'centre 'big 'bold)
+(if (>= (said) 2)
+  (begin
+    (text 100 120 "the start" 'centre 'small)
+    (text 100 145 "3" 'centre 'big 'bold)
+    (text 220 120 "the step" 'centre 'small)
+    (text 220 145 "+4" 'centre 'big 'bold)))
+```
+
+---
+
+## Terms
+
+Let's follow the rule. Start at 3. Then 3 plus 4 is 7. Then 7 plus 4 is 11. And so on.
+
+Each number in a pattern is called a term. The 1st term is 3. The 2nd term is 7. The 3rd term is 11.
+
+Watch the pattern grow, one term at a time.
+
+```figure
+(define l '(3 7 11 15 19 23))
+(define n (if (>= (said) 2) (min 6 (+ 1 (floor (seconds)))) (if (= (said) 1) 3 1)))
+(define (np-row y op n)
+  (let* ((sl 50) (w 38))
+    (for-range 0 n
+      (lambda (i)
+        (let* ((x (+ 16 (* i sl))) (cx (+ x (/ w 2))))
+          (frame x y w 32 'ink 1.5)
+          (text cx (+ y 21) (fmt (list-ref l i) 0) 'centre 'body 'bold)
+          (text cx (- y 6) (m4p2-th (+ i 1)) 'centre 'tiny)
+          (if (< i (- n 1))
+            (begin (arc (+ cx 25) (+ y 34) 25 180 360 'ink 1)
+                   (text (+ cx 25) (+ y 73) op 'centre 'small))))))))
+(np-row 70 "+4" n)
+(text 160 200 "Start at 3. Add 4." 'centre 'body)
+```
+
+---
+
+## The 7th term
+
+Here is a mistake people make. What is the 7th term of this pattern?
+
+Some people say 28, because 7 times 4 is 28. But the pattern did not start at 0. It started at 3.
+
+Count the jumps instead. To get from the 1st term to the 7th, you add 4 six times. That is 3 plus 24, which is 27.
+
+Or just go on from the 6th term, 23. Add 4 once more, and you get 27.
+
+```figure
+(m4p2-terms 50 '(3 7 11 15 19 23) "+4")
+(if (>= (said) 1) (text 160 160 "7 × 4 = 28? No!" 'centre 'body))
+(if (>= (said) 2) (text 160 190 "3 + 6 jumps of 4 = 27" 'centre 'body 'bold))
+(if (>= (said) 3) (text 160 220 "23 + 4 = 27" 'centre 'body 'bold))
+```
+
+---
+
+## Patterns that go down
+
+A rule can also take away. Try this one. Start at 50. Subtract 7.
+
+The pattern goes 50, 43, 36, 29, 22.
+
+Each term is 7 less than the one before. The pattern goes down, step by step.
+
+```figure
+(define l '(50 43 36 29 22))
+(define n (if (>= (said) 1) (min 5 (+ 1 (floor (seconds)))) 1))
+(define (np-row y op n)
+  (for-range 0 n
+    (lambda (i)
+      (let ((cx (+ 35 (* 50 i))))
+        (frame (+ 16 (* 50 i)) y 38 32 'ink 1.5)
+        (text cx (+ y 21) (fmt (list-ref l i) 0) 'centre 'body 'bold)
+        (text cx (- y 6) (m4p2-th (+ i 1)) 'centre 'tiny)
+        (if (< i (- n 1))
+          (begin (arc (+ cx 25) (+ y 34) 25 180 360 'ink 1)
+                 (text (+ cx 25) (+ y 73) op 'centre 'small)))))))
+(np-row 70 "-7" n)
+(if (>= (said) 2) (text 160 185 "7 less each time" 'centre 'small))
+(text 160 210 "Start at 50. Subtract 7." 'centre 'body)
+```
+
+---
+
+## Find the rule
+
+You can also go the other way. Look at 4, 9, 14, 19. What is the rule?
+
+The 1st term is 4. That is the start.
+
+Now find the step. 9 take away 4 is 5. 14 take away 9 is 5 too. So each term is 5 more.
+
+The rule is: start at 4, add 5.
+
+```figure
+(m4p2-terms 50 '(4 9 14 19) (if (>= (said) 2) "+5" "?"))
+(if (>= (said) 1) (frame 12 46 71 40 'ink 2.5))
+(if (>= (said) 3) (text 160 200 "Start at 4. Add 5." 'centre 'big 'bold))
+```
+
+---
+
+## An example, slowly
+
+Let's write the first 5 terms of this rule: start at 2, add 9.
+
+The 1st term is 2. Then 2 plus 9 is 11. Then 11 plus 9 is 20.
+
+Then 20 plus 9 is 29. And 29 plus 9 is 38. So the pattern is 2, 11, 20, 29, 38.
+
+Now look closer. The terms go even, odd, even, odd, even. Adding an odd number, like 9, flips even to odd and back again.
+
+```figure
+(define n (if (>= (said) 2) 5 (if (= (said) 1) 3 1)))
+(define l '(2 11 20 29 38))
+(define (np-row y op n)
+  (for-range 0 n
+    (lambda (i)
+      (let ((cx (+ 35 (* 50 i))))
+        (frame (+ 16 (* 50 i)) y 38 32 'ink 1.5)
+        (text cx (+ y 21) (fmt (list-ref l i) 0) 'centre 'body 'bold)
+        (text cx (- y 6) (m4p2-th (+ i 1)) 'centre 'tiny)
+        (if (< i (- n 1))
+          (begin (arc (+ cx 25) (+ y 34) 25 180 360 'ink 1)
+                 (text (+ cx 25) (+ y 73) op 'centre 'small)))))))
+(np-row 60 "+9" n)
+(text 160 190 "Start at 2. Add 9." 'centre 'body)
+(if (>= (said) 3)
+  (for-range 0 5
+    (lambda (i) (text (+ 35 (* 50 i)) 30 (if (= 0 (modulo i 2)) "even" "odd") 'centre 'tiny 'bold))))
+```
+
+---
+
+## Counting is a pattern too
+
+You already know some patterns. Counting by 7s is one of them.
+
+Its rule is: start at 7, add 7. The terms are 7, 14, 21, 28. These are the multiples of 7.
+
+So the 10th term is just 7 times 10, which is 70.
+
+```figure
+(m4p2-terms 60 '(7 14 21 28 35) "+7")
+(if (>= (said) 1) (text 160 170 "Start at 7. Add 7." 'centre 'body 'bold))
+(if (>= (said) 2) (text 160 205 "10th term: 7 × 10 = 70" 'centre 'body))
+```
+
+---
+
+## In short
+
+A rule tells you where to start and what to do each time.
+
+Follow the rule, one step at a time, to make each term. To find a rule, find the 1st term and the step.
+
+Next, you will make patterns of your own.
+
+```figure
+(text 160 60 "rule = start + step" 'centre 'big 'bold)
+(if (>= (said) 1)
+  (begin
+    (text 160 110 "follow it, one term at a time" 'centre 'small)
+    (text 160 135 "find it: 1st term, then the step" 'centre 'small)))
+```

@@ -139,3 +139,219 @@ spends 12 dollars.
 
 To find $a/b$ of a number, cut it into $b$ equal parts and take $a$ of
 them.
+
+# Lecture
+
+## Six cookies
+
+You have six cookies. You eat two thirds of them. How many cookies is
+that?
+
+Two thirds means: cut into three equal parts. Six cookies make three
+groups of two.
+
+Then take two of the parts. Two groups of two is four cookies.
+
+```figure
+(still
+  (for-range 0 6
+    (lambda (i)
+      (circle (+ 50 (* 44 i)) 90 15 'warm)
+      (ring (+ 50 (* 44 i)) 90 15 'ink 1.5))))
+(if (>= (said) 1)
+  (for-range 0 3
+    (lambda (g) (frame (+ 28 (* 88 g)) 66 88 48 'ink 2))))
+(if (>= (said) 2)
+  (begin
+    (text 72 134 "eaten" 'centre 'small 'bold)
+    (text 160 134 "eaten" 'centre 'small 'bold)
+    (text 248 134 "left" 'centre 'small)
+    (text 160 190 "2 of 3 groups: 4 cookies" 'centre 'body 'bold)))
+```
+
+---
+
+## Cut, then take
+
+A fraction tells you two things to do.
+
+The bottom number says how many equal parts to cut. For two thirds, cut
+into three parts.
+
+The top number says how many of those parts to take. For two thirds,
+take two.
+
+```figure
+(still (math 160 100 "2/3" 44))
+(if (>= (said) 2)
+  (begin
+    (arrow 205 68 180 80 'ink 1.5)
+    (text 210 66 "take 2 parts" 'small)))
+(if (>= (said) 1)
+  (begin
+    (arrow 205 132 180 120 'ink 1.5)
+    (text 210 140 "cut into 3" 'small)))
+```
+
+---
+
+## A tape
+
+Drawing cookies takes a long time. A tape is faster.
+
+The whole tape is six. Cut it into three equal parts. Each part is six
+divided by three, which is two.
+
+Shade two of the parts. Two plus two is four.
+
+```figure
+(define b (if (>= (said) 1) 3 1))
+(define a (if (>= (said) 2) 2 0))
+(m5p3-tape 40 90 240 40 b a 'cool "6" (if (>= (said) 1) "2" ""))
+(if (>= (said) 2) (text 160 190 "2 parts: 2 + 2 = 4" 'centre 'body 'bold))
+```
+
+---
+
+## "Of" means times
+
+We write it as a product: $(2/3) * 6 = 4$.
+
+```say
+(say "We write it as a product: two thirds times six equals four.")
+```
+
+You know that three times six means three sixes. In the same way, two
+thirds times six means two thirds of a six.
+
+So when you see "of" with a fraction, you can think "times".
+
+```figure
+(still (math 160 60 "(2/3) * 6 = 4" 26))
+(if (>= (said) 1)
+  (begin
+    (text 160 120 "3 x 6: three sixes" 'centre 'body)
+    (text 160 146 "2/3 x 6: two thirds of a six" 'centre 'body)))
+(if (>= (said) 2) (text 160 196 "of = times" 'centre 'big 'bold))
+```
+
+---
+
+## More parts
+
+Now find three fourths of twenty.
+
+The bottom number is four. Cut twenty into four equal parts. Each part
+is five.
+
+The top number is three. Take three parts. Three fives are fifteen.
+
+Watch the parts fill in. One fourth is five. Two fourths is ten. Three
+fourths is fifteen, and four fourths is all twenty.
+
+```figure
+(define b (if (>= (said) 1) 4 1))
+(define a
+  (if (>= (said) 3)
+      (+ 1 (modulo (floor (/ (seconds) 1.2)) 4))
+      (if (>= (said) 2) 3 0)))
+(m5p3-tape 40 90 240 40 b a 'cool "20" (if (>= (said) 1) "5" ""))
+(if (>= (said) 2)
+  (math 160 200 (string-append "(" (m5p3-s a 4) ") * 20 = " (fmt (* 5 a) 0)) 22))
+```
+
+---
+
+## Less, not more
+
+When the fraction is less than one, you get less than the number you
+started with.
+
+So a third of twelve is not thirty-six. That is three times twelve, far
+too big.
+
+It is not nine, either. Taking a third is not taking away three. Cut
+twelve into three equal parts: four in each.
+
+```figure
+(still (m5p3-tape 40 60 240 36 3 1 'cool "12" "4"))
+(if (>= (said) 1)
+  (begin
+    (text 90 160 "36" 'centre 'big)
+    (line 74 144 106 166 'bad 2)
+    (text 90 184 "too big" 'centre 'tiny)))
+(if (>= (said) 2)
+  (begin
+    (text 160 160 "9" 'centre 'big)
+    (line 146 144 174 166 'bad 2)
+    (text 160 184 "took away 3" 'centre 'tiny)
+    (text 240 160 "4" 'centre 'big 'bold)
+    (text 240 184 "1 part of 3" 'centre 'tiny)
+    (text 160 222 "1/3 of 12 = 4" 'centre 'body 'bold)))
+```
+
+---
+
+## One more, slowly
+
+Mo has thirty dollars. Mo spends two fifths of it. How much is that?
+
+Guess first. Half of thirty is fifteen. Two fifths is a little less than
+half.
+
+Cut thirty into five equal parts. Thirty divided by five is six.
+
+Take two parts. Two sixes are twelve.
+
+Mo spends twelve dollars. That is a little less than fifteen, just as we
+guessed.
+
+```figure
+(define b (if (>= (said) 2) 5 1))
+(define a (if (>= (said) 3) 2 0))
+(m5p3-tape 40 80 240 40 b a 'cool "30 dollars" (if (>= (said) 2) "6" ""))
+(if (>= (said) 1)
+  (begin
+    (line 160 74 160 126 'bad 2)
+    (text 160 154 "half: 15" 'centre 'small)))
+(if (>= (said) 3) (text 160 190 "2 parts: 6 + 6 = 12" 'centre 'body))
+(if (>= (said) 4) (text 160 216 "Mo spends 12 dollars" 'centre 'body 'bold))
+```
+
+---
+
+## On the clock
+
+You use this with time, too. An hour has sixty minutes.
+
+Three fourths of an hour: cut sixty into four parts of fifteen. Take
+three. That is forty-five minutes.
+
+That is why a quarter of an hour is fifteen minutes. A quarter is one
+fourth.
+
+```figure
+(still (clock-face 80 110 58 12 45))
+(m5p3-tape 160 100 140 30 4 (if (>= (said) 1) 3 0) 'cool "60 minutes" "15")
+(if (>= (said) 1) (text 230 180 "45 minutes" 'centre 'body 'bold))
+(if (>= (said) 2) (text 160 222 "a quarter hour: 15 minutes" 'centre 'small))
+```
+
+---
+
+## In short
+
+To find a fraction of a number, cut the number into equal parts. The
+bottom number says how many parts.
+
+Then take some of the parts. The top number says how many to take.
+
+"Of" means times. And a fraction less than one gives less than the
+number. Next, you will try some yourself.
+
+```figure
+(still (m5p3-tape 40 70 240 36 4 3 'cool "20" "5"))
+(text 160 150 "cut: the bottom number" 'centre 'body)
+(if (>= (said) 1) (text 160 176 "take: the top number" 'centre 'body))
+(if (>= (said) 2) (math 160 214 "(3/4) * 20 = 15" 22))
+```

@@ -180,3 +180,205 @@ Try 12 dots in rows of 5. You get 2 full rows and 2 dots left over:
 
 So: a factor pair is 2 whole numbers whose product is the number.
 Each array of the number shows one.
+
+# Lecture
+
+## Setting out chairs
+
+You have 12 chairs to set out for a show. You want every row to have the same number of chairs.
+
+How many ways can you do it? You could make 3 rows of 4. Or 2 rows of 6. Are there more?
+
+Today you will find every way. Each way is called a factor pair.
+
+```figure
+(define r (if (>= (said) 1) (if (= (modulo (floor (/ (seconds) 2)) 2) 0) 3 2) 3))
+(define k (/ 12 r))
+(for-range 0 r
+  (lambda (i)
+    (for-range 0 k
+      (lambda (j) (frame (+ (- 160 (* 15 k)) (* 30 j) 6) (+ 50 (* 34 i)) 18 18 'ink 1.5)))))
+(text 160 190 (string-append (fmt r 0) " rows of " (fmt k 0)) 'centre 'body 'bold)
+(if (>= (said) 2) (text 160 220 "every way is a factor pair" 'centre 'small))
+```
+
+---
+
+## An array
+
+Here are 12 dots in 3 rows of 4. A picture like this, with full, equal rows, is called an array.
+
+The array shows that 3 times 4 is 12.
+
+So 3 and 4 are factors of 12. A factor is a number you multiply to get another number.
+
+```figure
+(still (dot-array 100 50 3 4 40 'warm))
+(text 160 172 "3 rows of 4" 'centre 'body)
+(if (>= (said) 1) (text 160 200 "3 × 4 = 12" 'centre 'big 'bold))
+(if (>= (said) 2) (text 160 224 "3 and 4 are factors of 12" 'centre 'small))
+```
+
+---
+
+## A factor pair
+
+A factor pair of a number is two whole numbers. When you multiply them, you get that number.
+
+3 and 4 are a factor pair of 12, because 3 times 4 is 12.
+
+Each array of 12 dots shows you one factor pair. The rows give one factor. The dots in each row give the other.
+
+```figure
+(still (dot-array 100 50 3 4 40 'warm))
+(if (>= (said) 1)
+  (begin
+    (text 78 94 "3 rows" 'right 'small 'bold)
+    (text 160 30 "4 in a row" 'centre 'small 'bold)))
+(if (>= (said) 2) (text 160 205 "factor pair: 3 and 4" 'centre 'big 'bold))
+```
+
+---
+
+## Many arrays of 12
+
+The same 12 dots can make other arrays. Watch them change.
+
+One row of 12. Two rows of 6. Three rows of 4. Four rows of 3. Six rows of 2. Twelve rows of 1.
+
+Every one of them uses all 12 dots, with full rows. So every one shows a factor pair.
+
+```figure
+(define c (if (>= (said) 1) (modulo (floor (/ (seconds) 1.5)) 6) 2))
+(define r (list-ref '(1 2 3 4 6 12) c))
+(define k (/ 12 r))
+(define g (if (> r 6) 15 (if (> k 6) 22 30)))
+(dot-array (- 160 (/ (* (- k 1) g) 2)) (- 100 (/ (* (- r 1) g) 2)) r k g 'warm)
+(text 160 220 (string-append (fmt r 0) " × " (fmt k 0) " = 12") 'centre 'big 'bold)
+```
+
+---
+
+## The same pair, turned
+
+Look at 4 rows of 3. It is just 3 rows of 4, turned on its side.
+
+4 times 3 and 3 times 4 are the same. So 3 and 4 is one factor pair, not two.
+
+That leaves three factor pairs of 12. They are 1 and 12, 2 and 6, and 3 and 4.
+
+```figure
+(define turned (= (modulo (floor (/ (seconds) 2)) 2) 1))
+(if turned (dot-array 100 50 4 3 30 'warm) (dot-array 85 60 3 4 30 'warm))
+(text 270 90 (if turned "4 × 3" "3 × 4") 'centre 'body 'bold)
+(if (>= (said) 1) (text 160 170 "the same pair, turned" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (text 160 200 "1 and 12,  2 and 6,  3 and 4" 'centre 'body 'bold)))
+```
+
+---
+
+## When there is no array
+
+Now try 12 dots in rows of 5.
+
+You get 2 full rows. But 2 dots are left over. 12 divided by 5 is 2 R 2.
+
+There is a remainder, so the rows are not full. That means 5 is not a factor of 12.
+
+```figure
+(still
+  (dot-array 80 60 2 5 40 'warm)
+  (text 160 30 "rows of 5" 'centre 'small))
+(if (>= (said) 1)
+  (begin
+    (dot-array 80 140 1 2 40 'cool)
+    (text 180 146 "2 left over" 'small)))
+(if (>= (said) 2) (text 160 205 "5 is not a factor of 12" 'centre 'body 'bold))
+```
+
+---
+
+## A common mistake
+
+Here is a mistake people make. They add instead of multiply.
+
+5 and 7 add up to 12. But 5 times 7 is 35, not 12. So 5 and 7 are not a factor pair.
+
+A factor pair is always about multiplying.
+
+```figure
+(text 160 60 "5 and 7?" 'centre 'big 'bold)
+(if (>= (said) 1)
+  (begin
+    (text 160 105 "5 + 7 = 12" 'centre 'body)
+    (text 160 135 "5 × 7 = 35" 'centre 'body)
+    (text 160 170 "not a factor pair of 12" 'centre 'small)))
+(if (>= (said) 2) (text 160 210 "factors multiply" 'centre 'big 'bold))
+```
+
+---
+
+## An example, slowly
+
+Let's find all the factor pairs of 18. Start at 1 and go up.
+
+1 row of 18 works. So does 2 rows of 9, and 3 rows of 6.
+
+Try 4. 18 divided by 4 is 4 R 2, so no. Try 5. 18 divided by 5 is 3 R 3, so no.
+
+The next try is 6. But 6 is already in a pair, with 3. So you can stop. The pairs are 1 and 18, 2 and 9, and 3 and 6.
+
+```figure
+(text 160 30 "factor pairs of 18" 'centre 'body 'bold)
+(if (>= (said) 1)
+  (begin
+    (text 100 65 "1 × 18" 'centre 'body)
+    (text 100 90 "2 × 9" 'centre 'body)
+    (text 100 115 "3 × 6" 'centre 'body)))
+(if (>= (said) 2)
+  (begin
+    (text 220 65 "4: 4 R 2, no" 'centre 'small)
+    (text 220 90 "5: 3 R 3, no" 'centre 'small)))
+(if (>= (said) 3)
+  (begin
+    (text 220 115 "6: already paired" 'centre 'small)
+    (text 160 175 "1 and 18, 2 and 9, 3 and 6" 'centre 'body 'bold)))
+```
+
+---
+
+## Just one pair
+
+Some numbers have only one factor pair. Try 7 dots.
+
+2 rows leaves one over. So do 3 rows. Nothing works except 1 row of 7.
+
+So 7 has just one factor pair: 1 and 7. You will meet numbers like this again soon.
+
+```figure
+(define r (if (= (said) 1) (+ 2 (modulo (floor (/ (seconds) 1.5)) 2)) 1))
+(define k (floor (/ 7 r)))
+(define left (- 7 (* r k)))
+(dot-array 60 60 r k 30 'warm)
+(if (> left 0) (dot-array 60 (+ 60 (* 30 r)) 1 left 30 'cool))
+(if (> left 0) (text 200 (+ 66 (* 30 r)) "left over" 'small))
+(if (>= (said) 2) (text 160 205 "7: only 1 and 7" 'centre 'big 'bold))
+```
+
+---
+
+## In short
+
+A factor pair is two whole numbers whose product is the number.
+
+Each array with full rows shows one pair. A turned array is the same pair.
+
+To find them all, start at 1 and go up until the factors repeat. Next, you will practice.
+
+```figure
+(text 160 60 "factor pair: product = the number" 'centre 'small 'bold)
+(if (>= (said) 1) (text 160 100 "one array, one pair" 'centre 'body))
+(if (>= (said) 2) (text 160 150 "start at 1, stop when they repeat" 'centre 'small))
+```

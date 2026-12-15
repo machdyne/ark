@@ -163,3 +163,270 @@ something.
 
 So: number the steps, give each one action that starts with a verb,
 and say first what the reader needs.
+
+# Lecture
+
+## Reading while doing
+
+Instructions are read in a special way. The reader is not sitting
+still. They read a bit, look away, do it, and look back.
+
+Picture Rosa, on her first day at a made-up bookshop called Quillabee
+Books. The card reader has frozen, a customer is waiting, and she has a
+note from her manager.
+
+Every time she looks back at the note, she has to find her place
+again. Good instructions make that easy.
+
+```figure
+(still (wr-page 40 50 110 130 7 -1 "the note"))
+(if (>= (said) 1)
+  (begin
+    (frame 200 80 80 60 'ink 1.5)
+    (text 240 115 "reader" 'centre 'small)
+    (text 240 160 "frozen" 'centre 'small 'bold)))
+(if (>= (said) 2)
+  (begin
+    (arrow 156 100 194 100 'ink 1)
+    (arrow 194 125 156 125 'ink 1)
+    (text 175 205 "look, do, look back" 'centre 'small 'bold)))
+```
+
+---
+
+## A numbered list
+
+When things must be done in a certain order, write them as a numbered
+list. The items are numbered one, two, three, in the order they are
+done.
+
+The numbers do two jobs. They show the order. And they help the reader
+find their place again: "I was on step three."
+
+When the order does not matter, like a list of things to bring to a
+training day, use bullets instead. Numbers there would suggest an
+order that is not there.
+
+```figure
+(still (text 90 40 "in order" 'centre 'small 'bold))
+(text 40 70 "1. Turn off" 'small)
+(text 40 92 "2. Unplug" 'small)
+(text 40 114 "3. Wait" 'small)
+(if (>= (said) 1) (arrow 150 92 128 92 'ink 1.5))
+(if (>= (said) 2)
+  (begin
+    (text 240 40 "any order" 'centre 'small 'bold)
+    (text 200 70 "- a pen" 'small)
+    (text 200 92 "- lunch" 'small)
+    (text 200 114 "- your badge" 'small)))
+```
+
+---
+
+## One action a step
+
+Give each step one action. A step with three actions in it is easy to
+half-do. The reader does the first, looks away, looks back, and skips
+the second.
+
+Here is Rosa's note, as her manager first wrote it: "Turn off the
+reader, unplug it, and wait ten seconds."
+
+Split it, and it becomes three steps. Turn off the reader. Unplug it.
+Wait ten seconds. Each one is done, and then the next.
+
+```figure
+(if (>= (said) 1)
+  (begin
+    (frame 24 34 272 50 'ink 1)
+    (text 36 54 "Turn off the reader, unplug it," 'small)
+    (text 36 72 "and wait 10 seconds." 'small)))
+(if (>= (said) 2)
+  (begin
+    (text 40 120 "1. Turn off the reader." 'small)
+    (text 40 145 "2. Unplug it." 'small)
+    (text 40 170 "3. Wait 10 seconds." 'small)))
+(if (= (said) 0) (text 160 130 "one action, one step" 'centre 'body 'bold))
+```
+
+---
+
+## Count the verbs
+
+How do you spot a step with too much in it? Count the things the
+reader does.
+
+"Open the lid, take out the old roll, and put in the new one." It is
+one sentence. But there are three actions: open, take out, put in.
+
+So it is three steps. The sentence was tidy, but the reader's hands do
+three separate things.
+
+```figure
+(still (frame 24 40 272 50 'ink 1))
+(text 36 60 "Open the lid, take out the old" 'small)
+(text 36 78 "roll, and put in the new one." 'small)
+(if (>= (said) 1)
+  (begin
+    (text 70 130 "open" 'centre 'body 'bold)
+    (text 160 130 "take out" 'centre 'body 'bold)
+    (text 250 130 "put in" 'centre 'body 'bold)))
+(if (>= (said) 2) (text 160 185 "3 actions: 3 steps" 'centre 'small 'bold))
+```
+
+---
+
+## Start with the verb
+
+Start each step with what to do: press, open, type. Then the reader
+sees the action at once.
+
+Compare "The Save button, which is at the top, should now be pressed"
+with "Press Save". The first hides the action at the end, and never
+quite tells anyone to do it.
+
+Where it helps, add what they should see next, so they know it worked.
+"Press Save. A box shows Saved."
+
+```figure
+(still (text 160 40 "Press   Open   Type" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 36 90 "The Save button, which is at" 'small)
+    (text 36 108 "the top, should now be pressed." 'small)
+    (text 36 140 "Press Save." 'small 'bold)))
+(if (>= (said) 2) (text 36 180 "Press Save. A box shows Saved." 'small 'bold))
+```
+
+---
+
+## Warnings come first
+
+A caution goes before the step it is about, not after it.
+
+Say the note for a paper jam ends with "Unplug the machine first". By
+the time the reader gets there, the machine is open, and maybe still
+switched on.
+
+So put the warning right before the step that opens the machine. The
+reader meets it at the moment it matters.
+
+```figure
+(if (< (said) 2)
+  (begin
+    (text 40 50 "1. Open the side door." 'small)
+    (text 40 75 "2. Pull out the paper." 'small)))
+(if (= (said) 1)
+  (begin
+    (text 40 110 "Unplug it first!" 'small 'bold)
+    (text 220 110 "too late" 'small)))
+(if (>= (said) 2)
+  (begin
+    (text 40 60 "Unplug the machine." 'small 'bold)
+    (text 40 85 "1. Open the side door." 'small)
+    (text 40 110 "2. Pull out the paper." 'small)
+    (text 160 170 "the warning, before" 'centre 'small 'bold)))
+```
+
+---
+
+## What to have ready
+
+Before step one, say what the reader needs: tools, a password, a form,
+and how long it takes.
+
+Imagine a set of steps that says, at step six, "Type the code from the
+letter your manager gave you." The reader is halfway through, and the
+letter is in a drawer at home.
+
+Stopping halfway can leave a job half-done. One line at the top saves
+it: "You need: the letter with your code, and about five minutes."
+
+```figure
+(still (wr-page 30 80 150 120 8 -1 "steps"))
+(if (>= (said) 1)
+  (begin
+    (rect 38 162 134 8 'ink)
+    (text 245 160 "step 6:" 'centre 'small)
+    (text 245 180 "the code?" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (frame 30 20 260 30 'ink 1.5)
+    (text 160 40 "You need: the letter, 5 min" 'centre 'small 'bold)))
+```
+
+---
+
+## A booking, slowly
+
+Here is a made-up note: "To book the meeting room, go to the booking
+page and pick a day, then choose a time and type your name, and press
+Book."
+
+First, find the actions. Go to the page. Pick a day. Choose a time.
+Type your name. Press Book. That is five.
+
+Give each its own numbered step, starting with the verb.
+
+Then say what the reader sees at the end, so they know it worked: the
+room shows your name.
+
+```figure
+(if (= (said) 0)
+  (begin
+    (frame 24 40 272 70 'ink 1)
+    (text 36 60 "Go to the booking page and" 'small)
+    (text 36 78 "pick a day, then choose a time," 'small)
+    (text 36 96 "type your name, and press Book." 'small)))
+(if (>= (said) 1) (text 160 30 "5 actions" 'centre 'small 'bold))
+(if (>= (said) 2)
+  (begin
+    (text 40 60 "1. Go to the booking page." 'small)
+    (text 40 82 "2. Pick a day." 'small)
+    (text 40 104 "3. Choose a time." 'small)
+    (text 40 126 "4. Type your name." 'small)
+    (text 40 148 "5. Press Book." 'small)))
+(if (>= (said) 3) (text 40 180 "The room shows your name." 'small 'bold))
+```
+
+---
+
+## Getting the order right
+
+Sometimes the steps are right but the order is wrong. To fix it, ask:
+what must happen first?
+
+Cleaning a coffee machine's filter: you turn the machine off before
+you take anything out. Then the filter comes out, is rinsed, and goes
+back.
+
+Sending a parcel: pack it before you weigh it, because the box adds
+weight. Weigh it before you print the label, because the postage
+depends on the weight.
+
+The best check of all is to follow your own steps, exactly as written,
+or ask someone new to try them. Next, you will put steps in order
+yourself.
+
+```figure
+(still (text 160 30 "what must come first?" 'centre 'small 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 30 70 "off" 'small)
+    (arrow 58 66 82 66 'ink 1)
+    (text 88 70 "out" 'small)
+    (arrow 116 66 140 66 'ink 1)
+    (text 146 70 "rinse" 'small)
+    (arrow 186 66 210 66 'ink 1)
+    (text 216 70 "back" 'small)))
+(if (>= (said) 2)
+  (begin
+    (text 30 120 "pack" 'small)
+    (arrow 64 116 88 116 'ink 1)
+    (text 94 120 "weigh" 'small)
+    (arrow 136 116 160 116 'ink 1)
+    (text 166 120 "label" 'small)
+    (arrow 206 116 230 116 'ink 1)
+    (text 236 120 "stick" 'small)))
+(if (>= (said) 3) (text 160 190 "follow them as written" 'centre 'small 'bold))
+```

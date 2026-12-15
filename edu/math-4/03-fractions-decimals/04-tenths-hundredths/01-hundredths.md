@@ -127,3 +127,186 @@ With 6 more small squares, that is 36 hundredths: $36/100$.
 
 So: a hundredth is 1 of 100 equal parts, and you write it with the
 denominator 100.
+
+# Lecture
+
+## A square of 100
+
+Take a square. Cut it into 10 rows and 10 columns.
+
+Now you have 100 small squares, all the same size.
+
+Each small square is 1 of 100 equal parts. We call it 1 hundredth.
+
+You write it with a 1 on top and 100 below.
+
+```figure
+(define n (if (>= (said) 2) 1 0))
+(m4p3-hund 30 40 14 n 'warm)
+(if (>= (said) 1) (text 250 70 "100 small" 'centre 'small))
+(if (>= (said) 1) (text 250 86 "squares" 'centre 'small))
+(if (>= (said) 2) (text 250 130 "1 hundredth" 'centre 'small 'bold))
+(if (>= (said) 3) (math 250 175 "1/100" 22))
+```
+
+---
+
+## A hundred make a whole
+
+Now shade the small squares, one after another. Watch the count.
+
+It takes 100 of them to fill the whole square.
+
+So 100 hundredths make 1 whole. On top and on the bottom, the number
+is 100.
+
+```figure
+(define n (min 100 (floor (* 12 (modulo (seconds) 12)))))
+(m4p3-hund 30 40 14 n 'warm)
+(text 250 100 (fmt n 0) 'centre 'big 'bold)
+(text 250 120 "hundredths" 'centre 'small)
+(if (>= (said) 2) (math 250 175 "100/100 = 1" 18))
+```
+
+---
+
+## A column is a tenth
+
+Look at one column. It has 10 small squares. So it is 10 hundredths.
+
+There are 10 columns in the whole square. So one column is also 1
+tenth of the whole.
+
+So 1 tenth and 10 hundredths are the same amount. You will use this a
+lot.
+
+```figure
+(still (m4p3-hund 30 40 14 10 'warm))
+(if (>= (said) 0) (text 250 80 "1 column" 'centre 'small))
+(if (>= (said) 0) (math 250 110 "10/100" 18))
+(if (>= (said) 1) (math 250 150 "= 1/10" 18))
+(if (>= (said) 2) (text 160 220 "1 tenth = 10 hundredths" 'centre 'body 'bold))
+```
+
+---
+
+## Counting hundredths
+
+Shade some squares. To write the fraction, count the shaded squares.
+That count goes on top.
+
+The bottom is always 100, because the whole has 100 parts.
+
+Here, 37 are shaded. So it shows 37 hundredths.
+
+```figure
+(still (m4p3-hund 30 40 14 37 'warm))
+(if (>= (said) 1) (text 250 80 "100 parts" 'centre 'small))
+(if (>= (said) 2) (math 250 130 "37/100" 24))
+```
+
+---
+
+## Full columns first
+
+You do not need to count one by one. Count whole columns first.
+
+Here 3 columns are full. Each has 10, so that is 30 hundredths.
+
+Then 6 more small squares. 30 and 6 make 36 hundredths.
+
+```figure
+(define n (if (>= (said) 2) 36 (if (>= (said) 1) 30 0)))
+(m4p3-hund 30 40 14 n 'warm)
+(if (>= (said) 1) (text 250 80 "3 columns: 30" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (text 250 100 "6 more" 'centre 'small)
+    (math 250 150 "36/100" 24)))
+```
+
+---
+
+## A mistake to watch for
+
+Which is bigger, 1 tenth or 1 hundredth?
+
+Many people say 1 hundredth, because 100 is bigger than 10.
+
+But cutting into more parts makes each part smaller. A tenth is a
+whole column. A hundredth is just one small square.
+
+So 1 tenth is bigger. In fact, it is 10 times as big.
+
+```figure
+(still (m4p3-hund 90 40 14 0 'warm))
+(if (>= (said) 2)
+  (begin
+    (rect 90 40 14 140 'cool)
+    (frame 90 40 14 140 'ink 2)
+    (rect 202 40 14 14 'warm)
+    (frame 202 40 14 14 'ink 2)
+    (text 40 110 "1/10" 'centre 'small 'bold)
+    (text 280 50 "1/100" 'centre 'small 'bold)))
+(if (>= (said) 3) (text 160 220 "1 tenth = 10 hundredths" 'centre 'small 'bold))
+```
+
+---
+
+## An example, slowly
+
+A square of 100 parts has 5 full columns shaded, and 8 more squares.
+What fraction is shaded?
+
+5 columns of 10 is 50 hundredths.
+
+50 and 8 more is 58. So 58 hundredths are shaded.
+
+How many are not shaded? The whole is 100. 100 take away 58 is 42.
+So 42 hundredths are not shaded.
+
+```figure
+(still (m4p3-hund 30 40 14 58 'warm))
+(if (>= (said) 1) (text 250 70 "5 x 10 = 50" 'centre 'small))
+(if (>= (said) 2) (math 250 115 "58/100" 22))
+(if (>= (said) 3)
+  (begin
+    (text 250 160 "not shaded:" 'centre 'small)
+    (math 250 192 "42/100" 22)))
+```
+
+---
+
+## Cents
+
+You use hundredths when you pay. A dollar is 100 cents.
+
+So 1 cent is 1 hundredth of a dollar.
+
+A quarter is 25 cents. That is 25 hundredths of a dollar.
+
+```figure
+(define n (if (>= (said) 2) 25 (if (>= (said) 1) 1 0)))
+(m4p3-hund 30 40 14 n 'warm)
+(text 250 70 "1 dollar" 'centre 'small)
+(text 250 86 "100 cents" 'centre 'small)
+(if (>= (said) 1) (text 250 125 "1 cent: 1/100" 'centre 'small))
+(if (>= (said) 2) (math 250 175 "25/100" 22))
+```
+
+---
+
+## In short
+
+A hundredth is 1 of 100 equal parts. You write it with 100 on the
+bottom.
+
+The number of parts you have goes on top.
+
+Count full columns first: each column is 10 hundredths, or 1 tenth.
+
+```figure
+(still (math 160 60 "1/100" 30))
+(if (>= (said) 1) (math 160 130 "36/100" 26))
+(if (>= (said) 2) (text 160 195 "1 column = 10/100 = 1/10" 'centre 'body))
+```
