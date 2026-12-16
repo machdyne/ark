@@ -29,9 +29,19 @@
 		return p.length > 1 && courses[key] ? key : null;
 	}
 
-	// ?course=ID: the course of that folder's name (the first pack's)
+	// ?lesson=ID: a lesson by its id (learn's: course/unit/.../lesson), a
+	// link to share; its course is its id's first part
+	function wantedLesson() {
+		var id = params.get('lesson');
+		return id && /^[A-Za-z0-9_-]+(\/[A-Za-z0-9_-]+)+$/.test(id) ? id : null;
+	}
+
+	// ?course=ID (or the course of ?lesson=): the course of that folder's
+	// name (the first pack's)
 	function wanted() {
 		var id = params.get('course');
+		var lesson = wantedLesson();
+		if (lesson) id = lesson.split('/')[0];
 		if (!id) return null;
 		if (courses[id]) return id;			// pack/course
 		for (var pk in manifest.packs) if (manifest.packs[pk].courses[id]) return pk + '/' + id;
@@ -117,6 +127,18 @@
 		learnClosed: function () {
 			Module.FS.syncfs(false, function () { location.reload(); });
 		},
+		// the lesson on learn's screen (its id), or '': the address is kept
+		// a link to it, ?lesson=ID, to copy and share; the address's other
+		// words (light, quiet) stay
+		learnShowing: function (id) {
+			try {
+				var q = new URLSearchParams(location.search);
+				if (id) { q.set('lesson', id); q.delete('course'); }
+				else q.delete('lesson');
+				var s = q.toString().replace(/%2F/g, '/');
+				history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash);
+			} catch (e) { /* an address that cannot change: no link, nothing else */ }
+		},
 
 		preRun: [function () {
 			var FS = Module.FS;
@@ -129,7 +151,7 @@
 				removeRunDependency('learn-data');
 			});
 			skeleton(FS);
-			// ?course=ID: that course opens at once, its files fetched now
+			// ?course=ID (or ?lesson=ID): that course opens at once, its files fetched now
 			var want = wanted();
 			if (want) {
 				addRunDependency('learn-course');
@@ -150,6 +172,7 @@
 		// the course to open, if one (its pack with it), then every pack
 		// (a folder of packs)
 		var want = wanted();
+		if (want && wantedLesson()) a.push('--lesson', wantedLesson());		// and in it that lesson
 		if (want) a.push(ROOT + '/' + want);
 		a.push(ROOT);
 		return a;

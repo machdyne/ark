@@ -11,8 +11,12 @@ It is the same learn as on a Zeitlos computer -- the same screens,
 lessons, figures and keys -- built for the web from the Zeitlos source
 (`make -C sw/apps/learn web`, Zeitlos's docs/learn_web.md). A course can
 be linked to directly: `.../edu/learn/?course=math-3` or
-`?course=zeit-start`. Add `&light` for
-the light theme.
+`?course=zeit-start`. So can a lesson: while one is open, the address
+bar holds its link, e.g.
+`.../edu/learn/?lesson=math-3/fractions/comparing/same-denominator` --
+copy it and share it, and it opens that lesson at once (for the
+browser's last learner, if it has one). Add `&light` for the light
+theme.
 
 Learners and progress stay in the browser that made them (its
 IndexedDB); nothing is sent anywhere.
