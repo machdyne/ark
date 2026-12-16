@@ -148,3 +148,235 @@ tie one in the middle of a rope too, without using the end at all.
 
 So: the figure-eight loop is a figure-eight knot tied with a bight; it
 stays tied when slack, but it is harder to untie than a bowline.
+
+# Lecture
+
+## A figure-eight, doubled
+
+You already know the figure-eight knot. It is a stopper, tied in the
+end of a rope.
+
+Now tie the very same knot, but with the rope doubled. Where the end
+used to come out, a loop comes out instead. That is the figure-eight
+loop.
+
+It is a loop knot. Its loop keeps its size, like the bowline's.
+
+```figure
+(define r8 '(20 160 80 160 120 160 170 160 222 148 222 78 170 48 118 78 118 195 78 205 75 105 100 100 160 115 172 220))
+(define r3 '(6 116 98 116 132 116 175 115 225 104 225 43 174 16 123 44 123 133 103 140 101 69 127 71 160 79 163 112 169 156 168 163 162 164 151 188 169 210 199 207 210 182 192 160 187 161 184 154 177 110 172 70 129 59 87 65 90 146 137 138 137 49 174 30 212 50 212 96 174 103 132 102 98 102 6 102))
+(if (< (said) 1)
+  (begin
+    (kn-rope r8 14) (kn-over r8 1) (kn-over r8 3)
+    (text 265 40 "stopper" 'centre 'small 'bold))
+  (begin
+    (kn-rope r3 (/ (length r3) 2))
+    (for-each (lambda (i) (kn-over r3 i)) '(1 3 8 11 26 29))
+    (text 222 190 "loop" 'left 'tiny 'bold)
+    (text 22 205 "figure-eight loop" 'left 'tiny 'bold)))
+(if (>= (said) 2) (text 22 40 "a loop knot" 'left 'tiny))
+```
+
+---
+
+## Start with a bight
+
+Make a long bight near the end. Hold its two sides together. Now the
+rope is doubled.
+
+Treat the doubled rope as if it were one rope. The bight is your
+working end.
+
+Make a loop with it. The bight goes over the standing parts, just as
+the end did in the plain knot.
+
+```figure
+(define r3 '(6 116 98 116 132 116 175 115 225 104 225 43 174 16 123 44 123 133 103 140 101 69 127 71 160 79 163 112 169 156 168 163 162 164 151 188 169 210 199 207 210 182 192 160 187 161 184 154 177 110 172 70 129 59 87 65 90 146 137 138 137 49 174 30 212 50 212 96 174 103 132 102 98 102 6 102))
+(define c '(6 109 98 109 132 109 174 109 219 100 219 46 174 24 130 46 130 136 96 143 94 67 128 65 166 75 170 111 176 155))
+(still
+  (text 22 92 "standing part" 'left 'tiny)
+  (text 22 134 "end" 'left 'tiny))
+(if (< (said) 2)
+  (begin
+    (kn-rope '(6 116 170 116 190 109 170 102 6 102) 5)
+    (text 200 113 "bight" 'left 'tiny 'bold))
+  (let ((r (kn-dbl r3 9 130 147)))
+    (kn-rope r (/ (length r) 2))
+    (kn-over r 8) (kn-over r 10)
+    (kn-guide c 8 10)
+    (text 146 155 "bight" 'left 'tiny)
+    (text 248 200 "bight over" 'centre 'tiny 'bold)
+    (text 248 212 "the standing parts" 'centre 'tiny 'bold)))
+(if (= (said) 1) (text 160 60 "use it like one rope" 'centre 'small))
+```
+
+---
+
+## Round and through
+
+Take the bight round behind the standing parts.
+
+Then bring it down through the loop, from the front.
+
+The bight is now your loop. Look how every part of the knot has a twin
+lying next to it.
+
+```figure
+(define r3 '(6 116 98 116 132 116 175 115 225 104 225 43 174 16 123 44 123 133 103 140 101 69 127 71 160 79 163 112 169 156 168 163 162 164 151 188 169 210 199 207 210 182 192 160 187 161 184 154 177 110 172 70 129 59 87 65 90 146 137 138 137 49 174 30 212 50 212 96 174 103 132 102 98 102 6 102))
+(define c '(6 109 98 109 132 109 174 109 219 100 219 46 174 24 130 46 130 136 96 143 94 67 128 65 166 75 170 111 176 155))
+(still
+  (text 22 92 "standing part" 'left 'tiny)
+  (text 22 134 "end" 'left 'tiny))
+(if (< (said) 1)
+  (let ((r (kn-dbl r3 11 93 56)))
+    (kn-rope r (/ (length r) 2))
+    (kn-over r 1) (kn-over r 8) (kn-over r 14)
+    (kn-guide c 10 14)
+    (text 22 205 "Step 2: round behind" 'left 'tiny 'bold))
+  (begin
+    (kn-rope r3 (/ (length r3) 2))
+    (for-each (lambda (i) (kn-over r3 i)) '(1 3 8 11 26 29))
+    (text 22 205 "Step 3: down through" 'left 'tiny 'bold)))
+(if (>= (said) 2) (text 222 190 "loop" 'left 'tiny 'bold))
+```
+
+---
+
+## Check it by its look
+
+Now tidy the knot. Pull each of the four parts that come out of it, one
+at a time, until it is snug.
+
+Two of those parts are the standing part and the end. The other two are
+the sides of the loop.
+
+Then look at it. A good figure-eight loop is a figure-eight made of two
+parts lying side by side all the way through, like a road with two
+lanes.
+
+```figure
+(define r3 '(6 116 98 116 132 116 175 115 225 104 225 43 174 16 123 44 123 133 103 140 101 69 127 71 160 79 163 112 169 156 168 163 162 164 151 188 169 210 199 207 210 182 192 160 187 161 184 154 177 110 172 70 129 59 87 65 90 146 137 138 137 49 174 30 212 50 212 96 174 103 132 102 98 102 6 102))
+(still
+  (kn-rope r3 (/ (length r3) 2))
+  (for-each (lambda (i) (kn-over r3 i)) '(1 3 8 11 26 29))
+  (text 22 40 "pull each part" 'left 'tiny))
+(if (>= (said) 1)
+  (begin
+    (text 22 92 "standing part" 'left 'tiny)
+    (text 22 134 "end" 'left 'tiny)
+    (text 222 190 "loop:" 'left 'tiny)
+    (text 222 202 "2 sides" 'left 'tiny)))
+(if (>= (said) 2) (text 22 205 "two lanes, side by side" 'left 'tiny 'bold))
+```
+
+---
+
+## If the lanes cross
+
+Here is the mistake to look for. Somewhere inside the knot, the two
+parts cross over each other.
+
+Then the lanes are tangled, and it is not a good figure-eight loop.
+
+The fix is easy. Untie it, and tie it again, keeping the two parts side
+by side as you go.
+
+```figure
+(define (wav x0 cross off)
+  (let loop ((i 10) (acc '()))
+    (if (< i 0) acc
+        (let* ((x (+ x0 (* 11 i)))
+               (o (if cross (* off (cos (/ (* pi i) 10))) off))
+               (y (+ 120 (* 22 (sin (* i 0.6))) o)))
+          (loop (- i 1) (cons x (cons y acc)))))))
+(still
+  (path (wav 30 #f 7) 'ink 2.5) (path (wav 30 #f -7) 'ink 2.5)
+  (path (wav 180 #t 7) 'ink 2.5) (path (wav 180 #t -7) 'ink 2.5)
+  (text 85 190 "side by side: good" 'centre 'small)
+  (text 235 190 "crossed: tie again" 'centre 'small))
+(if (>= (said) 1) (text 235 60 "tangled lanes" 'centre 'small 'bold))
+(if (>= (said) 2) (text 160 214 "untie it and tie it again" 'centre 'small 'bold))
+```
+
+---
+
+## Figure-eight loop or bowline?
+
+Both knots make a loop that keeps its size. But they differ in two
+ways.
+
+The figure-eight loop does not easily shake loose when the loop is
+slack. The bowline can.
+
+After a heavy pull, the figure-eight loop can be hard to untie. The
+bowline stays easy to untie.
+
+```figure
+(still
+  (text 90 50 "figure-eight loop" 'centre 'small 'bold)
+  (text 235 50 "bowline" 'centre 'small 'bold)
+  (line 160 36 160 200 'ink 1)
+  (line 25 58 295 58 'ink 1)
+  (text 90 90 "loop keeps its size" 'centre 'tiny)
+  (text 235 90 "loop keeps its size" 'centre 'tiny))
+(if (>= (said) 1)
+  (begin
+    (text 90 130 "slack: stays tied" 'centre 'tiny 'bold)
+    (text 235 130 "slack: can shake loose" 'centre 'tiny)))
+(if (>= (said) 2)
+  (begin
+    (text 90 165 "after a heavy pull:" 'centre 'tiny)
+    (text 90 177 "hard to untie" 'centre 'tiny)
+    (text 235 165 "after a heavy pull:" 'centre 'tiny)
+    (text 235 177 "easy to untie" 'centre 'tiny 'bold)))
+```
+
+---
+
+## Choosing, slowly
+
+Let us choose, one job at a time. A loop will hang slack on a hook and
+flap in the wind for weeks. It must not shake loose. So: the
+figure-eight loop.
+
+Now a heavy bag hangs from a loop for an hour. Then you must untie it
+quickly. So: the bowline.
+
+And remember: knots for climbing, or for holding a person, are not in
+this course.
+
+```figure
+(still (text 160 40 "Which loop?" 'centre 'body 'bold))
+(text 30 80 "slack, flapping for weeks:" 'left 'small)
+(text 50 98 "figure-eight loop" 'left 'small 'bold)
+(if (>= (said) 1)
+  (begin
+    (text 30 135 "heavy bag, untie quickly:" 'left 'small)
+    (text 50 153 "bowline" 'left 'small 'bold)))
+(if (>= (said) 2) (text 160 200 "climbing or holding a person: not here" 'centre 'tiny 'bold))
+```
+
+---
+
+## In the middle of a rope
+
+One more thing. A figure-eight loop starts from a bight, not from the
+end.
+
+A bight can be anywhere along the rope. So you can tie a figure-eight
+loop in the middle of a long rope, without using the end at all.
+
+So: a figure-eight knot tied with a bight. It stays tied when slack, but
+it is harder to untie than a bowline.
+
+```figure
+(still
+  (kn-rope '(20 100 150 100) 2) (kn-rope '(170 100 300 100) 2)
+  (kn-rope '(154 108 130 140 135 180 160 195 185 180 190 140 166 108) 7)
+  (circle 160 100 13 'ink) (circle 160 100 9 'grey)
+  (text 30 85 "end" 'left 'tiny)
+  (text 290 85 "end" 'right 'tiny))
+(text 160 40 "it starts from a bight" 'centre 'tiny)
+(if (>= (said) 1) (text 160 60 "a loop in the middle" 'centre 'small 'bold))
+(if (>= (said) 2) (text 160 216 "stays tied when slack" 'centre 'tiny))
+```

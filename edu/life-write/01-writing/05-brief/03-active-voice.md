@@ -184,3 +184,257 @@ order has been shipped." Use it on purpose, not by habit.
 
 So: the active voice puts the doer first and says who does what; use
 the passive only when the doer is unknown or does not matter.
+
+# Lecture
+
+## Who does what
+
+Here is a made-up sentence: "Marta signed the lease."
+
+It has three parts. Marta is the doer. Signed is the action. The lease
+is what the action was done to.
+
+The doer comes first, then the action, then the thing. This is the
+active voice. The reader meets the person first, and then learns what
+she did.
+
+```figure
+(still (text 160 60 "Marta signed the lease." 'centre 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (wr-block 20 100 86 50 "Marta" 'grey)
+    (wr-block 117 100 86 50 "signed" 'grey)
+    (wr-block 214 100 86 50 "the lease" 'grey)
+    (text 63 172 "doer" 'centre 'small)
+    (text 160 172 "action" 'centre 'small)
+    (text 257 172 "thing" 'centre 'small)))
+(if (>= (said) 2) (text 160 205 "doer first: active" 'centre 'small 'bold))
+```
+
+---
+
+## The other way round
+
+The passive voice turns this around. The thing comes first: "The lease
+was signed by Marta."
+
+Now the doer has moved to the end, after "by".
+
+And the doer can drop out entirely: "The lease was signed." The
+sentence is still correct. But who signed it? It no longer says.
+
+```figure
+(text 160 60 (if (>= (said) 2) "The lease was signed." "The lease was signed by Marta.") 'centre 'small 'bold)
+(wr-block 20 100 86 50 "the lease" 'grey)
+(wr-block 117 100 86 50 "was signed" 'grey)
+(if (<= (said) 1) (wr-block 214 100 86 50 "by Marta" 'grey))
+(if (>= (said) 2)
+  (begin
+    (frame 214 100 86 50 'grey 1)
+    (text 257 130 "?" 'centre 'big 'bold)
+    (text 160 196 "the doer is gone" 'centre 'small 'bold)))
+```
+
+---
+
+## How to spot it
+
+You can spot most passive sentences by two words together. First, a
+form of "be": is, are, was, were, been or being.
+
+Then a word like signed, sent or taken: the form of a verb you would
+use after "has", as in "has signed".
+
+But "be" alone is not enough. "The boxes are in the back room" has
+"are", but nothing is done to the boxes. It only says where they are.
+
+```figure
+(still (text 160 50 "is  are  was  were  been" 'centre 'body))
+(if (>= (said) 1)
+  (begin
+    (text 160 80 "+ signed, sent, taken" 'centre 'body)
+    (text 160 116 "The form was sent." 'centre 'body 'bold)
+    (text 160 136 "passive" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (text 160 176 "The boxes are in the back." 'centre 'body)
+    (text 160 196 "not passive: no action" 'centre 'small)))
+```
+
+---
+
+## Why it matters
+
+Because the passive can leave out the doer, the reader may not know
+who did something, or who should.
+
+"The back gate should be locked at night." By whom? Everyone on the
+team can read that and assume someone else will do it.
+
+"The last person to leave locks the back gate." Now there is no doubt.
+
+In instructions, and in any ask, the reader needs to know who acts.
+The Federal Plain Language Guidelines advise the active voice for just
+this reason.
+
+```figure
+(if (>= (said) 1)
+  (begin
+    (text 30 60 "The back gate should be locked" 'small)
+    (text 30 78 "at night." 'small)
+    (text 290 100 "by whom?" 'small 'right 'bold)))
+(if (>= (said) 2)
+  (begin
+    (frame 24 124 272 46 'ink 1.5)
+    (text 32 142 "The last person to leave" 'small 'bold)
+    (text 32 160 "locks the back gate." 'small 'bold)))
+(if (>= (said) 3) (text 160 204 "who acts? say it" 'centre 'small))
+```
+
+---
+
+## Turning it around
+
+To make a passive sentence active, take three steps.
+
+First, find the doer. If the doer is missing, decide who it is.
+
+Second, put the doer first.
+
+Third, give the action, and then what it was done to. "The invoice was
+sent by Omar" becomes "Omar sent the invoice."
+
+```figure
+(if (>= (said) 1) (text 40 60 "find the doer" 'body))
+(if (>= (said) 2) (text 40 90 "put the doer first" 'body))
+(if (>= (said) 3)
+  (begin
+    (text 40 120 "then action, then thing" 'body)
+    (text 40 164 "The invoice was sent by Omar." 'small)
+    (text 40 188 "Omar sent the invoice." 'small 'bold)))
+```
+
+---
+
+## Shorter too
+
+Active sentences are often shorter. Count the words.
+
+"The lease was signed by Marta" is six words. "Marta signed the lease"
+is four.
+
+The active version drops "was" and "by". Over a whole report, that
+adds up.
+
+```figure
+(define (words x y n role) (for-range 0 n (lambda (i) (rect (+ x (* i 38)) y 32 14 role))))
+(if (>= (said) 1)
+  (begin
+    (words 40 70 6 'grey)
+    (text 40 110 "6 words" 'small)
+    (words 40 140 4 'ink)
+    (text 40 180 "4 words" 'small 'bold)))
+(if (>= (said) 2) (text 280 180 "no was, no by" 'right 'small))
+```
+
+---
+
+## When the passive is right
+
+The passive is not wrong. It is useful when the doer is unknown, or
+does not matter to the reader.
+
+"Your parcel has been sent." The customer does not care which worker
+packed it.
+
+"The hall was painted last spring." Nobody remembers who painted it,
+and it makes no difference.
+
+The point is to choose it on purpose, not by habit.
+
+```figure
+(if (>= (said) 1)
+  (begin
+    (text 30 70 "Your parcel has been sent." 'small 'bold)
+    (text 290 90 "who? does not matter" 'small 'right)))
+(if (>= (said) 2)
+  (begin
+    (text 30 130 "The hall was painted last spring." 'small 'bold)
+    (text 290 150 "who? unknown" 'small 'right)))
+(if (>= (said) 3) (text 160 200 "on purpose, not by habit" 'centre 'small 'bold))
+```
+
+---
+
+## Hiding behind it
+
+There is one habit to watch for. "A mistake was made on your bill."
+
+The doer is known: the business that wrote the bill. The passive hides
+it.
+
+"We made a mistake on your bill" is clearer, and more honest. Readers
+notice the difference.
+
+```figure
+(still (text 160 70 "A mistake was made on your bill." 'centre 'small))
+(if (>= (said) 1) (text 160 100 "by whom? by us" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (frame 34 130 252 36 'ink 1.5)
+    (text 160 153 "We made a mistake on your bill." 'centre 'small 'bold)))
+```
+
+---
+
+## One example, slowly
+
+A made-up line from a team email: "The new schedule will be posted by
+Kofi on Monday."
+
+First, find the doer. Kofi.
+
+Second, put the doer first, then the action: "Kofi will post ..."
+
+Third, add what is acted on, and the rest. "Kofi will post the new
+schedule on Monday."
+
+A harder one: "The fridge must be emptied every Friday." No doer at
+all. So decide: "The Friday closing shift empties the fridge."
+
+```figure
+(text 30 40 "The new schedule will be posted" 'small)
+(text 30 58 "by Kofi on Monday." 'small)
+(if (>= (said) 1) (text 30 86 "doer: Kofi" 'small))
+(if (>= (said) 3)
+  (begin
+    (text 30 110 "Kofi will post the new schedule" 'small 'bold)
+    (text 30 128 "on Monday." 'small 'bold)))
+(if (= (said) 2) (text 30 110 "Kofi will post ..." 'small 'bold))
+(if (>= (said) 4)
+  (begin
+    (text 30 156 "The fridge must be emptied." 'small)
+    (text 30 180 "The Friday closing shift" 'small 'bold)
+    (text 30 198 "empties the fridge." 'small 'bold)))
+```
+
+---
+
+## In short
+
+The active voice puts the doer first, and says plainly who does what.
+
+Use the passive only on purpose: when the doer is unknown, or does not
+matter.
+
+```figure
+(still
+  (wr-block 20 70 86 50 "doer" 'grey)
+  (wr-block 117 70 86 50 "action" 'grey)
+  (wr-block 214 70 86 50 "thing" 'grey))
+(if (>= (said) 1) (text 160 180 "passive: only on purpose" 'centre 'body 'bold))
+```
+
+```sources
+(source "Federal Plain Language Guidelines, plainlanguage.gov (US Plain Language Action and Information Network): use active voice")
+```

@@ -189,3 +189,261 @@ read it again later before you send it.
 
 So: aim for polite and direct, leave out the shouting and the pile of
 unsure words, and fit the tone to your reader.
+
+# Lecture
+
+## Only the words
+
+When you talk to someone, they hear your voice and see your face. A
+smile tells them a short answer is friendly.
+
+In writing, the reader has only the words. Everything else, they have
+to guess.
+
+Here is a made-up case. Ravi's team leader moves his shift. Ravi
+replies with one word: "Noted." He means "sure, no problem". His
+leader reads it as "fine, if I must".
+
+```figure
+(still
+  (circle 80 80 18 'grey)
+  (text 80 150 "said aloud" 'centre 'small)
+  (frame 190 70 100 40 'ink 1.5)
+  (text 240 150 "written" 'centre 'small))
+(if (>= (said) 1) (text 240 190 "no face, no voice" 'centre 'small 'bold))
+(if (>= (said) 2)
+  (begin
+    (text 80 124 "Noted :)" 'centre 'small 'bold)
+    (text 240 95 "Noted." 'centre 'small 'bold)))
+```
+
+---
+
+## What tone is
+
+The tone of a piece of writing is how it sounds to the reader.
+Friendly or cold. Calm or angry. Sure or unsure.
+
+You do not set the tone with one switch. It comes from the words you
+choose, one by one.
+
+At work, the tone that works best is usually in one place on each of
+these lines: friendly, calm and sure.
+
+```figure
+(still
+  (line 90 70 230 70 'grey 1)
+  (line 90 120 230 120 'grey 1)
+  (line 90 170 230 170 'grey 1)
+  (text 82 74 "cold" 'small 'right) (text 238 74 "friendly" 'small)
+  (text 82 124 "angry" 'small 'right) (text 238 124 "calm" 'small)
+  (text 82 174 "unsure" 'small 'right) (text 238 174 "sure" 'small))
+(if (>= (said) 2)
+  (begin
+    (circle 202 70 6 'ink)
+    (circle 209 120 6 'ink)
+    (circle 202 170 6 'ink)))
+```
+
+---
+
+## Polite and direct
+
+The goal is polite and direct. Say please and thank you, and say
+plainly what you need.
+
+Too blunt: "Send me the stock count by three."
+
+Polite and direct: "Please send me the stock count by three today.
+Thank you!"
+
+Being direct is not being rude. Most readers are glad to know exactly
+what you need, and by when.
+
+```figure
+(if (>= (said) 1)
+  (begin
+    (text 30 70 "Send me the stock count by 3." 'small)
+    (text 290 92 "an order" 'small 'right)))
+(if (>= (said) 2)
+  (begin
+    (frame 24 116 272 46 'ink 1.5)
+    (text 32 134 "Please send me the stock count" 'small 'bold)
+    (text 32 152 "by 3 today. Thank you!" 'small 'bold)))
+(if (>= (said) 3) (text 160 200 "direct is not rude" 'centre 'small))
+```
+
+---
+
+## What sounds like shouting
+
+Some things sound harsher in writing than you mean.
+
+Words in capital letters read as shouting.
+
+A row of exclamation marks reads as angry.
+
+And phrases like "as I already said" or "as per my last email" read as
+cross. They tell the reader they should have known.
+
+```figure
+(if (>= (said) 1) (text 160 70 "THE DEADLINE IS FRIDAY." 'centre 'body 'bold))
+(if (>= (said) 2) (text 160 110 "Friday!!!" 'centre 'body))
+(if (>= (said) 3) (text 160 150 "As I already said, Friday." 'centre 'body))
+(if (>= (said) 1) (text 160 200 "all louder than you meant" 'centre 'small))
+```
+
+---
+
+## Just say it again
+
+People do ask things you have already answered. It is annoying, but
+pointing it out does not help.
+
+Repeat it plainly instead. "The deadline is Friday at five. I've put
+it in the shared calendar too."
+
+It costs you nothing, and the reader will not feel told off. Next
+time, they will still ask when they are unsure, instead of guessing.
+
+```figure
+(still (text 160 40 "Asked again?" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (frame 24 70 272 46 'ink 1.5)
+    (text 32 88 "The deadline is Friday at 5." 'small 'bold)
+    (text 32 106 "It's in the shared calendar too." 'small 'bold)))
+(if (>= (said) 2) (text 160 160 "plain, calm, no blame" 'centre 'small))
+```
+
+---
+
+## Not too unsure
+
+The opposite mistake is to sound unsure. Words like "just", "maybe",
+"sorry to bother you" and "I might be wrong, but" make a clear point
+sound weak.
+
+One of them may be fine. A pile of them hides what you need.
+
+Listen: "Sorry, I just wondered if maybe we could perhaps meet on
+Monday at ten to plan the move?" Take out the extra words, and you
+get: "Can we meet on Monday at ten to plan the move?"
+
+```figure
+(if (>= (said) 2)
+  (begin
+    (text 30 60 "Sorry, I just wondered if maybe" 'small)
+    (text 30 78 "we could perhaps meet on Monday" 'small)
+    (text 30 96 "at 10 to plan the move?" 'small)
+    (line 30 55 72 55 'ink 1.5)
+    (line 93 55 121 55 'ink 1.5)
+    (line 212 55 247 55 'ink 1.5)
+    (line 93 73 142 73 'ink 1.5)
+    (frame 24 130 272 46 'ink 1.5)
+    (text 32 148 "Can we meet on Monday at 10" 'small 'bold)
+    (text 32 166 "to plan the move?" 'small 'bold)))
+(if (< (said) 2)
+  (begin
+    (text 160 80 "just  maybe  sorry" 'centre 'body)
+    (text 160 110 "I might be wrong, but" 'centre 'body)))
+```
+
+---
+
+## Match the reader
+
+Fit the tone to the reader. With a customer, or someone you have
+never written to, be more formal: a greeting with their name, full
+sentences, no slang.
+
+With a coworker you know well, you can relax a little. Either way,
+stay polite and clear.
+
+Too formal is a mistake too. "In reference to the aforementioned
+order" is stiff and slow, when you could simply give the answer.
+
+```figure
+(still
+  (text 30 50 "Dear Mr. Okafor," 'small 'bold)
+  (text 30 68 "thank you for your message." 'small)
+  (text 290 90 "customer" 'small 'right))
+(if (>= (said) 1)
+  (begin
+    (text 30 124 "Hi Jen, the room's free at 2." 'small)
+    (text 290 146 "coworker" 'small 'right)))
+(if (>= (said) 2) (text 160 196 "the aforementioned order ..." 'centre 'small))
+```
+
+---
+
+## When you are angry
+
+Sometimes an email makes you angry. That is the worst moment to reply.
+
+Write a draft if it helps. Then wait, and read it again later, calmly,
+before you send it.
+
+Once an email has been read, you cannot take it back. A few hours
+rarely hurt. A sharp reply can hurt for months.
+
+```figure
+(still (frame 60 50 200 90 'ink 1.5))
+(if (>= (said) 1)
+  (begin
+    (text 160 80 "Draft" 'centre 'body 'bold)
+    (text 160 110 "not sent" 'centre 'small)))
+(if (>= (said) 2) (text 160 180 "wait, read again, then send" 'centre 'small 'bold))
+```
+
+---
+
+## One example, slowly
+
+A made-up draft from Ines, who runs a warehouse: "WHY has nobody fixed
+the door code??? I reported it TWICE."
+
+First, take out the capitals and the extra question marks. They read
+as shouting.
+
+Second, drop the blame, and say what you need: the code for the back
+door reset, by Wednesday.
+
+Third, add please, and a reason if it helps: the early shift cannot
+get in.
+
+"Please reset the back door code by Wednesday. The early shift can't
+get in."
+
+```figure
+(text 30 40 "WHY has nobody fixed the door" 'small)
+(text 30 58 "code??? I reported it TWICE." 'small)
+(if (>= (said) 1) (text 30 90 "no capitals, no ???" 'small))
+(if (>= (said) 2) (text 30 110 "no blame; say the need" 'small))
+(if (>= (said) 3) (text 30 130 "please, and a reason" 'small))
+(if (>= (said) 4)
+  (begin
+    (frame 20 148 280 50 'ink 1.5)
+    (text 30 168 "Please reset the back door code" 'small 'bold)
+    (text 30 188 "by Wed. Early shift can't get in." 'small 'bold)))
+```
+
+---
+
+## In short
+
+In writing, the reader has only your words, so choose them with care.
+
+Aim for polite and direct. Leave out the shouting, and leave out the
+pile of unsure words.
+
+And fit the tone to your reader.
+
+```figure
+(still (text 160 70 "polite and direct" 'centre 'big 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 160 120 "no shouting" 'centre 'body)
+    (text 160 146 "no pile of maybes" 'centre 'body)))
+(if (>= (said) 2) (text 160 190 "fit the reader" 'centre 'body 'bold))
+```

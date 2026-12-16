@@ -199,3 +199,225 @@ screen:
 
 So: a short talk rests on about 3 key points that support its main
 message, in a sensible order, each one marked by a signpost.
+
+# Lecture
+
+## Legs for a table
+
+A main message on its own is like a tabletop with no legs. It is what
+you want listeners to take home, but nothing holds it up yet.
+
+Key points are the legs. A key point is one of the few main ideas that
+support your message: a reason, a step, or a part of it.
+
+Say your message is: our class should grow herbs on the window sill.
+Three key points might be: herbs cost almost nothing, they are easy to
+look after, and we can cook with them.
+
+Each one is a reason. Together, they hold the message up.
+
+```figure
+(sp-box 40 24 240 40 (if (>= (said) 2) "Grow herbs on the sill" "Main message") #t)
+(if (>= (said) 1)
+  (begin
+    (sp-box 20 150 90 36 (if (>= (said) 2) "cheap" "Key point 1") #f)
+    (sp-box 115 150 90 36 (if (>= (said) 2) "easy" "Key point 2") #f)
+    (sp-box 210 150 90 36 (if (>= (said) 2) "cook with" "Key point 3") #f)
+    (arrow 65 148 120 68 'ink 1.5)
+    (arrow 160 148 160 68 'ink 1.5)
+    (arrow 255 148 200 68 'ink 1.5)))
+(if (>= (said) 3) (text 160 210 "each one holds up the message" 'centre 'small))
+```
+
+---
+
+## Why three?
+
+Many speakers plan three key points for a short talk. That is a habit,
+not a law. Two or four can work too.
+
+But look at the time. In a three-minute talk with ten points, each one
+gets about eighteen seconds. That is enough to say it, but not enough to
+explain it.
+
+With three points, each gets about a minute: time for a reason, an
+example, and a breath. Three is few enough to remember, and enough to
+look at a subject from more than one side.
+
+```figure
+(still (text 160 40 "a three-minute talk" 'centre 'body 'bold))
+(if (>= (said) 2)
+  (sp-timeline 40 150 240 180 '(("1" 60) ("2" 60) ("3" 60)) 0)
+  (sp-timeline 40 150 240 180
+    '(("1" 18) ("2" 18) ("3" 18) ("4" 18) ("5" 18) ("6" 18) ("7" 18) ("8" 18) ("9" 18) ("10" 18)) 0))
+(if (= (said) 1) (text 160 80 "10 points: 18 seconds each" 'centre 'small))
+(if (>= (said) 2) (text 160 80 "3 points: a minute each" 'centre 'small 'bold))
+```
+
+---
+
+## Does it help?
+
+Before a point goes into your talk, ask it one question: does this help
+my main message?
+
+Suppose you know a funny story about your uncle's huge vegetable
+garden. It is a good story. Does it help the class decide to grow herbs
+on the sill? Not really.
+
+So cut it, however much you like it. You can keep it in your pocket for
+the questions afterwards, where it might fit.
+
+```figure
+(still (text 160 36 "Does this help my message?" 'centre 'body 'bold))
+(sp-box 30 70 120 34 "cheap" #f)
+(text 220 92 "yes: keep" 'centre 'small)
+(if (>= (said) 1)
+  (begin
+    (sp-box 30 130 120 34 "uncle's garden" #f)
+    (text 220 152 "no" 'centre 'small 'bold)))
+(if (>= (said) 2)
+  (begin
+    (line 30 147 150 147 'ink 2)
+    (text 160 210 "cut it, or save it for questions" 'centre 'small)))
+```
+
+---
+
+## An order that makes sense
+
+Listeners cannot flip back a page. So put your points in an order they
+can follow.
+
+Time order is first, next, last. It suits a how-to talk, like how to
+plant a seed.
+
+Problem, cause, answer suits a talk about something that is wrong: what
+is wrong, why it happens, and what to do.
+
+Weakest to strongest suits a talk of reasons. You end on your best one,
+so it is the last thing they hear.
+
+```figure
+(still (text 160 36 "orders that work" 'centre 'body 'bold))
+(sp-box 40 60 240 34 "first, next, last" (= (said) 1))
+(sp-box 40 110 240 34 "problem, cause, answer" (= (said) 2))
+(sp-box 40 160 240 34 "weakest to strongest" (= (said) 3))
+```
+
+---
+
+## Signposts
+
+When you read, you can see where a new part starts. There is a heading
+and some white space. A listener sees none of that.
+
+A signpost is a few words that tell listeners where they are: "My first
+reason is." "Now, the second step." "The last thing to know is."
+
+When you plan them, signposts can feel too plain, even silly. To a
+listener, they are the headings of your talk. Keep them.
+
+```figure
+(still
+  (frame 30 40 100 150 'ink 1)
+  (rect 42 54 60 8 'ink)
+  (rect 42 70 76 4 'grey) (rect 42 80 70 4 'grey)
+  (rect 42 100 60 8 'ink)
+  (rect 42 116 76 4 'grey) (rect 42 126 66 4 'grey)
+  (rect 42 146 60 8 'ink)
+  (rect 42 162 76 4 'grey) (rect 42 172 50 4 'grey)
+  (text 80 212 "a reader sees" 'centre 'small))
+(if (>= (said) 1)
+  (begin
+    (text 150 66 "\"My first reason...\"" 'small)
+    (text 150 112 "\"Now, the second...\"" 'small)
+    (text 150 158 "\"The last thing...\"" 'small)
+    (text 225 212 "a listener hears" 'centre 'small)))
+(if (>= (said) 2) (text 160 34 "signposts = headings" 'centre 'small 'bold))
+```
+
+---
+
+## An example, slowly
+
+Here is a made-up example. Tariq's main message is: our school should
+open a quiet room at lunch.
+
+He lists what supports it. Lunch is loud and tiring. Some students want
+somewhere to read. And one classroom is empty at lunch anyway, so it
+costs nothing.
+
+He tests each one. All three help the message, so all three stay.
+
+These are reasons, so he orders them weakest to strongest, and ends with
+the room that costs nothing.
+
+Then he adds signposts: "First, the noise." "Second, a place to read."
+"And best of all, it is free."
+
+```figure
+(sp-box 40 24 240 36 "A quiet room at lunch" #t)
+(if (>= (said) 1)
+  (begin
+    (sp-box 20 110 90 34 "noise" (= (said) 2))
+    (sp-box 115 110 90 34 "reading" (= (said) 2))
+    (sp-box 210 110 90 34 "free room" (= (said) 2))))
+(if (>= (said) 3)
+  (begin
+    (arrow 40 90 280 90 'ink 1)
+    (text 160 84 "weakest to strongest" 'centre 'small)))
+(if (>= (said) 4)
+  (begin
+    (text 160 172 "\"First, the noise.\"" 'centre 'small)
+    (text 160 190 "\"Second, a place to read.\"" 'centre 'small)
+    (text 160 208 "\"And best of all, it is free.\"" 'centre 'small)))
+```
+
+---
+
+## The second-message slip
+
+A common slip is a point that is really a second message. "And also,
+the lunches should be better." That may be true, but it is a new talk.
+
+Two messages pull a talk apart, and listeners leave unsure which one
+mattered. All your key points serve one message.
+
+```figure
+(still
+  (sp-box 30 30 180 36 "A quiet room at lunch" #t)
+  (sp-box 20 130 80 30 "noise" #f)
+  (sp-box 110 130 80 30 "reading" #f)
+  (arrow 60 128 90 70 'ink 1)
+  (arrow 150 128 130 70 'ink 1))
+(sp-box 210 130 90 30 "lunches" #f)
+(arrow 255 128 270 80 'ink 1)
+(text 270 72 "?" 'centre 'body 'bold)
+(if (>= (said) 1)
+  (begin
+    (line 210 130 300 160 'ink 2)
+    (line 210 160 300 130 'ink 2)
+    (text 160 212 "one message, many supports" 'centre 'small 'bold)))
+```
+
+---
+
+## In short
+
+A short talk rests on about three key points. Each one supports the main
+message.
+
+They come in an order listeners can follow, and each one starts with a
+signpost, so nobody gets lost.
+
+```figure
+(still
+  (sp-box 40 24 240 40 "Main message" #t)
+  (arrow 65 148 120 68 'ink 1.5)
+  (arrow 160 148 160 68 'ink 1.5)
+  (arrow 255 148 200 68 'ink 1.5))
+(sp-box 20 150 90 36 (if (>= (said) 1) "First..." "Key point 1") #f)
+(sp-box 115 150 90 36 (if (>= (said) 1) "Second..." "Key point 2") #f)
+(sp-box 210 150 90 36 (if (>= (said) 1) "Last..." "Key point 3") #f)
+```

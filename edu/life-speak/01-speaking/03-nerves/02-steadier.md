@@ -203,3 +203,219 @@ Notice how you feel before and after the breathing.
 
 So: prepare well, breathe slowly, warm up, and arrive early, and you
 can speak well even while you feel nervous.
+
+# Lecture
+
+## The real aim
+
+Here is a promise this lesson will not make: that your nerves will
+vanish. Nothing switches them off for good.
+
+But you do not need them to go away. The aim is to speak well while you
+feel them. And there are simple things, before and during a talk, that
+help many people feel steadier.
+
+```figure
+(still (text 160 40 "the aim" 'centre 'body 'bold))
+(sp-box 40 70 240 34 "nerves gone" #f)
+(if (>= (said) 0) (line 40 87 280 87 'ink 2))
+(if (>= (said) 1) (sp-box 40 140 240 34 "speak well, nerves and all" #t))
+```
+
+---
+
+## Preparation first
+
+The steadiest thing you can bring to a talk is preparation. A clear
+main message. Speaking notes you know. Several timed run-throughs, out
+loud, on more than one day.
+
+When you know the talk, there is simply less to worry about. Trying not
+to think about it does the opposite: you arrive unprepared, and then
+there is a lot to worry about.
+
+```figure
+(still (text 160 36 "the steadiest thing" 'centre 'body 'bold))
+(sp-box 40 60 240 30 "a clear message" #f)
+(sp-box 40 100 240 30 "notes you know" #f)
+(sp-box 40 140 240 30 "timed run-throughs" #f)
+(if (>= (said) 1) (text 160 200 "know it: less to worry about" 'centre 'small 'bold))
+```
+
+---
+
+## A sure first sentence
+
+Many speakers learn their first sentence by heart. There is a good
+reason. The start is when nerves are often strongest.
+
+A first sentence you know cold gets you going. By the time you reach
+your first key point, you are already talking, and talking is easier to
+keep doing than to start.
+
+```figure
+(still
+  (line 40 180 280 180 'ink 1)
+  (text 160 206 "time in the talk" 'centre 'small)
+  (text 40 40 "nerves" 'small))
+(graph 40 50 240 130 0 10 0 10)
+(if (>= (said) 1)
+  (begin
+    (rect 40 50 40 130 'grey)
+    (text 100 70 "first sentence" 'small 'bold)))
+(plot (lambda (x) (+ 2 (* 7 (exp (* -0.35 x))))) 'ink 2)
+```
+
+---
+
+## Slow breathing
+
+When you are nervous, you may breathe faster. Many people find that a
+few slow breaths help, with the breath out longer than the breath in.
+
+Breathe in through your nose while you count to four. Then breathe out
+slowly through your mouth while you count to six. Do it four or five
+times.
+
+Try it now with the bar. And if it ever makes you dizzy, stop and
+breathe normally.
+
+```figure
+(still
+  (frame 130 40 60 150 'ink 1.5)
+  (text 160 214 "in for 4, out for 6" 'centre 'small))
+(define t (- (seconds) (* 10 (floor (/ (seconds) 10)))))
+(define in? (< t 4))
+(define level (if in? (/ t 4) (- 1 (/ (- t 4) 6))))
+(define n (if in? (+ 1 (floor t)) (+ 1 (floor (- t 4)))))
+(if (>= (said) 1)
+  (begin
+    (rect 132 (- 188 (* 146 level)) 56 (* 146 level) 'cool)
+    (text 160 30 (if in? "Breathe in" "Breathe out") 'centre 'body 'bold)
+    (text 240 120 (fmt n 0) 'centre 'big)))
+(if (>= (said) 2) (text 70 120 "dizzy? stop" 'centre 'small))
+```
+
+---
+
+## A warm-up
+
+An athlete warms up before a race. A warm-up for speaking is the same
+idea: a few minutes of getting your body and voice ready, just before
+you speak.
+
+Shake out your hands and roll your shoulders. Hum, or say a few lines
+out loud, to wake your voice up. Say your first sentence slowly. Then
+take a few slow breaths.
+
+Find somewhere quiet if you can: a hallway, an empty room.
+
+```figure
+(still (text 160 36 "a warm-up" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (sp-box 20 60 135 34 "shake, roll" #f)
+    (sp-box 165 60 135 34 "hum" #f)
+    (sp-box 20 110 135 34 "first sentence" #f)
+    (sp-box 165 110 135 34 "slow breaths" #f)))
+(if (>= (said) 2) (text 160 190 "somewhere quiet" 'centre 'small))
+```
+
+---
+
+## On the day
+
+A few habits take away surprises. Arrive early. See the room, and
+stand where you will stand.
+
+Check anything you need: the screen, the microphone, your notes. Have
+water nearby, for a dry mouth.
+
+And find one or two friendly faces to look at first. A nod or a smile
+from the audience is a good start.
+
+```figure
+(still
+  (frame 30 30 260 170 'ink 1)
+  (rect 130 40 60 30 'grey)
+  (text 160 90 "screen" 'centre 'small))
+(if (>= (said) 0)
+  (begin
+    (circle 160 120 8 'warm)
+    (text 160 148 "you, early" 'centre 'small)))
+(if (>= (said) 1)
+  (begin
+    (rect 220 114 8 16 'cool)
+    (text 240 148 "water" 'centre 'small)))
+(for-range 0 6
+  (lambda (i) (circle (+ 70 (* 36 i)) 178 6 'grey)))
+(if (>= (said) 2)
+  (begin
+    (circle 106 178 6 'ink)
+    (circle 214 178 6 'ink)
+    (text 160 214 "friendly faces first" 'centre 'small)))
+```
+
+---
+
+## During the talk
+
+Say your heart races in the middle of the talk. Pause, and breathe out
+slowly before the next sentence.
+
+Slow down. Many people speed up when they are nervous, and a rushed
+talk can make you feel more flustered, not less.
+
+Look at a friendly face. Take a sip of water. Then go on. For many
+speakers, nerves are strongest at the start and ease once the talk is
+under way.
+
+```figure
+(still (text 160 36 "in the middle" 'centre 'body 'bold))
+(sp-box 40 60 240 30 "pause, breathe out" (= (said) 0))
+(sp-box 40 100 240 30 "slow down" (= (said) 1))
+(sp-box 40 140 240 30 "a face, a sip, go on" (= (said) 2))
+```
+
+---
+
+## A plan, slowly
+
+Here is a made-up plan. Aylin gives a five-minute talk at ten in the
+morning.
+
+In the days before, she does several timed run-throughs with her notes,
+on three different days.
+
+On the day she arrives at twenty to ten. She sees the room, checks the
+screen, and puts water by her notes.
+
+At ten to ten, she warms up in the hallway, then takes five slow
+breaths.
+
+At ten, she says her first sentence, learned by heart, slowly. She is
+still a little nervous. She is also ready.
+
+```figure
+(still
+  (line 60 40 60 210 'ink 1.5))
+(if (>= (said) 1) (begin (dot 60 60 'ink) (text 76 64 "days before: run-throughs" 'small)))
+(if (>= (said) 2) (begin (dot 60 110 'ink) (text 76 114 "9:40 room, screen, water" 'small)))
+(if (>= (said) 3) (begin (dot 60 160 'ink) (text 76 164 "9:50 warm-up, breaths" 'small)))
+(if (>= (said) 4) (begin (dot 60 205 'warm) (text 76 209 "10:00 first sentence" 'small 'bold)))
+```
+
+---
+
+## In short
+
+Prepare well. Breathe slowly. Warm up, and arrive early.
+
+You will probably still feel some nerves. That is fine. These habits
+help you speak well while you feel them.
+
+```figure
+(sp-box 40 50 240 34 "prepare, breathe, warm up" (= (said) 0))
+(sp-box 40 100 240 34 "arrive early" (= (said) 0))
+(if (>= (said) 1) (text 160 180 "speak well while you feel it" 'centre 'body 'bold))
+```

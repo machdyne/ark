@@ -184,3 +184,256 @@ Then do a run-through using only the card, with a timer.
 
 So: write a script if it helps you plan, but speak from short notes,
 with the first and last sentences in full.
+
+# Lecture
+
+## Two speakers
+
+Picture two made-up speakers at a school assembly. Ella reads her talk
+from a page, word for word. Ben has one small card with a few words on
+it.
+
+Ella's head is down the whole time. Her voice is flat, the way a voice
+sounds when it is reading.
+
+Ben looks up. He glances at his card now and then, and talks to the
+room as if he were talking to friends. His sentences are not perfect,
+but people listen.
+
+```figure
+(still
+  (line 40 200 280 200 'ink 1)
+  (circle 90 100 14 'ink)
+  (line 90 114 90 170 'ink 3)
+  (line 90 170 80 200 'ink 2)
+  (line 90 170 100 200 'ink 2)
+  (circle 230 92 14 'ink)
+  (line 230 106 230 170 'ink 3)
+  (line 230 170 220 200 'ink 2)
+  (line 230 170 240 200 'ink 2)
+  (text 90 215 "Ella" 'centre 'small)
+  (text 230 215 "Ben" 'centre 'small))
+(if (>= (said) 1)
+  (begin
+    (rect 70 128 40 30 'grey)
+    (frame 70 128 40 30 'ink 1)
+    (line 90 120 90 128 'ink 1)
+    (text 90 60 "eyes down" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (frame 246 130 16 22 'ink 1)
+    (arrow 248 88 290 70 'ink 1)
+    (text 230 50 "eyes up" 'centre 'small)))
+```
+
+---
+
+## Why reading goes badly
+
+A script is a talk written out word for word. Reading one aloud usually
+goes badly, for three reasons.
+
+First, your eyes stay on the page, not on the people.
+
+Second, written sentences are longer than spoken ones. They look fine
+on paper and sound stiff out loud.
+
+Third, if you do look up, you lose your place, and there is an awkward
+hunt down the page.
+
+Writing a script can still help you plan. Just do not read it to the
+audience.
+
+```figure
+(still (text 160 36 "reading a script" 'centre 'body 'bold))
+(if (>= (said) 1) (sp-box 40 60 240 34 "eyes on the page" #f))
+(if (>= (said) 2) (sp-box 40 110 240 34 "long, stiff sentences" #f))
+(if (>= (said) 3) (sp-box 40 160 240 34 "look up, lose your place" #f))
+(if (>= (said) 4) (text 160 212 "fine for planning, not for speaking" 'centre 'small 'bold))
+```
+
+---
+
+## Speaking notes
+
+Speaking notes are a few words for each part of a talk, just enough to
+remind you what comes next.
+
+You say the sentences in your own words. They come out a little
+differently each time, the way they do in a conversation. That is not
+a problem. It is what makes you sound like a person talking.
+
+```figure
+(still
+  (frame 40 40 240 150 'ink 1.5)
+  (text 160 212 "a few words a part" 'centre 'small))
+(text 60 70 "OPEN: ..." 'small 'bold)
+(text 60 100 "1. ..." 'small 'bold)
+(text 60 125 "2. ..." 'small 'bold)
+(text 60 150 "3. ..." 'small 'bold)
+(text 60 175 "END: ..." 'small 'bold)
+(if (>= (said) 1) (text 270 70 "your own words" 'right 'small))
+```
+
+---
+
+## One card
+
+Here is a made-up card for a three-minute talk. Sara wants her school
+to start a swap shop for clothes that no longer fit.
+
+At the top: how she opens. Hold up an old sweater, and ask a question.
+Then her message, in a few words.
+
+Then one line for each key point, each with its signpost word: free,
+less waste, and how it would work.
+
+At the bottom: the end, and "Thank you." The whole talk fits on one
+card.
+
+```figure
+(still
+  (rect 30 14 260 200 'paper)
+  (frame 30 14 260 200 'ink 1.5))
+(if (>= (said) 1)
+  (begin
+    (text 42 38 "OPEN: hold up old sweater" 'small 'bold)
+    (text 56 56 "\"Clothes that don't fit?\"" 'small)
+    (text 56 74 "Message: start a swap shop" 'small)))
+(if (>= (said) 2)
+  (begin
+    (text 42 102 "1. FREE: bring one, take one" 'small 'bold)
+    (text 42 124 "2. WASTE: keeps clothes out" 'small 'bold)
+    (text 42 146 "3. HOW: one table, Fridays" 'small 'bold)))
+(if (>= (said) 3)
+  (begin
+    (text 42 174 "END: let's swap, not buy" 'small 'bold)
+    (text 56 194 "Thank you" 'small)))
+```
+
+---
+
+## A line, slowly
+
+How do you turn a script line into a note? Take this one from Sara's
+script: "My second reason is that a swap shop keeps good clothes out of
+the trash, and that is better for everyone."
+
+First, find the part. It is her second key point.
+
+Next, find the idea in a few words: less waste, clothes kept out of the
+trash.
+
+Then write it short: "Two, WASTE: keeps clothes out." Five words stand
+for a whole sentence. On the day, she will say it a new way, and that
+is fine.
+
+```figure
+(still (frame 20 30 280 62 'ink 1))
+(text 30 50 "\"My second reason is that a swap" 'small)
+(text 30 65 "shop keeps good clothes out of the" 'small)
+(text 30 80 "trash, and that is better...\"" 'small)
+(if (>= (said) 1) (text 160 120 "part: key point 2" 'centre 'small))
+(if (>= (said) 2) (text 160 146 "idea: less waste" 'centre 'small))
+(if (>= (said) 3)
+  (begin
+    (arrow 160 156 160 176 'ink 1)
+    (sp-box 50 180 220 32 "2. WASTE: keeps clothes out" #t)))
+```
+
+---
+
+## What to write in full
+
+A few things are worth writing out word for word, even on a card.
+
+Your first sentence, so you can start without searching for words. And
+your last sentence, so the talk ends cleanly.
+
+Also anything that must be exactly right: a number, a price, a name, or
+someone's words that you are quoting. Say those slightly wrong, and
+they are wrong.
+
+```figure
+(still (text 160 36 "write in full" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (sp-box 40 60 240 34 "your first sentence" #f)
+    (sp-box 40 110 240 34 "your last sentence" #f)))
+(if (>= (said) 2) (sp-box 40 160 240 34 "numbers, names, quotes" #t))
+```
+
+---
+
+## Learn the order, not every word
+
+Some speakers try to learn the whole talk by heart. That is risky.
+When every word hangs on the word before it, one forgotten word can
+leave you stuck, with nowhere to go.
+
+Learn your first and last sentences by heart, if you like. For the rest,
+learn the order of the parts. Then, if a word slips away, you just say
+the idea another way.
+
+```figure
+(still (text 160 36 "word by word" 'centre 'small 'bold))
+(for-range 0 8
+  (lambda (i)
+    (if (not (= i 4))
+        (ring (+ 48 (* 32 i)) 80 12 'ink 2))))
+(text 176 120 "one gap: stuck" 'centre 'small)
+(if (>= (said) 1)
+  (begin
+    (text 160 160 "the order of the parts" 'centre 'small 'bold)
+    (sp-box 20 176 66 30 "open" #f)
+    (sp-box 90 176 66 30 "P1" #f)
+    (sp-box 160 176 66 30 "P2" #f)
+    (sp-box 230 176 66 30 "P3..." #f)))
+```
+
+---
+
+## Notes you can read
+
+Your notes must be easy to read at a glance, standing up, with people
+watching. So write big and clear, with space between the lines.
+
+Use one card, or one card for each part. Not many pages. Number your
+cards, so that if you drop them, they go back in order in seconds.
+
+And practice with the very notes you will use on the day. Then the card
+looks familiar, and your eyes know where to find things.
+
+```figure
+(still (text 160 36 "easy at a glance" 'centre 'body 'bold))
+(if (>= (said) 0)
+  (begin
+    (frame 40 70 100 70 'ink 1.5)
+    (text 50 96 "OPEN: ..." 'small 'bold)
+    (text 50 120 "1. ..." 'small 'bold)))
+(if (>= (said) 1)
+  (begin
+    (frame 190 70 50 34 'ink 1)
+    (text 215 92 "1" 'centre 'small 'bold)
+    (frame 214 112 50 34 'ink 1)
+    (text 239 134 "2" 'centre 'small 'bold)
+    (frame 238 154 50 34 'ink 1)
+    (text 263 176 "3" 'centre 'small 'bold)))
+(if (>= (said) 2) (text 90 200 "practice with them" 'centre 'small))
+```
+
+---
+
+## In short
+
+Write a script if it helps you plan. But speak from short notes, a few
+words a part, in your own words.
+
+Write in full only the first and last sentences, and anything that
+must be exact.
+
+```figure
+(sp-box 40 60 240 34 "a script for planning" (= (said) 0))
+(sp-box 40 110 240 34 "notes for speaking" (= (said) 0))
+(if (>= (said) 1) (sp-box 40 160 240 34 "first, last, exact: in full" #t))
+```

@@ -180,3 +180,257 @@ Then say the opening of your talk out loud.
 
 So: nerves are normal, they are your body getting ready, and most of
 what you feel cannot be seen.
+
+# Lecture
+
+## Waiting your turn
+
+Jonas, a made-up student, is third on the list to speak in class. The
+first speaker stands up, and Jonas feels his heart thumping. His mouth
+goes dry. His hands are cold.
+
+He thinks: something is wrong with me. Everyone else looks calm.
+
+Here is what Jonas does not know. Many of the people in that room feel
+just the same. That worried, jumpy feeling before or during a talk has
+a name: nerves.
+
+```figure
+(still
+  (line 30 190 290 190 'ink 1)
+  (text 160 212 "the list: 1, 2, Jonas" 'centre 'small))
+(for-range 0 3
+  (lambda (i)
+    (circle (+ 80 (* 80 i)) 120 14 (if (= i 2) 'warm 'ink))
+    (rect (+ 66 (* 80 i)) 140 28 48 (if (= i 2) 'warm 'grey))))
+(define r (+ 4 (* 2 (abs (sin (* 6 (seconds)))))))
+(circle 240 156 r 'ink)
+(if (>= (said) 2)
+  (begin
+    (text 80 80 "nervous" 'centre 'small)
+    (text 160 80 "nervous" 'centre 'small)
+    (text 240 80 "nervous" 'centre 'small)))
+```
+
+---
+
+## Common, and a good sign
+
+Nerves are very common. Beginners feel them. So do people who speak
+often, even for a living. Practice can make nerves easier to handle,
+but it does not always make them go away.
+
+And feeling nervous does not mean you are bad at speaking, or that the
+talk will go badly. Often it means something simpler: the talk matters
+to you.
+
+```figure
+(still (text 160 40 "nerves are felt by" 'centre 'body 'bold))
+(sp-box 40 70 110 34 "beginners" #f)
+(sp-box 170 70 110 34 "old hands" #f)
+(if (>= (said) 1)
+  (begin
+    (arrow 160 120 160 146 'ink 1)
+    (sp-box 40 150 240 34 "the talk matters to you" #t)))
+```
+
+---
+
+## Your body gets ready
+
+When you face something that matters, your body gets ready for action.
+This is called the stress response.
+
+Your heart beats faster or harder. You breathe faster.
+
+Your hands or legs may shake, or your hands may sweat. Your mouth may
+go dry.
+
+And you may feel butterflies: a fluttery feeling in your stomach.
+
+```figure
+(still
+  (circle 160 60 16 'ink)
+  (line 160 76 160 150 'ink 3)
+  (line 160 92 128 132 'ink 2)
+  (line 160 92 192 132 'ink 2)
+  (line 160 150 142 200 'ink 2)
+  (line 160 150 178 200 'ink 2)
+  (text 160 30 "the stress response" 'centre 'small 'bold))
+(if (>= (said) 1)
+  (begin
+    (line 70 104 154 104 'grey 1)
+    (text 70 98 "heart" 'centre 'small)
+    (line 70 76 150 86 'grey 1)
+    (text 70 70 "breath" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (line 194 134 250 150 'grey 1)
+    (text 250 166 "hands" 'centre 'small)
+    (line 170 64 250 64 'grey 1)
+    (text 260 60 "mouth" 'centre 'small)))
+(if (>= (said) 3)
+  (begin
+    (line 70 130 156 128 'grey 1)
+    (text 70 146 "stomach" 'centre 'small)))
+```
+
+---
+
+## Not danger
+
+These are the same changes your body makes before a race or a big game.
+A runner on the starting line feels them too.
+
+Before a talk, they do not mean you are in danger. They mean your body
+is getting ready to do something that matters. You can tell yourself
+exactly that.
+
+```figure
+(still
+  (sp-box 30 60 120 40 "before a race" #f)
+  (sp-box 170 60 120 40 "before a talk" #f))
+(text 160 140 "fast heart, quick breath" 'centre 'small)
+(if (>= (said) 1) (text 160 190 "getting ready, not danger" 'centre 'body 'bold))
+```
+
+---
+
+## It shows less than it feels
+
+Here is the good news. Most of what you feel cannot be seen.
+
+No one in the room can see your heart beat. No one can see your dry
+mouth or your stomach.
+
+Shaky hands are hard to see from a few steps away, and harder still if
+they rest on a table or hold a card.
+
+```figure
+(still
+  (text 85 40 "you feel" 'centre 'body 'bold)
+  (text 235 40 "they see" 'centre 'body 'bold)
+  (line 160 30 160 200 'ink 1))
+(text 85 80 "pounding heart" 'centre 'small)
+(text 85 110 "dry mouth" 'centre 'small)
+(text 85 140 "butterflies" 'centre 'small)
+(text 85 170 "shaky hands" 'centre 'small)
+(if (>= (said) 1)
+  (begin
+    (text 235 80 "nothing" 'centre 'small)
+    (text 235 110 "nothing" 'centre 'small)
+    (text 235 140 "nothing" 'centre 'small)))
+(if (>= (said) 2) (text 235 170 "a little, or none" 'centre 'small))
+```
+
+---
+
+## A silence feels longer
+
+Time plays tricks too. Say you pause to find your next point. To you,
+two seconds of silence can feel like a minute.
+
+To the people listening, it sounds quite ordinary. They are thinking
+about what you just said. Often they do not notice the pause at all.
+
+```figure
+(still
+  (text 85 50 "to you" 'centre 'small 'bold)
+  (text 235 50 "to them" 'centre 'small 'bold)
+  (frame 30 70 110 20 'ink 1)
+  (frame 180 70 110 20 'ink 1))
+(define f (clamp (/ (modulo (seconds) 4) 2) 0 1))
+(rect 30 70 (* 110 f) 20 'warm)
+(rect 180 70 (* 22 f) 20 'cool)
+(text 85 116 "like a minute" 'centre 'small)
+(text 235 116 "2 seconds" 'centre 'small)
+(if (>= (said) 1) (text 160 180 "they are thinking, too" 'centre 'small 'bold))
+```
+
+---
+
+## No need to announce it
+
+Some speakers start with "Sorry, I'm really nervous." That points
+everyone at your nerves instead of your subject. And they may not have
+noticed them at all. Start with your hook instead.
+
+If something does go wrong, like dropping your cards or losing your
+place, a short, calm "Let me find my place" is enough. Then carry on.
+Nobody needs more than that.
+
+```figure
+(still (text 160 40 "your first words" 'centre 'body 'bold))
+(text 160 90 "\"Sorry, I'm so nervous...\"" 'centre 'small)
+(line 70 86 250 86 'ink 2)
+(sp-box 40 110 240 34 "your hook" #t)
+(if (>= (said) 1)
+  (begin
+    (text 160 182 "if something slips:" 'centre 'small)
+    (text 160 204 "\"Let me find my place.\"" 'centre 'small 'bold)))
+```
+
+---
+
+## Jonas, slowly
+
+Back to Jonas. Waiting his turn, he tries something. He names what he
+feels, quietly, to himself.
+
+"My heart is fast. My mouth is dry. My hands are cold. That is my body
+getting ready."
+
+Then he asks: what can they see? Not his heart, and not his mouth. His
+hands, a little, but less if he holds his card.
+
+He still feels nervous. But now the feeling has a name, and it does not
+look like a sign of trouble. He stands up and starts with his hook.
+
+```figure
+(still (frame 30 30 260 150 'ink 1))
+(text 160 60 "name it" 'centre 'body 'bold)
+(if (>= (said) 1)
+  (begin
+    (text 50 92 "heart: fast" 'small)
+    (text 50 112 "mouth: dry" 'small)
+    (text 50 132 "hands: cold" 'small)
+    (text 50 158 "= getting ready" 'small 'bold)))
+(if (>= (said) 2) (text 270 112 "seen? hardly" 'right 'small))
+(if (>= (said) 3) (text 160 210 "then: the hook" 'centre 'small 'bold))
+```
+
+---
+
+## When it is more than nerves
+
+Most nerves are uncomfortable but manageable, and the next lesson gives
+you ways to feel steadier.
+
+But if fear of speaking is so strong that it stops you doing things you
+need to do, at school, at work or in daily life, you do not have to deal
+with it alone. Talk to someone you trust: a teacher, someone in your
+family, or a doctor.
+
+```figure
+(sp-box 40 60 240 34 "nerves: next lesson helps" (= (said) 0))
+(if (>= (said) 1)
+  (begin
+    (sp-box 40 120 240 34 "fear that stops you" #f)
+    (arrow 160 156 160 176 'ink 1)
+    (text 160 196 "talk to someone you trust" 'centre 'small 'bold)))
+```
+
+---
+
+## In short
+
+Nerves are normal. They are your body getting ready, and they often mean
+the talk matters to you.
+
+Most of what you feel cannot be seen. So do not announce it. Start with
+your hook.
+
+```figure
+(sp-box 40 60 240 34 "normal: your body, ready" (= (said) 0))
+(if (>= (said) 1) (sp-box 40 120 240 34 "hardly seen: start the hook" #t))
+```

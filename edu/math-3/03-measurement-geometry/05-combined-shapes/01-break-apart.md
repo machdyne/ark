@@ -149,3 +149,173 @@ To find 7 x 6, cut the 7 by 6 rectangle into 7 by 5 and 7 by 1. 7 x 5 = 35.
 ```
 
 Now you can cut a rectangle in 2 to show the distributive property: 6 x 7 = 6 x 5 + 6 x 2.
+
+# Lecture
+
+## A big fact
+
+Here is a rectangle. It is 7 units long and 6 units wide.
+
+Its area is 6 times 7 square units. But what if you do not know 6 times 7 yet?
+
+You can cut the rectangle into 2 smaller ones. Each one is an easier fact.
+
+```figure
+(still
+  (ms-tiles 60 50 7 6 22 'warm)
+  (frame 60 50 154 132 'ink 2)
+  (text 137 40 "7" 'centre 'small)
+  (text 52 120 "6" 'right 'small))
+(if (>= (said) 1) (text 266 110 "6 x 7 = ?" 'centre 'body 'bold))
+(if (>= (said) 2) (line 170 44 170 188 'ink 4))
+```
+
+---
+
+## Cut it in 2
+
+Cut after 5 columns. The left part is 6 by 5. The right part is 6 by 2.
+
+Six times 5 is 30. Six times 2 is 12.
+
+Add the 2 parts. 30 plus 12 is 42. So 6 times 7 is 42.
+
+```figure
+(still
+  (ms-tiles 60 50 5 6 22 'warm)
+  (ms-tiles 170 50 2 6 22 'cool)
+  (line 170 44 170 188 'ink 4)
+  (text 115 40 "5" 'centre 'small)
+  (text 192 40 "2" 'centre 'small)
+  (text 52 120 "6" 'right 'small))
+(if (>= (said) 1)
+  (begin
+    (text 260 90 "6 x 5 = 30" 'centre 'small)
+    (text 260 110 "6 x 2 = 12" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (text 260 140 "30 + 12" 'centre 'small)
+    (text 160 212 "6 x 7 = 42" 'centre 'big 'bold)))
+```
+
+---
+
+## Why it works
+
+Why does this work? The cut does not add any squares. It does not take any away.
+
+So the 2 parts together have the same area as the whole.
+
+That is why you can add them.
+
+```figure
+(define g (if (= (said) 0) (* 12 (abs (sin (* 1.2 (seconds))))) 0))
+(ms-tiles 60 50 5 6 22 'warm)
+(ms-tiles (+ 170 g) 50 2 6 22 'cool)
+(if (>= (said) 1) (text 160 212 "30 + 12 = 42 squares" 'centre 'body 'bold))
+(if (>= (said) 2) (text 258 120 "add" 'centre 'body))
+```
+
+---
+
+## Cut anywhere
+
+You can cut in other places too. Watch the cut move.
+
+Each time, the 2 parts add up to 42.
+
+So pick a cut that makes easy facts. Fives and twos are easy.
+
+```figure
+(define a (if (>= (said) 2) 5 (+ 1 (modulo (floor (/ (seconds) 2)) 6))))
+(ms-tiles 60 50 a 6 22 'warm)
+(ms-tiles (+ 60 (* 22 a)) 50 (- 7 a) 6 22 'cool)
+(line (+ 60 (* 22 a)) 44 (+ 60 (* 22 a)) 188 'ink 4)
+(text 160 210 (string-append "6 x " (fmt a 0) " + 6 x " (fmt (- 7 a) 0) " = "
+  (fmt (* 6 a) 0) " + " (fmt (* 6 (- 7 a)) 0) " = 42") 'centre 'small)
+(if (>= (said) 1) (text 258 110 "always 42" 'centre 'small 'bold))
+```
+
+---
+
+## A name for it
+
+This has a name. It is called the distributive property.
+
+You break one factor into 2 parts. Here, 7 becomes 5 and 2.
+
+Then you multiply each part, and add.
+
+```figure
+(still (text 160 60 "the distributive property" 'centre 'body 'bold))
+(if (>= (said) 1) (text 160 110 "7 = 5 + 2" 'centre 'big))
+(if (>= (said) 2) (text 160 160 "6 x 7 = 6 x 5 + 6 x 2" 'centre 'big 'bold))
+```
+
+---
+
+## A slip to watch for
+
+Here is a slip people make. They multiply the 2 parts together. But the parts sit side by side, so their areas are added.
+
+Another slip is to add the sides: 6 plus 5 plus 2. That makes 13. But 13 is not an area.
+
+Find the area of each part first. Then add the areas.
+
+```figure
+(still
+  (ms-tiles 60 50 5 6 22 'warm)
+  (ms-tiles 170 50 2 6 22 'cool)
+  (line 170 44 170 188 'ink 4))
+(text 260 90 "not 30 x 12" 'centre 'small)
+(if (>= (said) 1) (text 260 120 "not 6 + 5 + 2" 'centre 'tiny))
+(if (>= (said) 2) (text 160 212 "30 + 12 = 42" 'centre 'body 'bold))
+```
+
+---
+
+## An example, slowly
+
+Let's find 8 times 7 with area.
+
+Make an 8 by 7 rectangle. Cut it into 8 by 5 and 8 by 2.
+
+Eight times 5 is 40. Eight times 2 is 16.
+
+Add them. 40 plus 16 is 56. So 8 times 7 is 56.
+
+```figure
+(if (>= (said) 1)
+  (begin
+    (ms-tiles 50 40 5 8 20 'warm)
+    (ms-tiles 150 40 2 8 20 'cool)
+    (line 150 36 150 204 'ink 4)
+    (text 42 124 "8" 'right 'small)))
+(if (>= (said) 2)
+  (begin
+    (text 205 90 "8 x 5 = 40" 'left 'small)
+    (text 205 112 "8 x 2 = 16" 'left 'small)))
+(if (>= (said) 3)
+  (begin
+    (text 205 144 "40 + 16 = 56" 'left 'small)
+    (text 205 176 "8 x 7 = 56" 'left 'body 'bold)))
+```
+
+---
+
+## In short
+
+You can cut a rectangle into 2 smaller rectangles.
+
+The area of the whole is the 2 areas added together.
+
+So a hard fact becomes 2 easy facts: 6 times 7 is 6 times 5, plus 6 times 2.
+
+```figure
+(still
+  (ms-tiles 60 50 5 6 22 'warm)
+  (ms-tiles 170 50 2 6 22 'cool)
+  (line 170 44 170 188 'ink 4))
+(if (>= (said) 1) (text 260 110 "30 + 12" 'centre 'small))
+(if (>= (said) 2) (text 160 212 "6 x 7 = 6 x 5 + 6 x 2" 'centre 'body 'bold))
+```

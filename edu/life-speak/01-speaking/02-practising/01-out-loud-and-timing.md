@@ -197,3 +197,246 @@ Then fix that spot and do a second run-through. Compare the 2 times.
 
 So: practice out loud from start to end, time every run-through, and
 cut until it fits under the limit.
+
+# Lecture
+
+## Eyes are not a voice
+
+Felix, a made-up student, reads his talk silently five times. He feels
+ready. Then he stands up in class, and his tongue trips on the second
+sentence.
+
+What went wrong? In your head, you skip ahead. You never hear the
+sentence that is too long to say in one breath, or the two words that
+are hard to say side by side.
+
+Reading in your head trains your eyes. But a talk is heard, so it is
+your voice that needs the practice.
+
+```figure
+(still
+  (sp-box 30 50 110 40 "read silently" #f)
+  (sp-box 180 50 110 40 "say it aloud" #f))
+(if (>= (said) 1)
+  (begin
+    (text 85 120 "skips ahead" 'centre 'small)
+    (text 85 140 "hears nothing" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (sp-box 180 50 110 40 "say it aloud" #t)
+    (text 235 120 "finds the trips" 'centre 'small)
+    (text 235 140 "finds the length" 'centre 'small)
+    (text 160 200 "a talk is heard" 'centre 'body 'bold)))
+```
+
+---
+
+## The run-through
+
+A run-through is saying the whole talk out loud, from start to end, as
+if the audience were there.
+
+Stand up, as you will on the day. Start a timer. Then go, from the
+first word of the hook to "Thank you."
+
+The whole talk matters. Saying the opening ten times is not a
+run-through, because the end gets no practice at all.
+
+```figure
+(still
+  (text 160 40 "a run-through" 'centre 'body 'bold)
+  (sp-box 20 100 52 34 "hook" #f)
+  (sp-box 76 100 52 34 "P1" #f)
+  (sp-box 132 100 52 34 "P2" #f)
+  (sp-box 188 100 52 34 "P3" #f)
+  (sp-box 244 100 56 34 "thanks" #f))
+(if (>= (said) 1) (text 160 72 "stand, timer, go" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (arrow 24 150 296 150 'warm 3)
+    (text 160 180 "start to end, every time" 'centre 'small 'bold)))
+```
+
+---
+
+## Keep going
+
+In a run-through, do not stop when you stumble. In the real talk you
+will not start again, so practice carrying on. Say it another way, pick
+up the next sentence, and go.
+
+There is a second reason. If you start from the top every time you slip,
+you practice the opening again and again, and the end hardly at all. On
+the day, the part you know least is the closing, the part people
+remember.
+
+```figure
+(still
+  (text 160 36 "times each part was practiced" 'centre 'small)
+  (line 40 190 280 190 'ink 1)
+  (text 70 208 "open" 'centre 'small)
+  (text 160 208 "middle" 'centre 'small)
+  (text 250 208 "close" 'centre 'small))
+(if (>= (said) 1)
+  (begin
+    (rect 50 70 40 120 'grey)
+    (rect 140 140 40 50 'grey)
+    (rect 230 176 40 14 'grey)
+    (text 160 60 "starting over each time" 'centre 'small 'bold))
+  (begin
+    (rect 50 120 40 70 'cool)
+    (rect 140 120 40 70 'cool)
+    (rect 230 120 40 70 'cool)
+    (text 160 60 "carrying on" 'centre 'small 'bold)))
+```
+
+---
+
+## Fix it afterwards
+
+Fix things after the run-through, not during it. When you finish, make
+a quick note of where you got stuck.
+
+Then change that part: a shorter sentence, an easier word, a clearer
+signpost. And do another run-through to see if the fix worked.
+
+```figure
+(still
+  (sp-box 20 90 80 34 "run" #f)
+  (sp-box 120 90 80 34 "note" #f)
+  (sp-box 220 90 80 34 "fix" #f)
+  (arrow 100 107 118 107 'ink 1)
+  (arrow 200 107 218 107 'ink 1)
+  (path '(260 126 260 160 60 160) 'ink 1)
+  (arrow 60 160 60 126 'ink 1))
+(sp-box 120 90 80 34 "note" (= (said) 0))
+(sp-box 220 90 80 34 "fix" (>= (said) 1))
+(if (>= (said) 1) (text 160 190 "then run it again" 'centre 'small))
+```
+
+---
+
+## The time limit
+
+The time limit of a talk is the most time you are given. Going over it
+is not a small thing. The extra minute comes out of the next speaker's
+time, or the audience's.
+
+So time every run-through. A phone, a kitchen clock, or a stopwatch will
+do. You cannot guess the length of a talk; you have to hear it.
+
+```figure
+(still (clock-dial 160 116 70))
+(clock-ticking 160 116 70 3 0)
+(if (>= (said) 1) (text 160 214 "time every run-through" 'centre 'small 'bold))
+```
+
+---
+
+## An example, slowly
+
+Here is a made-up case. Nadia's limit is three minutes, which is one
+hundred and eighty seconds.
+
+Her run-through: opening, twenty-five seconds. Key points, fifty-five,
+sixty and fifty. Closing, twenty-five.
+
+Add them up: two hundred and fifteen seconds. That is thirty-five
+seconds over the limit.
+
+```figure
+(still (text 160 36 "Nadia: limit 3 minutes" 'centre 'small 'bold))
+(sp-timeline 40 150 240 240
+  (if (>= (said) 1)
+    '(("Open" 25) ("P1" 55) ("P2" 60) ("P3" 50) ("End" 25))
+    '())
+  180)
+(if (>= (said) 2) (text 160 214 "215 s: 35 s over" 'centre 'small 'bold))
+```
+
+---
+
+## Cut, don't rush
+
+So what does Nadia do? She does not plan to talk faster. Rushed words
+are hard to follow, and many speakers speed up on the day anyway.
+
+Instead, she cuts. She drops a side story from her second point, thirty
+seconds, and one detail from her third, fifteen. Now the talk takes one
+hundred and seventy seconds.
+
+That leaves ten seconds to spare, and that is good. On the day, a laugh,
+a pause or a slow start can add time. Aim a little under the limit.
+
+```figure
+(still (text 160 36 "change what you say, not how fast" 'centre 'small 'bold))
+(sp-timeline 40 150 240 240
+  (if (>= (said) 1)
+    '(("Open" 25) ("P1" 55) ("P2" 30) ("P3" 35) ("End" 25))
+    '(("Open" 25) ("P1" 55) ("P2" 60) ("P3" 50) ("End" 25)))
+  180)
+(if (>= (said) 1) (text 160 62 "170 s: under the limit" 'centre 'small))
+(if (>= (said) 2) (text 160 80 "10 s to spare" 'centre 'small 'bold))
+```
+
+---
+
+## Too short?
+
+Sometimes a run-through is far too short. Then add an example to one of
+your key points: a story, a picture, a number.
+
+Do not add a new key point to fill the time. That would give listeners
+more to remember, not more to understand.
+
+```figure
+(still (sp-box 60 30 200 34 "Key point 2" #f))
+(if (>= (said) 0)
+  (begin
+    (arrow 160 66 160 96 'ink 1)
+    (sp-box 90 100 140 30 "+ an example" #t)))
+(if (>= (said) 1)
+  (begin
+    (sp-box 90 160 140 30 "+ a new point" #f)
+    (line 90 160 230 190 'ink 2)
+    (line 90 190 230 160 'ink 2)))
+```
+
+---
+
+## More than once
+
+One run-through finds problems. A few more fix them.
+
+Practice on more than one day, not all on the night before. Ask a friend
+or someone at home to listen, then to tell you your main message. If
+they can, the talk works. If not, you know what to fix.
+
+And if you have a phone, record yourself and listen back. It feels
+strange at first, but you will hear things you never noticed.
+
+```figure
+(still (text 160 36 "a few run-throughs" 'centre 'body 'bold))
+(define n (if (>= (said) 1) 4 1))
+(for-range 0 n
+  (lambda (i)
+    (frame (+ 30 (* 68 i)) 70 56 40 'ink 1)
+    (text (+ 58 (* 68 i)) 95 (string-append "day " (fmt (+ i 1) 0)) 'centre 'small)))
+(if (>= (said) 1) (text 160 150 "a friend: \"your message was...\"" 'centre 'small))
+(if (>= (said) 2) (text 160 180 "record it, listen back" 'centre 'small))
+```
+
+---
+
+## In short
+
+Practice out loud, start to end, standing up. Do not stop when you
+stumble; fix it after.
+
+Time every run-through, and cut until the talk fits a little under the
+limit.
+
+```figure
+(sp-box 40 50 240 34 "out loud, start to end" (= (said) 0))
+(sp-box 40 110 240 34 "time it, cut to fit" (>= (said) 1))
+```

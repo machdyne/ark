@@ -144,3 +144,184 @@ length comes out 1 inch too long.
 
 So: line up the end with 0, then read the half-inch mark nearest the
 other end.
+
+# Lecture
+
+## Halves on a ruler
+
+Here is a ruler. The long marks show the inches: 0, 1, 2, 3 and 4.
+
+Between each pair of inch marks is a shorter mark. It cuts the inch into 2 equal parts.
+
+Each part is a half inch. 2 half inches make 1 inch.
+
+```figure
+(still (fr-ruler 40 110 4 60 2))
+(if (>= (said) 1)
+  (for-range 0 4 (lambda (i) (arrow (+ 70 (* 60 i)) 88 (+ 70 (* 60 i)) 106 'ink 1))))
+(if (>= (said) 2)
+  (begin
+    (rect 40 60 30 18 'warm)
+    (frame 40 60 30 18 'ink 1)
+    (text 90 74 "1/2 inch" 'left 'small)
+    (text 160 190 "2 halves = 1 inch" 'centre 'body 'bold)))
+```
+
+---
+
+## Reading a half
+
+This bar starts at 0. It passes the 2. It ends at the half mark after 2.
+
+So it is 2 inches, and a half inch more. You say: 2 and a half inches.
+
+A whole number with a fraction, like 2 and a half, is called a mixed number.
+
+```figure
+(still
+  (fr-ruler 40 110 4 60 2)
+  (rect 40 80 150 20 'cool)
+  (frame 40 80 150 20 'ink 1))
+(if (>= (said) 1) (text 160 172 "2 and a half inches" 'centre 'body))
+(if (>= (said) 2)
+  (begin
+    (math 110 202 "2 1/2" 22)
+    (text 150 206 "a mixed number" 'left 'small 'bold)))
+```
+
+---
+
+## Count the halves
+
+You can also count the half inches along the bar.
+
+One half. One. One and a half. Two. Two and a half.
+
+That is 5 half inches. But we give the length in inches: 2 and a half.
+
+```figure
+(still
+  (fr-ruler 40 110 4 60 2)
+  (rect 40 80 150 20 'cool)
+  (frame 40 80 150 20 'ink 1))
+(if (>= (said) 1)
+  (for-range 1 6 (lambda (i) (text (+ 40 (* 30 i)) 70 (fmt i 0) 'centre 'small 'bold))))
+(if (>= (said) 2) (text 160 190 "5 halves = 2 1/2 inches" 'centre 'body 'bold))
+```
+
+---
+
+## The nearest half inch
+
+Most things do not end right on a mark.
+
+Then find the half-inch mark that is nearest to the end.
+
+Watch the bar grow. The arrow jumps to the nearest half-inch mark.
+
+```figure
+(define L (if (>= (said) 2) (+ 1.1 (* 0.3 (modulo (seconds) 9.3))) 2.3))
+(define h (/ (round (* 2 L)) 2))
+(still (fr-ruler 40 110 4 60 2))
+(rect 40 80 (* 60 L) 20 'warm)
+(frame 40 80 (* 60 L) 20 'ink 1)
+(if (>= (said) 1)
+  (begin
+    (arrow (+ 40 (* 60 h)) 56 (+ 40 (* 60 h)) 78 'ink 1.5)
+    (text 160 190 (string-append "about " (fr-mixed (* 2 h) 2) " inches") 'centre 'body 'bold)))
+```
+
+---
+
+## An example, slowly
+
+A leaf starts at 0. Its tip is between 2 marks.
+
+The marks on each side of the tip are 1 and a half, and 2.
+
+Look closely. The tip is closer to 1 and a half.
+
+So the leaf is about 1 and a half inches long.
+
+```figure
+(still
+  (fr-ruler 40 110 4 60 2)
+  (poly '(40 90 70 78 120 80 139 90 120 100 70 102) 'plant)
+  (path '(40 90 139 90) 'ink 1))
+(if (>= (said) 1)
+  (begin
+    (arrow 130 56 130 76 'ink 1)
+    (arrow 160 56 160 76 'ink 1)
+    (text 160 172 "between 1 1/2 and 2" 'centre 'small)))
+(if (>= (said) 2) (text 160 192 "closer to 1 1/2" 'centre 'small))
+(if (>= (said) 3) (text 160 214 "about 1 1/2 inches" 'centre 'body 'bold))
+```
+
+---
+
+## Start at 0
+
+Here is a slip people make. Ty lines up a stick with the 1, not the 0.
+
+The other end is at 4 and a half. So Ty says the stick is 4 and a half inches long.
+
+But the first inch of the ruler is not under the stick. From 1 to 4 and a half is only 3 and a half inches.
+
+So always line up one end with the 0.
+
+```figure
+(still
+  (fr-ruler 30 110 5 52 2)
+  (rect 82 80 182 20 'earth)
+  (frame 82 80 182 20 'ink 1))
+(if (>= (said) 1) (text 160 176 "Ty says 4 1/2" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (line 30 70 82 70 'bad 3)
+    (text 56 62 "not used" 'centre 'tiny)
+    (text 160 198 "it is 3 1/2 inches" 'centre 'body 'bold)))
+(if (>= (said) 3) (text 160 216 "start at 0" 'centre 'small))
+```
+
+---
+
+## Closer than inches
+
+Why use half inches at all? They let you tell a length more closely.
+
+This crayon is longer than 3 inches. But it is shorter than 4.
+
+With whole inches, you can only say it is about 3 inches. With half inches, you can say it is about 3 and a half. That is closer to its real length.
+
+When you measure, look for the half marks too.
+
+```figure
+(still (fr-ruler 40 110 4 60 2))
+(if (>= (said) 1)
+  (begin
+    (rect 40 82 190 16 'warm)
+    (frame 40 82 190 16 'ink 1)
+    (poly '(230 82 244 90 230 98) 'ink)))
+(if (>= (said) 2)
+  (begin
+    (text 160 176 "nearest inch: about 3" 'centre 'small)
+    (text 160 200 "nearest half inch: about 3 1/2" 'centre 'small 'bold)
+    (arrow 250 56 250 78 'ink 1.5)))
+```
+
+---
+
+## In short
+
+A half inch is 1 of 2 equal parts of an inch.
+
+Line up one end with 0. Then find the half-inch mark nearest the other end.
+
+A length like 2 and a half inches is a mixed number: 2 wholes and a half more.
+
+```figure
+(still (fr-ruler 40 110 4 60 2))
+(if (>= (said) 0) (begin (rect 40 60 30 18 'warm) (frame 40 60 30 18 'ink 1)))
+(if (>= (said) 1) (arrow 40 186 40 150 'ink 1.5))
+(if (>= (said) 2) (math 160 200 "2 1/2" 26))
+```

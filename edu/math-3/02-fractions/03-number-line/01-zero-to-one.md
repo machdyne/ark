@@ -144,3 +144,196 @@ not the marks.
 
 So: to cut the interval from 0 to 1 into equal parts, space the marks
 evenly and count the spaces.
+
+# Lecture
+
+## A stretch of the line
+
+You know number lines. Every number has its own place on the line.
+
+Look at the stretch of the line from 0 to 1. A stretch like this is called an interval.
+
+The interval from 0 to 1 is 1 whole. It is like a whole bar laid on the line.
+
+```figure
+(still (fr-line 40 280 130 2 1 'whole))
+(if (>= (said) 1)
+  (begin
+    (line 40 130 160 130 'warm 5)
+    (text 100 112 "interval" 'centre 'small 'bold)))
+(if (>= (said) 2)
+  (begin
+    (frac-bar-at 40 55 120 30 1 0 'cool)
+    (text 100 45 "1 whole" 'centre 'small)))
+```
+
+---
+
+## A strip on the line
+
+Now cut that whole into equal parts. Here is a bar cut into 4 equal parts.
+
+Lay the bar on the line. Put a tick mark at the end of each part.
+
+Now the interval from 0 to 1 is cut into 4 equal parts. Every part is the same length.
+
+```figure
+(still (frac-bar-at 40 50 240 30 4 0 'cool))
+(fr-line 40 280 140 1 (if (>= (said) 1) 4 1) 'whole)
+(if (>= (said) 1)
+  (for-range 1 4
+    (lambda (i) (line (+ 40 (* 60 i)) 84 (+ 40 (* 60 i)) 130 'grey 1))))
+(if (>= (said) 2) (text 160 210 "4 equal parts" 'centre 'body 'bold))
+```
+
+---
+
+## Marks the same distance apart
+
+You can cut the interval into any number of equal parts. Watch.
+
+The marks must be the same distance apart. Then every space is the same length.
+
+The parts are the spaces between the marks. They are not the marks.
+
+```figure
+(define n (list-ref '(2 3 4 6 8) (modulo (floor (/ (seconds) 2)) 5)))
+(fr-line 40 280 90 1 n 'whole)
+(if (>= (said) 2)
+  (for-range 0 n
+    (lambda (i) (rect (+ 42 (* (/ 240 n) i)) 120 (- (/ 240 n) 4) 8 (if (even? i) 'warm 'cool)))))
+(text 160 170 (string-append (fmt n 0) " equal parts") 'centre 'body 'bold)
+```
+
+---
+
+## Count spaces, not marks
+
+Here is a slip people make. This line is cut into 4 equal parts. Count the tick marks.
+
+There are 5 marks: one at 0, one at 1, and 3 inside.
+
+But there are only 4 spaces. There is always 1 more mark than spaces.
+
+So when you are asked for the parts, count the spaces.
+
+```figure
+(still (fr-line 40 280 100 1 4 'whole))
+(if (>= (said) 1)
+  (for-range 0 5
+    (lambda (i) (text (+ 40 (* 60 i)) 80 (fmt (+ i 1) 0) 'centre 'small))))
+(if (>= (said) 2)
+  (for-range 0 4
+    (lambda (i)
+      (begin
+        (rect (+ 43 (* 60 i)) 140 54 8 (if (even? i) 'warm 'cool))
+        (text (+ 70 (* 60 i)) 170 (fmt (+ i 1) 0) 'centre 'body 'bold)))))
+(if (>= (said) 3) (text 160 210 "5 marks, 4 parts" 'centre 'body))
+```
+
+---
+
+## How many new marks?
+
+Say you want 3 equal parts. You already have marks at 0 and 1.
+
+One mark inside makes 2 parts. Two marks inside make 3 parts.
+
+So you need 1 mark fewer than the number of parts. For 3 parts, draw 2 new marks.
+
+```figure
+(define (bare y)
+  (line 32 y 288 y 'ink 1.5)
+  (line 40 (- y 7) 40 (+ y 7) 'ink 2)
+  (line 280 (- y 7) 280 (+ y 7) 'ink 2)
+  (text 40 (+ y 22) "0" 'centre 'body)
+  (text 280 (+ y 22) "1" 'centre 'body))
+(still (bare 70) (bare 150))
+(if (>= (said) 1)
+  (begin
+    (line 160 64 160 76 'ink 1)
+    (text 160 50 "1 mark: 2 parts" 'centre 'small)
+    (line 120 144 120 156 'ink 1)
+    (line 200 144 200 156 'ink 1)
+    (text 160 130 "2 marks: 3 parts" 'centre 'small)))
+(if (>= (said) 2) (text 160 210 "1 fewer mark than parts" 'centre 'body 'bold))
+```
+
+---
+
+## Equal or not?
+
+Look at these two lines. Each one is cut into 4 parts.
+
+On line A, the marks are the same distance apart. The 4 parts are equal.
+
+On line B, some spaces are long and some are short. Those parts are not equal.
+
+```figure
+(still
+  (label 30 64 "A" 'body 'bold)
+  (fr-line 50 280 60 1 4 'whole)
+  (label 30 154 "B" 'body 'bold)
+  (line 42 150 288 150 'ink 1.5)
+  (for-each (lambda (x) (line x 145 x 155 'ink 1)) '(50 90 170 220 280))
+  (text 50 172 "0" 'centre 'body)
+  (text 280 172 "1" 'centre 'body))
+(if (>= (said) 1) (text 165 100 "equal" 'centre 'small 'bold))
+(if (>= (said) 2) (text 165 200 "not equal" 'centre 'small 'bold))
+```
+
+---
+
+## An example, slowly
+
+Let's cut the interval from 0 to 1 into 8 equal parts.
+
+Draw a line. Mark 0 and 1.
+
+You need 8 spaces, so you need 7 new marks inside.
+
+A trick helps. Cut the interval in half. Cut each half in half. Then cut each of those in half again. Now you have 8 equal parts.
+
+```figure
+(define b
+  (cond ((< (said) 2) 1)
+        ((= (said) 2) 8)
+        (else (list-ref '(2 4 8 8) (modulo (floor (/ (seconds) 1.5)) 4)))))
+(if (>= (said) 1) (fr-line 40 280 110 1 b 'whole))
+(if (>= (said) 2) (text 160 190 (string-append (fmt b 0) " equal parts") 'centre 'body 'bold))
+```
+
+---
+
+## On a ruler
+
+You see intervals cut into equal parts on a ruler.
+
+The space from 0 to 1 inch is cut into equal parts by small marks.
+
+Those marks help you measure things that are not a whole number of inches long.
+
+```figure
+(still (fr-ruler 40 90 2 120 4))
+(if (>= (said) 1)
+  (begin
+    (line 40 80 160 80 'warm 4)
+    (text 100 66 "0 to 1 inch" 'centre 'small 'bold)))
+(if (>= (said) 2) (text 160 190 "4 equal parts in each inch" 'centre 'small))
+```
+
+---
+
+## In short
+
+The interval from 0 to 1 is 1 whole.
+
+To cut it into equal parts, put marks the same distance apart.
+
+The parts are the spaces. There is 1 more mark than spaces.
+
+```figure
+(fr-line 40 280 100 1 (if (>= (said) 1) 4 1) 'whole)
+(if (>= (said) 0) (text 160 60 "1 whole" 'centre 'body))
+(if (>= (said) 2) (text 160 190 "5 marks, 4 parts" 'centre 'body 'bold))
+```

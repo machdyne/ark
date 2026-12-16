@@ -181,3 +181,231 @@ Answer that one honestly, offer to find out, and then do the follow-up.
 So: when you do not know, say so, offer to find out, and follow up --
 and with a clear message, practice and these habits, you are ready to
 speak in public.
+
+# Lecture
+
+## The question you can't answer
+
+Theo, a made-up speaker, has just given a talk about a bike repair day
+at his school. A hand goes up: "How many bikes did the repair day fix
+last year?"
+
+Theo does not know. He feels his face get hot.
+
+That moment comes to every speaker sooner or later. Nobody knows
+everything about their subject. It is normal, and there is a good way
+to handle it.
+
+```figure
+(still
+  (frame 30 40 260 50 'ink 1)
+  (text 160 62 "\"How many bikes did the repair" 'centre 'small)
+  (text 160 80 "day fix last year?\"" 'centre 'small))
+(if (>= (said) 1) (text 160 140 "?" 'centre 'big 'bold))
+(if (>= (said) 2) (text 160 200 "it happens to every speaker" 'centre 'small 'bold))
+```
+
+---
+
+## Don't make it up
+
+The worst thing Theo can do is make up a number that sounds right.
+"Oh, about two hundred."
+
+If it turns out to be wrong, the cost is not just one number.
+Listeners may stop trusting the rest of what he said, even the parts
+that were true.
+
+```figure
+(still (sp-box 60 40 200 36 "\"About two hundred.\"" #f))
+(if (>= (said) 1)
+  (begin
+    (arrow 160 78 160 110 'ink 1)
+    (text 160 130 "wrong?" 'centre 'small 'bold)
+    (sp-box 20 160 90 30 "point 1" #f)
+    (sp-box 115 160 90 30 "point 2" #f)
+    (sp-box 210 160 90 30 "point 3" #f)
+    (text 160 214 "all of it in doubt" 'centre 'small)))
+```
+
+---
+
+## "I don't know"
+
+The honest answer is short: "I don't know."
+
+It can feel like failing. It is not. Listeners know nobody knows
+everything, and a speaker who says so plainly sounds like someone they
+can trust.
+
+```figure
+(still (text 160 100 "\"I don't know.\"" 'centre 'big 'bold))
+(if (>= (said) 1) (text 160 160 "honest, short, trusted" 'centre 'small))
+```
+
+---
+
+## I'll find out
+
+"I don't know" can be followed by a promise: "I'll find out and let
+you know." Then ask how to reach the person, or tell them where you
+will post the answer.
+
+What you do after the talk to keep that promise is called a follow-up.
+You find the answer, and you send it to the person who asked.
+
+A promise to find out is only worth making if you keep it. Break it,
+and the asker may not trust you next time.
+
+```figure
+(still
+  (sp-box 20 80 90 34 "don't know" #f)
+  (sp-box 115 80 90 34 "find out" #f)
+  (sp-box 210 80 90 34 "send it" #f)
+  (arrow 110 97 113 97 'ink 1)
+  (arrow 205 97 208 97 'ink 1))
+(sp-box 115 80 90 34 "find out" (= (said) 0))
+(if (>= (said) 1)
+  (begin
+    (sp-box 210 80 90 34 "send it" #t)
+    (text 255 140 "follow-up" 'centre 'small 'bold)))
+(if (>= (said) 2) (text 160 200 "only promise what you'll keep" 'centre 'small))
+```
+
+---
+
+## Other honest answers
+
+You have other honest answers too. Say what you do know: "I don't
+know the exact number, but I know it was more than our bike shed holds."
+
+Ask the room: "Does anyone here know?" Sometimes someone does.
+
+Or say where to look: "The school newsletter has the full report."
+
+What you never do is guess, and say it as a fact.
+
+```figure
+(still (text 160 36 "honest answers" 'centre 'body 'bold))
+(sp-box 40 60 240 30 "what you do know" (= (said) 0))
+(if (>= (said) 1) (sp-box 40 100 240 30 "ask the room" (= (said) 1)))
+(if (>= (said) 2) (sp-box 40 140 240 30 "where to look" (= (said) 2)))
+(if (>= (said) 3) (text 160 206 "never a guess dressed as fact" 'centre 'small 'bold))
+```
+
+---
+
+## Far from the subject
+
+Some questions are far from your subject. Answer briefly if you can.
+If not, offer to talk afterwards: "That's a bigger question than I can
+answer now. Can we talk after?"
+
+That is polite, and it keeps question time for the talk everyone came
+to hear.
+
+```figure
+(still
+  (ring 160 110 50 'ink 1.5)
+  (text 160 115 "your subject" 'centre 'small 'bold))
+(dot 270 60 'ink)
+(text 258 46 "off-topic" 'centre 'small)
+(if (>= (said) 0) (text 160 200 "\"Can we talk after?\"" 'centre 'small))
+(if (>= (said) 1) (arrow 262 64 212 96 'ink 1))
+```
+
+---
+
+## Hard questions
+
+Some questions are hard, or even unfriendly. "This repair day is a
+waste of everyone's Saturday."
+
+Stay calm and polite. Look for the fair part inside the words. Here it
+is a worry about time. So answer that: "I hear the worry about time.
+It runs for two hours, and you can come for just twenty minutes."
+
+Do not argue. You do not have to win. You only have to be clear and
+fair.
+
+```figure
+(still (frame 20 30 280 46 'ink 1))
+(text 160 58 "\"A waste of everyone's Saturday.\"" 'centre 'small)
+(if (>= (said) 1)
+  (begin
+    (text 160 110 "the fair part: time" 'centre 'small 'bold)
+    (text 160 140 "\"Two hours; come for twenty minutes.\"" 'centre 'small)))
+(if (>= (said) 2) (text 160 200 "clear and fair, not winning" 'centre 'small))
+```
+
+---
+
+## Ending question time
+
+Keep an eye on the time. When it is nearly up, say: "We have time for
+one more question."
+
+After you answer it, give your main message once more, in one sentence,
+and say thank you.
+
+That way the last thing listeners hear is your message, not the last
+question.
+
+```figure
+(still (text 160 36 "the very end" 'centre 'body 'bold))
+(sp-box 40 60 240 30 "\"Time for one more.\"" (= (said) 0))
+(if (>= (said) 1) (sp-box 40 110 240 30 "the message, once more" #t))
+(if (>= (said) 1) (sp-box 40 160 240 30 "\"Thank you.\"" #f))
+```
+
+---
+
+## Theo, slowly
+
+So what does Theo say? First, the honest part: "I don't know the exact
+number."
+
+Then what he does know: "I know we fixed enough to fill the bike rack
+twice."
+
+Then the promise: "I'll ask the teacher who ran it, and put the number
+in the class chat by Friday."
+
+And on Thursday, he asks, and he posts it. That is the follow-up, and
+it is what makes the promise worth something.
+
+```figure
+(still (frame 20 20 280 200 'ink 1))
+(text 34 48 "\"I don't know the exact number.\"" 'small)
+(if (>= (said) 1) (text 34 80 "\"...enough to fill the rack twice.\"" 'small))
+(if (>= (said) 2) (text 34 112 "\"I'll ask, and post it by Friday.\"" 'small))
+(if (>= (said) 3) (text 34 150 "Thursday: asks, posts it" 'small 'bold))
+```
+
+---
+
+## Ready
+
+That brings the whole course together. Know your audience and your one
+main message. Hold it up with about three key points, between a hook
+and a closing.
+
+Practice out loud and on time, from short notes. Expect nerves, and
+speak well anyway.
+
+Speak to the back row, pause on purpose, and give each thought to one
+listener. Then take questions honestly.
+
+The rest is learned the only way speaking is ever learned: by speaking.
+So give more talks. Each one will teach you something.
+
+```figure
+(define (row y s n) (sp-box 30 y 260 26 s (= (said) n)))
+(row 22 "audience, message" 0)
+(row 50 "three points, hook, closing" 0)
+(row 78 "out loud, on time, notes" 1)
+(row 106 "nerves: speak anyway" 1)
+(row 134 "voice, pauses, eyes" 2)
+(row 162 "questions, honestly" 2)
+(if (>= (said) 3) (text 160 212 "now: speak" 'centre 'body 'bold))
+```

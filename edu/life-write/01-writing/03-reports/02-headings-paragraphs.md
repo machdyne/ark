@@ -183,3 +183,234 @@ still follow the report.
 
 So: headings let a reader find their way, and short paragraphs that
 start with a topic sentence let them follow it.
+
+# Lecture
+
+## A wall of text
+
+Here is a made-up report. Nadia, at a flower shop called Pellanor
+Flowers, has written two pages on whether to buy a second delivery
+van.
+
+Her manager wants to know one thing: what will it cost?
+
+But the report is one long block of text. To find the cost, he has to
+read from the top, or hunt through it line by line.
+
+```figure
+(still
+  (frame 70 24 180 170 'ink 1.5)
+  (for-range 0 13
+    (lambda (i) (rect 80 (+ 36 (* i 12)) (if (= (modulo i 4) 3) 110 155) 5 'grey))))
+(if (>= (said) 1) (text 160 212 "where is the cost?" 'centre 'small 'bold))
+```
+
+---
+
+## Signposts
+
+A heading is a short title over one part of a report. It tells the
+reader what that part is about.
+
+With headings, the manager can skim down the page, see "What it
+costs", and jump straight there. He can skip the rest, or read it
+later.
+
+Headings add a few words. They do not make a report shorter. They make
+it easy to find your way.
+
+```figure
+(still (frame 70 24 180 186 'ink 1.5))
+(define (part y head n)
+  (begin
+    (text 80 y head 'small 'bold)
+    (for-range 0 n (lambda (i) (rect 80 (+ y 6 (* i 10)) (if (= i (- n 1)) 100 150) 5 'grey)))))
+(part 44 "Summary" 2)
+(part 86 "What we found" 3)
+(part 138 "What it costs" 2)
+(part 180 "What we suggest" 2)
+(if (>= (said) 1) (frame 74 126 172 40 'ink 2))
+```
+
+---
+
+## Headings that say something
+
+A good heading is short, plain, and says what is in its part.
+
+"Section 2" tells the reader the order, not the content. "Other" or
+"Further considerations" could be over almost anything.
+
+"What it costs" or "What we suggest" tells them exactly where they are.
+
+Some writers use questions as headings: "How long will it take?" A
+reader with that question finds the answer at once.
+
+```figure
+(if (>= (said) 1)
+  (begin
+    (text 40 60 "Section 2" 'body)
+    (text 40 88 "Other" 'body)
+    (text 280 74 "says nothing" 'small 'right)))
+(if (>= (said) 2)
+  (begin
+    (text 40 128 "What it costs" 'body 'bold)
+    (text 40 156 "What we suggest" 'body 'bold)))
+(if (>= (said) 3) (text 40 196 "How long will it take?" 'body 'bold))
+```
+
+---
+
+## One idea, one paragraph
+
+Inside each part, keep every paragraph to one idea. When the idea
+changes, start a new paragraph.
+
+Nadia's draft has one paragraph about the van that covers its price,
+the driver's hours, and where to park it. That is one subject, but
+three ideas.
+
+Split it into three, and each idea has its own place.
+
+```figure
+(if (< (said) 2)
+  (begin
+    (frame 60 40 200 110 'ink 1.5)
+    (for-range 0 8 (lambda (i) (rect 70 (+ 52 (* i 12)) 170 5 'grey)))))
+(if (= (said) 1)
+  (begin
+    (text 160 180 "price, hours, parking" 'centre 'small 'bold)))
+(if (>= (said) 2)
+  (begin
+    (wr-block 60 40 200 40 "price" 'grey)
+    (wr-block 60 92 200 40 "driver's hours" 'grey)
+    (wr-block 60 144 200 40 "parking" 'grey)))
+```
+
+---
+
+## Not too long, not too short
+
+A long block of text is hard to read, most of all on a screen. Readers
+tend to skip it.
+
+Short paragraphs of a few sentences leave white space between them.
+The page looks easier to read, and it is.
+
+But do not go too far. If every sentence is its own paragraph, ideas
+that belong together are torn apart. Count the ideas, not the
+sentences.
+
+```figure
+(define (bars x y n) (for-range 0 n (lambda (i) (rect x (+ y (* i 9)) 70 4 'grey))))
+(still
+  (frame 20 40 84 150 'ink 1) (frame 118 40 84 150 'ink 1) (frame 216 40 84 150 'ink 1)
+  (bars 27 52 14) (bars 125 52 4) (bars 125 102 3) (bars 125 144 4)
+  (for-range 0 9 (lambda (i) (rect 223 (+ 52 (* i 15)) 70 4 'grey)))
+  (text 62 212 "a wall" 'centre 'small))
+(if (>= (said) 1) (text 160 212 "one idea each" 'centre 'small 'bold))
+(if (>= (said) 2) (text 258 212 "torn apart" 'centre 'small))
+```
+
+---
+
+## The topic sentence
+
+Now the first sentence of each paragraph. In work writing, start with
+the paragraph's point.
+
+That first sentence is the topic sentence. It says what the paragraph
+is about, and what it shows. The sentences after it give the details.
+
+"The second van would pay for itself in two years." That is a topic
+sentence. "Last year we paid eleven thousand dollars for hired vans"
+is a detail that supports it.
+
+```figure
+(still (frame 40 40 240 100 'ink 1.5))
+(if (>= (said) 1)
+  (begin
+    (rect 50 52 220 8 'ink)
+    (for-range 0 4 (lambda (i) (rect 50 (+ 72 (* i 14)) (if (= i 3) 120 210) 5 'grey)))
+    (text 160 166 "point first, details after" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (text 160 190 "pays for itself in 2 years" 'centre 'small 'bold)
+    (text 160 210 "hired vans last year: 11,000" 'centre 'small)))
+```
+
+---
+
+## Skimming the first lines
+
+Here is why it matters. A reader can read only the first sentence of
+each paragraph, and still follow the whole report.
+
+Busy managers often read just that way: the headings, then the first
+lines, then the details only where they care.
+
+A point saved for the end of a paragraph is missed by exactly those
+readers.
+
+```figure
+(still
+  (frame 70 24 180 186 'ink 1.5)
+  (text 80 42 "What it costs" 'small 'bold)
+  (text 80 128 "What we suggest" 'small 'bold)
+  (rect 80 50 155 6 'ink)
+  (rect 80 62 150 4 'grey) (rect 80 70 120 4 'grey)
+  (rect 80 86 155 6 'ink)
+  (rect 80 98 140 4 'grey) (rect 80 106 100 4 'grey)
+  (rect 80 136 155 6 'ink)
+  (rect 80 148 150 4 'grey) (rect 80 156 130 4 'grey)
+  (rect 80 172 155 6 'ink)
+  (rect 80 184 120 4 'grey))
+(if (>= (said) 1) (text 290 100 "read" 'small 'right 'bold))
+```
+
+---
+
+## One example, slowly
+
+Here is a made-up paragraph without a topic sentence. "Drivers waited
+twenty-five minutes a day at the loading door. A booking sheet cut that
+to five. It cost nothing but a clipboard."
+
+First, what is its point? The booking sheet saved time, almost for
+free.
+
+Second, say that in one sentence, and put it first. "A booking sheet
+for the loading door saved the drivers time, at almost no cost."
+
+Third, the details follow: the minutes, and the clipboard.
+
+```figure
+(text 30 40 "Drivers waited 25 minutes a day." 'small)
+(text 30 58 "A booking sheet cut that to 5." 'small)
+(text 30 76 "It cost nothing but a clipboard." 'small)
+(if (>= (said) 1) (text 160 106 "point: time saved, almost free" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (frame 20 124 280 46 'ink 1.5)
+    (text 30 142 "A booking sheet saved the drivers" 'small 'bold)
+    (text 30 160 "time, at almost no cost." 'small 'bold)))
+(if (>= (said) 3) (text 30 196 "then: 25 minutes, 5, a clipboard" 'small))
+```
+
+---
+
+## In short
+
+Headings let a reader find their way: short, plain, and saying what is
+below them.
+
+Short paragraphs, one idea each, are easy to read.
+
+And a topic sentence first in each paragraph lets a skimming reader
+follow the whole report.
+
+```figure
+(still (wr-block 40 40 240 40 "headings that say something" 'grey))
+(if (>= (said) 1) (wr-block 40 96 240 40 "one idea a paragraph" 'grey))
+(if (>= (said) 2) (wr-block 40 152 240 40 "topic sentence first" 'grey))
+```

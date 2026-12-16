@@ -175,3 +175,188 @@ You lay a sticker on a postcard. The sticker fits on it, and the postcard shows 
 ```
 
 Now you know that area is how much flat space a shape covers.
+
+# Lecture
+
+## A rug and a mat
+
+Look at the floor. Here is a big rug and a small mat.
+
+The rug covers more of the floor than the mat.
+
+How much flat space a shape covers is called its area. The rug has more area.
+
+```figure
+(still
+  (rect 40 40 160 120 'cool)
+  (frame 40 40 160 120 'ink 2)
+  (rect 220 110 70 50 'warm)
+  (frame 220 110 70 50 'ink 2)
+  (label 120 182 "rug" 'body 'bold)
+  (label 255 182 "mat" 'body 'bold))
+(if (>= (said) 1) (text 160 210 "the rug covers more" 'centre 'small))
+(if (>= (said) 2) (text 255 70 "area" 'centre 'big 'bold))
+```
+
+---
+
+## Area is the inside
+
+Area is the space inside a shape. It is not the line around it.
+
+The line around it is the edge. The area is all of the inside.
+
+When you paint a wall, you paint its area. You cover all of it.
+
+```figure
+(define w (if (>= (said) 2) (* 200 (/ (modulo (seconds) 4) 4)) 200))
+(if (= (said) 1) (rect 60 40 200 140 'grey))
+(if (>= (said) 2) (rect 60 40 w 140 'cool))
+(frame 60 40 200 140 'ink 3)
+(if (<= (said) 1) (text 160 28 "edge" 'centre 'body))
+(if (= (said) 1)
+  (begin
+    (rect 80 100 160 22 'paper)
+    (text 160 115 "area: all of the inside" 'centre 'small 'bold)))
+(if (>= (said) 2) (text 160 210 "painting the area" 'centre 'small))
+```
+
+---
+
+## Lay one on the other
+
+How can you tell which shape has more area? One way is to lay one on the other.
+
+Here is a card and a book cover. Lay the card on the book cover.
+
+The card fits inside, with space left over. So the card has less area than the book cover.
+
+```figure
+(still
+  (rect 40 50 150 110 'cool)
+  (frame 40 50 150 110 'ink 2)
+  (label 115 40 "book cover" 'small))
+(if (>= (said) 1)
+  (begin (rect 50 60 90 70 'warm) (frame 50 60 90 70 'ink 2) (label 95 148 "card" 'small))
+  (begin (rect 210 80 80 60 'warm) (frame 210 80 80 60 'ink 2) (label 250 160 "card" 'small)))
+(if (>= (said) 2) (text 160 200 "the card has less area" 'centre 'body 'bold))
+```
+
+---
+
+## Same squares, new shape
+
+Two shapes can look different and still have the same area.
+
+This strip is made of 4 squares in a row.
+
+Now watch the same 4 squares move into a block.
+
+Both shapes cover 4 squares. So they have the same area.
+
+```figure
+(define t (if (>= (said) 2) (/ (clamp (- (modulo (seconds) 5) 1) 0 2) 2) 0))
+(if (>= (said) 2) (grid 200 50 2 2 30 'grey))
+(for-range 0 4
+  (lambda (i)
+    (let ((x (lerp (+ 40 (* 30 i)) (+ 200 (* 30 (modulo i 2))) t))
+          (y (lerp 80 (+ 50 (* 30 (quotient i 2))) t)))
+      (begin
+        (rect (+ x 2) (+ y 2) 26 26 'warm)
+        (frame x y 30 30 'ink 1.5)))))
+(if (>= (said) 1) (text 100 140 "a strip" 'centre 'small))
+(if (>= (said) 2) (text 230 140 "a block" 'centre 'small))
+(if (>= (said) 3) (text 160 200 "4 squares each: the same area" 'centre 'small 'bold))
+```
+
+---
+
+## A slip to watch for
+
+Here is a slip people make. They think the longer shape has more area.
+
+The strip is longer. But it is thinner too.
+
+Count the squares. Each shape covers 4. So their areas are the same.
+
+```figure
+(still
+  (ms-tiles 40 80 4 1 30 'warm)
+  (ms-tiles 200 65 2 2 30 'warm))
+(if (>= (said) 1)
+  (begin
+    (text 100 136 "longer, thinner" 'centre 'small)
+    (text 230 150 "shorter, wider" 'centre 'small)))
+(if (>= (said) 2) (text 160 200 "4 squares and 4 squares" 'centre 'body 'bold))
+```
+
+---
+
+## An example, slowly
+
+A blanket and a towel lie on a bed. Which has more area?
+
+Lay the towel on the blanket.
+
+The towel fits. And the blanket still shows all around it.
+
+So the towel covers less space. The blanket has more area.
+
+```figure
+(still
+  (rect 50 40 220 140 'cool)
+  (frame 50 40 220 140 'ink 2)
+  (label 160 200 "blanket" 'small))
+(if (>= (said) 1)
+  (begin
+    (rect 110 80 100 60 'warm)
+    (frame 110 80 100 60 'ink 2)
+    (label 160 114 "towel" 'small)))
+(if (>= (said) 3) (text 160 218 "the blanket has more area" 'centre 'small 'bold))
+```
+
+---
+
+## Covering things
+
+You use area whenever you cover something flat.
+
+How much paper do you need to cover a book? That depends on the area of the book.
+
+How much carpet do you need for a room? That is the area of the floor.
+
+Area is not how heavy, and not how long. It is how much flat space a shape covers.
+
+```figure
+(if (>= (said) 1)
+  (begin
+    (rect 40 60 90 110 'accent)
+    (frame 40 60 90 110 'ink 2)
+    (text 85 194 "book" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (ms-tiles 170 60 4 4 27 'grey)
+    (text 224 194 "floor" 'centre 'small)))
+```
+
+---
+
+## In short
+
+Area is how much flat space a shape covers. It is all of the inside.
+
+To compare 2 areas, you can lay one shape on the other.
+
+Shapes can look different and still have the same area.
+
+```figure
+(still
+  (rect 40 50 150 110 'cool)
+  (frame 40 50 150 110 'ink 2))
+(if (>= (said) 1) (begin (rect 50 60 90 70 'warm) (frame 50 60 90 70 'ink 2)))
+(if (>= (said) 2)
+  (begin
+    (ms-tiles 220 60 1 4 25 'warm)
+    (ms-tiles 250 160 2 2 25 'warm)))
+(text 115 194 "area: the inside" 'centre 'small 'bold)
+```

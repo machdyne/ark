@@ -197,3 +197,266 @@ make it shorter.
 
 So: a talk starts with its audience, and with one main message, in one
 sentence, that this audience needs.
+
+# Lecture
+
+## Same talk, two rooms
+
+Meet Mara, a made-up speaker who knows a lot about bikes. On Monday she
+shows a class of ten-year-olds how to fix a flat tire. On Tuesday she
+gives the very same talk to a cycling club.
+
+The children are lost after a minute. She says "tire lever" and "bead"
+and never explains them.
+
+The club is bored. They have fixed a hundred flats, and she spends ten
+minutes on things they already know.
+
+Nothing was wrong with what Mara knew. Something was wrong with who she
+planned for.
+
+```figure
+(still
+  (sp-box 100 24 120 34 "one talk" #f)
+  (arrow 140 58 90 96 'ink 1)
+  (arrow 180 58 230 96 'ink 1))
+(sp-box 30 100 120 34 "a class, age 10" (= (said) 1))
+(sp-box 170 100 120 34 "a cycling club" (= (said) 2))
+(if (>= (said) 1) (text 90 162 "lost: new words" 'centre 'small))
+(if (>= (said) 2) (text 230 162 "bored: old news" 'centre 'small))
+(if (>= (said) 3) (text 160 208 "plan for the listener" 'centre 'body 'bold))
+```
+
+---
+
+## Who is listening
+
+The audience of a talk is the people who listen to it: your class, a
+club, a meeting at work, the guests at a wedding.
+
+More than two thousand years ago, the Greek thinker Aristotle wrote that
+a speech has three parts: the speaker, the subject and the listener. And
+he said it is the listener who decides what the speech is for.
+
+So the first question in planning is not "What do I want to say?" It is
+"Who will be listening?"
+
+```figure
+(still
+  (sp-box 20 150 66 34 "class" #f)
+  (sp-box 90 150 66 34 "club" #f)
+  (sp-box 160 150 66 34 "work" #f)
+  (sp-box 230 150 66 34 "wedding" #f))
+(if (>= (said) 1)
+  (begin
+    (sp-box 20 30 80 34 "speaker" #f)
+    (sp-box 120 30 80 34 "subject" #f)
+    (sp-box 220 30 80 34 "listener" #t)
+    (text 160 100 "the listener decides what it is for" 'centre 'small)))
+(if (>= (said) 2) (text 160 212 "Who will be listening?" 'centre 'body 'bold))
+```
+
+---
+
+## What they know already
+
+Three questions help you plan for an audience. The first is: what do
+they know already?
+
+Beginners need new words explained. Experts get bored if you go over
+the basics. Neither group is wrong. They just need different talks.
+
+So for the class, Mara names each tool as she holds it up: this is a
+tire lever, and it lifts the tire off the rim. For the club, she skips
+that and shares a trick for a tire that will not budge.
+
+```figure
+(still
+  (arrow 40 60 280 60 'ink 1.5)
+  (text 40 46 "beginners" 'small)
+  (text 280 46 "experts" 'right 'small))
+(if (>= (said) 1)
+  (begin
+    (text 85 100 "explain new words" 'centre 'small)
+    (text 235 100 "skip the basics" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (sp-box 25 130 120 34 "name each tool" #f)
+    (sp-box 175 130 120 34 "share a trick" #f)
+    (text 160 210 "same subject, new listeners" 'centre 'small 'bold)))
+```
+
+---
+
+## Why they came, and how long
+
+The second question is: why are they here? People come to learn, to
+decide something, or to celebrate. A speech at a birthday party should
+not sound like a lesson.
+
+The third question is: how long do they have? Five minutes and an hour
+are different talks. In three minutes you must leave most things out,
+so you had better know which things matter.
+
+Answer all three, and you can picture your listeners before you write a
+single word.
+
+```figure
+(sp-box 40 30 240 34 "What do they know already?" (>= (said) 2))
+(sp-box 40 90 240 34 "Why are they here?" (or (= (said) 0) (= (said) 2)))
+(sp-box 40 150 240 34 "How long do they have?" (>= (said) 1))
+```
+
+---
+
+## One main message
+
+The main message of a talk is the one idea you want listeners to
+remember, said in one sentence.
+
+Why only one? Listeners will not remember every detail. So you decide
+which idea must stay with them, instead of leaving it to chance.
+
+Every story, every fact and every example in the talk is there to
+support that one idea.
+
+Here is a useful test. If you cannot say your message in one sentence,
+you may not yet know what your talk is about.
+
+```figure
+(still
+  (sp-box 90 100 140 40 "main message" #t))
+(if (>= (said) 1)
+  (begin
+    (sp-box 30 40 56 24 "fact" #f)
+    (sp-box 234 40 56 24 "story" #f)
+    (sp-box 30 170 56 24 "example" #f)
+    (sp-box 234 170 56 24 "number" #f)))
+(if (>= (said) 2)
+  (begin
+    (arrow 80 64 104 98 'ink 1)
+    (arrow 240 64 216 98 'ink 1)
+    (arrow 80 170 104 142 'ink 1)
+    (arrow 240 170 216 142 'ink 1)))
+(if (>= (said) 3) (text 160 212 "one sentence, or not sure yet" 'centre 'small 'bold))
+```
+
+---
+
+## Subject or message?
+
+A subject is what a talk is about. A message is what you say about it.
+One subject can carry many different messages.
+
+Take the subject "the park". A message might be: our park needs more
+benches, so that older neighbors can rest on their walks.
+
+Take the subject "phones". A message might be: leave your phone in
+another room while you study for a week, and see what changes.
+
+Each message is a whole sentence that tells listeners what to think or
+do. A subject alone, like "phones", tells them nothing yet.
+
+```figure
+(still
+  (text 60 30 "subject" 'centre 'small 'bold)
+  (text 200 30 "message" 'centre 'small 'bold)
+  (line 30 38 290 38 'ink 1))
+(if (>= (said) 1)
+  (begin
+    (text 60 70 "the park" 'centre 'small)
+    (text 110 66 "Our park needs benches," 'small)
+    (text 110 82 "so older neighbors" 'small)
+    (text 110 98 "can rest on walks." 'small)))
+(if (>= (said) 2)
+  (begin
+    (text 60 140 "phones" 'centre 'small)
+    (text 110 136 "Study for a week with" 'small)
+    (text 110 152 "your phone in another" 'small)
+    (text 110 168 "room, and see." 'small)))
+(if (>= (said) 3) (text 160 214 "a message is a whole sentence" 'centre 'small 'bold))
+```
+
+---
+
+## An example, slowly
+
+Here is a made-up case. Ines has two minutes at her swim club's family
+evening to talk about a bake sale.
+
+First, the audience: parents, and younger brothers and sisters. They
+know the club, but they have not heard about the sale.
+
+Why are they here? To see what the club does and enjoy the evening. Two
+minutes is all they will give her.
+
+What do they need? The day, the time, and one good reason to come.
+
+So her main message is: come to our bake sale on Saturday at ten,
+because it pays for new kickboards for the youngest swimmers.
+
+```figure
+(still (frame 20 20 280 200 'ink 1))
+(text 34 46 "Talk plan: Ines, 2 minutes" 'small 'bold)
+(if (>= (said) 1) (text 34 72 "Who: parents, siblings" 'small))
+(if (>= (said) 1) (text 34 90 "They know: the club" 'small))
+(if (>= (said) 2) (text 34 112 "Here for: a nice evening" 'small))
+(if (>= (said) 3) (text 34 134 "Need: day, time, a reason" 'small))
+(if (>= (said) 4)
+  (begin
+    (text 34 162 "Message: bake sale, Saturday" 'small 'bold)
+    (text 34 180 "at ten; it buys kickboards." 'small 'bold)))
+```
+
+---
+
+## The list trap
+
+The most common mistake sounds like this: "My message is trees, the
+climate, our street, and some facts about birds."
+
+That is a list of subjects. It is not a sentence, and it says nothing.
+Listeners leave with a pile of facts and no idea what to do with them.
+
+The fix is to choose. What one thing should they think or do? Perhaps:
+our street needs five more trees, and we can plant them together in
+spring.
+
+```figure
+(still
+  (sp-box 20 40 66 34 "trees" #f)
+  (sp-box 90 40 66 34 "climate" #f)
+  (sp-box 160 40 66 34 "street" #f)
+  (sp-box 230 40 66 34 "birds" #f))
+(if (>= (said) 1) (text 160 110 "a list, not a sentence" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (arrow 160 120 160 150 'ink 1)
+    (sp-box 30 156 260 40 "Our street needs five trees." #t)))
+```
+
+---
+
+## One breath
+
+Here is a test to do out loud: say your main message in one breath.
+
+If you run out of air halfway, the message is too long. Do not talk
+faster to make it fit. Cut it until it says one idea simply.
+
+So: every talk starts with two decisions. Who is listening, and what
+one sentence they need to take home.
+
+```figure
+(still
+  (text 160 50 "say it in one breath" 'centre 'body 'bold)
+  (text 160 96 "breath" 'centre 'small)
+  (frame 60 104 200 16 'ink 1))
+(define air (- 1 (/ (modulo (seconds) 5) 5)))
+(rect 60 104 (* 200 air) 16 'cool)
+(if (>= (said) 1) (text 160 150 "too long? cut it, don't rush" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (sp-box 20 180 135 34 "who is listening" #t)
+    (sp-box 165 180 135 34 "one sentence" #t)))
+```

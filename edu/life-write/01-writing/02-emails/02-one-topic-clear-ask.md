@@ -165,3 +165,241 @@ wait for days.
 
 So: one topic an email, and a clear ask that says who does what, by
 when.
+
+# Lecture
+
+## Half an answer
+
+Here is a made-up email. Tomas, at a small bakery, writes to Hana in
+the office.
+
+First he asks her for the price quote for a new oven. Then, in the
+last line, he adds that the delivery van will be in the garage on
+Friday.
+
+Hana replies about the oven quote. She never mentions the van. Did she
+see it? Did she tell the drivers? Tomas cannot tell.
+
+```figure
+(still
+  (frame 30 30 260 120 'ink 1.5)
+  (text 40 50 "To: Hana" 'small 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 40 78 "Please send the oven quote." 'small)
+    (text 40 100 "Also, the van is in the" 'small)
+    (text 40 118 "garage on Friday." 'small)))
+(if (>= (said) 2)
+  (begin
+    (text 40 180 "Re: oven quote ... done!" 'small 'bold)
+    (text 40 204 "and the van?" 'small)))
+```
+
+---
+
+## Lost twice
+
+An email about two things often gets half an answer. The reader
+replies to the first thing and forgets the second.
+
+And it is lost a second time later. The subject line names only the
+oven quote. Next week, nobody searching for the van will find it.
+
+So write one email for each topic. Two short emails are easier to
+answer, and easier to find, than one long one.
+
+```figure
+(still (text 160 36 "one topic, one email" 'centre 'small 'bold))
+(if (>= (said) 1)
+  (begin
+    (frame 40 60 240 30 'ink 1)
+    (text 50 80 "Subject: Oven quote" 'small)))
+(if (>= (said) 2)
+  (begin
+    (frame 40 120 240 30 'ink 1.5)
+    (text 50 140 "Subject: Oven quote by Thu" 'small 'bold)
+    (frame 40 166 240 30 'ink 1.5)
+    (text 50 186 "Subject: Van away on Friday" 'small 'bold)))
+```
+
+---
+
+## Who, what, by when
+
+When you want the reader to do something, say it plainly. A clear ask
+says three things.
+
+Who does it. A name, not "someone".
+
+What they do. The task itself, not "the oven thing".
+
+And by when. A day, or a day and a time.
+
+```figure
+(if (>= (said) 1) (wr-block 20 70 86 60 "who" 'grey))
+(if (>= (said) 2) (wr-block 117 70 86 60 "what" 'grey))
+(if (>= (said) 3) (wr-block 214 70 86 60 "by when" 'grey))
+(if (< (said) 1) (text 160 105 "a clear ask" 'centre 'body 'bold))
+(if (>= (said) 3) (text 160 170 "all three, in one sentence" 'centre 'small))
+```
+
+---
+
+## Vague and clear
+
+Listen to the vague version: "It would be good to get the oven quote
+at some point."
+
+It does not say who should send it, or when. It may not even sound
+like a request. Hana could read it as a passing thought.
+
+Now the clear version: "Hana, please send me the oven quote by
+Thursday noon."
+
+Hana's name, the task, and the time. Nobody has to guess.
+
+```figure
+(text 30 50 "It would be good to get the" 'small)
+(text 30 68 "oven quote at some point." 'small)
+(if (>= (said) 1) (text 290 92 "who? when?" 'small 'right))
+(if (>= (said) 2)
+  (begin
+    (frame 24 116 272 46 'ink 1.5)
+    (text 32 134 "Hana, please send me the oven" 'small 'bold)
+    (text 32 152 "quote by Thursday noon." 'small 'bold)))
+(if (>= (said) 3)
+  (begin
+    (text 60 190 "who" 'small 'centre)
+    (text 160 190 "what" 'small 'centre)
+    (text 260 190 "when" 'small 'centre)))
+```
+
+---
+
+## Someone is no one
+
+The most common gap is the who. "Can someone book a room for the
+training?"
+
+Everyone on the list reads it. Everyone thinks one of the others will
+do it. On the day, there is no room.
+
+Name one person, and they know it is theirs.
+
+```figure
+(define (person x y) (begin (circle x y 8 'grey) (rect (- x 10) (+ y 10) 20 24 'grey)))
+(still
+  (person 70 90) (person 130 90) (person 190 90) (person 250 90)
+  (text 160 40 "Can someone book a room?" 'centre 'small 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 70 150 "you?" 'centre 'small)
+    (text 130 150 "her?" 'centre 'small)
+    (text 190 150 "him?" 'centre 'small)
+    (text 250 150 "me?" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (ring 190 100 26 'ink 2)
+    (text 160 196 "Lia, please book Room 3" 'centre 'small 'bold)))
+```
+
+---
+
+## Where the ask goes
+
+Put the ask where the reader cannot miss it: at the start, as the main
+point, with the reasons after.
+
+In a longer email, you can say it again at the end, so it is the last
+thing they read too.
+
+What does not work is an ask hidden in the middle of a paragraph about
+something else. A reader who skims goes straight past it.
+
+```figure
+(still
+  (wr-page 40 50 110 120 7 -1 "Hidden")
+  (wr-page 170 50 110 120 7 -1 "Clear")
+  (rect 178 62 94 8 'ink))
+(if (>= (said) 1) (rect 178 146 94 8 'ink))
+(if (>= (said) 2)
+  (begin
+    (rect 48 104 94 8 'ink)
+    (text 95 198 "easy to skip" 'centre 'small)))
+```
+
+---
+
+## Easy to answer
+
+A clear ask is also easy to answer. A question with a yes or a no, or
+a choice between two options, gets a quick reply.
+
+An open question can sit for days. "What do you think about the
+training?" makes the reader start from nothing.
+
+"Can you do the training on Tuesday at two, or Thursday at ten?" can
+be answered in one word.
+
+```figure
+(if (>= (said) 1)
+  (begin
+    (text 30 60 "What do you think about" 'small)
+    (text 30 78 "the training?" 'small)
+    (text 290 100 "slow" 'small 'right)))
+(if (>= (said) 2)
+  (begin
+    (text 30 140 "Tuesday at 2, or" 'small 'bold)
+    (text 30 158 "Thursday at 10?" 'small 'bold)
+    (text 290 180 "one word" 'small 'right 'bold)))
+```
+
+---
+
+## One example, slowly
+
+A made-up email says: "Hi Bea, the price list for the spring fair
+still needs a look, if anyone gets a chance." The list goes to the
+printer on Monday.
+
+Who? Bea, since the email is to her.
+
+What? Check the price list for the spring fair.
+
+By when? It goes to the printer on Monday, so by Friday.
+
+Put together: "Hi Bea, please check the spring fair price list by
+Friday. It goes to the printer on Monday."
+
+```figure
+(text 30 40 "the list ... still needs a look," 'small)
+(text 30 58 "if anyone gets a chance." 'small)
+(if (>= (said) 1) (text 30 90 "who: Bea" 'small))
+(if (>= (said) 2) (text 30 110 "what: check the price list" 'small))
+(if (>= (said) 3) (text 30 130 "when: by Friday" 'small))
+(if (>= (said) 4)
+  (begin
+    (frame 20 146 280 64 'ink 1.5)
+    (text 30 166 "Hi Bea, please check the spring" 'small 'bold)
+    (text 30 184 "fair price list by Friday. It" 'small 'bold)
+    (text 30 202 "goes to the printer on Monday." 'small 'bold)))
+```
+
+---
+
+## In short
+
+One topic an email, so nothing gets half an answer or lost.
+
+And a clear ask, near the top: who does what, by when.
+
+Next, you will sort topics and fix some vague asks yourself.
+
+```figure
+(still (text 160 60 "one topic an email" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (wr-block 20 100 86 50 "who" 'grey)
+    (wr-block 117 100 86 50 "what" 'grey)
+    (wr-block 214 100 86 50 "by when" 'grey)))
+```

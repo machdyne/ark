@@ -190,3 +190,260 @@ them through once.
 
 So: you cannot see your own gaps, so watch a test reader follow your
 steps, fix every place they got stuck, and test again.
+
+# Lecture
+
+## The step you never think about
+
+Greta has closed the same made-up cafe every night for four years. Her
+manager asks her to write the closing steps for new staff.
+
+She writes: count the till, turn off the coffee machine, lock the
+front door, leave by the back.
+
+She reads it through. It looks complete. But she has left out a step
+she does every single night: set the alarm by the back door.
+
+```figure
+(still (text 160 36 "Closing the cafe" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 40 70 "Step 1: count the till" 'small)
+    (text 40 94 "Step 2: coffee machine off" 'small)
+    (text 40 118 "Step 3: lock the front door" 'small)
+    (text 40 166 "Step 4: leave by the back" 'small)))
+(if (>= (said) 2)
+  (begin
+    (frame 34 128 252 22 'ink 1.5)
+    (text 160 144 "set the alarm: missing" 'centre 'small 'bold)))
+```
+
+---
+
+## Why you cannot see the gaps
+
+When you know a job well, you do some steps without thinking. So when
+you write the steps down, you leave some out.
+
+Worse, you cannot see what is missing. As you read your own steps,
+your memory fills each gap, and the list feels whole.
+
+A reader who has never done the job has no such memory. They get
+stuck at exactly the places you skipped.
+
+```figure
+(still
+  (text 80 50 "you" 'centre 'body 'bold)
+  (text 240 50 "new reader" 'centre 'body 'bold)
+  (line 160 30 160 200 'grey 1))
+(define (steps x hole)
+  (for-range 0 5
+    (lambda (i)
+      (if (= i 2)
+        (if hole (frame x (+ 70 (* i 24)) 100 14 'ink 1) (rect x (+ 70 (* i 24)) 100 14 'grey))
+        (rect x (+ 70 (* i 24)) 100 14 'ink)))))
+(steps 30 #f)
+(if (>= (said) 1) (text 80 210 "memory fills it" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (steps 190 #t)
+    (text 240 210 "stuck here" 'centre 'small 'bold)))
+```
+
+---
+
+## A test reader
+
+So you need a test reader: someone who has not done the task, who
+follows your steps exactly as written while you watch.
+
+Choose someone like the real readers. For steps meant for new staff,
+that means a new member of staff.
+
+Not the manager, who knows the job as well as you. And not yourself
+once more: you know what you meant.
+
+```figure
+(define (person x y) (begin (circle x y 9 'grey) (rect (- x 11) (+ y 11) 22 28 'grey)))
+(still
+  (person 70 80) (person 160 80) (person 250 80)
+  (text 70 150 "you" 'centre 'small)
+  (text 160 150 "manager" 'centre 'small)
+  (text 250 150 "new hire" 'centre 'small))
+(if (>= (said) 1) (ring 250 95 32 'ink 2))
+(if (>= (said) 2)
+  (begin
+    (line 50 60 90 120 'ink 2) (line 90 60 50 120 'ink 2)
+    (line 140 60 180 120 'ink 2) (line 180 60 140 120 'ink 2)))
+```
+
+---
+
+## Watch, and keep quiet
+
+While the test reader works, watch, and say nothing. Write down every
+place where they stop or look unsure, ask a question, or guess.
+
+A long pause counts too, even if they get it right in the end. A less
+patient reader might give up there.
+
+Keep quiet even when it hurts. If you explain out loud, you hide the
+gap. The real readers will not have you beside them.
+
+```figure
+(still
+  (frame 60 40 200 150 'ink 1.5)
+  (text 160 60 "Notes" 'centre 'small 'bold)
+  (text 76 90 "step 2: stopped" 'small)
+  (text 76 112 "step 3: asked" 'small)
+  (text 76 134 "step 4: guessed" 'small))
+(if (>= (said) 1) (text 76 156 "step 5: long pause" 'small))
+(if (>= (said) 2) (text 160 212 "you say nothing" 'centre 'small 'bold))
+```
+
+---
+
+## Every stop is a gap
+
+Each place the reader got stuck is a gap in the steps, not a fault in
+the reader. Fix the writing, not the person.
+
+Often the fix is one of four things. Add the step that was missing.
+Say where a button or a part is. Explain a word they did not know.
+
+Or say what they should see when a step has worked, so they know they
+can go on.
+
+```figure
+(if (>= (said) 1)
+  (begin
+    (wr-block 20 40 134 50 "add the step" 'grey)
+    (wr-block 166 40 134 50 "say where" 'grey)
+    (wr-block 20 104 134 50 "explain a word" 'grey)))
+(if (>= (said) 2) (wr-block 166 104 134 50 "say what you see" 'grey))
+(if (= (said) 0) (text 160 100 "fix the writing" 'centre 'body 'bold))
+```
+
+---
+
+## Back to the cafe
+
+Greta's test reader is Oskar, who started on Monday. He follows her
+steps exactly.
+
+After step three, he walks to the back door and stops. There is a
+keypad with a red light. Nothing in the steps mentions it.
+
+Greta adds a step: "At the back door, type the alarm code from the
+red folder and press Set. The light turns green. You have one minute
+to leave."
+
+```figure
+(still (frame 120 50 80 110 'ink 1.5) (text 160 40 "back door" 'centre 'small))
+(if (>= (said) 1)
+  (begin
+    (frame 176 90 18 26 'ink 1)
+    (circle 185 98 3 'ink)
+    (text 160 190 "a keypad? not in the steps" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (circle 185 98 3 'paper)
+    (ring 185 98 3 'ink 1)
+    (text 160 212 "new step: set the alarm" 'centre 'small 'bold)))
+```
+
+---
+
+## Test again
+
+A fix can bring a new gap. And one reader may not hit every gap. So
+after you fix, test again.
+
+Use a new reader if you can. Oskar knows the job now. His memory will
+fill gaps, just as yours does.
+
+Each round finds fewer gaps. When a new reader gets through without a
+stop, the steps are ready.
+
+```figure
+(still
+  (text 60 60 "test" 'centre 'body 'bold)
+  (text 150 60 "fix" 'centre 'body 'bold)
+  (text 245 60 "test again" 'centre 'small 'bold)
+  (arrow 85 56 125 56 'ink 1.5)
+  (arrow 172 56 202 56 'ink 1.5))
+(if (>= (said) 1) (text 245 90 "a new reader" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (text 40 150 "gaps found:" 'small)
+    (rect 140 140 90 12 'grey)
+    (rect 140 160 40 12 'grey)
+    (rect 140 180 4 12 'grey)))
+```
+
+---
+
+## With no one to test
+
+Sometimes nobody can test your steps. Then test them yourself, as
+strictly as you can.
+
+Wait a day, so the job is less fresh in your mind. Then follow the
+steps word for word, on the real machine or form, doing only what they
+say.
+
+It finds fewer gaps than a real test reader. But it finds far more
+than reading them through once.
+
+```figure
+(if (>= (said) 1)
+  (begin
+    (text 160 70 "wait a day" 'centre 'body)
+    (text 160 100 "follow word for word" 'centre 'body)
+    (text 160 130 "only what it says" 'centre 'body)))
+(if (>= (said) 2) (text 160 180 "better than one read-through" 'centre 'small 'bold))
+```
+
+---
+
+## One example, slowly
+
+Theo writes made-up steps for a label printer: "Load the labels. Press
+Print." His test reader loads the roll the wrong way, and the labels
+print on the back.
+
+First, where did the reader go wrong? Loading the roll: which way it
+goes.
+
+Second, add what they need to know: the shiny side faces up, and the
+lid is shut until it clicks.
+
+Third, say what they should see: a label comes out of the front slot.
+
+```figure
+(still
+  (text 30 40 "Load the labels. Press Print." 'small)
+  (text 30 60 "printed on the back!" 'small))
+(if (>= (said) 1) (text 30 92 "gap: which way the roll goes" 'small 'bold))
+(if (>= (said) 2)
+  (begin
+    (text 30 124 "Put the roll in, shiny side up." 'small)
+    (text 30 144 "Close the lid until it clicks." 'small)
+    (text 30 164 "Press Print." 'small)))
+(if (>= (said) 3) (text 30 184 "A label comes out at the front." 'small))
+```
+
+---
+
+## In short
+
+You cannot see the gaps in your own steps, because your memory fills
+them.
+
+So watch a test reader follow them, and keep quiet. Fix every place
+they got stuck, in the writing. Then test again.
+
+```figure
+(still (text 160 80 "your memory fills the gaps" 'centre 'body))
+(if (>= (said) 1) (text 160 130 "watch, fix, test again" 'centre 'big 'bold))
+```

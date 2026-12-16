@@ -187,3 +187,248 @@ A checklist for an email might be:
 
 So: check names, numbers, dates, links and files against their
 sources, and use a short checklist so that nothing is forgotten.
+
+# Lecture
+
+## Small slips, big costs
+
+Not all mistakes are equal. A typo in a word is a small slip. Most
+readers see what you meant and read on.
+
+But a wrong price, a wrong date or a misspelled name is different. It
+can cost money, a wasted trip, or a customer's goodwill.
+
+This lesson is about those mistakes: the small ones that cost the
+most.
+
+```figure
+(still
+  (text 80 60 "recieve" 'centre 'body)
+  (text 80 86 "small slip" 'centre 'small))
+(if (>= (said) 1)
+  (begin
+    (text 230 60 "price" 'centre 'body 'bold)
+    (text 230 86 "date" 'centre 'body 'bold)
+    (text 230 112 "name" 'centre 'body 'bold)
+    (text 230 140 "costly" 'centre 'small)))
+(if (>= (said) 2) (text 160 196 "check these most" 'centre 'small 'bold))
+```
+
+---
+
+## Reading aloud will not find them
+
+Leon writes a made-up quote to a customer: the price is two thousand
+four hundred and ten dollars.
+
+Read it aloud, and it sounds fine. But so would two thousand one
+hundred and forty. A wrong number sounds just as good as a right one.
+
+The only way to know is to check it against its source. Here, the
+price list. Digit by digit. Not against your memory of typing it a
+minute ago.
+
+```figure
+(still (text 160 60 "Quote: 2,410" 'centre 'big 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 160 100 "or 2,140?" 'centre 'body)
+    (text 160 122 "both sound fine" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (frame 70 146 180 46 'ink 1.5)
+    (text 160 166 "price list" 'centre 'small)
+    (text 160 184 "2,140" 'centre 'small 'bold)))
+```
+
+---
+
+## Numbers that add up
+
+When a message has a total, add up the parts again yourself.
+
+A made-up order lists paint at eighteen dollars, brushes at nine, and
+tape at six. Total: thirty-four.
+
+Add it again. Eighteen and nine is twenty-seven. And six is
+thirty-three, not thirty-four.
+
+It is only one dollar. But a reader who finds one wrong number may not
+trust the others.
+
+```figure
+(still (text 160 36 "the order" 'centre 'small 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 100 70 "paint" 'small) (text 220 70 "18" 'small 'right)
+    (text 100 92 "brushes" 'small) (text 220 92 "9" 'small 'right)
+    (text 100 114 "tape" 'small) (text 220 114 "6" 'small 'right)
+    (line 100 124 224 124 'ink 1)
+    (text 100 144 "total" 'small 'bold)))
+(if (= (said) 1) (text 220 144 "34" 'small 'right 'bold))
+(if (>= (said) 2)
+  (begin
+    (text 220 144 "33" 'small 'right 'bold)
+    (text 160 176 "18 + 9 + 6 = 33" 'centre 'small)))
+(if (>= (said) 3) (text 160 204 "one wrong number, less trust" 'centre 'small))
+```
+
+---
+
+## Names
+
+People notice when their name is spelled wrong. It tells them you did
+not take much care.
+
+So copy a person's name from something they wrote themselves, such as
+the end of their email. Do not type it from memory.
+
+Katrin, Catrin and Katrine are three different names. Only the
+person's own email shows which one is theirs.
+
+```figure
+(if (>= (said) 1)
+  (begin
+    (frame 60 40 200 70 'ink 1)
+    (text 76 64 "... thanks, see you then." 'small)
+    (text 76 90 "Katrin Mollberg" 'small 'bold)
+    (text 160 130 "copy it from here" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (text 70 180 "Katrin" 'centre 'body 'bold)
+    (text 160 180 "Catrin" 'centre 'body)
+    (text 250 180 "Katrine" 'centre 'body)))
+```
+
+---
+
+## Dates
+
+When you give a day and a date, such as "Thursday, the fourteenth",
+check both on a calendar.
+
+If they do not match, the reader cannot tell which one you meant. Do
+you mean Thursday? Or the fourteenth, which is really a Friday?
+
+Some will come on one day, some on the other. Only you know which is
+right, so check before you send.
+
+```figure
+(still
+  (text 160 40 "made-up month" 'centre 'small)
+  (text 70 64 "M" 'centre 'small) (text 100 64 "T" 'centre 'small)
+  (text 130 64 "W" 'centre 'small) (text 160 64 "T" 'centre 'small 'bold)
+  (text 190 64 "F" 'centre 'small) (text 220 64 "S" 'centre 'small)
+  (text 250 64 "S" 'centre 'small)
+  (grid 55 70 7 3 30 'ink))
+(text 160 205 "Thursday the 14th?" 'centre 'small 'bold)
+(if (>= (said) 1)
+  (begin
+    (rect 176 101 28 28 'grey)
+    (text 190 120 "14" 'centre 'small 'bold)
+    (text 190 180 "a Friday" 'centre 'small)))
+```
+
+---
+
+## Files, links and who gets it
+
+Three more things to check before you press Send.
+
+Attachments. If you write "attached", is the file there, and is it the
+right version? One habit helps: attach the file first, then write.
+
+Links. Click each one, and see that it opens the right page.
+
+And who gets it. The right person in "To". "Reply all" only when
+everyone needs your answer.
+
+```figure
+(if (>= (said) 1) (wr-block 30 50 260 40 "attached? right version?" 'grey))
+(if (>= (said) 2) (wr-block 30 102 260 40 "links open the right page" 'grey))
+(if (>= (said) 3) (wr-block 30 154 260 40 "right people; reply all if needed" 'grey))
+```
+
+---
+
+## A checklist
+
+You will not remember every check every time, least of all when you
+are busy. So write them down.
+
+A checklist is a short list of things to check, which you go through
+one by one, and tick off. Airline pilots use checklists before a
+flight for this reason: memory slips, a list does not.
+
+Here is one for an email. The main point is first and the ask is
+clear. Names, numbers and dates match their source. The file is
+attached and the links work. It goes to the right people. And you
+have read it once more, slowly.
+
+```figure
+(define (item y words on)
+  (begin
+    (frame 30 (- y 12) 14 14 'ink 1)
+    (if on (begin (line 32 (- y 5) 36 y 'ink 2) (line 36 y 43 (- y 11) 'ink 2)))
+    (text 54 y words 'small)))
+(if (>= (said) 2)
+  (begin
+    (item 60 "main point first, clear ask" #t)
+    (item 90 "names, numbers, dates checked" #t)
+    (item 120 "file attached, links work" #t)
+    (item 150 "the right people" #t)
+    (item 180 "read once more, slowly" #t)))
+(if (< (said) 2) (text 160 110 "memory slips; a list does not" 'centre 'small 'bold))
+```
+
+---
+
+## One example, slowly
+
+Here is a made-up email to check. "Hi Joel, the first aid course is on
+Tuesday the seventh, at nine. It costs fifty-five dollars a person, so
+one hundred and fifty for the three of us. The booking form is
+attached." The calendar shows the seventh is a Tuesday.
+
+First, the day and date. Tuesday the seventh matches the calendar.
+Good.
+
+Second, the numbers. Fifty-five times three is one hundred and
+sixty-five, not one hundred and fifty. Fix the total.
+
+Third, the attachment. Look at the email itself, and check the form is
+really there.
+
+```figure
+(text 30 40 "Course: Tuesday the 7th, at 9" 'small)
+(text 30 60 "55 a person, 3 of us: 150" 'small)
+(text 30 80 "The booking form is attached." 'small)
+(if (>= (said) 1) (text 30 120 "day and date: match" 'small))
+(if (>= (said) 2)
+  (begin
+    (text 30 144 "55 x 3 = 165, not 150" 'small 'bold)
+    (frame 24 48 200 17 'ink 1.5)))
+(if (>= (said) 3) (text 30 168 "the form: is it there?" 'small))
+```
+
+---
+
+## In short
+
+The mistakes that cost the most are names, numbers, dates, links and
+files.
+
+Check each one against its source, not your memory. And use a short
+checklist, so nothing is forgotten when you are in a hurry.
+
+Next, you will check some made-up totals and emails yourself.
+
+```figure
+(still
+  (text 160 70 "names  numbers  dates" 'centre 'body 'bold)
+  (text 160 96 "links  files" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 160 140 "check against the source" 'centre 'body)
+    (text 160 166 "use a checklist" 'centre 'body)))
+```

@@ -197,3 +197,228 @@ phone, or ask a friend to listen.
 
 So: pause on purpose to let ideas land and mark the parts, and pause
 instead of filling the silence.
+
+# Lecture
+
+## A silence on purpose
+
+A pause is a short silence you make on purpose. Often it lasts one or
+two seconds.
+
+It sounds like nothing. But silence is one of the most useful things a
+speaker has. Watch the sound of a talk: words, words, words, then a gap,
+and the next part begins.
+
+```figure
+(still
+  (text 160 40 "the sound of a talk" 'centre 'body 'bold)
+  (line 30 120 290 120 'grey 1))
+(define (blip x h) (rect x (- 120 h) 6 (* 2 h) 'ink))
+(define t (modulo (* 50 (seconds)) 260))
+(for-range 0 26
+  (lambda (i)
+    (let ((x (+ 30 (* 10 i))))
+      (if (and (< (- x 30) t) (or (< i 11) (> i 14)))
+          (blip x (+ 8 (* 14 (abs (sin (* 1.7 i))))))))))
+(if (>= (said) 1)
+  (begin
+    (text 160 180 "pause" 'centre 'small 'bold)
+    (arrow 160 168 160 130 'ink 1)))
+```
+
+---
+
+## Three jobs
+
+A pause does three jobs. First, it gives listeners time to take in
+what you just said. Words keep coming in a talk, and nobody can go back
+and reread.
+
+Second, it shows that one part has ended and another begins, like the
+white space between paragraphs on a page.
+
+Third, it gives you time to breathe and find your next words.
+
+```figure
+(still (text 160 36 "a pause..." 'centre 'body 'bold))
+(sp-box 40 60 240 34 "lets it sink in" (= (said) 0))
+(sp-box 40 110 240 34 "marks a new part" (= (said) 1))
+(sp-box 40 160 240 34 "gives you a breath" (= (said) 2))
+```
+
+---
+
+## Long to you, short to them
+
+To you, a pause can feel very long. Your heart is going, and two seconds
+seem to stretch.
+
+To your listeners, a short pause usually sounds thoughtful, not lost.
+It sounds like someone who knows what they are doing and wants them to
+keep up.
+
+What sounds lost is something different: a long silence with searching,
+shuffling papers, and "where was I". A short pause on purpose is not
+that.
+
+```figure
+(still
+  (text 85 50 "to you" 'centre 'small 'bold)
+  (text 235 50 "to them" 'centre 'small 'bold))
+(text 85 100 "very long" 'centre 'body)
+(if (>= (said) 1) (text 235 100 "thoughtful" 'centre 'body))
+(if (>= (said) 2)
+  (begin
+    (line 30 140 290 140 'grey 1)
+    (text 160 176 "lost: long, searching" 'centre 'small)
+    (text 160 198 "calm: short, on purpose" 'centre 'small 'bold)))
+```
+
+---
+
+## Where to pause
+
+Some places are made for a pause. After a question in your hook, so
+listeners can think of their own answer.
+
+Just before your main message, and just after it, so it stands alone.
+
+Between key points, around each signpost.
+
+And before your last line, then once more after it, before "Thank
+you."
+
+```figure
+(define (gap b) (rect 80 (+ b 6) 140 4 'warm))
+(still
+  (text 80 38 "hook: a question" 'small)
+  (text 80 66 "main message" 'small)
+  (text 80 94 "point 1" 'small)
+  (text 80 122 "point 2" 'small)
+  (text 80 150 "point 3" 'small)
+  (text 80 178 "last line" 'small)
+  (text 80 206 "thank you" 'small))
+(gap 38)
+(text 240 46 "= pause" 'small)
+(if (>= (said) 1) (gap 66))
+(if (>= (said) 2) (begin (gap 94) (gap 122)))
+(if (>= (said) 3) (begin (gap 150) (gap 178)))
+```
+
+---
+
+## Filler words
+
+A filler word is a sound or word that fills a silence but adds no
+meaning: "um", "uh", "like", "you know", "sort of".
+
+Everyone uses a few in conversation, and a few in a talk do no harm.
+But a lot of them pull attention away from what you are saying, and
+make you sound less sure than you are.
+
+Here is the trick. Many filler words come exactly where a pause would
+go. So when you feel an "um" coming, close your mouth, and pause
+instead.
+
+```figure
+(still (text 160 40 "filler words" 'centre 'body 'bold))
+(text 60 80 "um" 'centre 'body)
+(text 120 80 "uh" 'centre 'body)
+(text 180 80 "like" 'centre 'body)
+(text 250 80 "you know" 'centre 'body)
+(if (>= (said) 1) (text 160 130 "a few: fine; a lot: distracting" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (sp-box 40 160 100 34 "\"um\"" #f)
+    (arrow 144 177 176 177 'ink 1)
+    (sp-box 180 160 100 34 "pause" #t)))
+```
+
+---
+
+## A sentence, slowly
+
+Here is a made-up sentence, the kind people really say: "So, um, the
+next thing is, like, the, uh, price."
+
+Find the fillers. "Um", "like", and "uh". And here, "so" is a filler
+too.
+
+Take them out. What is left? "The next thing is the price."
+
+Now make it a signpost, and put a pause where the fillers were, just
+before it: pause, then "My second point is the price."
+
+Shorter, calmer, and much easier to follow.
+
+```figure
+(still (text 160 36 "fixing a sentence" 'centre 'body 'bold))
+(text 160 76 "\"So, um, the next thing is," 'centre 'small)
+(text 160 94 "like, the, uh, price.\"" 'centre 'small)
+(if (>= (said) 1)
+  (begin
+    (line 72 71 121 71 'ink 2)
+    (line 83 89 118 89 'ink 2)
+    (line 160 89 181 89 'ink 2)))
+(if (>= (said) 2) (text 160 136 "\"The next thing is the price.\"" 'centre 'small))
+(if (>= (said) 3) (sp-box 30 160 260 36 "/ My second point is the price." #t))
+```
+
+---
+
+## Fewer, not none
+
+How do you cut fillers down? First, notice them. Record a run-through,
+or ask a friend to count your "ums". Most people do not notice their
+own.
+
+Next, know what comes next. Many fillers come while you search for the
+next part, so good notes and practice help.
+
+And use shorter sentences. Long, winding ones bring fillers with them.
+
+But do not aim for none. Worrying about every "um" can make you speak
+worse. Aim for fewer.
+
+```figure
+(still (text 160 36 "fewer fillers" 'centre 'body 'bold))
+(sp-box 40 60 240 30 "notice them" (= (said) 0))
+(sp-box 40 100 240 30 "know what comes next" (= (said) 1))
+(sp-box 40 140 240 30 "shorter sentences" (= (said) 2))
+(if (>= (said) 3) (text 160 206 "fewer, not none" 'centre 'body 'bold))
+```
+
+---
+
+## Slashes in your notes
+
+You can mark a pause in your speaking notes with a slash. When your eye
+lands on the slash, you stop for a breath.
+
+This helps while you practice, until pausing becomes a habit. Put the
+slashes between parts, where one idea ends and the next begins, not in
+the middle of an idea.
+
+```figure
+(still
+  (frame 30 50 260 120 'ink 1.5))
+(text 44 80 "OPEN: \"Ever lost a glove?\" /" 'small)
+(text 44 104 "Message: lost-and-found box /" 'small)
+(text 44 128 "1. FREE: no cost /" 'small)
+(text 44 152 "2. EASY: by the door /" 'small)
+(if (>= (said) 1) (text 160 206 "slashes between parts" 'centre 'small 'bold))
+```
+
+---
+
+## In short
+
+Pause on purpose: to let ideas land, and to mark where one part ends.
+
+And when you feel an "um" coming, pause instead. Fewer fillers, not
+none.
+
+```figure
+(sp-box 40 60 240 34 "pause on purpose" (= (said) 0))
+(if (>= (said) 1) (sp-box 40 120 240 34 "pause, not \"um\"" #t))
+```

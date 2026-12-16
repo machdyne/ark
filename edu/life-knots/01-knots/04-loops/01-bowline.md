@@ -173,3 +173,211 @@ learn those from a qualified instructor.
 
 So: the bowline's rabbit comes up the hole, round the tree and back
 down; its loop holds and unties easily, but check it when it is slack.
+
+# Lecture
+
+## A loop that holds
+
+The bowline, said "BOH-lin", makes a loop in the end of a rope.
+
+The loop does not slip, and it does not get smaller when you pull. You
+can drop it over a post or a hook.
+
+It is a very old knot, from the days of sailing ships.
+
+```figure
+(define r '(149 7 149 46 149 87 149 110 173 136 223 128 233 91 199 80 113 91 82 127 87 181 149 210 226 186 209 150 202 107 185 64 137 35 101 53 118 94 175 112 180 152 175 186))
+(still
+  (kn-tie r '(14 18 22) '((1 16) (5 14) (4 19)) 3)
+  (text 22 40 "bowline" 'left 'body 'bold)
+  (text 125 160 "big loop" 'centre 'tiny 'bold))
+(if (>= (said) 1) (text 22 214 "keeps its size" 'left 'tiny))
+```
+
+---
+
+## The rabbit story
+
+A story helps you tie it. The standing part is a tree.
+
+A small loop in the rope is a rabbit's hole.
+
+And the end is the rabbit. The rabbit does all the moving.
+
+Say the story as you tie, and your hands will remember the moves.
+
+```figure
+(define r '(149 7 149 46 149 87 149 110 173 136 223 128 233 91 199 80 113 91 82 127 87 181 149 210 226 186 209 150 202 107 185 64 137 35 101 53 118 94 175 112 180 152 175 186))
+(still
+  (kn-tie r '(14 18 22) '((1 16) (5 14) (4 19)) 1)
+  (text 160 30 "standing part = tree" 'left 'tiny 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 244 104 "small loop" 'left 'tiny)
+    (text 244 114 "= the hole" 'left 'tiny 'bold)))
+(if (>= (said) 2) (text 236 160 "end = rabbit" 'left 'tiny 'bold))
+```
+
+---
+
+## Up, round and down
+
+Make a small loop near the end. The part going to the end lies on top.
+
+The rabbit comes up the hole, from behind. Then it runs round the tree,
+behind it.
+
+And it goes back down the hole.
+
+Hold the end in place, and pull. You have tied a bowline.
+
+```figure
+(define r '(149 7 149 46 149 87 149 110 173 136 223 128 233 91 199 80 113 91 82 127 87 181 149 210 226 186 209 150 202 107 185 64 137 35 101 53 118 94 175 112 180 152 175 186))
+(define s (cond ((< (said) 1) 1) ((< (said) 2) 2) (else 3)))
+(still
+  (text 160 30 "tree" 'left 'tiny)
+  (text 244 104 "small loop" 'left 'tiny)
+  (text 244 114 "(the hole)" 'left 'tiny))
+(kn-tie r '(14 18 22) '((1 16) (5 14) (4 19)) s)
+(text 22 214 (list-ref '("Step 1: loop" "Step 2: up, round" "Step 3: down") (- s 1)) 'left 'tiny 'bold)
+```
+
+---
+
+## Pull it tight
+
+Hold the end against the side of the big loop. Then pull the standing
+part.
+
+The small loop closes round the end and holds it.
+
+Now check it. When the bowline is tied right, the end sits inside the
+big loop.
+
+If the end is outside the big loop, untie it and try again.
+
+```figure
+(define r '(149 7 149 46 149 87 149 110 173 136 223 128 233 91 199 80 113 91 82 127 87 181 149 210 226 186 209 150 202 107 185 64 137 35 101 53 118 94 175 112 180 152 175 186))
+(still
+  (kn-tie r '(14 18 22) '((1 16) (5 14) (4 19)) 3)
+  (text 125 160 "big loop" 'centre 'tiny)
+  (text 238 40 "hold end," 'left 'tiny)
+  (text 238 52 "pull the" 'left 'tiny)
+  (text 238 64 "standing" 'left 'tiny)
+  (text 238 76 "part" 'left 'tiny))
+(if (>= (said) 1) (ring 198 108 34 'warm 2))
+(if (>= (said) 2)
+  (begin
+    (text 125 175 "end inside" 'centre 'tiny 'bold)
+    (arrow 150 176 166 182 'ink 1)))
+(if (>= (said) 3)
+  (begin
+    (text 22 202 "end outside?" 'left 'tiny)
+    (text 22 214 "tie it again" 'left 'tiny)))
+```
+
+---
+
+## The small loop, the right way
+
+Here is the mistake people make. It is in the very first move, the
+small loop.
+
+The part going to the end must lie on top of the standing part. In the
+picture, it is drawn unbroken where they cross.
+
+If the standing part is on top instead, the same steps do not give a
+bowline. Look before you go on, and make the loop again if you need to.
+
+```figure
+(define r '(149 7 149 46 149 87 149 110 173 136 223 128 233 91 199 80 113 91 82 127 87 181 149 210 226 186 209 150 202 107 185 64 137 35 101 53 118 94 175 112 180 152 175 186))
+(kn-rope r 14)
+(if (>= (said) 2) (kn-over r 2))
+(ring 149 88 14 'warm 2)
+(if (< (said) 2) (text 230 40 "end side on top: right" 'centre 'tiny 'bold))
+(if (>= (said) 2) (text 230 40 "standing part on top: wrong" 'centre 'tiny 'bold))
+```
+
+---
+
+## Its strengths
+
+The bowline has two big strengths. First, the loop keeps its size. It
+does not slip, and it does not close up.
+
+Second, you can untie it, even after a heavy pull, once the load is
+off.
+
+Find the part that goes round the standing part: the rabbit's path round
+the tree. Bend it back, and the knot loosens.
+
+```figure
+(define r '(149 7 149 46 149 87 149 110 173 136 223 128 233 91 199 80 113 91 82 127 87 181 149 210 226 186 209 150 202 107 185 64 137 35 101 53 118 94 175 112 180 152 175 186))
+(still
+  (kn-tie r '(14 18 22) '((1 16) (5 14) (4 19)) 3)
+  (text 125 160 "big loop" 'centre 'tiny))
+(text 22 214 "keeps its size" 'left 'tiny)
+(if (>= (said) 1)
+  (begin
+    (text 22 40 "unties after" 'left 'tiny)
+    (text 22 52 "a pull" 'left 'tiny)))
+(if (>= (said) 2)
+  (begin
+    (ring 137 44 18 'warm 2)
+    (text 238 40 "bend this" 'left 'tiny 'bold)
+    (text 238 52 "back" 'left 'tiny 'bold)))
+```
+
+---
+
+## Its weakness
+
+A bowline has a weakness too. It can shake loose when nothing pulls on
+the loop and the rope is jiggled about. So check it before you use it.
+
+You also need slack rope to tie it or untie it. While a load pulls on
+the rope, a bowline is hard to tie and hard to untie.
+
+And one more thing. Knots for climbing, or for holding a person, are
+not in this course. Learn those from a qualified instructor.
+
+```figure
+(still
+  (frame 30 30 260 180 'ink 1.5)
+  (text 160 66 "slack and shaken: it can loosen" 'centre 'small)
+  (text 160 84 "check it before you use it" 'centre 'small))
+(if (>= (said) 1) (text 160 122 "tie and untie it with slack rope" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (text 160 162 "climbing, or holding a person:" 'centre 'small 'bold)
+    (text 160 182 "not in this course" 'centre 'small 'bold)))
+```
+
+---
+
+## The bowline
+
+So: the rabbit comes up the hole, round the tree, and back down the
+hole.
+
+The bowline's loop holds its size, and it unties easily after a pull.
+
+But it can shake loose when slack, so check it. Practise it until your
+hands know the story.
+
+```figure
+(define r '(149 7 149 46 149 87 149 110 173 136 223 128 233 91 199 80 113 91 82 127 87 181 149 210 226 186 209 150 202 107 185 64 137 35 101 53 118 94 175 112 180 152 175 186))
+(still
+  (kn-tie r '(14 18 22) '((1 16) (5 14) (4 19)) 3)
+  (text 22 40 "bowline" 'left 'body 'bold)
+  (text 125 160 "big loop" 'centre 'tiny))
+(if (>= (said) 1) (text 22 214 "holds its size" 'left 'tiny))
+(if (>= (said) 2)
+  (begin
+    (text 238 40 "check it" 'left 'tiny 'bold)
+    (text 238 52 "when slack" 'left 'tiny 'bold)))
+```
+
+```sources
+(source "The Ashley Book of Knots, Clifford W. Ashley (Doubleday, 1944): the bowline, a sailor's knot")
+```

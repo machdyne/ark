@@ -190,3 +190,243 @@ Max puts seeds in a jar, fills it to the top with water and closes the lid. A we
 ```
 
 A seed holds a tiny embryo and its food inside a seed coat, and it germinates with water, warmth and air.
+
+# Lecture
+
+## A plant in a box
+
+A seed does not look like much. But it is alive.
+
+Think of a seed as a tiny plant in a box, with a packed lunch.
+
+Everything a new plant needs to get started is packed inside.
+
+```figure
+(gd-oval 160 110 84 58 'ink)
+(gd-oval 160 110 78 52 (if (>= (said) 1) 'paper 'earth))
+(if (>= (said) 1)
+  (begin
+    (line 120 130 120 96 'ink 2)
+    (gd-leaf 120 98 16 -1 'plant)
+    (gd-leaf 120 98 16 1 'plant)
+    (gd-oval 196 112 30 28 'cool)
+    (text 110 196 "tiny plant" 'small 'centre)
+    (text 210 196 "packed lunch" 'small 'centre)))
+(if (>= (said) 2) (text 160 36 "all packed inside" 'small 'bold 'centre))
+```
+
+---
+
+## Three parts
+
+A seed has three parts. On the outside is the seed coat. It is a tough
+skin that keeps the inside safe and dry.
+
+Inside is the embryo. That is the tiny young plant. It already has a
+tiny root and a tiny shoot.
+
+The rest is stored food. It feeds the embryo until its first leaves can
+make food for it.
+
+```figure
+(gd-oval 150 120 100 66 'ink)
+(gd-oval 150 120 94 60 'paper)
+(if (>= (said) 1)
+  (begin
+    (gd-oval 150 120 88 54 'cool)
+    (gd-oval 108 104 18 12 'paper)
+    (gd-oval 108 104 14 8 'ink)
+    (line 100 112 70 196 'ink 1)
+    (gd-tag 30 210 "tiny root and shoot")))
+(text 24 44 "seed coat" 'small)
+(line 44 50 64 92 'ink 1)
+(if (>= (said) 2)
+  (begin
+    (line 210 198 190 150 'ink 1)
+    (gd-tag 200 210 "stored food")))
+```
+
+---
+
+## Look inside a bean
+
+You can see these parts yourself. Soak a dry bean in water overnight.
+
+Next morning, peel off its skin. That skin is the seed coat.
+
+Then gently split the bean in two. The two big halves are full of
+stored food.
+
+On one half, near the edge, is the tiny root and shoot. You may even
+see the shape of tiny leaves.
+
+```figure
+(if (= (said) 0)
+  (begin
+    (rect 112 80 96 108 'cool)
+    (frame 110 50 100 140 'ink 2)
+    (gd-oval 160 160 30 20 'earth)
+    (text 160 214 "overnight in water" 'small 'centre)))
+(if (= (said) 1)
+  (begin
+    (gd-oval 150 120 70 46 'cool)
+    (path '(232 80 250 100 256 130 246 158) 'ink 3)
+    (text 250 62 "seed coat" 'small 'centre)))
+(if (>= (said) 2)
+  (begin
+    (gd-oval 96 120 56 38 'cool)
+    (gd-oval 224 120 56 38 'cool)
+    (text 160 50 "stored food" 'small 'centre)))
+(if (>= (said) 3)
+  (begin
+    (gd-oval 188 112 14 8 'ink)
+    (line 188 120 176 198 'ink 1)
+    (text 160 212 "tiny root and shoot" 'small 'centre)))
+```
+
+---
+
+## Resting
+
+A dry seed rests. It is alive, but it is waiting.
+
+It can wait like this for months, or even years.
+
+But it cannot wait forever. That is why seed packets give a date to use
+them by.
+
+```figure
+(still
+  (frame 100 40 120 160 'ink 2)
+  (text 160 80 "BEANS" 'body 'bold 'centre)
+  (gd-oval 140 124 20 13 'earth)
+  (gd-oval 182 132 20 13 'earth))
+(if (>= (said) 1) (text 160 216 "months, even years" 'small 'centre))
+(if (>= (said) 2) (text 160 180 "use by ..." 'small 'centre))
+```
+
+---
+
+## Waking up
+
+To germinate is for a seed to start to grow. It needs three things.
+
+First, water. The seed soaks it up through its coat, and it swells.
+
+Second, warmth. Each kind of seed has temperatures it likes.
+
+Third, air.
+
+Now notice what is not on the list. Light is not: many seeds
+germinate in the dark, under the soil. And food is not: the seed brings
+its own. That is why seeds can sprout on a wet paper towel.
+
+```figure
+(define big (>= (said) 1))
+(gd-oval 160 110 (if big 42 34) (if big 30 24) 'ink)
+(gd-oval 160 110 (if big 38 30) (if big 26 20) 'earth)
+(if (>= (said) 1) (text 30 60 "water" 'small))
+(if (>= (said) 2) (text 290 60 "warmth" 'small 'right))
+(if (>= (said) 3) (text 30 190 "air" 'small))
+(if (>= (said) 4)
+  (begin
+    (text 290 172 "no light needed" 'small 'right)
+    (text 290 190 "brings its own food" 'small 'right)))
+```
+
+---
+
+## Root first
+
+Now watch a bean in the soil. The soaked seed swells.
+
+The root comes out first, and it grows down. Now the young plant can
+take in water and hold on.
+
+Then the shoot grows up, toward the light.
+
+Up in the light, the first leaves open. From now on, the leaves make the
+plant's food.
+
+```figure
+(still (gd-ground 0 120 320 95))
+(define s (min 3 (said)))
+(gd-sprout 160 120 24 s)
+(text 24 44 (if (= s 0) "a soaked seed" (if (= s 1) "the root comes first" (if (= s 2) "the shoot grows up" "first leaves in the light"))) 'body)
+```
+
+---
+
+## Too cold, too wet
+
+Warmth matters a lot. If the soil is too cold, many seeds germinate
+slowly, or not at all.
+
+In cold, soggy soil, they may even rot.
+
+That is why seed packets say when to plant. Some seeds like cool soil.
+Others, like beans, wait for warm soil.
+
+```figure
+(still
+  (gd-ground 20 120 130 80)
+  (gd-ground 170 120 130 80)
+  (text 85 56 "cold, wet" 'body 'bold 'centre)
+  (text 235 56 "warm" 'body 'bold 'centre))
+(gd-sprout 235 120 12 3)
+(if (= (said) 0) (gd-seed 85 150 6 4))
+(if (>= (said) 1)
+  (begin
+    (circle 50 140 4 'cool) (circle 120 146 4 'cool) (circle 70 176 4 'cool)
+    (gd-oval 85 150 8 6 'grey)
+    (text 85 214 "may rot" 'small 'centre)))
+(if (>= (said) 2) (text 160 36 "the packet says when" 'small 'centre))
+```
+
+---
+
+## A dry towel
+
+Here is an example, slowly. Lin puts bean seeds on a dry paper towel in
+a warm room. Nothing happens. Why not?
+
+Check the three needs. Warmth: yes, the room is warm. Air: yes.
+
+Water: no. The towel is dry.
+
+So the seeds cannot wake up. With the towel kept damp, they could.
+
+```figure
+(still
+  (rect 30 160 260 24 'grey)
+  (frame 30 160 260 24 'ink 1)
+  (gd-seed 100 154 10 7)
+  (gd-seed 160 154 10 7)
+  (gd-seed 220 154 10 7))
+(if (>= (said) 1)
+  (begin
+    (text 40 56 "warmth: yes" 'small)
+    (text 40 78 "air: yes" 'small)))
+(if (>= (said) 2) (text 40 106 "water: no" 'body 'bold))
+(if (>= (said) 3) (text 160 212 "keep the towel damp" 'small 'centre))
+```
+
+---
+
+## In short
+
+A seed has a seed coat outside. Inside are the embryo and its stored
+food.
+
+It germinates when it has water, warmth and air.
+
+The root comes first. Then the shoot, and then the first leaves.
+
+```figure
+(still
+  (gd-ground 170 160 130 50)
+  (text 30 60 "coat, embryo, food" 'small))
+(if (>= (said) 1) (text 30 100 "water, warmth, air" 'small))
+(if (>= (said) 2) (text 30 140 "root, shoot, leaves" 'small))
+(gd-sprout 235 160 12 (if (>= (said) 2) 3 0))
+```

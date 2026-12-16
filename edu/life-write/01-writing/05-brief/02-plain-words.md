@@ -178,3 +178,243 @@ Or simply write it out each time, if it is used only once or twice.
 
 So: use the common word, and explain jargon or swap it out when your
 reader may not know it.
+
+# Lecture
+
+## Understood the first time
+
+Plain language is writing that its readers can understand the first
+time they read it. Common words, short sentences, a clear order.
+
+Plain does not mean childish. It does not mean leaving out details,
+either. The details stay, in words the reader knows.
+
+It is writing that respects the reader's time. They should not have to
+read a line twice, or look anything up, to know what you mean.
+
+```figure
+(still
+  (text 160 60 "plain language" 'centre 'big 'bold)
+  (text 160 100 "understood the first time" 'centre 'body))
+(if (>= (said) 1)
+  (begin
+    (text 160 140 "not childish" 'centre 'small)
+    (text 160 160 "details kept" 'centre 'small)))
+(if (>= (said) 2) (text 160 200 "no second reading" 'centre 'small 'bold))
+```
+
+---
+
+## A law about it
+
+This is not only a matter of taste. In the United States, the Plain
+Writing Act of 2010 requires federal agencies to write documents for
+the public in clear language that people can understand.
+
+The Federal Plain Language Guidelines show writers how. Much of what
+follows is the same advice.
+
+```figure
+(still
+  (frame 90 40 140 120 'ink 1.5)
+  (text 160 80 "Plain Writing" 'centre 'small 'bold)
+  (text 160 100 "Act of 2010" 'centre 'small 'bold)
+  (text 160 130 "United States" 'centre 'small))
+(if (>= (said) 1) (text 160 196 "clear writing for the public" 'centre 'small))
+```
+
+---
+
+## Short words for long ones
+
+Many long words have a short, common word that means the same.
+
+Utilize means use. Commence means start. Purchase means buy.
+
+Approximately means about. Facilitate means help. Sufficient means
+enough.
+
+The short word is quicker to read, and harder to misread.
+
+```figure
+(still
+  (text 60 40 "long" 'small 'bold)
+  (text 200 40 "plain" 'small 'bold)
+  (line 40 48 280 48 'ink 1)
+  (text 60 72 "utilize" 'small)
+  (text 60 96 "commence" 'small)
+  (text 60 120 "purchase" 'small)
+  (text 60 144 "approximately" 'small)
+  (text 60 168 "facilitate" 'small)
+  (text 60 192 "sufficient" 'small))
+(if (>= (said) 1)
+  (begin
+    (text 200 72 "use" 'small 'bold)
+    (text 200 96 "start" 'small 'bold)
+    (text 200 120 "buy" 'small 'bold)))
+(if (>= (said) 2)
+  (begin
+    (text 200 144 "about" 'small 'bold)
+    (text 200 168 "help" 'small 'bold)
+    (text 200 192 "enough" 'small 'bold)))
+```
+
+---
+
+## Not smarter, just slower
+
+Some people use long words to sound clever or official. It does not
+work that way.
+
+Listen to this made-up notice: "Personnel are requested to utilize the
+lateral entrance until Friday."
+
+Every long word in it has a plain one. "Please use the side door until
+Friday." Same meaning, half the effort, and nobody wonders what a
+lateral entrance is.
+
+```figure
+(if (>= (said) 1)
+  (begin
+    (text 30 70 "Personnel are requested to" 'small)
+    (text 30 88 "utilize the lateral entrance" 'small)
+    (text 30 106 "until Friday." 'small)))
+(if (>= (said) 2)
+  (begin
+    (frame 24 130 272 54 'ink 1.5)
+    (text 36 152 "Please use the side door" 'small 'bold)
+    (text 36 172 "until Friday." 'small 'bold)))
+```
+
+---
+
+## Jargon
+
+Jargon is the special words of a trade or a workplace. People inside
+it know them. People outside often do not.
+
+To a mechanic, "the CV boot is split" is plain and exact. To the
+customer, it may mean nothing at all.
+
+Jargon is fine when every reader knows it: among mechanics, it saves
+time. When some readers may not know it, swap it for plain words, or
+explain it the first time.
+
+```figure
+(still
+  (line 160 40 160 170 'grey 1)
+  (text 85 50 "inside" 'centre 'small 'bold)
+  (text 235 50 "outside" 'centre 'small 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 85 100 "CV boot split" 'centre 'small)
+    (text 85 120 "clear" 'centre 'small)
+    (text 235 100 "CV boot split" 'centre 'small)
+    (text 235 120 "???" 'centre 'small)))
+(if (>= (said) 2) (text 160 205 "all readers know it? then fine" 'centre 'small 'bold))
+```
+
+---
+
+## Short forms
+
+Short forms made from first letters are often jargon too. "ETA" for
+"estimated time of arrival" is one.
+
+If a reader may not know one, write it out in full the first time,
+with the short form after it in parentheses. Then use the short form.
+
+"Every product has a stock keeping unit (SKU) number. The SKU is on the
+label." If you use it only once, simply write it out.
+
+```figure
+(still (text 160 60 "ETA ?" 'centre 'big 'bold))
+(if (>= (said) 1) (text 160 110 "full words first, then (short form)" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (text 30 150 "stock keeping unit (SKU) ..." 'small 'bold)
+    (text 30 172 "The SKU is on the label." 'small)))
+```
+
+---
+
+## One example, slowly
+
+A made-up line from a warehouse notice: "Kindly ensure sufficient
+packaging is utilized prior to dispatch."
+
+First, find the long words, and swap them. Sufficient is enough.
+Utilized is used. Prior to is before. Dispatch is sending.
+
+Second, "kindly ensure" is a stiff way to say "please".
+
+Third, read it again as a new reader would. "Please use enough packing
+before you send it."
+
+```figure
+(text 30 40 "Kindly ensure sufficient packaging" 'small)
+(text 30 58 "is utilized prior to dispatch." 'small)
+(if (>= (said) 1)
+  (begin
+    (text 40 90 "sufficient: enough" 'small)
+    (text 40 108 "utilized: used" 'small)
+    (text 180 90 "prior to: before" 'small)
+    (text 180 108 "dispatch: send" 'small)))
+(if (>= (said) 2) (text 40 134 "kindly ensure: please" 'small))
+(if (>= (said) 3)
+  (begin
+    (frame 20 152 280 50 'ink 1.5)
+    (text 30 172 "Please use enough packing" 'small 'bold)
+    (text 30 192 "before you send it." 'small 'bold)))
+```
+
+---
+
+## Explaining a word
+
+Sometimes the special word is worth keeping. The reader may need it
+later, to order a part or to talk to someone else.
+
+Then explain it in a few words, the first time. A made-up bike shop
+writes: "The small part that joins your back gear changer to the frame,
+called the hanger, is bent."
+
+The customer now knows what is wrong, and the word to use when they
+call back.
+
+```figure
+(still
+  (ring 120 140 40 'ink 2)
+  (ring 120 140 6 'ink 1.5)
+  (line 120 140 220 140 'grey 2))
+(if (>= (said) 1)
+  (begin
+    (rect 128 134 14 12 'ink)
+    (arrow 200 70 142 130 'ink 1.5)
+    (text 200 60 "the hanger" 'small 'bold)))
+(if (>= (said) 2) (text 160 205 "plain words, and the name" 'centre 'small))
+```
+
+---
+
+## In short
+
+Write so your reader understands the first time.
+
+Use the common word, not the long one. And when your reader may not
+know a special word, swap it out, or explain it once.
+
+Next, you will swap some long words for plain ones yourself.
+
+```figure
+(still (text 160 70 "understood the first time" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 160 120 "the common word" 'centre 'body)
+    (text 160 150 "jargon: swap it or explain it" 'centre 'body)))
+```
+
+```sources
+(source "Plain Writing Act of 2010, Public Law 111-274 (United States)")
+(source "Federal Plain Language Guidelines, plainlanguage.gov (US Plain Language Action and Information Network)")
+```

@@ -193,3 +193,187 @@ This clock is running. The thin hand is the second hand. Each time it goes all t
 ```
 
 Now you can read a clock to the minute: the hour the short hand last passed, then the minutes by 5s and 1s.
+
+# Lecture
+
+## Two hands
+
+A clock has 2 hands. The short hand shows the hour.
+
+The long hand shows the minutes.
+
+Around the edge are 60 small marks. Each small mark is 1 minute.
+
+```figure
+(still (clock-dial 115 120 85))
+(clock-hands 115 120 85 2 10)
+(text 258 80 "short hand:" 'centre 'small)
+(text 258 96 "the hour" 'centre 'small 'bold)
+(if (>= (said) 1)
+  (begin
+    (text 258 130 "long hand:" 'centre 'small)
+    (text 258 146 "the minutes" 'centre 'small 'bold)))
+(if (>= (said) 2) (text 258 190 "each: 1 min" 'centre 'small))
+```
+
+---
+
+## Each number is 5 minutes
+
+From the 12 to the 1, there are 5 small marks. So when the long hand moves from the 12 to the 1, 5 minutes pass.
+
+It is the same from each number to the next.
+
+So each number stands for 5 more minutes. Watch: 5, 10, 15, all the way around to 60.
+
+```figure
+(define m (if (>= (said) 2) (* 5 (+ 1 (modulo (floor (seconds)) 12))) 5))
+(still (clock-dial 115 120 85))
+(clock-hands 115 120 85 12 m)
+(text 258 120 (string-append (fmt m 0) " min") 'centre 'big 'bold)
+(if (>= (said) 1) (text 258 160 "5 marks each" 'centre 'small))
+```
+
+---
+
+## Count by 5s, then 1s
+
+To read the minutes, start at the 12.
+
+Count by 5s for each number the long hand passes. 5, 10, 15, 20, 25.
+
+Then count on by 1s for the small marks. 26, 27.
+
+So the minutes are 27. The time is 3:27.
+
+```figure
+(still (clock-dial 115 120 85))
+(clock-hands 115 120 85 3 27)
+(if (>= (said) 1)
+  (begin
+    (text 258 70 "5, 10, 15," 'centre 'small)
+    (text 258 88 "20, 25" 'centre 'small)))
+(if (>= (said) 2) (text 258 120 "26, 27" 'centre 'small))
+(if (>= (said) 3) (text 258 170 "3:27" 'centre 'big 'bold))
+```
+
+---
+
+## The hour hand
+
+The short hand moves slowly. It takes a whole hour to go from one number to the next.
+
+Here it is close to the 7. But it has not reached the 7 yet.
+
+The hour is the last number it has passed. That is the 6. So the time is 6:52, not 7:52.
+
+```figure
+(still (clock-dial 115 120 85))
+(clock-hands 115 120 85 6 52)
+(if (>= (said) 1) (text 258 90 "near the 7" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (text 258 120 "passed the 6" 'centre 'small)
+    (text 258 170 "6:52" 'centre 'big 'bold)))
+```
+
+---
+
+## A slip to watch for
+
+Here is a slip people make. The long hand is 3 marks past the 8.
+
+Some people add 8 and 3, and say 11 minutes. But the 8 does not mean 8 minutes.
+
+Count by 5s to the 8. That is 40. Then count on 3 more. That makes 43 minutes.
+
+```figure
+(still (clock-dial 115 120 85))
+(clock-hands 115 120 85 4 43)
+(if (>= (said) 1) (text 258 80 "not 11" 'centre 'body))
+(if (>= (said) 2)
+  (begin
+    (text 258 120 "8 is 40" 'centre 'small)
+    (text 258 140 "then 41, 42, 43" 'centre 'tiny)
+    (text 258 180 "4:43" 'centre 'big 'bold)))
+```
+
+---
+
+## Writing the time
+
+You write the hour first. Then a colon, which is 2 dots. Then the minutes.
+
+The minutes always have 2 digits.
+
+So 7 minutes after 9 is written 9:07. The 0 shows there are no tens of minutes.
+
+```figure
+(still (clock-dial 115 120 85))
+(clock-hands 115 120 85 9 7)
+(if (>= (said) 0) (text 258 90 "hour : min" 'centre 'small))
+(if (>= (said) 1) (text 258 120 "2 digits" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (text 258 170 "9:07" 'centre 'big 'bold)
+    (text 258 194 "not 9:7" 'centre 'small)))
+```
+
+---
+
+## An example, slowly
+
+What time does this clock show?
+
+First, the short hand. It has passed the 11, but not the 12. So the hour is 11.
+
+Next, the long hand. It is 3 marks past the 3. Count 5, 10, 15. Then 16, 17, 18.
+
+Write the hour, a colon, and 2 digits for the minutes. The time is 11:18.
+
+```figure
+(still (clock-dial 115 120 85))
+(clock-hands 115 120 85 11 18)
+(if (>= (said) 1) (text 258 80 "hour: 11" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (text 258 110 "5, 10, 15," 'centre 'small)
+    (text 258 128 "16, 17, 18" 'centre 'small)))
+(if (>= (said) 3) (text 258 176 "11:18" 'centre 'big 'bold))
+```
+
+---
+
+## A clock that keeps time
+
+A real clock keeps moving. The thin hand is the second hand.
+
+Each time it goes all the way around, 1 minute passes.
+
+Then the long hand moves on by 1 mark. The time goes from 5:21 to 5:22.
+
+```figure
+(still (clock-dial 115 120 85))
+(clock-ticking 115 120 85 5 21)
+(define t (floor (seconds)))
+(if (>= (said) 1) (text 258 100 (string-append (fmt (modulo t 60) 0) " s") 'centre 'body))
+(if (>= (said) 2) (text 258 160 (if (< t 60) "5:21" "5:22") 'centre 'big 'bold))
+```
+
+---
+
+## In short
+
+The short hand shows the hour: the last number it passed.
+
+The long hand shows the minutes. Count by 5s to the last number it passed, then by 1s.
+
+Write the hour, a colon, and 2 digits for the minutes.
+
+```figure
+(still (clock-dial 115 120 85))
+(clock-hands 115 120 85 3 27)
+(text 258 90 "hour: 3" 'centre 'small)
+(if (>= (said) 1) (text 258 120 "25, 26, 27" 'centre 'small))
+(if (>= (said) 2) (text 258 170 "3:27" 'centre 'big 'bold))
+```

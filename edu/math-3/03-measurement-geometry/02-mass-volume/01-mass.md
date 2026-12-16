@@ -176,3 +176,151 @@ The cup has more mass than the spoon. On another balance, the spoon and a fork a
 ```
 
 Now you know that mass is how much matter an object has, and a balance shows which has more.
+
+# Lecture
+
+## How much stuff
+
+Everything around you is made of matter. Matter is stuff.
+
+Mass is how much matter an object has. On Earth, a thing with more mass is heavier to lift.
+
+Here are a brick and a sponge. They are the same size. But the sponge is full of tiny holes with air in them. The brick is packed full.
+
+So the brick has more mass.
+
+```figure
+(if (>= (said) 2)
+  (begin
+    (rect 40 80 100 60 'earth)
+    (frame 40 80 100 60 'ink 2)
+    (text 90 166 "brick" 'centre 'small)
+    (rect 180 80 100 60 'accent)
+    (frame 180 80 100 60 'ink 2)
+    (for-range 0 8
+      (lambda (i) (ring (+ 192 (* 11 i)) (+ 95 (* 15 (modulo i 3))) 4 'ink 1)))
+    (text 230 166 "sponge" 'centre 'small)))
+(if (>= (said) 1) (text 160 46 "mass: how much matter" 'centre 'body 'bold))
+(if (>= (said) 3) (text 90 196 "more mass" 'centre 'small 'bold))
+```
+
+---
+
+## A balance
+
+A balance compares 2 masses. It has a bar with a pan at each end.
+
+Put an apple in one pan. Put a grape in the other.
+
+The side with more mass goes down. Here the apple side goes down.
+
+So the apple has more mass. The grape side goes up. It has less.
+
+```figure
+(define tilt (if (>= (said) 2) -1 0))
+(ms-balance (if (>= (said) 1) "apple" #f) (if (>= (said) 1) "grape" #f) tilt)
+(if (>= (said) 2) (text 160 220 "down: more mass" 'centre 'small 'bold))
+```
+
+---
+
+## Level
+
+Sometimes the bar stays level.
+
+Then the 2 sides have the same mass.
+
+A level bar does not tell you the 2 things are the same size. It tells you they have the same mass.
+
+```figure
+(still (ms-balance "box A" "box B" 0))
+(if (>= (said) 1) (text 160 36 "level: the same mass" 'centre 'body 'bold))
+(if (>= (said) 2) (text 160 220 "not the same size" 'centre 'small))
+```
+
+---
+
+## Big is not always heavy
+
+Here is a slip people make. They think a bigger thing always has more mass.
+
+Put a big beach ball on one side. Put a small rock on the other.
+
+The rock side goes down! The ball is big, but it is mostly air.
+
+So look at the balance, not at the size.
+
+```figure
+(define tilt (if (>= (said) 2) 1 0))
+(if (>= (said) 1) (ms-balance "ball" "rock" tilt) (ms-balance #f #f 0))
+(if (>= (said) 2) (text 160 36 "the rock has more mass" 'centre 'body 'bold))
+(if (>= (said) 3) (text 160 220 "mass, not size" 'centre 'small))
+```
+
+---
+
+## An example, slowly
+
+Here is a puzzle. The pen has more mass than the pencil. The pen side goes down.
+
+On the balance again, the pencil has more mass than the crayon.
+
+So the pen has the most mass. The crayon has the least. You did not need to weigh the pen and the crayon together.
+
+```figure
+(if (= (said) 0) (ms-balance "pen" "pencil" -1))
+(if (>= (said) 1) (ms-balance "pencil" "crayon" -1))
+(if (>= (said) 2)
+  (begin
+    (text 160 32 "pen, pencil, crayon" 'centre 'small 'bold)
+    (text 160 220 "most to least" 'centre 'small)))
+```
+
+---
+
+## The same as
+
+One more puzzle. The cup has more mass than the spoon.
+
+On another balance, the spoon and a fork are level. So they have the same mass.
+
+The fork has just as much mass as the spoon. So the cup has more mass than the fork too.
+
+```figure
+(if (= (said) 0) (ms-balance "cup" "spoon" -1))
+(if (>= (said) 1) (ms-balance "spoon" "fork" 0))
+(if (>= (said) 1) (text 160 36 "spoon = fork" 'centre 'body))
+(if (>= (said) 2) (text 160 220 "cup: more than the fork" 'centre 'small 'bold))
+```
+
+---
+
+## Balances long ago
+
+Balances are very old. People have used them to buy and sell for a very long time.
+
+A seller put food in one pan. In the other pan, the seller put pieces of metal. Each piece had a known mass.
+
+When the bar was level, the food had the same mass as the metal pieces. Then the seller knew how much to charge.
+
+```figure
+(define tilt (if (>= (said) 2) 0 -0.6))
+(if (>= (said) 1) (ms-balance "food" "metal" tilt) (ms-balance #f #f 0))
+(if (>= (said) 2) (text 160 36 "level: the same mass" 'centre 'body 'bold))
+```
+
+---
+
+## In short
+
+Mass is how much matter an object has.
+
+A balance compares 2 masses. The side with more mass goes down. A level bar means the same mass.
+
+And a big thing does not always have more mass.
+
+```figure
+(still (ms-balance "more" "less" -1))
+(if (>= (said) 1) (text 160 36 "down: more mass" 'centre 'body 'bold))
+(if (>= (said) 2) (text 160 220 "look at the balance" 'centre 'small))
+```
