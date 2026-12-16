@@ -43,9 +43,12 @@ jobs:
 
       # Ubuntu's emscripten package: its cache is frozen (a config of our
       # own unfreezes it), and its SDL2 port's download no longer matches
-      # its hash (SDL 2.0.20 from git instead)
+      # its hash (SDL 2.0.20 from git instead). The runner image's own
+      # Microsoft package list (not needed here) can fail apt-get update
+      # (403, "no longer signed"), so it is set aside first.
       - name: Emscripten
         run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends emscripten
           python3 - <<'EOF'
