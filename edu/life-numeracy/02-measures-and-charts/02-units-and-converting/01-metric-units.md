@@ -377,13 +377,10 @@ grams makes kitchen sums easy.
 
 ## In short
 
-The metric system has a main unit for each measure: meters for
-length, grams for mass and liters for volume.
+Meters measure length, grams mass, and liters volume.
 
 Kilo makes a unit 1000 times bigger. Centi and milli make it a
 hundredth and a thousandth.
-
-Next, the practice: grams, millimeters and recipes.
 
 ```figure
 (still (text 160 70 "m     g     L" 'centre 'big 'bold))
@@ -395,6 +392,6 @@ Next, the practice: grams, millimeters and recipes.
 ```
 
 ```sources
-(source "BIPM, The International System of Units (SI), 9th edition (2019), chapter 3 (prefixes) and table 8 (the liter)")
-(source "NIST Special Publication 811, Guide for the Use of the International System of Units (SI) (2008)")
+(source "BIPM, The International System of Units (SI), 9th ed. (2019)")
+(source "NIST, SP 811, Guide for the Use of the SI (2008)")
 ```

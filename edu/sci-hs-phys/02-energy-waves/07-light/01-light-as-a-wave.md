@@ -189,6 +189,10 @@ Part 3 of this course shows how such fields work.
 (if (>= (said) 2) (text 300 40 "Maxwell, 1865" 'right 'small))
 ```
 
+```sources
+(source "Maxwell, A Dynamical Theory of the Electromagnetic Field (1865)")
+```
+
 ---
 
 ## Transverse
@@ -300,6 +304,10 @@ speed: very great, but not infinite.
 (if (>= (said) 2) (text 160 230 "light has a speed" 'centre 'small))
 ```
 
+```sources
+(source "Rømer, Journal des sçavans (1676)")
+```
+
 ---
 
 ## How long it takes
@@ -368,13 +376,12 @@ The farther you look, the further back in time you see.
 
 ## In short
 
-Light is an electromagnetic wave: linked electric and magnetic fields,
-changing at right angles to its travel.
+Light is an electromagnetic wave of linked electric and magnetic fields.
 
-It needs no medium. It crosses empty space at c, 3 times 10 to the 8
-meters per second.
+It needs no medium: it crosses space at c, 3 times 10 to the 8 meters
+per second.
 
-The time it takes is the distance over c. Next, the practice.
+The time it takes is distance over c.
 
 ```figure
 (define ph (* 0.4 (seconds)))
@@ -386,8 +393,6 @@ The time it takes is the distance over c. Next, the practice.
 ```
 
 ```sources
-(source "James Clerk Maxwell, A Dynamical Theory of the Electromagnetic Field (1865)")
-(source "Ole Rømer, Démonstration touchant le mouvement de la lumière, Journal des sçavans (1676)")
-(source "BIPM, The International System of Units (SI Brochure), 9th edition (2019), section 2.3.1: c = 299,792,458 m/s exactly")
-(source "NASA, Apollo 11 Preliminary Science Report, NASA SP-214 (1969): the Laser Ranging Retro-Reflector experiment")
+(source "BIPM, The International System of Units (SI), 9th ed. (2019)")
+(source "NASA, Apollo 11 Preliminary Science Report, SP-214 (1969)")
 ```

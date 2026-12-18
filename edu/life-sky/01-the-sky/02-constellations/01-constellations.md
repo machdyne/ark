@@ -320,6 +320,10 @@ Polaris is not the brightest star. But it is usually easy to spot.
 (if (>= (said) 2) (text 240 186 "nearly still" 'small 'centre))
 ```
 
+```sources
+(source "NASA Science, What is the North Star and How Do You Find It?")
+```
+
 ---
 
 ## Round and round
@@ -400,14 +404,11 @@ So look low in the north, below Polaris.
 
 ## In short
 
-The sky is split into 88 constellations. Each is an area of sky, with
-all its stars.
+The sky has 88 constellations.
 
-The Big Dipper is an asterism: a pattern inside the constellation Ursa
-Major.
+The Big Dipper is an asterism in Ursa Major.
 
-Its pointer stars lead you to Polaris. And the Dipper turns round
-Polaris, high on spring evenings and low on autumn ones.
+Its pointer stars lead you to Polaris.
 
 ```figure
 (define p (sk-pchart sk-dipper sk-dipper-l 12.4 160 160 3))
@@ -422,6 +423,5 @@ Polaris, high on spring evenings and low on autumn ones.
 ```
 
 ```sources
-(source "NASA Science, What is the North Star and How Do You Find It? (science.nasa.gov): Polaris lies nearly above Earth's North Pole and stays almost still as the sky turns; the two pointer stars at the end of the Big Dipper's bowl point to it; it is not the brightest star but is usually easy to spot")
-(source "The Bright Star Catalogue, 5th revised edition (Hoffleit and Warren, Yale University Observatory, 1991): positions and brightness of the stars drawn")
+(source "The Bright Star Catalogue, 5th revised edition (Hoffleit and Warren, 1991)")
 ```

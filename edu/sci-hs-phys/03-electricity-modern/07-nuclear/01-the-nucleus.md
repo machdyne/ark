@@ -492,14 +492,12 @@ protons alone.
 
 ## In short
 
-The nucleus is the atom's tiny, dense center, made of protons and
+The nucleus is the atom's tiny, dense center of protons and neutrons.
+
+Z, the protons, sets the element; A counts both. Isotopes differ in
 neutrons.
 
-Z, the number of protons, decides the element. A counts protons and
-neutrons together. Isotopes differ only in their neutrons.
-
-The strong nuclear force, very strong but very short in reach, holds it
-together. Next, the practice.
+The short-range strong force holds it together.
 
 ```figure
 (for-range 0 12
@@ -518,6 +516,6 @@ together. Next, the practice.
 ```
 
 ```sources
-(source "E. Rutherford, The Scattering of alpha and beta Particles by Matter and the Structure of the Atom, Philosophical Magazine 21 (1911)")
-(source "The Nobel Prize in Chemistry 1960: Willard F. Libby, for his method to use carbon-14 for age determination")
+(source "Rutherford, The Scattering of alpha and beta Particles by Matter (1911)")
+(source "Nobel Prize in Chemistry 1960: Willard F. Libby, carbon-14 dating")
 ```

@@ -140,3 +140,251 @@ review is due.
 
 So: Leitner boxes space your practice for you, sending hard cards back
 and letting easy ones wait.
+
+# Lecture
+
+## Boxes that keep time
+
+Spacing works, but keeping track of it is hard. Which card is due
+today? Which one can wait a week?
+
+A row of boxes can do that job for you. Each card waits in a box until
+it is time to see it again.
+
+```figure
+(define (boxes y)
+  (for-range 0 5 (lambda (i)
+    (let ((bx (+ 28 (* 54 i))))
+      (frame bx y 40 40 'ink 1.5)
+      (text (+ bx 20) (- y 6) (string-append "Box " (number->string (+ i 1))) 'centre 'small 'bold)
+      (if (< i 4) (arrow (+ bx 41) (+ y 20) (+ bx 53) (+ y 20) 'ink 1.2))))))
+(still (text 160 40 "which card is due today?" 'centre 'small 'bold))
+(if (>= (said) 1)
+  (begin
+    (boxes 100)
+    (text 160 176 "each card waits its turn" 'centre 'small)))
+```
+
+---
+
+## Leitner's idea
+
+In the 1970s, Sebastian Leitner described a way to use flashcards with
+boxes.
+
+A Leitner box is one of a row of boxes for flashcards. You look at the
+cards in each box less often than those in the box before.
+
+So the first box is checked often, and the last one only now and then.
+
+```figure
+(define (boxes y)
+  (for-range 0 5 (lambda (i)
+    (let ((bx (+ 28 (* 54 i))))
+      (frame bx y 40 40 'ink 1.5)
+      (text (+ bx 20) (- y 6) (string-append "Box " (number->string (+ i 1))) 'centre 'small 'bold)
+      (if (< i 4) (arrow (+ bx 41) (+ y 20) (+ bx 53) (+ y 20) 'ink 1.2))))))
+(still
+  (text 160 40 "Leitner, 1970s" 'centre 'body 'bold)
+  (boxes 90))
+(if (>= (said) 1) (text 160 160 "each box: looked at less often" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (text 48 190 "often" 'centre 'small 'bold)
+    (text 250 190 "now and then" 'centre 'small 'bold)))
+```
+
+---
+
+## The two rules
+
+There are just two rules.
+
+A card you get right moves up to the next box, where it waits longer.
+
+A card you miss goes all the way back to the first box, from any box.
+So you see it again soon.
+
+```figure
+(define (boxes y)
+  (for-range 0 5 (lambda (i)
+    (let ((bx (+ 28 (* 54 i))))
+      (frame bx y 40 40 'ink 1.5)
+      (text (+ bx 20) (- y 6) (string-append "Box " (number->string (+ i 1))) 'centre 'small 'bold)
+      (if (< i 4) (arrow (+ bx 41) (+ y 20) (+ bx 53) (+ y 20) 'ink 1.2))))))
+(still (boxes 80))
+(define pos (if (>= (said) 1) (modulo (floor (/ (seconds) 1.2)) 5) 0))
+(frame (+ 25 (* 54 pos)) 77 46 46 'warm 3)
+(if (>= (said) 1) (text 160 40 "right: up one box" 'centre 'small 'bold))
+(if (>= (said) 2)
+  (begin
+    (path '(264 124 264 146 48 146) 'ink 1.5)
+    (arrow 48 146 48 126 'ink 1.5)
+    (text 160 172 "missed, from any box: back to box 1" 'centre 'small 'bold)))
+```
+
+---
+
+## Why it saves time
+
+Follow the cards for a few weeks. The easy ones move up and wait in
+the far boxes. You see them only now and then.
+
+The hard ones keep falling back to box one. You see them often, until
+they stick.
+
+So your time goes where it is needed: on what you do not know yet. And
+it is still spacing, with gaps that grow as you learn.
+
+```figure
+(still
+  (text 90 50 "easy cards" 'centre 'body 'bold)
+  (text 230 50 "hard cards" 'centre 'body 'bold)
+  (line 160 34 160 150 'grey 1)
+  (text 90 90 "move up, wait" 'centre 'small)
+  (text 90 120 "seen rarely" 'centre 'small))
+(if (>= (said) 1)
+  (begin
+    (text 230 90 "back to box 1" 'centre 'small)
+    (text 230 120 "seen often" 'centre 'small)))
+(if (>= (said) 2) (text 160 196 "time goes where it is needed" 'centre 'small 'bold))
+```
+
+---
+
+## learn's boxes
+
+learn keeps every question you answer in five boxes. Their gaps are
+one day, three, seven, sixteen and thirty-five days.
+
+A question right the first time, with no hint, moves up a box.
+
+A question missed, or right only after a hint, goes back to box one.
+It comes back the next day.
+
+And a new question you get right the first time starts in box two.
+
+```figure
+(define gaps '("1" "3" "7" "16" "35"))
+(define (boxes y)
+  (for-range 0 5 (lambda (i)
+    (let ((bx (+ 28 (* 54 i))))
+      (frame bx y 40 40 'ink 1.5)
+      (text (+ bx 20) (- y 6) (string-append "Box " (number->string (+ i 1))) 'centre 'small 'bold)
+      (text (+ bx 20) (+ y 26) (list-ref gaps i) 'centre 'body)
+      (if (< i 4) (arrow (+ bx 41) (+ y 20) (+ bx 53) (+ y 20) 'ink 1.2))))))
+(still
+  (boxes 60)
+  (text 160 124 "days until it comes back" 'centre 'small))
+(if (>= (said) 1) (text 40 160 "right, no hint: up a box" 'small))
+(if (>= (said) 2) (text 40 182 "missed or hint: box 1" 'small 'bold))
+(if (>= (said) 3) (text 40 204 "new and right: starts in box 2" 'small))
+```
+
+---
+
+## Press R
+
+When questions are due, press R on learn's home screen.
+
+It reviews up to twenty of them at a time. The ones that have waited
+longest come first.
+
+So you never have to work out what is due. The boxes keep the time;
+you do the recalling.
+
+```figure
+(still
+  (frame 70 40 180 120 'ink 1.5)
+  (text 160 62 "R: review" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 160 96 "up to 20 due" 'centre 'small)
+    (text 160 116 "longest waiting first" 'centre 'small)))
+(if (>= (said) 2) (text 160 196 "the boxes keep the time" 'centre 'small 'bold))
+```
+
+---
+
+## Boxes on paper
+
+You can make Leitner boxes on paper too, with envelopes or rubber
+bands.
+
+A simple paper version uses three boxes. Look at box one every day,
+box two every three days, and box three once a week.
+
+```figure
+(define (env y)
+  (frame 40 y 60 36 'ink 1.5)
+  (path (list 40 y 70 (+ y 18) 100 y) 'ink 1.2))
+(still (text 160 36 "3 envelopes" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (env 56) (env 106) (env 156)
+    (text 116 79 "Box 1: every day" 'small)
+    (text 116 129 "Box 2: every 3 days" 'small)
+    (text 116 179 "Box 3: once a week" 'small)))
+```
+
+---
+
+## An example, slowly
+
+Here is an example. You make twenty flashcards of new science words,
+and start them all in box one.
+
+On day one, go through box one. Say each answer, then check it. Say
+you get thirteen right: they move to box two. The seven you missed stay
+in box one.
+
+Each day, do box one. When box two or box three is due, do that too.
+
+A card you miss, from any box, goes back to box one.
+
+Hard cards come up often and easy ones rarely. Your time goes where it
+is needed.
+
+```figure
+(define n1 (if (>= (said) 1) 7 20))
+(define n2 (if (>= (said) 1) 13 0))
+(still
+  (frame 30 70 70 50 'ink 1.5)
+  (frame 125 70 70 50 'ink 1.5)
+  (frame 220 70 70 50 'ink 1.5)
+  (text 65 62 "Box 1" 'centre 'small 'bold)
+  (text 160 62 "Box 2" 'centre 'small 'bold)
+  (text 255 62 "Box 3" 'centre 'small 'bold))
+(text 65 102 (number->string n1) 'centre 'big 'bold)
+(text 160 102 (number->string n2) 'centre 'big 'bold)
+(text 255 102 "0" 'centre 'big 'bold)
+(if (>= (said) 2) (text 160 150 "every day: box 1, then what is due" 'centre 'small))
+(if (>= (said) 3)
+  (begin
+    (path '(255 122 255 172 65 172) 'ink 1.5)
+    (arrow 65 172 65 124 'ink 1.5)
+    (text 160 190 "a miss: back to box 1" 'centre 'small 'bold)))
+(if (>= (said) 4) (text 160 214 "hard cards often, easy ones rarely" 'centre 'small))
+```
+
+---
+
+## This week
+
+So: Leitner boxes space your practice for you, sending hard cards back.
+
+This week, run three envelope boxes with ten to twenty cards. In
+learn, press R when review is due.
+
+```figure
+(still (text 160 60 "let the boxes keep time" 'centre 'big 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 160 116 "3 envelopes, 10 to 20 cards" 'centre 'body)
+    (text 160 170 "in learn: press R" 'centre 'body 'bold)))
+```
+
+```sources
+(source "Sebastian Leitner, So lernt man lernen (1972)")
+(source "Zeitlos docs, learn.md: Review")
+```

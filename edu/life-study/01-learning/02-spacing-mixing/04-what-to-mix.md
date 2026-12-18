@@ -133,3 +133,205 @@ short practice set that mixes them, and say which kind each one is
 before you answer.
 
 So: mix kinds you must tell apart, once you know how to do each one.
+
+# Lecture
+
+## Not everything is worth mixing
+
+You know that mixing kinds of problems can teach more than doing them
+in blocks. But what should you mix?
+
+Mixing seems to help most with kinds of problems that look alike but
+need different methods.
+
+These are the ones you have to learn to tell apart.
+
+```figure
+(still (text 160 50 "what to mix?" 'centre 'big 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 160 110 "look alike," 'centre 'body)
+    (text 160 132 "need different methods" 'centre 'body 'bold)))
+(if (>= (said) 2) (text 160 186 "learn to tell them apart" 'centre 'small 'bold))
+```
+
+---
+
+## Look-alikes
+
+Area and perimeter problems are a good pair. Both use the sides of a
+shape, so they are easy to confuse.
+
+Words that sound alike, like their, there and they're, are another.
+
+Now think of spelling words and the dates of wars. You would never mix
+those up, so mixing them gives you little to practice.
+
+```figure
+(still
+  (text 90 46 "worth mixing" 'centre 'small 'bold)
+  (text 230 46 "little to gain" 'centre 'small 'bold)
+  (line 160 34 160 170 'grey 1)
+  (text 90 84 "area, perimeter" 'centre 'small))
+(if (>= (said) 1)
+  (begin
+    (text 90 116 "their, there," 'centre 'small)
+    (text 90 132 "they're" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (text 230 84 "spelling" 'centre 'small)
+    (text 230 104 "and war dates" 'centre 'small)
+    (text 160 200 "mix what you could confuse" 'centre 'small 'bold)))
+```
+
+---
+
+## Painters, too
+
+Most of the evidence for mixing comes from math problems.
+
+Some comes from learning to tell kinds of things apart, like the styles
+of different painters. In one study, people looked at paintings by
+many artists. Some artists' paintings came one artist at a time.
+Others came mixed.
+
+Later, people were better at naming the artist of new paintings,
+never seen before, for the artists they had seen mixed.
+
+Yet most of them thought the blocks had helped as much, or more. How
+practice feels fooled them again.
+
+```figure
+(define (pic x y) (frame x y 44 34 'ink 1.5))
+(still (text 160 40 "whose painting is this?" 'centre 'small 'bold))
+(if (>= (said) 1)
+  (begin
+    (pic 40 60) (pic 98 60) (pic 156 60) (pic 214 60)
+    (text 62 82 "A" 'centre 'small) (text 120 82 "B" 'centre 'small)
+    (text 178 82 "A" 'centre 'small) (text 236 82 "C" 'centre 'small)
+    (text 160 118 "mixed artists" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (pic 138 136)
+    (text 160 158 "?" 'centre 'body 'bold)
+    (text 160 192 "mixed: named new ones better" 'centre 'small 'bold)))
+(if (>= (said) 3) (text 160 212 "but blocks felt better" 'centre 'small))
+```
+
+---
+
+## Learn each kind first
+
+Mixing is for practice, after you know how to do each kind.
+
+In the 2007 experiment with the solid shapes, students were shown how
+to solve each kind first. Only then did they practice, blocked or
+mixed.
+
+So when something is brand new, a few problems of one kind can help
+you see how it works. Then start mixing it with the others.
+
+```figure
+(still (text 160 50 "first learn it, then mix it" 'centre 'body 'bold))
+(if (>= (said) 1) (text 160 100 "shown how first, then practice" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (st-seq 30 140 "DDD" "new: a few")
+    (arrow 112 152 140 152 'ink 1.5)
+    (st-seq 150 140 "ADBD" "then mixed")))
+```
+
+---
+
+## Mixing also spaces
+
+Here is a bonus. When you mix, the problems of one kind are spread out
+in the session.
+
+You meet an area problem, then other kinds, then area again.
+
+So mixing also adds some spacing: a small gap each time. You get two
+helps for the price of one.
+
+```figure
+(define xs '(0 3 5 6 9))
+(still
+  (st-seq 30 80 "APPAPAAPPA" "A = area     P = perimeter"))
+(if (>= (said) 1)
+  (for-range 0 4 (lambda (k)
+    (let ((a (+ 42 (* 26 (list-ref xs k)))) (b (+ 42 (* 26 (list-ref xs (+ k 1))))))
+      (path (list a 110 a 122 b 122 b 110) 'warm 2)))))
+(if (>= (said) 2) (text 160 166 "a small gap each time" 'centre 'small 'bold))
+```
+
+---
+
+## An example, slowly
+
+Here is an example. This month you learned three kinds of word
+problems: sharing, comparing, and rates.
+
+Pick three problems of each kind from your old homework. Then shuffle
+them, so the kinds are mixed.
+
+For each one, first write which kind it is. Then solve it.
+
+Check each answer, and note which kinds you mixed up.
+
+You end with nine mixed problems, each starting with a choice, and a
+list of what to practice next.
+
+```figure
+(still (text 160 36 "S sharing   C comparing   R rates" 'centre 'small))
+(if (>= (said) 1) (st-seq 43 80 "SRCCSRRSC" "9 problems, shuffled"))
+(if (>= (said) 2) (text 160 136 "first: which kind?" 'centre 'small 'bold))
+(if (>= (said) 3) (text 160 160 "then: check, note mix-ups" 'centre 'small))
+(if (>= (said) 4) (text 160 200 "a list of what to practice" 'centre 'small 'bold))
+```
+
+---
+
+## How sure is the evidence?
+
+How sure can we be? The 2013 review of ten ways of studying rated
+mixing as moderately useful.
+
+That is not as high as testing yourself and spacing. There are fewer
+studies, most of them are about math, and not all of them found a
+benefit.
+
+So use it, especially for problems you mix up. And keep testing
+yourself and spacing as your main tools.
+
+```figure
+(still
+  (text 160 40 "the 2013 review" 'centre 'body 'bold)
+  (text 40 80 "moderate: mixing" 'small 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 40 110 "high: testing, spacing" 'small)
+    (text 40 140 "fewer studies, mostly math" 'small)))
+(if (>= (said) 2) (text 160 196 "main tools: test and space" 'centre 'small 'bold))
+```
+
+---
+
+## This week
+
+So: mix kinds you must tell apart, once you know how to do each one.
+
+This week, mix two kinds you sometimes confuse. Before each one, say
+which kind it is.
+
+```figure
+(still (text 160 60 "mix the look-alikes" 'centre 'big 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 160 116 "two kinds you mix up" 'centre 'body)
+    (text 160 170 "say the kind, then answer" 'centre 'small 'bold)))
+```
+
+```sources
+(source "Kornell and Bjork, Learning Concepts and Categories, Psych. Science (2008)")
+(source "Dunlosky and others, Improving Students' Learning... (2013)")
+```

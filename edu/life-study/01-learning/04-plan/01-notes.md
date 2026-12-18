@@ -341,8 +341,8 @@ questions. Then test yourself on the questions.
 
 ## An example, slowly
 
-Here is an example. Your notes say: the heart pumps blood round the
-body. Blood carries oxygen from the lungs to the rest of the body, then
+Here is an example. Your notes say: the heart pumps blood around
+the body. Blood carries oxygen from the lungs to the rest of the body, then
 comes back to the heart.
 
 First, pick out each idea: the heart pumps; blood carries oxygen; it
@@ -359,7 +359,7 @@ like: is this about blood? A good one asks for the ideas themselves.
 ```figure
 (still
   (frame 30 30 260 54 'ink 1.5)
-  (text 160 46 "The heart pumps blood round the body." 'centre 'tiny)
+  (text 160 46 "The heart pumps blood around the body." 'centre 'tiny)
   (text 160 60 "Blood carries oxygen from the lungs" 'centre 'tiny)
   (text 160 74 "to the body, then back to the heart." 'centre 'tiny))
 (if (>= (said) 1)
@@ -380,13 +380,10 @@ like: is this about blood? A good one asks for the ideas themselves.
 
 ## This week
 
-So: write notes in your own words, add questions, and use them to test
-yourself.
+So: write notes in your own words, add questions, and test yourself.
 
-This week, in one class, leave a column for questions on your notes
-page. After class, write a question beside each part.
-
-Two days later, cover the notes and answer them. Then check.
+This week, add a question column in one class. Two days later, cover
+the notes, answer, and check.
 
 ```figure
 (still
@@ -395,12 +392,13 @@ Two days later, cover the notes and answer them. Then check.
   (frame 122 60 76 50 'ink 1.5) (text 160 90 "questions" 'centre 'small)
   (arrow 200 85 212 85 'ink 1.2)
   (frame 214 60 76 50 'ink 1.5) (text 252 90 "test" 'centre 'small 'bold))
-(if (>= (said) 1) (text 160 150 "one class: a question column" 'centre 'small))
-(if (>= (said) 2) (text 160 180 "two days later: cover and answer" 'centre 'small 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 160 150 "one class: a question column" 'centre 'small)
+    (text 160 180 "two days later: cover and answer" 'centre 'small 'bold)))
 ```
 
 ```sources
 (source "Walter Pauk, How to Study in College (Houghton Mifflin)")
-(source "Dunlosky and others, Improving Students' Learning With Effective Learning Techniques, Psychological Science in the Public Interest 14(1), 2013: highlighting and underlining, practice testing")
-(source "Henry L. Roediger III and Jeffrey D. Karpicke, Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention, Psychological Science 17(3) (2006)")
+(source "Dunlosky and others, Improving Students' Learning... (2013)")
 ```

@@ -465,14 +465,11 @@ divide by 5 instead.
 
 ## In short
 
-Sound is a longitudinal wave. Something vibrates, and layers of the
-medium pass on a push and a pull.
+Sound is a longitudinal wave, a push and pull passed on.
 
-It is a train of compressions and rarefactions, and it needs a medium
-to travel through.
+It is compressions and rarefactions, and needs a medium.
 
-Its wavelength is v over f, with v about 343 meters per second in air.
-Next, the practice.
+Wavelength is v over f; in air, v is about 343 meters per second.
 
 ```figure
 (define t (* 0.5 (seconds)))
@@ -489,7 +486,7 @@ Next, the practice.
 ```
 
 ```sources
-(source "Robert Boyle, New Experiments Physico-Mechanicall, Touching the Spring of the Air (1660)")
-(source "NOAA National Weather Service, Lightning Safety: count the seconds from flash to thunder")
-(source "OpenStax, College Physics 2e (2022), section 17.2, Speed of Sound, Frequency, and Wavelength (fact only: sound is faster in water and steel)")
+(source "Boyle, New Experiments Touching the Spring of the Air (1660)")
+(source "NOAA National Weather Service, Lightning Safety")
+(source "OpenStax, College Physics 2e (2022)")
 ```

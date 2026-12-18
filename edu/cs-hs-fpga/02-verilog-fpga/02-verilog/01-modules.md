@@ -377,13 +377,11 @@ Each one can be read from its header first, the way you just did.
 
 ## In short
 
-A module is one named block of hardware. Its header gives the word
-module, the name, and the ports in brackets.
+A module is a named block of hardware, with its ports in brackets.
 
-Each port is an input or an output. endmodule closes the module.
+Each port is an input or an output. endmodule closes it.
 
-Two slashes start a comment, and names may not start with a digit.
-Next, the practice.
+Two slashes start a comment. Names may not start with a digit.
 
 ```figure
 (fp2-module 110 40 100 80 "name" '("input") '("output"))
@@ -392,7 +390,6 @@ Next, the practice.
 ```
 
 ```sources
-(source "IEEE Std 1364-1995, IEEE Standard Hardware Description Language Based on the Verilog Hardware Description Language")
-(source "IEEE Std 1364-2001, IEEE Standard Verilog Hardware Description Language: modules")
-(source "Timeless Computing (docs/tc.md), Describing Hardware: Verilog Modules")
+(source "IEEE Std 1364-2001, Verilog Hardware Description Language")
+(source "Timeless Computing (docs/tc.md), Verilog Modules")
 ```

@@ -444,13 +444,11 @@ book, the Principia.
 
 ## In short
 
-Every two masses attract, with a force G, m one, m two, over r squared.
+Every two masses attract: G, m one, m two, over r squared.
 
-The pulls on the two are equal and opposite. Each grows with either
-mass, and falls with the square of the distance.
+The pulls are equal and opposite, and fall with distance squared.
 
-G is tiny, so in everyday life we feel gravity only when one of the
-masses is huge, like the Earth. Now try it yourself.
+G is tiny, so we feel it only from a huge mass, like the Earth.
 
 ```figure
 (math 160 50 "F = G m_1 m_2 / r^2" 26)
@@ -466,7 +464,7 @@ masses is huge, like the Earth. Now try it yourself.
 ```
 
 ```sources
-(source "Isaac Newton, Philosophiae Naturalis Principia Mathematica (1687), Book III, Propositions IV and VII")
-(source "Henry Cavendish, Experiments to determine the density of the Earth, Philosophical Transactions of the Royal Society (1798)")
-(source "NASA Goddard Space Flight Center, Moon Fact Sheet (NSSDCA): orbit semimajor axis 0.3844 x 10^6 km")
+(source "Isaac Newton, Philosophiae Naturalis Principia Mathematica (1687)")
+(source "Cavendish, Experiments to determine the density of the Earth (1798)")
+(source "NASA, Moon Fact Sheet")
 ```

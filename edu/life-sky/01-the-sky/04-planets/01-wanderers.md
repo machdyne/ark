@@ -419,6 +419,10 @@ Look for the five near the ecliptic, shining steadily.
 (if (>= (said) 2) (text 160 40 "steady, near the ecliptic" 'small 'bold 'centre))
 ```
 
+```sources
+(source "NASA Science, Planetary Alignments and Planet Parades")
+```
+
 ---
 
 ## Is it a planet?
@@ -455,12 +459,11 @@ it moves among the stars, it is a planet.
 
 ## In short
 
-A planet is a world that goes round the Sun. It shines with sunlight.
+A planet goes round the Sun and shines with sunlight.
 
-Planets wander slowly among the stars, and they usually twinkle less
-than stars.
+Planets wander slowly among the stars.
 
-Look for them near the ecliptic, the path of the Sun.
+Look for them near the ecliptic.
 
 ```figure
 (still
@@ -478,8 +481,4 @@ Look for them near the ecliptic, the path of the Sun.
   (begin
     (path (arc-points 160 420 330 115 65) 'cool 1.5)
     (text 290 140 "ecliptic" 'small 'right)))
-```
-
-```sources
-(source "NASA Science, Planetary Alignments and Planet Parades (science.nasa.gov): five planets, Mercury, Venus, Mars, Jupiter and Saturn, can be seen without optical aid; Uranus is faint and Neptune needs a telescope; the planets orbit in a nearly flat plane, which seen edge-on appears as a line, the ecliptic")
 ```

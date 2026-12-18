@@ -468,7 +468,7 @@ wires.
 
 ## In short
 
-Electric power is the energy a part turns over each second, in watts.
+Power is energy each second, in watts.
 
 $P = I V$, or $I^2 R$, or $V^2 / R$.
 
@@ -476,8 +476,8 @@ $P = I V$, or $I^2 R$, or $V^2 / R$.
 (say "P equals I V, or I squared R, or V squared over R.")
 ```
 
-In series, the bigger resistance glows brighter. In parallel, the
-smaller one does. Next, the practice.
+In series, the bigger resistance glows brighter; in parallel, the
+smaller.
 
 ```figure
 (still (text 160 40 "power: joules each second" 'centre 'body 'bold))
@@ -493,5 +493,5 @@ smaller one does. Next, the practice.
 ```
 
 ```sources
-(source "U.S. Energy Information Administration, Electricity explained: delivery to consumers (high-voltage transmission reduces losses)")
+(source "U.S. EIA, Electricity explained: delivery to consumers")
 ```

@@ -251,7 +251,7 @@ A third, and the curve stays higher for longer.
 
 Reviews can be short: a few questions, a few minutes.
 
-When to review, and how far apart, is the next lesson.
+When to review, and how far apart, comes in a later lesson.
 
 ```figure
 (define n (if (>= (said) 1) 3 2))
@@ -343,23 +343,18 @@ warm-up is there to help you remember.
 
 ## This week
 
-So: memories fade fast at first. That is normal, and it happens to
-everyone.
+So: memories fade fast at first, and each review slows the fading.
 
-Every time you bring one back, it fades more slowly.
-
-This week, pick one thing you learned today. Tomorrow, before you look
-at it, try to say or write what you remember. Then check.
+Tomorrow, try to recall one thing you learned today. Then check.
 
 ```figure
-(still (st-curve 40 40 240 110 3))
-(if (>= (said) 1) (text 160 190 "each review slows it" 'centre 'small))
-(if (>= (said) 2) (text 160 212 "tomorrow: recall, then check" 'centre 'small 'bold))
+(still
+  (st-curve 40 40 240 110 3)
+  (text 160 190 "each review slows it" 'centre 'small))
+(if (>= (said) 1) (text 160 212 "tomorrow: recall, then check" 'centre 'small 'bold))
 ```
 
 ```sources
-(source "Hermann Ebbinghaus, Memory: A Contribution to Experimental Psychology (1885; English translation 1913)")
-(source "Jaap M. J. Murre and Joeri Dros, Replication and Analysis of Ebbinghaus' Forgetting Curve, PLOS ONE 10(7) (2015)")
-(source "Henry L. Roediger III and Jeffrey D. Karpicke, Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention, Psychological Science 17(3) (2006)")
-(source "John Dunlosky and others, Improving Students' Learning With Effective Learning Techniques, Psychological Science in the Public Interest 14(1) (2013)")
+(source "Ebbinghaus, Memory: A Contribution to Experimental Psychology (1885)")
+(source "Dunlosky and others, Improving Students' Learning... (2013)")
 ```

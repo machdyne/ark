@@ -452,14 +452,12 @@ the same job.
 
 ## In short
 
-A Boolean expression writes a circuit in letters. Side by side, or a
-dot, is AND. Plus is OR. A prime is NOT.
+Side by side is AND, plus is OR, and a prime is NOT.
 
-To read a circuit, work forward, gate by gate. To draw an expression,
-start inside the brackets.
+Read a circuit forward, gate by gate. Draw an expression from inside
+the brackets.
 
-And brackets matter: they decide which gate comes first. Next, the
-practice.
+Brackets decide which gate comes first.
 
 ```figure
 (text 160 40 "AB:  AND" 'centre 'body)
@@ -474,5 +472,5 @@ practice.
 
 ```sources
 (source "George Boole, An Investigation of the Laws of Thought (1854)")
-(source "Claude E. Shannon, A Symbolic Analysis of Relay and Switching Circuits, Transactions of the AIEE 57 (1938)")
+(source "Shannon, A Symbolic Analysis of Relay and Switching Circuits (1938)")
 ```

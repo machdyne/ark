@@ -444,16 +444,14 @@ around you goes along too.
 
 ## In short
 
-Uniform circular motion is motion around a circle at a steady speed.
+Uniform circular motion: round a circle at steady speed.
 
-The period T is the time for one turn. The frequency f is the number
-of turns each second, 1 over T, in hertz.
+T is the time for one turn; f, 1 over T, is turns each second.
 
-The speed is one circumference per period: $v = 2 pi r / T$. Next, the
-practice.
+Speed: $v = 2 pi r / T$.
 
 ```say
-(say "The speed is one circumference per period: v equals two pi r over T. Next, the practice.")
+(say "The speed: v equals two pi r over T.")
 ```
 
 ```figure
@@ -469,5 +467,5 @@ practice.
 ```
 
 ```sources
-(source "NASA, Earth Fact Sheet (equatorial radius 6,378 km; rotation period about 24 h)")
+(source "NASA, Earth Fact Sheet")
 ```

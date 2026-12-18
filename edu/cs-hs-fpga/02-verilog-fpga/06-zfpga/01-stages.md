@@ -386,12 +386,9 @@ on its own.
 
 Four stages turn Verilog into a bitstream.
 
-Synth writes a netlist, the dot z l. Place gives each part a site, the
-dot z n. P n r routes it and writes the settings, the dot c f g. Pack
-writes the bitstream, the dot bit.
+Synth, place, p n r and pack: netlist, sites, routes, then the bitstream.
 
-On Zeitlos, zfpga runs all four, on the machine itself. Next, the
-practice.
+On Zeitlos, zfpga runs all four on the machine itself.
 
 ```figure
 (define files '(".v" ".zl" ".zn" ".cfg" ".bit"))
@@ -404,7 +401,6 @@ practice.
 ```
 
 ```sources
-(source "docs/zfpga.md, the status at the top and section 3")
+(source "docs/zfpga.md, section 3")
 (source "docs/zfpga-formats.md, section 1")
-(source "Timeless Computing (docs/tc.md), Describing Hardware: From Description to Bitstream")
 ```

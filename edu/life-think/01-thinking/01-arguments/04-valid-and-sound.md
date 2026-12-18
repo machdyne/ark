@@ -145,3 +145,259 @@ conclusion does not follow.
 
 So: valid means the conclusion follows; sound means it follows from
 true premises.
+
+# Lecture
+
+## Two questions
+
+You can ask two different questions about any argument.
+
+The first: do the steps hold? If the premises were true, would the
+conclusion have to be true?
+
+The second: are the premises actually true?
+
+These are separate questions, and an argument can pass one and fail
+the other. This lesson gives each a name: valid, and sound.
+
+```figure
+(still (text 160 40 "Two questions" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 160 84 "Do the steps hold?" 'centre 'body)
+    (text 160 104 "valid" 'centre 'small 'bold)))
+(if (>= (said) 2)
+  (begin
+    (text 160 148 "Are the premises true?" 'centre 'body)
+    (text 160 168 "sound needs this too" 'centre 'small 'bold)))
+(if (>= (said) 3) (text 160 210 "pass one, fail the other" 'centre 'small))
+```
+
+---
+
+## Valid
+
+An argument is valid when its conclusion must be true if its premises
+are true. The word that matters is "if".
+
+All fish can fly. A salmon is a fish. So a salmon can fly.
+
+That is valid. Pretend both premises are true, just for a moment. Then
+a salmon would have to fly. There is no way out.
+
+Of course, the first premise is false. Fish cannot fly. But validity
+does not ask that. It only asks whether the steps hold.
+
+```figure
+(still
+  (text 40 50 "All fish can fly." 'small)
+  (text 40 70 "A salmon is a fish." 'small)
+  (text 40 96 "So a salmon can fly." 'small 'bold))
+(if (>= (said) 2) (text 160 140 "if both were true: it must fly" 'centre 'small))
+(if (>= (said) 2) (text 160 166 "valid" 'centre 'body 'bold))
+(if (>= (said) 3)
+  (begin
+    (line 36 46 160 46 'bad 2)
+    (text 290 50 "false" 'right 'small)
+    (text 160 208 "valid is about the steps" 'centre 'small)))
+```
+
+---
+
+## A shape
+
+It helps to see validity as a shape. Take out the fish and the
+salmon, and put in letters.
+
+All A are B. X is an A. So X is a B.
+
+Put in anything you like. All birds have feathers; a robin is a bird;
+so a robin has feathers. The shape is the same, so it is valid too.
+
+Whatever you put in, if the two premises are true, the conclusion is
+true. That is what makes a shape valid.
+
+```figure
+(still (text 160 40 "All fish fly. A salmon is a fish." 'centre 'small))
+(if (>= (said) 1)
+  (begin
+    (text 160 90 "All A are B." 'centre 'body 'bold)
+    (text 160 112 "X is an A." 'centre 'body 'bold)
+    (text 160 134 "So X is a B." 'centre 'body 'bold)))
+(if (>= (said) 2) (text 160 176 "birds, feathers, a robin" 'centre 'small))
+(if (>= (said) 3) (text 160 208 "true in, true out" 'centre 'small 'bold))
+```
+
+---
+
+## Not valid
+
+An argument is not valid when the premises could all be true and the
+conclusion still false.
+
+All dogs are animals. My cat is an animal. So my cat is a dog.
+
+Both premises are true. The conclusion is false. So the steps do not
+hold.
+
+The shape has a hole. Dogs are animals, but so are cats, horses and
+ants. Being an animal does not make you a dog.
+
+```figure
+(still
+  (ring 160 112 70 'ink 1)
+  (text 160 66 "animals" 'centre 'small 'bold))
+(ring 125 120 30 'ink 1)
+(text 125 124 "dogs" 'centre 'small)
+(if (>= (said) 2)
+  (begin
+    (dot 200 112 'warm)
+    (text 200 132 "my cat" 'centre 'small)))
+(if (>= (said) 3)
+  (begin
+    (text 160 192 "an animal, not a dog" 'centre 'small)
+    (text 160 214 "not valid" 'centre 'small 'bold)))
+```
+
+---
+
+## A test: find a way out
+
+Here is a test for validity. Try to imagine a world where every
+premise is true and the conclusion is false.
+
+"If it snows, school closes. School closed today. So it snowed."
+
+Can you picture school closing with no snow? Easily: a burst pipe
+would do it. The premises hold, and the conclusion fails.
+
+So it is not valid. If you can find a way out, the argument is not
+valid. If there is no way out, it is.
+
+```figure
+(still (text 160 40 "snow: school closes" 'centre 'small))
+(if (>= (said) 1) (text 160 62 "school closed, so snow?" 'centre 'small 'bold))
+(if (>= (said) 2)
+  (begin
+    (th-node 90 130 120 "snow")
+    (th-node 230 130 120 "burst pipe")
+    (th-node 160 180 140 "school closes")
+    (arrow 90 143 140 167 'ink 1.5)
+    (arrow 230 143 180 167 'ink 1.5)))
+(if (>= (said) 3) (text 160 100 "a way out: not valid" 'centre 'small 'bold))
+```
+
+---
+
+## Sound
+
+Now the second question. An argument is sound when it is valid and all
+its premises are true.
+
+A sound argument has something special. Its conclusion must be true.
+The steps hold, and they start from truth.
+
+Put the two questions in a table. Only one box of the four is sound:
+valid, with true premises. A valid argument with a false premise is
+not sound. An argument that is not valid is never sound.
+
+```figure
+(still
+  (text 142 52 "premises true" 'centre 'small)
+  (text 248 52 "one false" 'centre 'small)
+  (text 22 96 "valid" 'small)
+  (text 22 146 "not valid" 'small)
+  (frame 90 66 210 100 'ink 1)
+  (line 195 66 195 166 'ink 1)
+  (line 90 116 300 116 'ink 1))
+(if (>= (said) 1) (text 142 96 "sound" 'centre 'body 'bold))
+(if (>= (said) 2)
+  (begin
+    (text 248 96 "not sound" 'centre 'small)
+    (text 142 146 "not sound" 'centre 'small)
+    (text 248 146 "not sound" 'centre 'small)
+    (text 160 205 "one box of four" 'centre 'small 'bold)))
+```
+
+---
+
+## One example, slowly
+
+Let's take one slowly. "Every shop on Mill Street shuts on Sunday. The
+bakery is on Mill Street. So the bakery shuts on Sunday."
+
+First, is it valid? Pretend both premises are true. Then the bakery
+must shut. So yes, it is valid.
+
+Now suppose you walk down Mill Street on Sunday, and the bakery is
+open. The conclusion is false.
+
+A valid argument with a false conclusion must have a false premise. So
+not every shop on Mill Street shuts on Sunday. The argument is valid,
+but not sound.
+
+```figure
+(still
+  (text 30 44 "Every Mill St shop shuts Sunday." 'small)
+  (text 30 62 "The bakery is on Mill St." 'small)
+  (text 30 80 "So the bakery shuts Sunday." 'small))
+(if (>= (said) 1) (text 160 120 "valid" 'centre 'body 'bold))
+(if (>= (said) 2) (text 160 150 "but the bakery is open" 'centre 'small))
+(if (>= (said) 3)
+  (begin
+    (line 26 40 254 40 'bad 2)
+    (text 160 200 "valid, not sound" 'centre 'body 'bold)))
+```
+
+---
+
+## The usual slip
+
+In everyday talk, "valid" often means "true" or "fair". Here it means
+something narrower: the steps hold.
+
+So a valid argument can have a false conclusion, as the flying salmon
+showed.
+
+And an argument that is not valid can have a true conclusion, by luck.
+"All squares have four sides. This shape has four sides. So it is a
+square." The shape might really be a square. But a rectangle passes
+the same premises, so the steps do not prove it.
+
+```figure
+(still (text 160 40 "valid is not true" 'centre 'body 'bold))
+(if (>= (said) 1) (text 160 80 "valid, false conclusion: salmon" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (frame 70 116 60 60 'ink 1.5)
+    (text 100 196 "square" 'centre 'small)
+    (frame 170 126 100 40 'ink 1.5)
+    (text 220 196 "rectangle" 'centre 'small)))
+```
+
+---
+
+## Two ways to answer an argument
+
+This gives you two ways to answer an argument you think is wrong.
+
+You can show that a premise is false. Or you can show that the
+conclusion does not follow, by finding a way out.
+
+Either one is enough. And if you can do neither, the argument may be
+sound, and its conclusion true.
+
+Next, you will practise telling valid from sound yourself.
+
+```figure
+(still (th-node 160 60 160 "the conclusion"))
+(if (>= (said) 1)
+  (begin
+    (th-node 90 160 130 "a premise")
+    (line 50 160 130 160 'bad 2)
+    (text 90 196 "false?" 'centre 'small 'bold)
+    (arrow 230 147 180 73 'ink 1.5)
+    (line 195 100 215 120 'bad 2)
+    (text 240 196 "does not follow?" 'centre 'small 'bold)))
+(if (>= (said) 2) (text 160 214 "either is enough" 'centre 'small))
+```

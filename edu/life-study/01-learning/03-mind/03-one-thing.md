@@ -127,3 +127,227 @@ end of each one, write down how much you got done.
 
 So: doing one thing at a time avoids switch costs, so you work faster
 and make fewer mistakes.
+
+# Lecture
+
+## Both at once?
+
+Ines does her homework with her phone beside her. A message comes in.
+She answers it, and goes back to her homework. Another message comes.
+
+It feels like doing both at once. It even feels efficient.
+
+But you work faster, and make fewer mistakes, when you do one thing at
+a time. Here is why.
+
+```figure
+(still
+  (frame 40 60 100 70 'ink 1.5)
+  (text 90 100 "homework" 'centre 'small 'bold)
+  (frame 200 70 60 50 'ink 1.5)
+  (text 230 100 "phone" 'centre 'small))
+(if (< (modulo (seconds) 3) 1) (text 230 60 "ping!" 'centre 'small 'bold))
+(if (>= (said) 1) (text 160 170 "it feels like both at once" 'centre 'small))
+(if (>= (said) 2) (text 160 200 "one at a time: faster" 'centre 'body 'bold))
+```
+
+---
+
+## Multitasking
+
+Trying to do two or more things at once is called multitasking.
+
+But when two tasks both need you to think, your mind does not really
+do both together. It mostly switches back and forth between them.
+
+Homework, chat, homework, chat: one, then the other, very fast.
+
+```figure
+(define on (modulo (floor (/ (seconds) 0.8)) 2))
+(still
+  (frame 40 70 100 50 'ink 1.5)
+  (text 90 100 "homework" 'centre 'small 'bold)
+  (frame 180 70 100 50 'ink 1.5)
+  (text 230 100 "chat" 'centre 'small 'bold)
+  (text 160 40 "multitasking" 'centre 'big 'bold))
+(if (>= (said) 1)
+  (begin
+    (frame (if (= on 0) 36 176) 66 108 58 'warm 3)
+    (text 160 160 "your mind switches" 'centre 'small)))
+(if (>= (said) 2) (text 160 190 "one, then the other" 'centre 'small 'bold))
+```
+
+---
+
+## Every switch costs
+
+Every switch costs something. When you change from one task to
+another, you lose a little time, and you make more mistakes.
+
+That cost is called a switch cost.
+
+Experiments find switch costs even when people know the switch is
+coming. Being ready for it does not make it free.
+
+```figure
+(define segs '(("A" 30 80) ("B" 92 140) ("A" 152 200) ("B" 212 260)))
+(still
+  (for-range 0 4 (lambda (k)
+    (let ((s (list-ref segs k)))
+      (frame (list-ref s 1) 80 (- (list-ref s 2) (list-ref s 1)) 30 'ink 1.5)
+      (text (/ (+ (list-ref s 1) (list-ref s 2)) 2) 100 (car s) 'centre 'body 'bold))))
+  (text 160 60 "A, B: two tasks" 'centre 'small)
+  (for-range 0 3 (lambda (k) (rect (+ 81 (* 60 k)) 80 10 30 'grey))))
+(if (>= (said) 1) (text 160 146 "grey: the switch cost" 'centre 'small 'bold))
+(if (>= (said) 2) (text 160 186 "even when you know it is coming" 'centre 'small))
+```
+
+---
+
+## An experiment
+
+Here is how scientists measure it. People see numbers on a screen, one
+at a time.
+
+Sometimes the task is: is it odd or even? Other times: is it bigger or
+smaller than five?
+
+When the task stays the same, answers come quickly. Right after the
+task changes, answers are slower, and there are more mistakes.
+
+```figure
+(define k (modulo (floor (/ (seconds) 1.5)) 6))
+(define task (if (< (modulo k 4) 2) "odd or even?" "bigger than 5?"))
+(still (frame 120 70 80 60 'ink 1.5))
+(text 160 112 (list-ref '("7" "2" "9" "4" "3" "8") k) 'centre 'big 'bold)
+(if (>= (said) 1) (text 160 56 task 'centre 'small 'bold))
+(if (>= (said) 2)
+  (begin
+    (text 160 166 "same task: quick" 'centre 'small)
+    (text 160 190 "after a switch: slower, more mistakes" 'centre 'small 'bold)))
+```
+
+---
+
+## Small costs add up
+
+One switch costs only a little. But they add up.
+
+Say a message comes three times every ten minutes. An hour has six
+lots of ten minutes. Six times three is eighteen switches.
+
+Each one pulls you away from what you were doing, and each one costs a
+bit of time and care.
+
+```figure
+(still
+  (frame 30 90 260 30 'ink 1.5)
+  (text 30 82 "one hour" 'small 'bold))
+(if (>= (said) 1)
+  (begin
+    (for-range 0 18 (lambda (k)
+      (line (+ 37 (* 14.4 k)) 90 (+ 37 (* 14.4 k)) 120 'warm 2)))
+    (text 160 150 "3 every 10 minutes" 'centre 'small)
+    (text 160 172 "6 x 3 = 18 switches" 'centre 'body 'bold)))
+(if (>= (said) 2) (text 160 204 "each one costs a little" 'centre 'small))
+```
+
+---
+
+## Fewer switches
+
+Here are some simple habits that cut down switches. They are good
+sense, not research results.
+
+Put your phone in another room, or turn off its sounds while you
+study.
+
+Close everything on the screen that is not your task.
+
+And work for a set time, then take a short break. Check your messages
+then.
+
+```figure
+(still (text 160 40 "fewer switches" 'centre 'big 'bold))
+(if (>= (said) 1) (text 40 90 "phone: another room, sounds off" 'small))
+(if (>= (said) 2) (text 40 120 "close what is not your task" 'small))
+(if (>= (said) 3)
+  (begin
+    (text 40 150 "work, then a break" 'small)
+    (text 40 174 "messages in the break" 'small 'bold)))
+```
+
+---
+
+## An example, slowly
+
+Here is an example. Lina has thirty minutes of science homework, and
+her messages keep coming.
+
+First, she puts her phone in the kitchen, with its sounds off.
+
+Then she works on the science for twenty-five minutes, one question at
+a time.
+
+Then she takes a five-minute break, and reads her messages.
+
+One task at a time, and messages saved for the break.
+
+```figure
+(still
+  (frame 30 100 260 30 'ink 1.5)
+  (text 30 92 "30 minutes" 'small 'bold))
+(if (>= (said) 1) (text 160 60 "phone: in the kitchen" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (rect 31 101 215 28 'grey)
+    (text 138 152 "25 minutes: science" 'centre 'small)))
+(if (>= (said) 3)
+  (begin
+    (line 246 100 246 130 'ink 1.5)
+    (text 268 152 "break" 'centre 'small 'bold)))
+(if (>= (said) 4) (text 160 196 "one task at a time" 'centre 'body 'bold))
+```
+
+---
+
+## How learn does it
+
+learn is built this way. It has no streaks, no points, no reminders and
+no notifications.
+
+It shows one step at a time, and nothing else competes for the screen.
+
+Each of those extras would pull at your attention, and each pull would
+cost you a switch.
+
+```figure
+(still
+  (frame 60 40 200 130 'ink 1.5)
+  (text 160 70 "one step" 'centre 'body 'bold)
+  (for-range 0 3 (lambda (i) (line 80 (+ 96 (* 16 i)) 240 (+ 96 (* 16 i)) 'grey 2)))
+  (text 160 196 "no streaks, points or alerts" 'centre 'small))
+(if (>= (said) 1) (text 160 214 "nothing else on the screen" 'centre 'small 'bold))
+```
+
+---
+
+## This week
+
+So: one thing at a time avoids switch costs, so you work faster.
+
+This week, put your phone in another room for three study sessions.
+Write down what you got done.
+
+```figure
+(still (text 160 60 "one thing at a time" 'centre 'big 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 160 116 "3 sessions, phone away" 'centre 'body)
+    (text 160 166 "write what you got done" 'centre 'small 'bold)))
+```
+
+```sources
+(source "Rubinstein, Meyer and Evans, Executive Control... in Task Switching (2001)")
+(source "Monsell, Task Switching, Trends in Cognitive Sciences (2003)")
+```

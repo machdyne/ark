@@ -141,3 +141,213 @@ tables or new words. Review it on days 1, 2, 4 and 8 from today.
 
 So: match your gaps to how long you need to remember, and let them grow
 as you learn.
+
+# Lecture
+
+## How far apart?
+
+You know now that spreading your study out works better than doing it
+all at once. But how far apart should the sessions be?
+
+A day? A week? A month?
+
+The answer depends on one thing: how long you need to remember.
+
+```figure
+(still
+  (st-days 40 70 10 '(0 1 3) "a quiz this week")
+  (st-days 40 150 10 '(0 4 9) "all year"))
+(if (>= (said) 1) (text 160 124 "a day? a week? a month?" 'centre 'small))
+(if (>= (said) 2) (text 160 206 "it depends: how long you need it" 'centre 'small 'bold))
+```
+
+---
+
+## What the research found
+
+In 2006, a team of researchers put together hundreds of experiments on
+spacing. They also looked at the gaps between sessions.
+
+When the final test came later, longer gaps tended to work better.
+
+When the final test came soon, shorter gaps did.
+
+So the best gap is not one fixed number. It follows the day you need
+it.
+
+```figure
+(still (text 160 40 "the gaps between sessions" 'centre 'small 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 40 84 "test far away:" 'small)
+    (text 180 84 "longer gaps" 'small 'bold)))
+(if (>= (said) 2)
+  (begin
+    (text 40 120 "test soon:" 'small)
+    (text 180 120 "shorter gaps" 'small 'bold)))
+(if (>= (said) 3) (text 160 180 "match the gap to the day" 'centre 'body 'bold))
+```
+
+---
+
+## A rough guide
+
+Here is a rough guide.
+
+For a test next week, use gaps of a day or two.
+
+For things you need all year, like times tables, let the gaps grow to
+weeks.
+
+Think of Hana and Tom. Hana has a quiz in four days, so she has room
+only for short gaps. Tom wants his times tables for years, so his gaps
+can stretch out.
+
+```figure
+(still (text 160 36 "a rough guide" 'centre 'body 'bold))
+(if (>= (said) 1) (st-days 40 80 10 '(0 2 4) "test next week: a day or two"))
+(if (>= (said) 2)
+  (st-days 40 150 10 '(0 2 9) "all year: gaps grow"))
+(if (>= (said) 3) (text 160 206 "Hana: short     Tom: longer" 'centre 'small 'bold))
+```
+
+---
+
+## Not too long
+
+A gap can also be too long. If you have forgotten nearly everything by
+the time you come back, you are starting over.
+
+A gap that is too short helps less. If it all comes back with no
+effort, the review adds little.
+
+A good gap is long enough that recalling takes some effort, but short
+enough that you can still get most of it back. This is a sketch of
+the idea, not real data.
+
+```figure
+(still
+  (st-curve 30 30 270 150 0)
+  (circle 192 178 4 'bad)
+  (text 192 160 "too late: gone" 'centre 'small))
+(if (>= (said) 1)
+  (begin
+    (circle 44 85 4 'ink)
+    (text 56 78 "too soon: no effort" 'small)))
+(if (>= (said) 2)
+  (begin
+    (circle 70 132 5 'warm)
+    (text 84 128 "good: some effort" 'small 'bold)))
+```
+
+---
+
+## Gaps that grow
+
+learn spreads review out with gaps that grow: one day, then three,
+seven, sixteen and thirty-five days.
+
+A question you miss comes back after one day.
+
+Each time you get it right the first time, without a hint, it moves on
+to the next, longer gap.
+
+So a question you keep getting right comes back on day one, four,
+eleven, twenty-seven, and sixty-two.
+
+```figure
+(define gaps '("1 day" "3 days" "7 days" "16 days" "35 days"))
+(define backs '("day 1" "day 4" "day 11" "day 27" "day 62"))
+(still
+  (text 90 40 "gap" 'centre 'small 'bold)
+  (for-range 0 5 (lambda (i)
+    (frame 50 (+ 50 (* 30 i)) 80 22 'ink 1.5)
+    (text 90 (+ 66 (* 30 i)) (list-ref gaps i) 'centre 'small)
+    (if (< i 4) (arrow 90 (+ 73 (* 30 i)) 90 (+ 79 (* 30 i)) 'ink 1)))))
+(define sel (if (>= (said) 2) (modulo (floor (/ (seconds) 1.5)) 5) 0))
+(if (>= (said) 1) (frame 46 (+ 46 (* 30 sel)) 88 30 'warm 2.5))
+(if (= (said) 1) (text 160 214 "missed: back in 1 day" 'centre 'small 'bold))
+(if (>= (said) 2) (text 160 214 "right first time: next gap" 'centre 'small 'bold))
+(if (>= (said) 3)
+  (begin
+    (text 190 40 "back on" 'small 'bold)
+    (for-range 0 5 (lambda (i) (text 190 (+ 66 (* 30 i)) (list-ref backs i) 'small)))))
+```
+
+---
+
+## Why they grow
+
+Why should the gaps grow? Think back to the forgetting curve.
+
+Each time you recall something, it fades more slowly than before. So
+it can safely wait longer before the next review.
+
+Gaps that grow keep reviews frequent while you are still learning
+something, and few once you know it well. Your time goes where it is
+needed.
+
+```figure
+(define (pts)
+  (let loop ((t 1.0) (acc '()))
+    (if (< t -0.001) acc
+        (loop (- t 0.02) (cons (+ 30 (* 270 t)) (cons (- 180 (* 135 (st-mem t 3))) acc))))))
+(still (st-curve 30 30 270 150 0))
+(if (>= (said) 1)
+  (begin
+    (path (pts) 'warm 2.5)
+    (text 220 118 "each recall:" 'centre 'small)
+    (text 220 134 "slower fading" 'centre 'small)))
+(if (>= (said) 2) (text 220 158 "the gaps can grow" 'centre 'small 'bold))
+```
+
+---
+
+## An example, slowly
+
+Here is an example. You have a spelling test in seven days, with
+twenty words.
+
+On day one, learn the words, and test yourself until you get each one
+right once.
+
+On day two, test yourself again, and practice the ones you missed. On
+day four, test again, the same way.
+
+On day six, one last self-test, then a good night's sleep.
+
+That is four short sessions, with gaps of one, two and two days, all
+before the test on day seven.
+
+```figure
+(define marks (if (>= (said) 3) '(0 1 3 5) (if (>= (said) 2) '(0 1 3) (if (>= (said) 1) '(0) '()))))
+(still
+  (for-range 0 7 (lambda (d) (text (+ 88 (* 24 d)) 150 (number->string (+ d 1)) 'small 'centre)))
+  (text 232 76 "test" 'centre 'small 'bold)
+  (arrow 232 80 232 98 'ink 1))
+(st-days 76 112 7 marks "20 spelling words")
+(if (>= (said) 4) (text 160 196 "gaps: 1, 2 and 2 days" 'centre 'body 'bold))
+```
+
+---
+
+## This week
+
+So: match your gaps to how long you need to remember, and let them
+grow.
+
+This week, review something you need for a long time on days one, two,
+four and eight.
+
+```figure
+(still
+  (for-range 0 8 (lambda (d) (text (+ 76 (* 24 d)) 150 (number->string (+ d 1)) 'small 'centre)))
+  (text 160 60 "match the gap, let it grow" 'centre 'small 'bold))
+(st-days 64 112 8 (if (>= (said) 1) '(0 1 3 7) '()) "from today")
+(if (>= (said) 1) (text 160 196 "days 1, 2, 4 and 8" 'centre 'body 'bold))
+```
+
+```sources
+(source "Cepeda and others, Distributed Practice in Verbal Recall Tasks (2006)")
+(source "Brown, Roediger and McDaniel, Make It Stick (2014)")
+```

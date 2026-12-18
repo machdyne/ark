@@ -360,12 +360,11 @@ yourself for a few minutes once a day.
 
 ## This week
 
-Pick a test or a task you have coming up.
+So: the same time, spread over days, helps you remember more, for
+longer.
 
-Instead of one long session, plan three short ones on different days.
-
-Put them on a calendar, and start each one by testing yourself. The
-same time, spread out, helps you remember more, and for longer.
+This week, plan three short sessions on different days. Start each one
+by testing yourself.
 
 ```figure
 (still
@@ -373,12 +372,11 @@ same time, spread out, helps you remember more, and for longer.
   (st-days 76 130 7 '() "week 2"))
 (if (>= (said) 1)
   (begin
-    (rect 101 71 22 20 'warm) (rect 149 71 22 20 'warm) (rect 197 71 22 20 'warm)))
-(if (>= (said) 2) (text 160 196 "each one starts with a test" 'centre 'small))
+    (rect 101 71 22 20 'warm) (rect 149 71 22 20 'warm) (rect 197 71 22 20 'warm)
+    (text 160 196 "each one starts with a test" 'centre 'small)))
 ```
 
 ```sources
-(source "Cepeda, Pashler, Vul, Wixted and Rohrer, Distributed Practice in Verbal Recall Tasks: A Review and Quantitative Synthesis, Psychological Bulletin 132(3), 2006")
-(source "Dunlosky and others, Improving Students' Learning With Effective Learning Techniques, Psychological Science in the Public Interest 14(1), 2013: distributed practice and practice testing")
-(source "Elizabeth L. Bjork and Robert A. Bjork, Making Things Hard on Yourself, But in a Good Way: Creating Desirable Difficulties to Enhance Learning, in Psychology and the Real World (2011)")
+(source "Cepeda and others, Distributed Practice in Verbal Recall Tasks (2006)")
+(source "Dunlosky and others, Improving Students' Learning... (2013)")
 ```

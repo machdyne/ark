@@ -459,14 +459,11 @@ can pick steel cans out of a pile of aluminum ones.
 
 ## In short
 
-A magnet has two poles, N and S, that never come apart. Like poles
-repel; unlike poles attract.
+A magnet has poles N and S. Like poles repel; unlike attract.
 
-Its field runs from N round to S outside it, strongest where the lines
-crowd, near the poles. A compass's N end follows it.
+Its field runs from N round to S, strongest near the poles.
 
-And Earth is a giant magnet, with a magnetic S pole in the north. Next,
-the practice.
+Earth is a magnet, with a magnetic S pole in the north.
 
 ```figure
 (el-magnet 160 110 120 #f)
@@ -477,5 +474,5 @@ the practice.
 
 ```sources
 (source "William Gilbert, De Magnete (1600)")
-(source "NOAA National Centers for Environmental Information, Geomagnetism: frequently asked questions")
+(source "NOAA NCEI, Geomagnetism: frequently asked questions")
 ```

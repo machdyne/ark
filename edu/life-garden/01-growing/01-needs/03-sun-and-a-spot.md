@@ -161,3 +161,270 @@ Leo's spot C gets sun from 11 to 6. His spot D gets sun from 1 to 4.
 ```
 
 Most vegetables need full sun, at least 6 hours a day; leafy crops can grow in partial shade.
+
+# Lecture
+
+## Counting hours of sun
+
+Most vegetables need a lot of light. Gardeners measure it in a simple way. They count the hours of direct sun a spot gets in a day.
+
+Direct sun means the sun itself shines on the spot. No shadow is in the way.
+
+Here is a day, from six in the morning to six in the evening. Each box is one hour.
+
+Say this spot is in sun from nine in the morning to five in the afternoon. Count the boxes: that is eight hours of direct sun.
+
+```figure
+(define hl '("6" "7" "8" "9" "10" "11" "12" "1" "2" "3" "4" "5"))
+(define (day x0 y)
+  (for-range 0 12
+    (lambda (i)
+      (frame (+ x0 (* 22 i)) y 22 22 'ink 1)
+      (text (+ x0 (* 22 i) 11) (+ y 16) (list-ref hl i) 'small 'centre))))
+(if (<= (said) 1)
+  (begin
+    (circle 80 50 16 'accent)
+    (ring 80 50 16 'ink 1.5)
+    (gd-ground 20 170 280 40)
+    (text 200 56 "count the hours" 'small 'centre)))
+(if (= (said) 1)
+  (begin
+    (arrow 92 64 180 164 'ink 1.5)
+    (gd-tag 170 200 "direct sun")))
+(if (>= (said) 2)
+  (begin
+    (day 28 100)
+    (text 28 88 "morning" 'small)
+    (text 292 88 "evening" 'small 'right)))
+(if (>= (said) 3)
+  (begin
+    (for-range 3 11 (lambda (i) (gd-cell 28 100 22 i 'accent)))
+    (text 160 180 "9 to 5: 8 hours" 'body 'bold 'centre)))
+```
+
+---
+
+## Full sun and partial shade
+
+Full sun means at least six hours of direct sun a day. It does not have to be sun all day. Six hours is enough.
+
+From about three to six hours is called partial shade. A house or a tree shades the spot for the rest of the day.
+
+Less than three hours is shade. Few vegetables do well there.
+
+```figure
+(define hl '("6" "7" "8" "9" "10" "11" "12" "1" "2" "3" "4" "5"))
+(define (day x0 y)
+  (for-range 0 12
+    (lambda (i)
+      (frame (+ x0 (* 22 i)) y 22 22 'ink 1)
+      (text (+ x0 (* 22 i) 11) (+ y 16) (list-ref hl i) 'small 'centre))))
+(still
+  (day 28 70)
+  (text 28 58 "morning" 'small)
+  (text 292 58 "evening" 'small 'right))
+(define n (if (= (said) 0) 8 (if (= (said) 1) 4 2)))
+(define s (floor (/ (- 12 n) 2)))
+(for-range s (+ s n) (lambda (i) (gd-cell 28 70 22 i 'accent)))
+(text 160 140 (string-append (fmt n 0) " hours of direct sun") 'body 'centre)
+(text 160 176 (if (>= n 6) "full sun" (if (>= n 3) "partial shade" "shade")) 'big 'bold 'centre)
+```
+
+---
+
+## Fruit or leaves
+
+Plants grown for their fruit need full sun. Tomatoes, squash and beans are like this.
+
+Making fruit takes a lot of food. And the plant makes its food from light. So more light means more fruit.
+
+Plants grown for their leaves, such as lettuce, need less. They can grow in partial shade.
+
+```figure
+(still
+  (gd-ground 0 170 320 50)
+  (line 90 170 90 86 'ink 2)
+  (gd-leaf 90 150 26 -1 'plant)
+  (gd-leaf 90 128 26 1 'plant)
+  (gd-leaf 90 106 22 -1 'plant)
+  (for-each (lambda (p) (circle (car p) (cadr p) 7 'warm) (ring (car p) (cadr p) 7 'ink 1))
+    '((106 140) (74 120) (106 100)))
+  (text 90 70 "fruit: full sun" 'small 'centre))
+(if (>= (said) 1)
+  (begin
+    (circle 160 40 12 'accent)
+    (ring 160 40 12 'ink 1.5)))
+(if (>= (said) 2)
+  (begin
+    (gd-leaf 230 170 44 -1 'plant)
+    (gd-leaf 230 170 44 1 'plant)
+    (gd-leaf 230 164 30 -1 'good)
+    (gd-leaf 230 164 30 1 'good)
+    (text 230 70 "leaves: less sun" 'small 'centre)))
+```
+
+---
+
+## Watching a spot
+
+How do you count the hours? Pick a sunny day. Look at the spot every hour or two.
+
+Each time, write down whether the spot is in sun or in shadow.
+
+The sun moves across the sky during the day. So a tree's shadow moves too. A spot can be shady in the morning and sunny after lunch.
+
+```figure
+(still
+  (gd-ground 0 170 320 50)
+  (line 120 170 120 120 'ink 3)
+  (gd-oval 120 104 24 26 'plant)
+  (rect 200 166 20 5 'accent)
+  (text 210 158 "spot" 'small 'centre))
+(define a (* pi (modulo (/ (seconds) 8) 1)))
+(define sx (- 160 (* 120 (cos a))))
+(define sy (- 150 (* 100 (sin a))))
+(define tx (clamp (+ 120 (* 1.6 (- 120 sx))) 30 290))
+(circle sx sy 10 'accent)
+(ring sx sy 10 'ink 1.5)
+(line 120 176 tx 176 'ink 5)
+(if (>= (said) 1) (gd-tag 230 204 (if (>= tx 210) "in shade" "in sun")))
+(if (>= (said) 2) (text 160 34 "the shadow moves" 'small 'bold 'centre))
+```
+
+---
+
+## Shadows and seasons
+
+Shadows also change with the seasons.
+
+In winter, the sun stays lower in the sky. So shadows are longer. A spot that is sunny in summer may be shady in winter.
+
+So check your spot in the season when you will grow your food.
+
+```figure
+(still
+  (gd-ground 0 170 320 50)
+  (line 160 170 160 120 'ink 3)
+  (gd-oval 160 104 24 26 'plant))
+(circle 250 50 10 'accent)
+(ring 250 50 10 'ink 1.5)
+(text 250 78 "summer" 'small 'centre)
+(line 160 176 132 176 'ink 5)
+(if (>= (said) 1)
+  (begin
+    (circle 280 140 10 'accent)
+    (ring 280 140 10 'ink 1.5)
+    (text 270 120 "winter" 'small 'right)
+    (line 160 188 40 188 'ink 5)
+    (gd-tag 40 210 "long shadow")))
+(if (>= (said) 2) (text 110 40 "check in your season" 'small 'bold 'centre))
+```
+
+---
+
+## A good spot
+
+So what makes a good spot for a vegetable garden? First, it gets full sun.
+
+Second, it is near a tap or a hose. Then watering is easy, and you will do it more.
+
+Third, it is away from big trees. Their roots spread wide and take the water.
+
+Fourth, it does not stay soggy after rain. Roots need air in the soil, remember.
+
+No yard at all? You can still grow food in pots, on a sunny step or a balcony.
+
+```figure
+(define (tick y) (path (list 30 (- y 6) 36 y 46 (- y 12)) 'ink 2))
+(tick 54) (text 56 54 "full sun" 'body)
+(if (>= (said) 1) (begin (tick 84) (text 56 84 "near a tap or hose" 'body)))
+(if (>= (said) 2) (begin (tick 114) (text 56 114 "away from big trees" 'body)))
+(if (>= (said) 3) (begin (tick 144) (text 56 144 "not soggy after rain" 'body)))
+(if (>= (said) 4) (text 160 196 "no yard? sunny pots" 'body 'bold 'centre))
+```
+
+---
+
+## Two spots, slowly
+
+Here is an example. Ana has two spots. She wants to grow tomatoes. Which spot is better?
+
+Spot A is in sun from nine to five. Nine to twelve is three hours. Twelve to five is five more. That makes eight hours: full sun.
+
+Spot B is in sun from nine to twelve. That is three hours: partial shade.
+
+Tomatoes are grown for fruit, so they need full sun. Spot A is better.
+
+```figure
+(define hl '("6" "7" "8" "9" "10" "11" "12" "1" "2" "3" "4" "5"))
+(define (day x0 y)
+  (for-range 0 12
+    (lambda (i)
+      (frame (+ x0 (* 22 i)) y 22 22 'ink 1)
+      (text (+ x0 (* 22 i) 11) (+ y 16) (list-ref hl i) 'small 'centre))))
+(still
+  (text 28 60 "spot A" 'small 'bold)
+  (day 28 70)
+  (text 28 140 "spot B" 'small 'bold)
+  (day 28 150))
+(if (>= (said) 1)
+  (begin
+    (for-range 3 11 (lambda (i) (gd-cell 28 70 22 i 'accent)))
+    (text 292 124 "8 hours: full sun" 'small 'right)))
+(if (>= (said) 2)
+  (begin
+    (for-range 3 6 (lambda (i) (gd-cell 28 150 22 i 'accent)))
+    (text 292 204 "3 hours: partial shade" 'small 'right)))
+(if (>= (said) 3) (text 90 60 "for tomatoes" 'small 'bold))
+```
+
+---
+
+## Count hours, not times
+
+People often slip here. They count the times on the clock instead of the hours between them.
+
+Take sun from ten until one. The times are ten, eleven, twelve and one. That is four times on the clock.
+
+But the hours are the gaps between them. Ten to eleven, eleven to twelve, twelve to one. That is three hours.
+
+One more slip: one in the afternoon comes after ten, not before. After twelve, the clock starts again at one.
+
+```figure
+(define xs '(70 130 190 250))
+(define ls '("10" "11" "12" "1"))
+(still
+  (line 50 140 270 140 'ink 1.5)
+  (for-range 0 4
+    (lambda (i)
+      (circle (list-ref xs i) 140 4 'ink)
+      (text (list-ref xs i) 166 (list-ref ls i) 'body 'centre))))
+(if (= (said) 1) (text 160 204 "4 times on the clock" 'small 'centre))
+(if (>= (said) 2)
+  (begin
+    (for-range 0 3
+      (lambda (i)
+        (arc (+ (list-ref xs i) 30) 140 30 0 180 'ink 1.5)
+        (text (+ (list-ref xs i) 30) 102 "1" 'small 'centre)))
+    (text 160 204 "3 hours" 'body 'bold 'centre)))
+(if (>= (said) 3) (text 160 54 "after 12, start at 1" 'small 'centre))
+```
+
+---
+
+## In short
+
+Full sun means at least six hours of direct sun a day. Most vegetables want it, and fruit crops like tomatoes need it.
+
+Partial shade is about three to six hours. Leafy crops like lettuce can grow there.
+
+A good spot is sunny, near water, away from big trees, and drains after rain.
+
+Now the questions. Each time, count the hours, not the times.
+
+```figure
+(text 160 60 "full sun: 6 hours or more" 'body 'centre)
+(if (>= (said) 1) (text 160 100 "partial shade: 3 to 6" 'body 'centre))
+(if (>= (said) 2) (text 160 140 "sunny, near water, drains" 'body 'centre))
+(if (>= (said) 3) (text 160 196 "count the hours" 'body 'bold 'centre))
+```

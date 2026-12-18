@@ -368,13 +368,11 @@ is a circuit loaded into one FPGA.
 
 ## In short
 
-An FPGA is a grid of identical logic blocks, joined by routing with
-switches.
+An FPGA is a grid of logic blocks, joined by switched routing.
 
-Loaded settings decide what each block does and which switches are on.
-Together, they make the chip a circuit.
+Loaded settings decide what each block does, making the chip a circuit.
 
-Change the settings, and you change the circuit. Next, the practice.
+Change the settings, and you change the circuit.
 
 ```figure
 (for-range 0 2 (lambda (r) (for-range 0 4 (lambda (c)
@@ -387,5 +385,5 @@ Change the settings, and you change the circuit. Next, the practice.
 
 ```sources
 (source "Timeless Computing (docs/tc.md), Inside an FPGA")
-(source "Harris and Harris, Digital Design and Computer Architecture, 2nd ed. (Morgan Kaufmann, 2012), section 5.6, logic arrays: FPGAs and lookup tables")
+(source "Harris and Harris, Digital Design and Computer Architecture (2012)")
 ```

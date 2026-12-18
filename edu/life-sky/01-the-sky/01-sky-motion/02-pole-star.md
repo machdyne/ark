@@ -189,3 +189,328 @@ use other stars to find south. You meet them later in this course.
 
 So: Polaris stays almost still because Earth's axis points near it, and
 its height in your sky is your latitude.
+
+# Lecture
+
+## One star stays put
+
+Go out on a clear night and face north. Watch the stars for a few hours.
+
+They move. Slowly, they swing across the sky.
+
+But one star hardly moves at all. It is called Polaris.
+
+Why does this one star stay still? That is what this lesson is about.
+
+```figure
+(still (text 24 214 "Facing north" 'small))
+(define h (if (>= (said) 1) (* 2 (seconds)) 0))
+(sk-pchart sk-dipper sk-dipper-l h 160 120 2.2)
+(sk-pchart sk-cas sk-cas-l h 160 120 2.2)
+(sk-pchart sk-polaris '() h 160 120 2.2)
+(if (>= (said) 2) (text 170 124 "Polaris" 'small 'bold))
+```
+
+---
+
+## Earth's axis points at it
+
+Earth spins round its axis. That is the line through the North Pole and
+the South Pole.
+
+Now imagine that line going on, far out into space, past the North
+Pole.
+
+It points very close to Polaris. A star like that is called a pole
+star.
+
+As Earth spins, the line keeps pointing at Polaris. So Polaris stays
+put, and every other star seems to circle round it.
+
+```figure
+(still
+  (ring 110 165 34 'ink 1.5)
+  (path '(144 165 134 170 110 172 86 170 76 165) 'ink 1)
+  (line 110 120 110 210 'ink 1.5)
+  (text 150 138 "North Pole" 'small)
+  (text 118 214 "axis" 'small 'bold))
+(define a (* 1.2 (seconds)))
+(if (> (cos a) 0) (circle (+ 110 (* 34 (sin a))) (+ 165 (* 6 (cos a))) 4 'ink))
+(if (>= (said) 1) (line 110 120 110 58 'grey 1.5))
+(if (>= (said) 2)
+  (begin
+    (sk-star 110 50 2.0)
+    (text 150 48 "Polaris" 'small 'bold)
+    (text 150 64 "a pole star" 'small)))
+(if (>= (said) 3)
+  (let ((b (* 0.8 (seconds))))
+    (ring 110 50 24 'grey 1)
+    (sk-star (+ 110 (* 24 (cos b))) (- 50 (* 24 (sin b))) 3.0)))
+```
+
+---
+
+## Round and round
+
+Face north and watch. The stars turn round Polaris.
+
+They turn against the clock. That is the opposite way to a clock's
+hands.
+
+They make one full circle in about a day. So in six hours, they go a
+quarter of the way round.
+
+```figure
+(still (text 24 214 "Facing north" 'small))
+(define hr (* 2 (seconds)))
+(sk-pchart sk-dipper sk-dipper-l hr 160 116 2.0)
+(sk-pchart sk-cas sk-cas-l hr 160 116 2.0)
+(sk-pchart sk-polaris '() hr 160 116 2.0)
+(text 170 120 "Polaris" 'small)
+(if (>= (said) 1)
+  (begin
+    (arc 160 116 92 60 115 'ink 1.5)
+    (arrow 126 31 111 38 'ink 1.5)))
+(if (>= (said) 2)
+  (text 296 214 (string-append "hours: " (fmt (modulo (floor hr) 24) 0)) 'small 'bold 'right))
+```
+
+---
+
+## Not the brightest
+
+People often think Polaris must be the brightest star. It is not.
+
+Polaris is only medium bright. Dozens of stars are brighter.
+
+Polaris is special because of where it is: almost in line with Earth's
+axis.
+
+```figure
+(still
+  (sk-star 160 110 2.0)
+  (text 172 114 "Polaris" 'small 'bold))
+(if (>= (said) 1)
+  (begin
+    (sk-star 60 60 -0.5)
+    (sk-star 255 62 0.0)
+    (sk-star 70 185 0.3)
+    (sk-star 250 165 0.8)
+    (sk-star 40 120 1.2)
+    (text 160 214 "brighter stars: bigger dots" 'small 'centre)))
+(if (>= (said) 2)
+  (begin
+    (line 160 190 160 118 'grey 1.5)
+    (text 152 160 "Earth's axis" 'small 'right)))
+```
+
+---
+
+## Measuring with your hand
+
+Distances in the sky are measured as angles, in degrees.
+
+From the horizon straight up to overhead is 90 degrees.
+
+Hold your fist out at arm's length. It covers roughly 10 degrees of sky.
+
+This works for grown-ups and children alike. Longer arms go with bigger
+fists.
+
+So from the horizon up to overhead is about nine fists, one on top of
+another.
+
+```figure
+(still
+  (rect 20 190 280 6 'earth)
+  (line 20 190 300 190 'ink 1.5)
+  (path (arc-points 50 190 130 0 90) 'ink 1)
+  (for-range 1 9
+    (lambda (i)
+      (let ((a (deg->rad (* 10 i))))
+        (line 50 190 (+ 50 (* 130 (cos a))) (- 190 (* 130 (sin a))) 'grey 1))))
+  (circle 50 190 4 'ink)
+  (text 50 48 "overhead" 'small 'centre)
+  (text 236 212 "horizon" 'small 'centre))
+(if (>= (said) 1) (text 296 70 "90 degrees" 'body 'bold 'right))
+(if (and (>= (said) 2) (< (said) 4)) (wedge 50 190 130 0 10 'grey))
+(if (>= (said) 2)
+  (begin
+    (text 296 120 "one fist:" 'small 'right)
+    (text 296 136 "about 10 degrees" 'small 'right)))
+(if (>= (said) 4)
+  (let ((k (modulo (floor (seconds)) 9)))
+    (wedge 50 190 130 (* 10 k) (+ 10 (* 10 k)) 'grey)
+    (text 296 172 "9 fists" 'body 'bold 'right)))
+```
+
+---
+
+## How high is Polaris?
+
+Every place on Earth has a latitude. It says how many degrees the place
+is north or south of the equator.
+
+The equator is at 0 degrees. The North Pole is at 90 degrees north.
+
+Now the key fact. Polaris is about as high above your northern horizon
+as your latitude.
+
+So at the North Pole, Polaris is straight overhead. At the equator, it
+sits on the horizon.
+
+```figure
+(still
+  (ring 90 125 60 'ink 1.5)
+  (line 30 125 150 125 'ink 1)
+  (text 90 145 "equator" 'small 'centre)
+  (rect 190 175 110 6 'earth)
+  (line 190 175 300 175 'ink 1.5))
+(define lat (if (>= (said) 2) (- 45 (* 45 (cos (* 0.5 (seconds))))) 40))
+(define a (deg->rad lat))
+(arc 90 125 20 0 lat 'ink 1)
+(circle (+ 90 (* 60 (cos a))) (- 125 (* 60 (sin a))) 5 'ink)
+(text 24 214 (string-append "you: " (fmt lat 0) " degrees north") 'small)
+(if (>= (said) 1)
+  (begin
+    (text 90 52 "North Pole: 90" 'small 'centre)
+    (text 90 161 "0 degrees" 'small 'centre)))
+(if (>= (said) 2)
+  (let ((sx (+ 205 (* 80 (cos a)))) (sy (- 175 (* 80 (sin a)))))
+    (circle 205 175 4 'ink)
+    (line 205 175 sx sy 'grey 1)
+    (arc 205 175 26 0 lat 'ink 1)
+    (sk-star sx sy 2.0)
+    (text 296 36 "Polaris: height" 'small 'right)
+    (text 296 52 "= your latitude" 'small 'bold 'right)))
+(if (>= (said) 3)
+  (if (> lat 80)
+    (text 245 72 "overhead" 'small 'centre 'bold)
+    (if (< lat 10) (text 245 72 "on the horizon" 'small 'centre 'bold))))
+```
+
+---
+
+## One worked slowly
+
+Let us work one out slowly. You live at latitude 40 degrees north. How
+high is Polaris?
+
+Its height is the same number as your latitude. So it is 40 degrees
+above the northern horizon.
+
+Now use your fist. Each fist is about 10 degrees, and 40 divided by 10
+is four. So stack four fists up from the horizon, and there it is.
+
+A common slip is to say 50 degrees. That is how far Polaris is from
+overhead. It is not its height.
+
+```figure
+(still
+  (rect 20 190 280 6 'earth)
+  (line 20 190 300 190 'ink 1.5)
+  (circle 50 190 4 'ink)
+  (text 296 36 "latitude 40 north" 'small 'right))
+(if (>= (said) 1)
+  (begin
+    (line 50 190 157 100 'grey 1)
+    (sk-star 157 100 2.0)
+    (text 167 104 "Polaris" 'small 'bold)
+    (text 200 176 "40 degrees" 'small)))
+(if (>= (said) 2)
+  (let ((n (+ 1 (modulo (floor (seconds)) 4))))
+    (for-range 0 n
+      (lambda (k)
+        (if (= (modulo k 2) 0) (wedge 50 190 120 (* 10 k) (+ 10 (* 10 k)) 'grey))
+        (arc 50 190 120 (* 10 k) (+ 10 (* 10 k)) 'ink 1)))
+    (text 296 140 (string-append "fists: " (fmt n 0)) 'small 'bold 'right)))
+(if (>= (said) 3)
+  (begin
+    (line 50 190 50 50 'grey 1)
+    (text 62 70 "50 degrees to overhead" 'small)
+    (text 62 86 "not its height" 'small)))
+```
+
+---
+
+## Stars that never set
+
+Near Polaris, the circles are small. Some stars circle round it and never
+dip below the horizon.
+
+These stars are called circumpolar. You can see them on any clear night
+of the year.
+
+The ring shows which ones. Stars inside it never set.
+
+The farther north you live, the bigger the ring, and the more stars are
+circumpolar.
+
+```figure
+(define lat (if (>= (said) 3) (- 42 (* 12 (cos (* 0.8 (seconds))))) 40))
+(define h (* 1.5 (seconds)))
+(sk-pchart sk-dipper sk-dipper-l h 160 128 1.2)
+(sk-pchart sk-cas sk-cas-l h 160 128 1.2)
+(sk-pchart sk-polaris '() h 160 128 1.2)
+(text 168 132 "Polaris" 'small)
+(if (>= (said) 2)
+  (begin
+    (ring 160 128 (* 1.2 lat) 'ink 1)
+    (text 24 36 (string-append "latitude " (fmt lat 0) " degrees north") 'small 'bold)
+    (text 160 214 "inside the ring: never set" 'small 'centre)))
+```
+
+---
+
+## In the south
+
+There is no bright star near the south end of Earth's axis.
+
+And from south of the equator, Polaris is below the horizon. It never
+rises there.
+
+Southern stargazers use other stars to find south. You meet them later
+in this course.
+
+```figure
+(still
+  (ring 110 125 50 'ink 1.5)
+  (line 60 125 160 125 'grey 1)
+  (line 110 55 110 195 'ink 1.5)
+  (arrow 110 75 110 46 'ink 1.5)
+  (text 122 52 "to Polaris" 'small))
+(text 122 207 "no bright star" 'small)
+(if (>= (said) 1)
+  (begin
+    (circle 148 157 4 'ink)
+    (line 126 184 171 130 'ink 1.5)
+    (text 300 150 "from here," 'small 'right)
+    (text 300 166 "Polaris is" 'small 'right)
+    (text 300 182 "below the horizon" 'small 'right)))
+(if (>= (said) 2) (text 300 90 "use other stars" 'small 'bold 'right))
+```
+
+---
+
+## In short
+
+Polaris stays almost still, because Earth's axis points near it.
+
+All the other stars circle round it, against the clock, once in about a
+day.
+
+And its height above your northern horizon is your latitude.
+
+```figure
+(define h (* 2 (seconds)))
+(sk-pchart sk-dipper sk-dipper-l h 90 120 1.6)
+(sk-pchart sk-cas sk-cas-l h 90 120 1.6)
+(sk-pchart sk-polaris '() h 90 120 1.6)
+(text 98 124 "Polaris" 'small)
+(text 170 80 "axis points at it" 'small)
+(if (>= (said) 1)
+  (begin
+    (text 170 110 "others circle it" 'small)
+    (text 170 126 "once a day" 'small)))
+(if (>= (said) 2) (text 170 156 "height = latitude" 'small 'bold))
+```

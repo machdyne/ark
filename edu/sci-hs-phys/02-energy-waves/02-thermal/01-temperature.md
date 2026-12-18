@@ -494,13 +494,12 @@ Fahrenheit. It fits.
 
 ## In short
 
-Temperature measures the average kinetic energy of the particles of
-matter.
+Temperature measures the particles' average kinetic energy.
 
 Fahrenheit is nine fifths of Celsius, plus 32. Kelvins are Celsius
 plus 273.15.
 
-Nothing is colder than absolute zero, 0 kelvins. Next, the practice.
+Nothing is colder than 0 kelvins.
 
 ```figure
 (still (text 160 40 "temperature: average kinetic energy" 'centre 'small 'bold))
@@ -512,7 +511,6 @@ Nothing is colder than absolute zero, 0 kelvins. Next, the practice.
 ```
 
 ```sources
-(source "BIPM, The International System of Units (SI Brochure), 9th edition (2019), section 2.3.1, the kelvin")
-(source "NIST Special Publication 811, Guide for the Use of the International System of Units (2008)")
-(source "CRC Handbook of Chemistry and Physics: nitrogen boils at 77.36 K at 1 atmosphere")
+(source "BIPM, The International System of Units (SI), 9th ed. (2019)")
+(source "CRC Handbook of Chemistry and Physics")
 ```

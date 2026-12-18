@@ -169,3 +169,232 @@ A jar has 5 inches of soil. The clay layer is 4 inches.
 ```
 
 A jar test lets soil settle in layers, sand at the bottom and clay on top, so you can see your soil's texture.
+
+# Lecture
+
+## Three sizes
+
+Soil is made of tiny bits, called particles. They come in three main sizes.
+
+Sand is the biggest. Rub it between your fingers and it feels gritty. Silt is smaller, and feels smooth. Clay is the smallest of all.
+
+How much of each does your soil have? A jar test can show you. All you need is a jar and some water.
+
+```figure
+(still
+  (circle 80 110 20 'warm)
+  (ring 80 110 20 'ink 1.5)
+  (circle 160 110 9 'cool)
+  (ring 160 110 9 'ink 1.5)
+  (circle 240 110 3 'ink))
+(if (>= (said) 1)
+  (begin
+    (text 80 160 "sand" 'body 'centre)
+    (text 160 160 "silt" 'body 'centre)
+    (text 240 160 "clay" 'body 'centre)
+    (text 160 54 "big to small" 'small 'centre)))
+(if (>= (said) 2) (text 160 204 "a jar and water" 'body 'bold 'centre))
+```
+
+---
+
+## Setting it up
+
+Take a clear jar with a lid. Fill it about one third full of soil.
+
+Pick out any stones and roots. They are not what you want to measure.
+
+Now add water, until the jar is about two thirds full.
+
+Close the lid tightly. Then wash your hands, because you have been handling soil.
+
+```figure
+(still (frame 110 50 100 160 'ink 2))
+(rect 112 158 96 50 'earth)
+(text 230 186 "soil" 'small)
+(if (= (said) 1)
+  (begin
+    (circle 140 170 6 'grey)
+    (ring 140 170 6 'ink 1)
+    (arrow 146 164 222 122 'ink 1.5)
+    (text 226 118 "stones out" 'small)))
+(if (>= (said) 2)
+  (begin
+    (rect 112 104 96 53 'cool)
+    (line 112 104 208 104 'ink 1)
+    (text 230 134 "water" 'small)))
+(if (>= (said) 3)
+  (begin
+    (rect 106 42 108 8 'ink)
+    (text 80 46 "lid on" 'small 'right)))
+```
+
+---
+
+## Shake it
+
+Now shake the jar hard, for a few minutes.
+
+Why so hard? Soil sticks together in lumps. Shaking breaks the lumps apart, so every particle floats free in the water.
+
+Then set the jar down where it can stay still. Leave it alone.
+
+```figure
+(define dx (if (<= (said) 1) (* 8 (sin (* 12 (seconds)))) 0))
+(frame (+ 110 dx) 50 100 160 'ink 2)
+(rect (+ 106 dx) 42 108 8 'ink)
+(rect (+ 112 dx) 104 96 104 'grey)
+(for-each (lambda (p) (circle (+ (car p) dx) (cadr p) 3 'ink))
+  '((130 130) (170 150) (150 180) (190 120) (124 196) (184 190)))
+(if (>= (said) 1) (text 300 120 "lumps break" 'small 'right))
+(if (>= (said) 2) (text 300 190 "keep still" 'small 'bold 'right))
+```
+
+---
+
+## Layers form
+
+Watch what happens. In about a minute, the sand has sunk to the bottom. The water above it is still cloudy.
+
+After a few hours, the silt has settled on top of the sand.
+
+Clay is so small, it can take a day or more to settle. It ends up on top.
+
+Until then, the water stays cloudy. So be patient. Wait until the water is clear.
+
+```figure
+(define sand (if (= (said) 0) (* 0.3 (clamp (/ (seconds) 3) 0 1)) 0.3))
+(define silt (if (>= (said) 1) 0.16 0))
+(define clay (if (>= (said) 2) 0.12 0))
+(define top (- 210 (* 170 (+ sand silt clay))))
+(gd-jar 70 40 100 170 sand silt clay)
+(if (< (said) 2)
+  (begin (rect 72 56 96 (- top 57) 'grey) (gd-tag 94 94 "cloudy")))
+(if (>= (said) 3) (gd-tag 100 94 "clear"))
+(text 250 40 (if (= (said) 0) "1 minute" (if (= (said) 1) "a few hours" "a day or more")) 'small 'bold 'centre)
+```
+
+---
+
+## Why that order?
+
+Why does sand go first? A big grain is heavy. It pushes down through the water fast.
+
+A tiny clay bit is so light that the water holds it up for a long time. It drifts down slowly.
+
+Think of dropping a pebble and a pinch of flour into water. The pebble drops at once. The flour hangs in a cloud.
+
+```figure
+(define t (modulo (seconds) 9))
+(still
+  (frame 40 50 240 150 'ink 1.5)
+  (rect 42 52 236 146 'sky))
+(define (fall x v r role)
+  (let ((y (clamp (+ 64 (* v t)) 64 186)))
+    (circle x y (+ r 2) 'paper)
+    (circle x y r role)))
+(fall 90 70 9 'warm)
+(if (>= (said) 1) (fall 230 6 2 'ink))
+(if (>= (said) 1) (fall 160 22 5 'cool))
+(text 90 215 "sand" 'small 'centre)
+(if (>= (said) 1) (begin (text 160 215 "silt" 'small 'centre) (text 230 215 "clay" 'small 'centre)))
+(if (>= (said) 2) (text 160 40 "pebble fast, flour slow" 'small 'bold 'centre))
+```
+
+---
+
+## Reading the layers
+
+When the water is clear, measure each layer with a ruler.
+
+Say the sand layer is two inches thick. The silt is one inch, and the clay is one inch.
+
+Add them up. Two and one and one make four inches of soil in all.
+
+Now compare. Sand is two inches out of four. That is a half.
+
+```figure
+(still (gd-jar 50 40 100 170 0.4 0.2 0.2))
+(if (>= (said) 1)
+  (begin
+    (text 215 180 "2 in" 'small)
+    (text 215 129 "1 in" 'small)
+    (text 215 95 "1 in" 'small)))
+(if (= (said) 2) (text 300 40 "4 in in all" 'small 'bold 'right))
+(if (>= (said) 3) (text 300 40 "sand: 2 of 4" 'small 'bold 'right))
+(if (>= (said) 3) (text 270 180 "half" 'small 'bold))
+```
+
+---
+
+## Loam
+
+Many gardeners hope for loam. Loam is a soil with some sand, some silt and some clay. None of them takes over.
+
+Loam drains well, but it still holds water and nutrients. That is why many gardeners call it the best soil for vegetables.
+
+A soil that is mostly sand, or mostly clay, needs more help.
+
+```figure
+(define (jar x s si c)
+  (let* ((b 196) (s1 (- b (* 110 s))) (s2 (- s1 (* 110 si))) (s3 (- s2 (* 110 c))))
+    (rect x s1 50 (- b s1) 'warm)
+    (rect x s2 50 (- s1 s2) 'cool)
+    (rect x s3 50 (- s2 s3) 'earth)
+    (line x s1 (+ x 50) s1 'ink 1)
+    (line x s2 (+ x 50) s2 'ink 1)
+    (frame x 76 50 122 'ink 1.5)))
+(still
+  (rect 40 26 12 12 'warm) (frame 40 26 12 12 'ink 1) (text 58 37 "sand" 'small)
+  (rect 130 26 12 12 'cool) (frame 130 26 12 12 'ink 1) (text 148 37 "silt" 'small)
+  (rect 220 26 12 12 'earth) (frame 220 26 12 12 'ink 1) (text 238 37 "clay" 'small)
+  (jar 135 0.3 0.3 0.25)
+  (text 160 214 "loam" 'small 'bold 'centre))
+(if (>= (said) 1) (text 160 64 "drains, holds" 'small 'centre))
+(if (>= (said) 2)
+  (begin
+    (jar 40 0.85 0.05 0.03)
+    (text 65 214 "sandy" 'small 'centre)
+    (jar 230 0.08 0.05 0.75)
+    (text 255 214 "clay" 'small 'centre)))
+```
+
+---
+
+## An example, slowly
+
+Here is an example. A jar has six inches of soil. The sand layer is three inches. Is the soil sandy?
+
+Sand is three inches out of six. Three sixths is the same as one half. So half the soil is sand.
+
+Half is a lot. But the other half is silt and clay.
+
+So this soil has a lot of sand, but it is not mostly sand.
+
+```figure
+(still (frac-bar-at 40 90 240 44 6 0 'warm))
+(if (>= (said) 1)
+  (begin
+    (frac-bar-at 40 90 240 44 6 3 'warm)
+    (text 160 170 "3 of 6 = half" 'body 'centre)))
+(if (>= (said) 2) (text 220 74 "silt and clay" 'small 'centre))
+(if (>= (said) 3) (text 160 204 "not mostly sand" 'body 'bold 'centre))
+```
+
+---
+
+## In short
+
+A jar test is soil and water in a jar, shaken hard, then left still.
+
+The biggest bits sink first. Sand ends up at the bottom, then silt, then clay on top. Clay can take a day or more.
+
+Measure each layer, and compare it with the whole. Loam has some of each.
+
+Now try the questions.
+
+```figure
+(still (gd-jar 70 40 100 170 0.3 0.16 0.12))
+(if (>= (said) 1) (text 230 196 "big first" 'small 'bold))
+(if (>= (said) 2) (text 230 60 "compare" 'small 'bold))
+```

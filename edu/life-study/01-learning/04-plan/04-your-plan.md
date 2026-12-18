@@ -130,3 +130,213 @@ will see it.
 
 So: test yourself, spread it out, mix it up and sleep enough, and let
 learn's review do the spacing and mixing for what you learn here.
+
+# Lecture
+
+## Four ideas
+
+You have met a lot of ideas in this course. A good study plan needs
+only four of them.
+
+Test yourself. Spread it out. Mix it up. And sleep enough.
+
+This last lesson puts them into one week, so you can make your own.
+
+```figure
+(define names '("test yourself" "spread it out" "mix it up" "sleep enough"))
+(still (text 160 40 "four ideas" 'centre 'big 'bold))
+(if (>= (said) 1)
+  (for-range 0 4 (lambda (i)
+    (let ((x (+ 30 (* 140 (modulo i 2)))) (y (+ 64 (* 56 (floor (/ i 2))))))
+      (frame x y 120 42 'ink 1.5)
+      (text (+ x 60) (+ y 26) (list-ref names i) 'centre 'small 'bold)))))
+(if (>= (said) 2) (text 160 196 "into one week" 'centre 'small))
+```
+
+---
+
+## Test yourself
+
+The first idea is to test yourself. Recall first, then check.
+
+You know three ways: flashcards, a blank page, and questions.
+
+Each one makes you pull the answer out of memory. And checking each
+answer fixes your mistakes.
+
+```figure
+(still (text 160 50 "recall, then check" 'centre 'big 'bold))
+(if (>= (said) 1)
+  (begin
+    (frame 34 80 72 46 'ink 1.5)
+    (frame 124 72 72 62 'ink 1.5)
+    (frame 214 80 72 46 'ink 1.5)
+    (text 250 109 "?" 'centre 'big 'bold)
+    (text 70 150 "flashcards" 'centre 'small)
+    (text 160 150 "blank page" 'centre 'small)
+    (text 250 150 "questions" 'centre 'small)))
+(if (>= (said) 2) (text 160 196 "pull it out, then check" 'centre 'small 'bold))
+```
+
+---
+
+## Spread it out, mix it up
+
+The second idea: spread it out. Short sessions on different days beat
+one long one.
+
+The third: mix it up. Mix kinds of problems that you must learn to
+tell apart, so you practice choosing the method.
+
+```figure
+(still (st-days 76 70 7 '(0 2 4) "short, on different days"))
+(if (>= (said) 1) (st-seq 108 150 "ABBA" "mix the look-alikes"))
+```
+
+---
+
+## Sleep enough
+
+The fourth idea is sleep. Sleep helps you keep what you learned during
+the day.
+
+Sleep doctors recommend nine to twelve hours a day for ages six to
+twelve. For ages thirteen to eighteen, eight to ten hours.
+
+So a plan should have bedtimes in it, not just study times.
+
+```figure
+(still (text 160 50 "sleep keeps it" 'centre 'big 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 40 100 "ages 6 to 12:" 'small)
+    (text 200 100 "9 to 12 hours" 'small 'bold)
+    (text 40 126 "ages 13 to 18:" 'small)
+    (text 200 126 "8 to 10 hours" 'small 'bold)))
+(if (>= (said) 2) (text 160 186 "plan bedtimes too" 'centre 'body 'bold))
+```
+
+---
+
+## A week, planned
+
+Here is one learner's week. There is a math quiz on Friday, and new
+Spanish words to learn.
+
+On Monday, Wednesday and Friday: ten minutes of Spanish flashcards.
+On Monday and Wednesday, learn's review too.
+
+On Tuesday, fifteen minutes of mixed math problems from old homework.
+On Thursday, a mixed math practice quiz, checked, then the usual
+bedtime.
+
+Friday is the quiz. Saturday is free. On Sunday, a blank page: all
+they remember from the week, then a check.
+
+```figure
+(define s (said))
+(define days '("Mon" "Tue" "Wed" "Thu" "Fri" "Sat" "Sun"))
+(define plan
+  (list (if (>= s 1) "Spanish cards; review" "")
+        (if (>= s 2) "mixed math problems" "")
+        (if (>= s 1) "Spanish cards; review" "")
+        (if (>= s 2) "math practice quiz; bed" "")
+        (if (>= s 3) "quiz; Spanish cards" (if (>= s 1) "Spanish cards" ""))
+        (if (>= s 3) "free" "")
+        (if (>= s 3) "blank page; check" "")))
+(still
+  (for-range 0 7 (lambda (i)
+    (text 40 (+ 52 (* 24 i)) (list-ref days i) 'small 'bold)
+    (line 40 (+ 58 (* 24 i)) 280 (+ 58 (* 24 i)) 'grey 1))))
+(for-range 0 7 (lambda (i) (text 96 (+ 52 (* 24 i)) (list-ref plan i) 'small)))
+```
+
+---
+
+## Why that week works
+
+Look at what is in it. Every session is a test of some kind: cards,
+problems, a quiz, a blank page.
+
+The Spanish comes back every other day, so it is spaced. The math is
+mixed, and the practice quiz is checked.
+
+And the night before the quiz ends at the usual bedtime. All four
+ideas, in short sessions.
+
+```figure
+(still
+  (text 160 40 "all four ideas" 'centre 'body 'bold)
+  (text 40 80 "every session: a test" 'small))
+(if (>= (said) 1)
+  (begin
+    (text 40 108 "Spanish: Mon, Wed, Fri" 'small)
+    (text 40 136 "math: mixed, then checked" 'small)))
+(if (>= (said) 2) (text 40 164 "Thursday: usual bedtime" 'small 'bold))
+```
+
+---
+
+## learn in your plan
+
+learn already does some of this for you.
+
+Review, with R on the home screen, brings questions back after gaps
+that grow. That is spacing.
+
+It mixes questions from your courses. That is interleaving.
+
+And every question asks before it tells. That is retrieval.
+
+```figure
+(still (text 160 40 "learn does some of it" 'centre 'body 'bold))
+(if (>= (said) 1) (text 40 90 "R: gaps that grow" 'small))
+(if (>= (said) 2) (text 40 120 "courses mixed" 'small))
+(if (>= (said) 3) (text 40 150 "asks before it tells" 'small))
+(if (>= (said) 1) (text 280 90 "spacing" 'right 'small 'bold))
+(if (>= (said) 2) (text 280 120 "mixing" 'right 'small 'bold))
+(if (>= (said) 3) (text 280 150 "recall" 'right 'small 'bold))
+```
+
+---
+
+## Your part
+
+But learn cannot do the recalling for you. That part is yours.
+
+Press R when review is due, not all at once a month later.
+
+Try each question before you take a hint. And when you miss, read the
+feedback.
+
+```figure
+(still (text 160 50 "your part" 'centre 'big 'bold))
+(if (>= (said) 1) (text 160 100 "R when review is due" 'centre 'body))
+(if (>= (said) 2)
+  (begin
+    (text 160 136 "try before a hint" 'centre 'body)
+    (text 160 166 "read the feedback" 'centre 'body 'bold)))
+```
+
+---
+
+## This week
+
+So: test yourself, spread it out, mix it up, and sleep enough.
+
+This week, write your plan for next week, with bedtimes, and stick it
+where you will see it.
+
+```figure
+(still
+  (for-range 0 7 (lambda (i)
+    (text 40 (+ 62 (* 22 i)) (list-ref '("Mon" "Tue" "Wed" "Thu" "Fri" "Sat" "Sun") i) 'small)
+    (line 76 (+ 66 (* 22 i)) 280 (+ 66 (* 22 i)) 'grey 1)))
+  (text 160 36 "your week" 'centre 'body 'bold))
+(if (>= (said) 1) (text 160 214 "test, space, mix, sleep" 'centre 'small 'bold))
+```
+
+```sources
+(source "Dunlosky and others, Improving Students' Learning... (2013)")
+(source "Paruthi and others, Recommended Amount of Sleep for Pediatric Populations (2016)")
+```

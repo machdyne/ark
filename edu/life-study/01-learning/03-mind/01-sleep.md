@@ -406,22 +406,17 @@ that is less than nine, so an earlier bedtime would help.
 
 ## This week
 
-Sleep helps new memories become stable.
+So: sleep helps keep what you learn. Check the hours for your age.
 
-From ages six to twelve, people need nine to twelve hours a day. From
-thirteen to eighteen, eight to ten.
-
-This week, for five days, write down when you fall asleep and when you
-wake. Work out your hours each night. Are they in the range for your
-age?
+This week, for five days, write down when you fall asleep and wake.
+Are your hours in the range?
 
 ```figure
-(still (text 160 40 "sleep keeps what you learn" 'centre 'small 'bold))
+(still
+  (text 160 40 "sleep keeps what you learn" 'centre 'small 'bold)
+  (text 160 66 "6 to 12: 9 to 12 hours" 'centre 'small)
+  (text 160 84 "13 to 18: 8 to 10 hours" 'centre 'small))
 (if (>= (said) 1)
-  (begin
-    (text 160 66 "6 to 12: 9 to 12 hours" 'centre 'small)
-    (text 160 84 "13 to 18: 8 to 10 hours" 'centre 'small)))
-(if (>= (said) 2)
   (begin
     (text 76 116 "asleep" 'centre 'tiny) (text 160 116 "awake" 'centre 'tiny) (text 244 116 "hours" 'centre 'tiny)
     (for-range 0 5 (lambda (i)
@@ -431,7 +426,6 @@ age?
 ```
 
 ```sources
-(source "Paruthi and others, Recommended Amount of Sleep for Pediatric Populations, Journal of Clinical Sleep Medicine 12(6), 2016 (American Academy of Sleep Medicine)")
-(source "Watson and others, Recommended Amount of Sleep for a Healthy Adult, Journal of Clinical Sleep Medicine 11(6), 2015 (American Academy of Sleep Medicine and Sleep Research Society)")
-(source "Diekelmann and Born, The Memory Function of Sleep, Nature Reviews Neuroscience 11(2), 2010")
+(source "Paruthi and others, Recommended Amount of Sleep for Pediatric Populations (2016)")
+(source "Diekelmann and Born, The Memory Function of Sleep (2010)")
 ```
