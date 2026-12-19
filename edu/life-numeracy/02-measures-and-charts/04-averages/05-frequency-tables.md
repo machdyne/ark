@@ -120,3 +120,256 @@ The mean is 2.35 people per household. A mean like this need not be a whole numb
 ```
 
 In a frequency table, multiply each value by its frequency to find the total, then divide by the total frequency to find the mean.
+
+# Lecture
+
+## A shorter way to write it
+
+A small shop counts how many items each of 25 customers buys. Written
+out, that is a long, untidy list of numbers.
+
+The same numbers keep coming up. So list each value once, and write
+beside it how many times it comes up: its frequency. That is a
+frequency table.
+
+```figure
+(if (= (said) 0)
+  (begin
+    (text 160 60 "items each customer bought" 'centre 'small)
+    (text 160 100 "2 1 3 2 1 2 4 1 2" 'centre 'body)
+    (text 160 125 "1 3 2 2 4 1 3 2 1" 'centre 'body)
+    (text 160 150 "2 3 1 4 2 3 1" 'centre 'body)))
+(if (>= (said) 1)
+  (begin
+    (text 100 45 "items" 'centre 'small 'bold)
+    (text 200 45 "frequency" 'centre 'small 'bold)
+    (line 60 52 250 52 'ink 1)
+    (text 100 75 "1" 'centre 'body) (text 200 75 "8" 'centre 'body)
+    (text 100 100 "2" 'centre 'body) (text 200 100 "9" 'centre 'body)
+    (text 100 125 "3" 'centre 'body) (text 200 125 "5" 'centre 'body)
+    (text 100 150 "4" 'centre 'body) (text 200 150 "3" 'centre 'body)
+    (text 160 195 "each value once, with how often" 'centre 'small)))
+```
+
+---
+
+## Reading the table
+
+Each row is a group. Eight customers bought 1 item each, nine bought 2,
+five bought 3, and three bought 4.
+
+How many bought 3 or more? Add the rows for 3 and for 4: 5 plus 3
+makes 8 customers.
+
+```figure
+(still
+  (text 70 45 "items" 'centre 'small 'bold)
+  (text 140 45 "customers" 'centre 'small 'bold)
+  (line 40 52 280 52 'ink 1)
+  (text 70 75 "1" 'centre 'body) (text 140 75 "8" 'centre 'body)
+  (text 70 100 "2" 'centre 'body) (text 140 100 "9" 'centre 'body)
+  (text 70 125 "3" 'centre 'body) (text 140 125 "5" 'centre 'body)
+  (text 70 150 "4" 'centre 'body) (text 140 150 "3" 'centre 'body))
+(if (= (said) 0) (text 230 100 "9 bought 2" 'centre 'small))
+(if (>= (said) 1)
+  (begin
+    (frame 40 109 150 50 'warm 2.5)
+    (text 160 200 "3 or more: 5 + 3 = 8" 'centre 'body 'bold)))
+```
+
+---
+
+## The mode
+
+The mode is the value that comes up most often: the one with the
+biggest frequency. Here the biggest frequency is 9, in the row for 2
+items. So the mode is 2 items.
+
+Take care. The mode is the value, 2, not its frequency, 9.
+
+```figure
+(still
+  (text 70 45 "items" 'centre 'small 'bold)
+  (text 140 45 "customers" 'centre 'small 'bold)
+  (line 40 52 280 52 'ink 1)
+  (text 70 75 "1" 'centre 'body) (text 140 75 "8" 'centre 'body)
+  (text 70 100 "2" 'centre 'body) (text 140 100 "9" 'centre 'body)
+  (text 70 125 "3" 'centre 'body) (text 140 125 "5" 'centre 'body)
+  (text 70 150 "4" 'centre 'body) (text 140 150 "3" 'centre 'body)
+  (frame 40 84 150 22 'warm 2.5)
+  (text 160 200 "mode: 2 items" 'centre 'body 'bold))
+(if (>= (said) 1) (text 235 100 "not 9" 'centre 'small))
+```
+
+---
+
+## The total
+
+How many items were bought in all? For each row, multiply the value by
+its frequency.
+
+Look at the row for 3. Five customers each bought 3 items, so that row
+is 5 times 3: 15 items.
+
+Do every row: 8, 18, 15 and 12. Add them up, and the shop sold 53
+items.
+
+```figure
+(still
+  (text 70 45 "items" 'centre 'small 'bold)
+  (text 140 45 "customers" 'centre 'small 'bold)
+  (text 235 45 "items in all" 'centre 'small 'bold)
+  (line 40 52 280 52 'ink 1)
+  (text 70 75 "1" 'centre 'body) (text 140 75 "8" 'centre 'body)
+  (text 70 100 "2" 'centre 'body) (text 140 100 "9" 'centre 'body)
+  (text 70 125 "3" 'centre 'body) (text 140 125 "5" 'centre 'body)
+  (text 70 150 "4" 'centre 'body) (text 140 150 "3" 'centre 'body))
+(if (= (said) 0) (text 235 100 "value x frequency" 'centre 'small))
+(if (>= (said) 1)
+  (begin
+    (text 235 125 "3 x 5 = 15" 'centre 'small 'bold)
+    (frame 40 109 240 22 'warm 2)))
+(if (>= (said) 2)
+  (begin
+    (text 235 75 "8" 'centre 'body)
+    (text 235 100 "18" 'centre 'body)
+    (text 235 150 "12" 'centre 'body)
+    (line 40 162 280 162 'ink 1)
+    (text 235 185 "53" 'centre 'body 'bold)
+    (text 70 185 "total" 'centre 'small 'bold)))
+```
+
+---
+
+## How many values?
+
+How many values are there? Add the frequency column: 8, 9, 5 and 3
+make 25 customers.
+
+Not 4, the number of rows. Each row stands for a whole group of
+customers.
+
+```figure
+(still
+  (text 70 45 "items" 'centre 'small 'bold)
+  (text 140 45 "customers" 'centre 'small 'bold)
+  (text 235 45 "items in all" 'centre 'small 'bold)
+  (line 40 52 280 52 'ink 1)
+  (text 70 75 "1" 'centre 'body) (text 140 75 "8" 'centre 'body) (text 235 75 "8" 'centre 'body)
+  (text 70 100 "2" 'centre 'body) (text 140 100 "9" 'centre 'body) (text 235 100 "18" 'centre 'body)
+  (text 70 125 "3" 'centre 'body) (text 140 125 "5" 'centre 'body) (text 235 125 "15" 'centre 'body)
+  (text 70 150 "4" 'centre 'body) (text 140 150 "3" 'centre 'body) (text 235 150 "12" 'centre 'body)
+  (line 40 162 280 162 'ink 1)
+  (text 70 185 "total" 'centre 'small 'bold)
+  (text 235 185 "53" 'centre 'body 'bold))
+(text 140 185 "25" 'centre 'body 'bold)
+(frame 118 60 44 136 'warm 2)
+(if (>= (said) 1) (text 160 212 "not 4 rows" 'centre 'small))
+```
+
+---
+
+## The mean
+
+The mean is the total divided by how many values: 53 items shared
+among 25 customers.
+
+And 53 divided by 25 is 2.12 items a customer. Nobody bought 2.12
+items. Like any mean, it is what each would have if the total were
+shared out equally.
+
+```figure
+(still
+  (text 160 60 "mean = total / how many" 'centre 'body 'bold))
+(if (>= (said) 0) (text 160 100 "53 items, 25 customers" 'centre 'body))
+(if (>= (said) 1)
+  (begin
+    (text 160 140 "53 / 25 = 2.12" 'centre 'big 'bold)
+    (text 160 180 "items a customer, shared out" 'centre 'small)))
+```
+
+---
+
+## Two slips
+
+The first slip is to average the values alone: 1, 2, 3 and 4 give a
+mean of 2.5. That ignores how often each came up. Nine customers
+bought 2 items, and only three bought 4.
+
+The second is to divide by the number of rows: 53 divided by 4
+gives 13.25. That is more than any customer bought.
+
+A quick check catches both. The mean must lie between the smallest
+value and the biggest, here between 1 and 4, and lean toward the
+values that come up most.
+
+```figure
+(still (text 160 40 "two slips" 'centre 'body 'bold))
+(text 160 80 "(1 + 2 + 3 + 4) / 4 = 2.5" 'centre 'small)
+(text 160 100 "ignores the frequencies" 'centre 'small 'bold)
+(if (>= (said) 1)
+  (begin
+    (text 160 135 "53 / 4 = 13.25" 'centre 'small)
+    (text 160 155 "more than anyone bought" 'centre 'small 'bold)))
+(if (>= (said) 2) (text 160 195 "check: between 1 and 4" 'centre 'body 'bold))
+```
+
+---
+
+## An example, slowly
+
+A small guesthouse counts the nights its guests stayed one week. Four
+guests stayed 1 night, three stayed 2, two stayed 3, and one stayed 7.
+
+The nights in all: 4 times 1 is 4, 3 times 2 is 6, 2 times 3 is 6,
+and 1 times 7 is 7. That makes 23 nights.
+
+The guests: 4, 3, 2 and 1 make 10.
+
+The mean: 23 divided by 10 is 2.3 nights. It lies between 1 and 7,
+near the short stays that most guests made. It passes the check.
+
+```figure
+(still
+  (text 70 45 "nights" 'centre 'small 'bold)
+  (text 140 45 "guests" 'centre 'small 'bold)
+  (text 235 45 "nights in all" 'centre 'small 'bold)
+  (line 40 52 280 52 'ink 1)
+  (text 70 75 "1" 'centre 'body) (text 140 75 "4" 'centre 'body)
+  (text 70 100 "2" 'centre 'body) (text 140 100 "3" 'centre 'body)
+  (text 70 125 "3" 'centre 'body) (text 140 125 "2" 'centre 'body)
+  (text 70 150 "7" 'centre 'body) (text 140 150 "1" 'centre 'body)
+  (line 40 162 280 162 'ink 1))
+(if (>= (said) 1)
+  (begin
+    (text 235 75 "4" 'centre 'body)
+    (text 235 100 "6" 'centre 'body)
+    (text 235 125 "6" 'centre 'body)
+    (text 235 150 "7" 'centre 'body)
+    (text 235 185 "23" 'centre 'body 'bold)))
+(if (>= (said) 2) (text 140 185 "10" 'centre 'body 'bold))
+(if (>= (said) 3) (text 160 212 "23 / 10 = 2.3 nights" 'centre 'small 'bold))
+```
+
+---
+
+## In short
+
+A frequency table lists each value once, with how often it comes up.
+The mode is the value with the biggest frequency.
+
+For the total, multiply each value by its frequency and add. For how
+many, add the frequencies. The mean is the total divided by how many.
+
+Next, the practice: you will read some tables yourself.
+
+```figure
+(still
+  (text 160 60 "mode: the biggest frequency" 'centre 'small 'bold)
+  (text 160 82 "(the value, not the count)" 'centre 'small))
+(if (>= (said) 1)
+  (begin
+    (text 160 120 "total = sum of value x frequency" 'centre 'small)
+    (text 160 142 "how many = sum of frequencies" 'centre 'small)
+    (text 160 170 "mean = total / how many" 'centre 'body 'bold)))
+```

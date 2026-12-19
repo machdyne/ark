@@ -110,3 +110,240 @@ catches that.
 
 Round first, then work it out in your head: if the real answer is far
 from the estimate, check it again.
+
+# Lecture
+
+## Is that about right?
+
+A bill, a pay slip, a calculator: each hands you an answer. Before you
+trust it, you can ask a simple question. Is that about right?
+
+You can answer it in your head with an estimate. An estimate is a rough
+answer, worked out from rounded numbers.
+
+It is not exact, and it is not meant to be. But it is quick, and it
+shows at once when an answer is far off.
+
+```figure
+(still
+  (frame 90 40 140 60 'ink 1.5)
+  (text 160 62 "total" 'centre 'small 'bold)
+  (text 160 88 "212" 'centre 'big))
+(if (>= (said) 0) (text 160 136 "is that about right?" 'centre 'body))
+(if (>= (said) 1) (text 160 170 "estimate: round, then work it out" 'centre 'small))
+(if (>= (said) 2) (text 160 200 "quick, and catches big mistakes" 'centre 'small 'bold))
+```
+
+---
+
+## Estimating a sum
+
+Take 389 plus 512. First round each number. To the nearest hundred,
+389 is about 400, and 512 is about 500.
+
+Now the sum is easy: 400 plus 500 is 900.
+
+The exact answer is 901. The estimate is very close, and it took no
+pencil at all.
+
+```figure
+(still (text 160 50 "389 + 512" 'centre 'big))
+(if (>= (said) 0)
+  (begin
+    (text 110 90 "about 400" 'centre 'small)
+    (text 210 90 "about 500" 'centre 'small)))
+(if (>= (said) 1) (text 160 136 "400 + 500 = 900" 'centre 'body 'bold))
+(if (>= (said) 2) (text 160 176 "exact: 901" 'centre 'body))
+```
+
+---
+
+## A shop bill
+
+A shop bill lists three items: 19, 42 and 61. The total says 212.
+
+Round each to the nearest ten: 20, 40 and 60. They add up to 120.
+
+That is a long way from 212. Something is wrong. The exact total is
+122, so perhaps two digits were swapped when it was typed in.
+
+The estimate did not give the exact total. It did not need to. It
+showed that 212 could not be right.
+
+```figure
+(still
+  (frame 70 30 180 100 'ink 1.5)
+  (text 90 54 "item" 'left 'small)
+  (text 230 54 "19" 'right 'body)
+  (text 90 74 "item" 'left 'small)
+  (text 230 74 "42" 'right 'body)
+  (text 90 94 "item" 'left 'small)
+  (text 230 94 "61" 'right 'body)
+  (text 90 120 "total" 'left 'small 'bold)
+  (text 230 120 "212" 'right 'body 'bold))
+(if (>= (said) 1) (text 160 158 "20 + 40 + 60 = 120" 'centre 'body))
+(if (>= (said) 2)
+  (begin
+    (frame 182 104 54 22 'bad 2)
+    (text 160 184 "exact: 122, not 212" 'centre 'small 'bold)))
+(if (>= (said) 3) (text 160 208 "far from the estimate: check" 'centre 'small))
+```
+
+---
+
+## Estimating a product
+
+For multiplying, there is a neat way to round. Round each number so it
+has just one digit that is not zero.
+
+Take 48 times 21. Then 48 becomes 50, and 21 becomes 20.
+
+Now multiply the digits: 5 times 2 is 10. Then add the zeros. There is
+one in 50 and one in 20, two in all. So the estimate is 1000.
+
+The exact answer is 1008.
+
+```figure
+(still (text 160 50 "48 x 21" 'centre 'big))
+(if (>= (said) 1) (text 160 90 "50 x 20" 'centre 'body))
+(if (>= (said) 2)
+  (begin
+    (text 160 126 "5 x 2 = 10" 'centre 'body)
+    (text 160 150 "add two zeros: 1000" 'centre 'body 'bold)))
+(if (>= (said) 3) (text 160 190 "exact: 1008" 'centre 'body))
+```
+
+---
+
+## Count the zeros
+
+Why can you just count the zeros? Because 50 is 5 tens, and 20 is 2
+tens. Five times two is ten, and ten times ten is a hundred. So it is
+10 hundreds: 1000.
+
+Here is where people slip. Say you work 61 hours at 22 dollars an hour.
+Round to 60 and 20. Six times two is 12.
+
+It is easy to stop there and say 120. But 60 has a zero, and so
+does 20. Put both back, and the estimate is 1200 dollars.
+
+The exact pay is 1342 dollars. The estimate is a little low, but it is
+the right size. 120 would be ten times too small.
+
+```figure
+(still (text 160 44 "61 hours at 22 an hour" 'centre 'body))
+(if (= (said) 0)
+  (begin
+    (text 160 96 "5 tens x 2 tens" 'centre 'body)
+    (text 160 122 "= 10 hundreds = 1000" 'centre 'body 'bold)))
+(if (>= (said) 1) (text 160 84 "60 x 20: 6 x 2 = 12" 'centre 'body))
+(if (>= (said) 2)
+  (begin
+    (text 100 122 "120" 'centre 'big)
+    (line 80 116 120 116 'bad 2)
+    (text 220 122 "1200" 'centre 'big 'bold)
+    (text 220 144 "two zeros back" 'centre 'small)))
+(if (>= (said) 3) (text 160 196 "exact: 1342" 'centre 'body))
+```
+
+---
+
+## How close is close?
+
+An estimate is rough. How rough depends on the rounding.
+
+With 61 and 22, both numbers were rounded down. So the estimate came
+out low, 1200 against 1342.
+
+With 32 boxes at 19 dollars, one number goes down, to 30, and one goes
+up, to 20. The changes partly cancel. The estimate is 600, and the
+exact cost is 608.
+
+So do not expect an estimate to match. Expect it to be the right size:
+hundreds, or thousands.
+
+```figure
+(still
+  (text 60 70 "61 x 22" 'left 'body)
+  (text 60 130 "32 x 19" 'left 'body))
+(if (>= (said) 1)
+  (begin
+    (text 160 70 "60 x 20" 'left 'body)
+    (text 160 92 "1200 vs 1342: low" 'left 'small)))
+(if (>= (said) 2)
+  (begin
+    (text 160 130 "30 x 20" 'left 'body)
+    (text 160 152 "600 vs 608: close" 'left 'small)))
+(if (>= (said) 3) (text 160 200 "the right size, not exact" 'centre 'small 'bold))
+```
+
+---
+
+## Checking a calculator
+
+A calculator does exactly what you type. Miss a button or press one
+twice, and it gives a wrong answer without any warning.
+
+Say someone works out 47 times 31 and gets 14,570. Estimate: 50
+times 30. Five times three is 15, and two zeros make 1500.
+
+So the answer should be near 1500. 14,570 is about ten times too big;
+perhaps an extra 0 was typed. The right answer is 1457.
+
+Round to the nearer ten, though. Rounding 47 down to 40 gives 1200,
+which is further off, and could fool you.
+
+```figure
+(still (text 160 44 "47 x 31 = 14,570 ?" 'centre 'body))
+(if (>= (said) 1) (text 160 80 "50 x 30 = 1500" 'centre 'body 'bold))
+(if (>= (said) 2)
+  (begin
+    (rect 40 106 22 18 'cool)
+    (frame 40 106 22 18 'ink 1)
+    (text 70 120 "1500" 'left 'small)
+    (rect 40 136 218 18 'warm)
+    (frame 40 136 218 18 'ink 1)
+    (text 40 172 "14,570: about 10 times too big" 'left 'small)))
+(if (>= (said) 3) (text 160 204 "47 is about 50, not 40" 'centre 'small))
+```
+
+---
+
+## Another check
+
+One more. Someone works out 52 times 98 and gets 50,960.
+
+Round: 52 is about 50, and 98 is about 100. Five times one is 5. Now
+count the zeros: one in 50, two in 100, so three in all. The estimate
+is 5000.
+
+So 50,960 is far too big. The true answer, 5096, is close to the
+estimate.
+
+```figure
+(still (text 160 44 "52 x 98 = 50,960 ?" 'centre 'body))
+(if (>= (said) 1)
+  (begin
+    (text 160 90 "50 x 100" 'centre 'body)
+    (text 160 116 "5, and three zeros: 5000" 'centre 'body 'bold)))
+(if (>= (said) 2) (text 160 170 "exact: 5096, near 5000" 'centre 'body))
+```
+
+---
+
+## In short
+
+An estimate is a rough answer from rounded numbers. For adding, round
+to a sensible place. For multiplying, round each number to one digit
+that is not zero, multiply, then add back the zeros.
+
+If the real answer is far from your estimate, check it again. Next,
+the practice.
+
+```figure
+(still
+  (text 160 60 "round first" 'centre 'body 'bold)
+  (text 160 92 "work it out in your head" 'centre 'small)
+  (text 160 116 "count the zeros" 'centre 'small))
+(if (>= (said) 1) (text 160 170 "far off? check it again" 'centre 'body 'bold))
+```

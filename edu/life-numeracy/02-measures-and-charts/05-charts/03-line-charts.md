@@ -115,3 +115,247 @@ A **trend** is the general direction over the whole chart, looking past small up
 ```
 
 A line chart shows a value over time: read each point against the scale, and look at the overall direction for the trend.
+
+# Lecture
+
+## A value over time
+
+A line chart shows how one value changes over time. Time runs along
+the bottom. The value goes up the side.
+
+Each point is one value, measured once. A line joins the points in
+time order, so your eye can follow the change.
+
+This one shows the members of a made-up swimming club, counted at the
+start of each month.
+
+```figure
+(still
+  (nu2-axis 100 180 20)
+  (text 62 212 "Jan" 'centre 'small) (text 102 212 "Feb" 'centre 'small)
+  (text 142 212 "Mar" 'centre 'small) (text 182 212 "Apr" 'centre 'small)
+  (text 222 212 "May" 'centre 'small) (text 262 212 "Jun" 'centre 'small))
+(if (>= (said) 1)
+  (begin
+    (for-each (lambda (p) (circle (car p) (cadr p) 3.5 'ink))
+      '((62 157.5) (102 125.6) (142 136.25) (182 93.75) (222 61.9) (262 72.5)))
+    (path '(62 157.5 102 125.6 142 136.25 182 93.75 222 61.9 262 72.5) 'ink 2)))
+(if (>= (said) 2) (text 60 48 "swim club members (made up)" 'left 'small 'bold))
+```
+
+---
+
+## Reading a point
+
+To read a point, find its month along the bottom. Go up to the point,
+then across to the scale.
+
+April's point sits halfway between the lines for 140 and 160. So in
+April the club had 150 members.
+
+```figure
+(still
+  (nu2-axis 100 180 20)
+  (text 62 212 "Jan" 'centre 'small) (text 102 212 "Feb" 'centre 'small)
+  (text 142 212 "Mar" 'centre 'small) (text 182 212 "Apr" 'centre 'small)
+  (text 222 212 "May" 'centre 'small) (text 262 212 "Jun" 'centre 'small)
+  (for-each (lambda (p) (circle (car p) (cadr p) 3.5 'ink))
+    '((62 157.5) (102 125.6) (142 136.25) (182 93.75) (222 61.9) (262 72.5)))
+  (path '(62 157.5 102 125.6 142 136.25 182 93.75 222 61.9 262 72.5) 'ink 2))
+(arrow 182 198 182 99 'warm 2)
+(if (>= (said) 1)
+  (begin
+    (arrow 178 93.75 56 93.75 'warm 2)
+    (text 120 86 "150" 'centre 'small 'bold)))
+```
+
+---
+
+## Up, down, flat
+
+The direction of the line tells the story. Going up, the value rose.
+Going down, it fell. Flat, it stayed the same.
+
+The steeper the line, the faster the change. The steepest climb here is
+March to April: up 20 members in a month.
+
+And there are two small dips, February to March and May to June: down
+5 members each time.
+
+```figure
+(still
+  (nu2-axis 100 180 20)
+  (text 62 212 "Jan" 'centre 'small) (text 102 212 "Feb" 'centre 'small)
+  (text 142 212 "Mar" 'centre 'small) (text 182 212 "Apr" 'centre 'small)
+  (text 222 212 "May" 'centre 'small) (text 262 212 "Jun" 'centre 'small)
+  (for-each (lambda (p) (circle (car p) (cadr p) 3.5 'ink))
+    '((62 157.5) (102 125.6) (142 136.25) (182 93.75) (222 61.9) (262 72.5)))
+  (path '(62 157.5 102 125.6 142 136.25 182 93.75 222 61.9 262 72.5) 'ink 2))
+(if (>= (said) 1)
+  (begin
+    (line 142 136.25 182 93.75 'warm 5)
+    (text 200 140 "up 20" 'centre 'small 'bold)))
+(if (>= (said) 2)
+  (begin
+    (line 102 125.6 142 136.25 'bad 4)
+    (line 222 61.9 262 72.5 'bad 4)
+    (text 120 160 "down 5" 'centre 'small)))
+```
+
+---
+
+## The trend
+
+A trend is the general direction over the whole chart, looking past
+the small ups and downs.
+
+The club grew from 120 members in January to 160 in June. It dipped
+twice, but it rose much more. The trend is upward.
+
+A single dip at the end does not reverse the trend. Look at the whole
+chart, not just the last step.
+
+```figure
+(still
+  (nu2-axis 100 180 20)
+  (text 62 212 "Jan" 'centre 'small) (text 102 212 "Feb" 'centre 'small)
+  (text 142 212 "Mar" 'centre 'small) (text 182 212 "Apr" 'centre 'small)
+  (text 222 212 "May" 'centre 'small) (text 262 212 "Jun" 'centre 'small)
+  (for-each (lambda (p) (circle (car p) (cadr p) 3.5 'ink))
+    '((62 157.5) (102 125.6) (142 136.25) (182 93.75) (222 61.9) (262 72.5)))
+  (path '(62 157.5 102 125.6 142 136.25 182 93.75 222 61.9 262 72.5) 'ink 2))
+(if (>= (said) 1)
+  (begin
+    (arrow 62 165 262 80 'warm 3)
+    (text 220 150 "trend: up" 'centre 'body 'bold)))
+(if (>= (said) 2) (ring 262 72.5 9 'ink 2))
+```
+
+---
+
+## Watch the scale
+
+Look at the side. This scale starts at 100, not at 0. That makes the
+changes look bigger than they are.
+
+On that chart, June's point stood three times as high above the
+bottom as January's. Drawn from 0, the same numbers make a much
+gentler line. In fact the club grew by a third.
+
+Neither chart is wrong. But read the numbers on the scale, not just
+the height of the line.
+
+```figure
+(still
+  (text 62 212 "Jan" 'centre 'small) (text 102 212 "Feb" 'centre 'small)
+  (text 142 212 "Mar" 'centre 'small) (text 182 212 "Apr" 'centre 'small)
+  (text 222 212 "May" 'centre 'small) (text 262 212 "Jun" 'centre 'small))
+(if (= (said) 0)
+  (begin
+    (nu2-axis 100 180 20)
+    (path '(62 157.5 102 125.6 142 136.25 182 93.75 222 61.9 262 72.5) 'ink 2)
+    (text 200 170 "from 100" 'centre 'small 'bold)))
+(if (>= (said) 1)
+  (begin
+    (nu2-axis 0 180 60)
+    (path '(62 86.7 102 72.5 142 77.2 182 58.3 222 44.2 262 48.9) 'ink 2)
+    (text 200 140 "from 0" 'centre 'small 'bold)))
+(if (>= (said) 2) (text 200 165 "read the numbers" 'centre 'small))
+```
+
+---
+
+## An example, slowly
+
+By how much did the club grow from January to June?
+
+Read the two points. January is on the line for 120, and June is on
+the line for 160.
+
+Take away: 160 take away 120 is 40 members.
+
+Compared with the 120 it started with, 40 is a third. So the club grew
+by a third in five months.
+
+```figure
+(still
+  (nu2-axis 100 180 20)
+  (text 62 212 "Jan" 'centre 'small) (text 102 212 "Feb" 'centre 'small)
+  (text 142 212 "Mar" 'centre 'small) (text 182 212 "Apr" 'centre 'small)
+  (text 222 212 "May" 'centre 'small) (text 262 212 "Jun" 'centre 'small)
+  (for-each (lambda (p) (circle (car p) (cadr p) 3.5 'ink))
+    '((62 157.5) (102 125.6) (142 136.25) (182 93.75) (222 61.9) (262 72.5)))
+  (path '(62 157.5 102 125.6 142 136.25 182 93.75 222 61.9 262 72.5) 'ink 2))
+(if (>= (said) 1)
+  (begin
+    (ring 62 157.5 8 'warm 2.5)
+    (ring 262 72.5 8 'warm 2.5)))
+(if (>= (said) 2) (text 215 150 "160 - 120 = 40" 'centre 'small 'bold))
+(if (>= (said) 3) (text 215 172 "40 / 120 = 1/3" 'centre 'small))
+```
+
+---
+
+## Between the points
+
+The line joins the points, but only the points were measured. Nobody
+counted the members in the middle of March.
+
+The line helps your eye follow the change. It does not tell you what
+happened between the counts.
+
+```figure
+(still
+  (nu2-axis 100 180 20)
+  (text 62 212 "Jan" 'centre 'small) (text 102 212 "Feb" 'centre 'small)
+  (text 142 212 "Mar" 'centre 'small) (text 182 212 "Apr" 'centre 'small)
+  (text 222 212 "May" 'centre 'small) (text 262 212 "Jun" 'centre 'small)
+  (path '(62 157.5 102 125.6 142 136.25 182 93.75 222 61.9 262 72.5) 'grey 1.5))
+(for-each (lambda (p) (circle (car p) (cadr p) 4.5 'ink))
+  '((62 157.5) (102 125.6) (142 136.25) (182 93.75) (222 61.9) (262 72.5)))
+(if (>= (said) 0) (text 162 140 "?" 'centre 'body 'bold))
+(if (>= (said) 1) (text 170 165 "only the dots were counted" 'centre 'small))
+```
+
+---
+
+## When to use a line chart
+
+A line chart is for a value in time order: a child's height each
+year, a bill each month, a price each week.
+
+For things with no order in time, such as favorite fruits or car
+colors, a line joining them means nothing. Use a bar chart instead.
+
+```figure
+(still
+  (text 160 50 "line chart" 'centre 'body 'bold)
+  (text 160 75 "a value over time" 'centre 'small)
+  (path '(80 120 120 105 160 110 200 90 240 80) 'ink 2))
+(if (>= (said) 1)
+  (begin
+    (text 160 150 "categories: bars" 'centre 'body 'bold)
+    (rect 110 165 20 30 'cool) (rect 145 175 20 20 'cool) (rect 180 160 20 35 'cool)))
+```
+
+---
+
+## In short
+
+A line chart shows a value over time. Read each point against the
+scale, and check where the scale starts.
+
+The steepness shows how fast it changed. The trend is the overall
+direction, past the small ups and downs.
+
+Next, the practice: you will read a line chart yourself.
+
+```figure
+(still
+  (text 160 70 "read the points" 'centre 'body 'bold)
+  (text 160 92 "check where the scale starts" 'centre 'small))
+(if (>= (said) 1)
+  (begin
+    (text 160 135 "steeper: faster" 'centre 'small)
+    (text 160 157 "trend: the overall direction" 'centre 'small)))
+```

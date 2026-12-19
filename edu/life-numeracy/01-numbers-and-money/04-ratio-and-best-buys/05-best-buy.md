@@ -100,3 +100,202 @@ item; you decide what suits you.
 
 Compare unit prices to find the better value, and then think about
 whether you will use it all.
+
+# Lecture
+
+## Bigger is not always cheaper
+
+Many people assume that the bigger pack is the cheaper way to buy.
+Often it is. But not always.
+
+The way to know is to compare the price of one item in each pack: the
+unit prices.
+
+The pack with the lower unit price is the better value for money.
+
+```figure
+(still
+  (frame 40 50 90 60 'ink 1.5)
+  (text 85 86 "small" 'centre 'small)
+  (frame 170 40 120 80 'ink 1.5)
+  (text 230 86 "big" 'centre 'small))
+(if (= (said) 0) (text 160 156 "big = cheaper?" 'centre 'body))
+(if (>= (said) 1) (text 160 156 "compare unit prices" 'centre 'body 'bold))
+(if (>= (said) 2) (text 160 196 "lower = better value" 'centre 'body 'bold))
+```
+
+---
+
+## Two packs of rolls, slowly
+
+Pack A has 6 rolls for 3 dollars. Pack B has 9 rolls for 4 dollars and
+5 cents.
+
+For A, 3 dollars divided by 6 is 50 cents a roll.
+
+For B, 4.05 divided by 9 is 45 cents a roll. Check it: 9 times 45
+cents is 405 cents.
+
+Forty-five cents is less than 50. So pack B is the better value.
+
+```figure
+(still
+  (text 30 58 "A: 6 rolls for 3.00" 'left 'small)
+  (text 30 126 "B: 9 rolls for 4.05" 'left 'small))
+(if (>= (said) 1)
+  (begin
+    (rect 30 66 150 20 'grey) (frame 30 66 150 20 'ink 1)
+    (text 188 82 "0.50 a roll" 'left 'small)))
+(if (>= (said) 2)
+  (begin
+    (rect 30 134 135 20 'warm) (frame 30 134 135 20 'ink 1)
+    (text 173 150 "0.45 a roll" 'left 'small)))
+(if (>= (said) 3) (text 160 200 "B: lower, better value" 'centre 'body 'bold))
+```
+
+---
+
+## When the smaller pack wins
+
+Now soap. You can buy 5 bars for 4 dollars, or 8 bars for 7 dollars
+20.
+
+The small pack: 4 dollars divided by 5 is 80 cents a bar. The big pack:
+7.20 divided by 8 is 90 cents a bar.
+
+Here the smaller pack is the better value, by 10 cents a bar. Shops do
+not always price the big pack lower.
+
+```figure
+(still
+  (text 30 58 "5 bars for 4.00" 'left 'small)
+  (text 30 126 "8 bars for 7.20" 'left 'small))
+(if (>= (said) 1)
+  (begin
+    (rect 30 66 160 20 'warm) (frame 30 66 160 20 'ink 1)
+    (text 198 82 "0.80 a bar" 'left 'small)
+    (rect 30 134 180 20 'grey) (frame 30 134 180 20 'ink 1)
+    (text 218 150 "0.90 a bar" 'left 'small)))
+(if (>= (said) 2) (text 160 200 "the small pack wins" 'centre 'body 'bold))
+```
+
+---
+
+## A tie, and a trap
+
+Sometimes two packs come out the same. Six tins for 4 dollars 80 is 80
+cents a tin. Fifteen tins for 12 dollars is also 80 cents a tin.
+
+And do not compare the totals. The 6-tin pack costs less in all, but
+you get fewer tins. Only the price of one tells you the value.
+
+```figure
+(still
+  (text 160 50 "6 for 4.80" 'centre 'small)
+  (text 160 74 "4.80 / 6 = 0.80" 'centre 'body)
+  (text 160 112 "15 for 12.00" 'centre 'small)
+  (text 160 136 "12.00 / 15 = 0.80" 'centre 'body)
+  (text 160 166 "the same value" 'centre 'small 'bold))
+(if (>= (said) 1) (text 160 202 "compare one, not totals" 'centre 'body 'bold))
+```
+
+---
+
+## Three for two
+
+Shops also make offers. With 3 for 2, you take 3 items and pay for
+only 2.
+
+Say cheese is 2 dollars 40 a pack. Take 3, and you pay for 2: that is
+4 dollars 80.
+
+Share that among the 3 packs. 4.80 divided by 3 is 1 dollar 60 each:
+two thirds of the usual price.
+
+```figure
+(still
+  (for-range 0 3 (lambda (i) (frame (+ 50 (* 80 i)) 50 60 40 'ink 1.5)))
+  (text 80 76 "2.40" 'centre 'small)
+  (text 160 76 "2.40" 'centre 'small))
+(if (>= (said) 1)
+  (begin
+    (text 240 76 "free" 'centre 'small 'bold)
+    (text 160 132 "pay 2 x 2.40 = 4.80" 'centre 'body)))
+(if (>= (said) 2) (text 160 176 "4.80 / 3 = 1.60 each" 'centre 'body 'bold))
+```
+
+---
+
+## Buy one, get one free
+
+Buy one, get one free is 2 for the price of 1. Each item costs half.
+
+A bag of coffee costs 5 dollars, buy one get one free. You pay 5
+dollars for 2 bags, so each costs 2 dollars 50.
+
+The rule for any offer is the same. Work out what you pay, and divide
+by how many you get.
+
+Two loaves for 5 dollars, when one alone costs 2 dollars 80? In the
+offer, each is 2 dollars 50: 30 cents less than one alone.
+
+```figure
+(still (text 160 46 "2 for the price of 1" 'centre 'body 'bold))
+(if (>= (said) 1) (text 160 82 "5.00 / 2 = 2.50 a bag" 'centre 'small))
+(if (>= (said) 2) (text 160 128 "each = what you pay / how many" 'centre 'body))
+(if (>= (said) 3)
+  (begin
+    (text 160 170 "2 for 5.00: 2.50 each" 'centre 'small)
+    (text 160 194 "alone: 2.80" 'centre 'small)))
+```
+
+---
+
+## Better value is not always better
+
+A lower unit price saves money only on what you use.
+
+Say yogurts last 5 days, and you eat 1 a day. A 4-pack costs 2
+dollars: 50 cents each. A 12-pack costs 4 dollars 80: just 40 cents
+each.
+
+But in 5 days you eat only 5 of the 12. Throw 7 away, and you have paid
+4 dollars 80 for 5 yogurts. That is 96 cents for each one eaten.
+
+Money matters too. A big pack takes money you may need for something
+else this week. The maths says which is cheaper per item. You decide
+what suits you.
+
+```figure
+(still (for-range 0 12 (lambda (i) (frame (+ 28 (* 22 i)) 100 18 28 'ink 1))))
+(if (>= (said) 1)
+  (begin
+    (text 160 56 "4-pack: 0.50 each" 'centre 'small)
+    (text 160 80 "12-pack: 0.40 each" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (for-range 0 5 (lambda (i) (rect (+ 30 (* 22 i)) 102 14 24 'warm)))
+    (text 160 156 "eat 5, throw 7 away" 'centre 'small)
+    (text 160 180 "4.80 / 5 = 0.96 each eaten" 'centre 'body 'bold)))
+(if (>= (said) 3) (text 160 208 "you decide what suits you" 'centre 'small))
+```
+
+---
+
+## In short
+
+To compare offers, find the unit price of each: what you pay, divided
+by how many you get.
+
+The lower unit price is the better value. Then ask whether you will use
+it all.
+
+Next, the practice: pens, bread and cans.
+
+```figure
+(still (text 160 70 "what you pay / how many" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 160 112 "lower unit price: better value" 'centre 'small)
+    (text 160 136 "will you use it all?" 'centre 'small 'bold)))
+```

@@ -139,3 +139,228 @@ A night shift from 22:00 to 06:30: 2 hours to midnight, then 6 hours 30 minutes.
 ```
 
 To find a duration, count on: to the next hour, the whole hours, then the minutes left.
+
+# Lecture
+
+## How long?
+
+How long was the meeting? How long is the train ride? How long has the
+car been parked?
+
+How long something lasts is its duration. You can work it out from two
+times: when it starts and when it ends.
+
+```figure
+(still
+  (text 80 60 "start" 'centre 'body 'bold)
+  (text 240 60 "end" 'centre 'body 'bold)
+  (text 80 90 "9:40" 'centre 'big)
+  (text 240 90 "11:15" 'centre 'big))
+(if (>= (said) 1)
+  (begin
+    (arrow 110 120 210 120 'warm 2)
+    (text 160 150 "duration" 'centre 'body 'bold)))
+```
+
+---
+
+## Why not take away?
+
+With most numbers, to find the gap you take one from the other. With
+times, that goes wrong.
+
+Take 11:15 and 9:40. As plain numbers, 1115 take away 940 is 175. On a
+calculator, 11.15 take away 9.40 gives 1.75. Neither is right.
+
+The trouble is that an hour has 60 minutes, not 100. Time does not
+work like decimals.
+
+```figure
+(still (text 160 50 "from 9:40 to 11:15" 'centre 'body))
+(if (>= (said) 1)
+  (begin
+    (text 160 96 "1115 - 940 = 175?" 'centre 'small)
+    (text 160 120 "11.15 - 9.40 = 1.75?" 'centre 'small)))
+(if (>= (said) 2) (text 160 176 "an hour: 60 minutes, not 100" 'centre 'body 'bold))
+```
+
+---
+
+## Count on
+
+Instead, count on, in three steps.
+
+First, to the next whole hour. From 9:40 to 10:00 is 20 minutes.
+
+Then the whole hours. From 10:00 to 11:00 is 1 hour.
+
+Then the minutes left. From 11:00 to 11:15 is 15 minutes.
+
+Put them together: 1 hour, and 20 and 15 minutes, which is 35. The
+duration is 1 hour 35 minutes.
+
+```figure
+(nu2-timeline 30 290 130 0 120 5 '((10 "9:40") (105 "11:15")))
+(text (nl-x 30) 168 "10:00" 'centre 'small)
+(text (nl-x 90) 168 "11:00" 'centre 'small)
+(if (>= (said) 1)
+  (begin
+    (nl-jump 10 30 'ink)
+    (text (nl-x 20) 190 "20 min" 'centre 'small)))
+(if (>= (said) 2) (nl-jump 30 90 'ink "1 h"))
+(if (>= (said) 3)
+  (begin
+    (nl-jump 90 105 'ink)
+    (text (nl-x 98) 190 "15 min" 'centre 'small)))
+(if (>= (said) 4) (text 160 212 "1 h 35 min" 'centre 'body 'bold))
+```
+
+---
+
+## The first step
+
+The first step is where most slips happen. Take a loaf that goes in at
+3:50 and comes out at 5:05.
+
+From 3:50 to 4:00 is 10 minutes, not 50. You count the minutes up to
+the hour, not the minutes already gone.
+
+Then 4:00 to 5:00 is 1 hour, and 5:00 to 5:05 is 5 minutes. That makes
+1 hour 15 minutes.
+
+In minutes alone, an hour is 60. So 10 and 60 and 5 make 75 minutes.
+
+```figure
+(still (text 160 44 "3:50 to 5:05" 'centre 'body 'bold))
+(if (>= (said) 1) (text 160 84 "3:50 to 4:00 = 10 min" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (text 160 108 "4:00 to 5:00 = 1 h" 'centre 'small)
+    (text 160 132 "5:00 to 5:05 = 5 min" 'centre 'small)
+    (text 160 164 "1 h 15 min" 'centre 'body 'bold)))
+(if (>= (said) 3) (text 160 200 "10 + 60 + 5 = 75 min" 'centre 'small))
+```
+
+---
+
+## Across noon
+
+On the 24-hour clock, counting across noon is easy. There is no change
+from a.m. to p.m. to keep track of.
+
+A shift runs from 10:30 to 14:00. From 10:30 to 11:00 is 30 minutes.
+From 11:00 to 14:00 is 3 hours.
+
+So the shift is 3 hours 30 minutes. On a 12-hour clock, that is 10:30
+a.m. to 2 p.m.: count to noon, then on.
+
+```figure
+(nu2-timeline 30 270 130 0 240 30 '((30 "10:30") (240 "14:00")))
+(text (nl-x 120) 168 "noon" 'centre 'small)
+(if (>= (said) 1)
+  (begin
+    (nl-jump 30 60 'ink)
+    (text (nl-x 45) 190 "30 min" 'centre 'small)
+    (nl-jump 60 240 'ink "3 h")))
+(if (>= (said) 2) (text 160 212 "3 h 30 min" 'centre 'body 'bold))
+```
+
+---
+
+## Across midnight
+
+A time that runs past midnight needs one more step. Count to midnight
+first, then on from midnight.
+
+A night shift runs from 22:00 to 06:30. From 22:00 to midnight is 2
+hours.
+
+From midnight to 06:30 is 6 hours 30 minutes. Together, the shift is 8
+hours 30 minutes.
+
+```figure
+(nu2-timeline 30 290 130 0 720 30 '((120 "22:00") (630 "06:30")))
+(text (nl-x 240) 168 "midnight" 'centre 'small)
+(if (>= (said) 1) (nl-jump 120 240 'ink "2 h"))
+(if (>= (said) 2)
+  (begin
+    (nl-jump 240 630 'ink "6 h 30")
+    (text 160 206 "8 h 30 min" 'centre 'body 'bold)))
+```
+
+---
+
+## When does it end?
+
+The same idea works the other way: from a start and a duration to an
+end time.
+
+A shift starts at 20:30 and lasts 9 hours. Adding the hours gives 29:30.
+But there is no 29:30. After 24 hours, the clock starts again at 00:00.
+
+Take away 24: the shift ends at 05:30, the next morning. Or count it:
+3 hours 30 to midnight, and the other 5 hours 30 after.
+
+```figure
+(still (text 160 44 "20:30 + 9 h" 'centre 'body 'bold))
+(if (>= (said) 1) (text 160 86 "20:30 + 9 h = 29:30?" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (text 160 124 "29:30 - 24 h = 05:30" 'centre 'body 'bold)
+    (text 160 152 "the next morning" 'centre 'small)
+    (text 160 192 "3 h 30 + 5 h 30 = 9 h" 'centre 'small)))
+```
+
+---
+
+## A bus, slowly
+
+Here is one slowly. A bus leaves at 13:37 and arrives at 16:12. How
+many minutes is the trip?
+
+To the next hour: from 13:37 to 14:00 is 23 minutes.
+
+The whole hours: 14:00 to 16:00 is 2 hours. The minutes left: 16:00 to
+16:12 is 12 minutes.
+
+So the trip is 2 hours 35 minutes. Two hours is 120 minutes, and 120
+and 35 make 155 minutes. Taking 1337 from 1612 would give 275: far too
+much.
+
+```figure
+(nu2-timeline 30 290 130 0 180 10 '((7 "13:37") (162 "16:12")))
+(text (nl-x 30) 168 "14:00" 'centre 'small)
+(text (nl-x 150) 168 "16:00" 'centre 'small)
+(if (>= (said) 1)
+  (begin
+    (nl-jump 7 30 'ink)
+    (text (nl-x 18) 190 "23 min" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (nl-jump 30 150 'ink "2 h")
+    (nl-jump 150 162 'ink)
+    (text (nl-x 156) 190 "12 min" 'centre 'small)))
+(if (>= (said) 3) (text 160 212 "2 h 35 min = 155 min" 'centre 'small 'bold))
+```
+
+---
+
+## In short
+
+To find a duration, count on. First to the next whole hour, then the
+whole hours, then the minutes left.
+
+Across midnight, count to midnight first, then on. And never take one
+time from the other as a plain number.
+
+Next, the practice: parking, and a night shift.
+
+```figure
+(still
+  (text 160 60 "count on" 'centre 'big 'bold)
+  (text 160 100 "next hour, whole hours, minutes" 'centre 'small))
+(if (>= (said) 1)
+  (begin
+    (text 160 130 "past midnight: to midnight first" 'centre 'small)
+    (text 160 154 "60 minutes, not 100" 'centre 'small 'bold)))
+```

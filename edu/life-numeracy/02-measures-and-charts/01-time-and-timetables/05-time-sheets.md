@@ -129,3 +129,235 @@ Some jobs pay more for **overtime**, hours over a set number in a week. A made-u
 ```
 
 Pay is hours times the hourly rate: add the hours from the time sheet, then multiply, and estimate to check.
+
+# Lecture
+
+## Hours into pay
+
+Many jobs pay an hourly rate: an amount of money for each hour worked.
+A time sheet is the record of when someone starts and stops work each
+day.
+
+Put the two together, and pay is the hours worked times the hourly
+rate. Eight hours at 15 dollars an hour is 8 times 15: 120 dollars.
+
+That is the pay before any taxes or other deductions. What reaches you
+can be less.
+
+```figure
+(still (text 160 50 "pay = hours x rate" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 160 96 "8 h at 15 an hour" 'centre 'small)
+    (text 160 124 "8 x 15 = 120" 'centre 'big 'bold)))
+(if (>= (said) 2) (text 160 180 "before deductions" 'centre 'small))
+```
+
+---
+
+## One day
+
+To find the hours for one day, work out the time from start to finish.
+Then take away any unpaid break.
+
+Here is a made-up time sheet. On Monday, work starts at 08:00 and
+finishes at 16:30. Counting on, that is 8 hours 30 minutes.
+
+There was a 30-minute unpaid lunch. Take it away, and Monday is 8 paid
+hours.
+
+```figure
+(still
+  (text 30 50 "Day" 'left 'small 'bold) (text 120 50 "Start" 'centre 'small 'bold)
+  (text 190 50 "Finish" 'centre 'small 'bold) (text 260 50 "Break" 'centre 'small 'bold)
+  (text 30 80 "Mon" 'left 'small) (text 120 80 "08:00" 'centre 'small)
+  (text 190 80 "16:30" 'centre 'small) (text 260 80 "30 min" 'centre 'small)
+  (text 30 104 "Tue" 'left 'small) (text 120 104 "09:15" 'centre 'small)
+  (text 190 104 "17:45" 'centre 'small) (text 260 104 "30 min" 'centre 'small)
+  (text 30 128 "Wed" 'left 'small) (text 120 128 "07:30" 'centre 'small)
+  (text 190 128 "13:30" 'centre 'small) (text 260 128 "none" 'centre 'small))
+(if (>= (said) 1)
+  (begin
+    (frame 22 66 270 20 'warm 2)
+    (text 160 170 "08:00 to 16:30 = 8 h 30 min" 'centre 'small)))
+(if (>= (said) 2) (text 160 196 "- 30 min break = 8 h" 'centre 'body 'bold))
+```
+
+---
+
+## Not every day has a break
+
+Each day is worked out the same way, but read the break column every
+time.
+
+On Wednesday, work runs from 07:30 to 13:30. That is 6 hours, and
+there is no break to take off. So Wednesday is 6 paid hours.
+
+The slip is to take 30 minutes off every day out of habit. Only take
+off the breaks the sheet shows.
+
+```figure
+(still
+  (text 30 50 "Day" 'left 'small 'bold) (text 120 50 "Start" 'centre 'small 'bold)
+  (text 190 50 "Finish" 'centre 'small 'bold) (text 260 50 "Break" 'centre 'small 'bold)
+  (text 30 80 "Mon" 'left 'small) (text 120 80 "08:00" 'centre 'small)
+  (text 190 80 "16:30" 'centre 'small) (text 260 80 "30 min" 'centre 'small)
+  (text 30 104 "Tue" 'left 'small) (text 120 104 "09:15" 'centre 'small)
+  (text 190 104 "17:45" 'centre 'small) (text 260 104 "30 min" 'centre 'small)
+  (text 30 128 "Wed" 'left 'small) (text 120 128 "07:30" 'centre 'small)
+  (text 190 128 "13:30" 'centre 'small) (text 260 128 "none" 'centre 'small)
+  (frame 236 66 50 68 'cool 2))
+(if (>= (said) 1)
+  (begin
+    (frame 22 114 270 20 'warm 2)
+    (text 160 176 "07:30 to 13:30 = 6 h, no break" 'centre 'small 'bold)))
+(if (>= (said) 2) (text 160 204 "only the breaks shown" 'centre 'small))
+```
+
+---
+
+## The week
+
+For the week, add the days. Monday is 8 hours. Tuesday works out the
+same way: 8 hours. Wednesday is 6.
+
+Eight and 8 and 6 make 22 hours for the week.
+
+Keep the hours for each day in a column of their own. Then a slip on
+one day is easy to find later.
+
+```figure
+(still
+  (text 60 50 "Day" 'left 'small 'bold) (text 240 50 "paid hours" 'right 'small 'bold)
+  (text 60 80 "Mon" 'left 'small) (text 60 104 "Tue" 'left 'small) (text 60 128 "Wed" 'left 'small)
+  (text 240 80 "8" 'right 'body)
+  (text 240 104 "8" 'right 'body)
+  (text 240 128 "6" 'right 'body))
+(if (>= (said) 1)
+  (begin
+    (line 60 140 250 140 'ink 1.5)
+    (text 60 164 "week" 'left 'small 'bold)
+    (text 240 164 "22" 'right 'body 'bold)))
+(if (>= (said) 2) (text 160 204 "one column per day's hours" 'centre 'small))
+```
+
+---
+
+## A rate with cents
+
+Now the pay. Say the rate is 15 dollars 50 an hour, for the 22 hours.
+
+Split the rate. 22 times 15 is 330. And 22 times 50 cents is 11
+dollars. Together, the pay is 341 dollars.
+
+The slip is to drop the cents and work out 22 times 15 alone. That
+gives 330: 11 dollars short.
+
+```figure
+(still (text 160 50 "22 h at 15.50" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 160 92 "22 x 15 = 330" 'centre 'small)
+    (text 160 116 "22 x 0.50 = 11" 'centre 'small)
+    (text 160 148 "330 + 11 = 341" 'centre 'big 'bold)))
+(if (>= (said) 2) (text 160 196 "not 330: keep the cents" 'centre 'small))
+```
+
+---
+
+## Estimate to check
+
+Before you trust a calculator, estimate. Round 22 hours to 20, and the
+rate to 15. Twenty times 15 is 300, plus a bit.
+
+So 341 dollars is about right. An answer of 3410, or 34 dollars 10,
+would be a typing slip: the point in the wrong place.
+
+A payslip is worth the same quick check.
+
+```figure
+(still
+  (text 160 50 "about 20 x 15 = 300" 'centre 'body 'bold)
+  (text 160 74 "plus a bit" 'centre 'small))
+(if (>= (said) 1)
+  (begin
+    (text 160 116 "341: about right" 'centre 'body 'bold)
+    (text 160 146 "3410 or 34.10: a slip" 'centre 'small)))
+(if (>= (said) 2) (text 160 196 "check a payslip the same way" 'centre 'small))
+```
+
+---
+
+## Minutes in the hours
+
+Hours are not always whole. Say you work 6 hours 45 minutes at 16
+dollars an hour.
+
+First write the time in decimal hours. Forty-five minutes is three
+quarters of an hour, so the time is 6.75 hours.
+
+Then 6 times 16 is 96, and three quarters of 16 is 12. The pay is 108
+dollars.
+
+Typing 6.45 instead treats 45 minutes as 45 hundredths of an hour. It
+gives 103 dollars 20, which is too little.
+
+```figure
+(still (text 160 46 "6 h 45 min at 16" 'centre 'body 'bold))
+(if (>= (said) 1) (text 160 84 "45 min = 0.75 h: 6.75 h" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (text 160 112 "6 x 16 = 96   0.75 x 16 = 12" 'centre 'small)
+    (text 160 144 "pay: 108" 'centre 'big 'bold)))
+(if (>= (said) 3) (text 160 190 "6.45 x 16 = 103.20: too little" 'centre 'small))
+```
+
+---
+
+## Overtime
+
+Some jobs pay more for overtime: hours over a set number in a week.
+Here is a made-up example. The first 40 hours are paid at 20 dollars.
+Each hour after that is paid at 1.5 times the rate: 30 dollars.
+
+Say you work 43 hours. The first 40 at 20 dollars make 800.
+
+The overtime is 43 take away 40: 3 hours. At 30 dollars, that is 90.
+
+The pay is 800 and 90: 890 dollars. Only the hours over 40 are paid at
+the higher rate, not all 43.
+
+```figure
+(still
+  (rect 30 70 200 30 'grey) (frame 30 70 200 30 'ink 1)
+  (text 130 90 "40 h at 20" 'centre 'small))
+(if (>= (said) 1) (text 130 126 "800" 'centre 'body 'bold))
+(if (>= (said) 2)
+  (begin
+    (rect 230 70 15 30 'warm) (frame 230 70 15 30 'ink 1)
+    (text 250 60 "3 h" 'centre 'small)
+    (text 250 126 "90" 'centre 'body 'bold)))
+(if (>= (said) 3) (text 160 180 "800 + 90 = 890" 'centre 'big 'bold))
+```
+
+---
+
+## In short
+
+Pay is hours times the hourly rate. For each day, count from start to
+finish, and take off any unpaid break.
+
+Add the days. Then multiply by the rate, keeping the cents, and
+estimate to check.
+
+Next, the practice: a late shift, and a day with 15 extra minutes.
+
+```figure
+(still
+  (text 160 60 "pay = hours x rate" 'centre 'body 'bold)
+  (text 160 100 "each day: finish - start - break" 'centre 'small))
+(if (>= (said) 1)
+  (begin
+    (text 160 124 "add the days" 'centre 'small)
+    (text 160 148 "multiply, then estimate" 'centre 'small 'bold)))
+```

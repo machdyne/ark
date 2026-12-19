@@ -115,3 +115,182 @@ Some slices are easy to see: a quarter of the circle is 25%, a half is 50%. Use 
 ```
 
 A pie chart shows parts of one whole: each slice's percent of the whole gives its amount, and the slices add up to 100%.
+
+# Lecture
+
+## A whole, shared out
+
+A pie chart is a circle cut into slices. The whole circle is the whole
+amount: 100 percent. Each slice is one part of it.
+
+Pie charts show how one whole is shared out. This one is a made-up
+monthly budget of 3000.
+
+```figure
+(still
+  (nu2-pie 105 118 65 '(("" 35 cool) ("" 20 warm) ("" 15 good) ("" 10 accent) ("" 20 paper))))
+(if (= (said) 0) (text 230 122 "100%" 'centre 'big 'bold))
+(if (>= (said) 1)
+  (begin
+    (nu2-key 190 70 '(("Rent 35%" cool) ("Food 20%" warm) ("Travel 15%" good) ("Bills 10%" accent) ("Other 20%" paper)))
+    (text 105 210 "a budget of 3000 a month" 'centre 'small 'bold)))
+```
+
+---
+
+## Reading the slices
+
+The bigger the slice, the bigger the part. Rent is the biggest slice
+here, at 35 percent.
+
+All the slices together make the whole circle. So their percents must
+add up to 100: 35, 20, 15, 10 and 20 do.
+
+If the slices of a pie chart add up to more or less than 100, something
+is wrong with the chart.
+
+```figure
+(still
+  (nu2-pie 105 118 65 '(("" 35 cool) ("" 20 warm) ("" 15 good) ("" 10 accent) ("" 20 paper)))
+  (nu2-key 190 70 '(("Rent 35%" cool) ("Food 20%" warm) ("Travel 15%" good) ("Bills 10%" accent) ("Other 20%" paper))))
+(if (= (said) 0) (arc 105 118 70 -36 90 'ink 4))
+(if (>= (said) 1) (text 160 210 "35 + 20 + 15 + 10 + 20 = 100" 'centre 'small 'bold))
+```
+
+---
+
+## Quarters and halves
+
+Some slices are easy to judge by eye. A quarter of the circle is 25
+percent. A half is 50 percent.
+
+Use them to check a chart. Rent, at 35 percent, should be more than a
+quarter of the circle but less than a half. It is.
+
+```figure
+(still
+  (nu2-pie 105 118 65 '(("" 35 cool) ("" 20 warm) ("" 15 good) ("" 10 accent) ("" 20 paper)))
+  (nu2-key 190 70 '(("Rent 35%" cool) ("Food 20%" warm) ("Travel 15%" good) ("Bills 10%" accent) ("Other 20%" paper))))
+(line 105 48 105 188 'ink 1.5)
+(line 35 118 175 118 'ink 1.5)
+(text 105 210 "each quarter: 25%" 'centre 'small 'bold)
+(if (>= (said) 1) (arc 105 118 70 -36 90 'ink 4))
+```
+
+---
+
+## Slice to amount
+
+To find what a slice stands for, find that percent of the whole. Rent
+is 35 percent of 3000: $35% * 3000 = 1050$.
+
+```say
+(say "To find what a slice stands for, find that percent of the whole. Rent is 35 percent of 3000: 35 percent times 3000 is 1050.")
+```
+
+One way to work it out: 10 percent of 3000 is 300. Then 35 percent is
+three and a half times that: 1050 a month on rent.
+
+```figure
+(still
+  (nu2-pie 105 118 65 '(("" 35 cool) ("" 20 warm) ("" 15 good) ("" 10 accent) ("" 20 paper)))
+  (nu2-key 190 70 '(("Rent 35%" cool) ("Food 20%" warm) ("Travel 15%" good) ("Bills 10%" accent) ("Other 20%" paper))))
+(arc 105 118 70 -36 90 'ink 4)
+(text 160 36 "35% of 3000 = 1050" 'centre 'small 'bold)
+(if (>= (said) 1)
+  (begin
+    (text 235 165 "10% = 300" 'centre 'small)
+    (text 235 185 "35% = 3.5 x 300" 'centre 'small)))
+```
+
+---
+
+## Every slice
+
+Do the same for each slice. Food, 20 percent, is 600. Travel, 15
+percent, is 450.
+
+Bills, 10 percent, are 300. Other, 20 percent, is 600.
+
+Now add the amounts: 1050, 600, 450, 300 and 600 make 3000, the whole
+budget. That is a good check that every slice is right.
+
+```figure
+(still
+  (nu2-pie 105 118 65 '(("" 35 cool) ("" 20 warm) ("" 15 good) ("" 10 accent) ("" 20 paper)))
+  (nu2-key 190 70 '(("Rent 1050" cool) ("Food 600" warm) ("Travel 450" good) ("Bills 300" accent) ("Other 600" paper))))
+(if (>= (said) 0) (text 160 36 "percent of 3000" 'centre 'small))
+(if (>= (said) 2) (text 160 210 "they add up to 3000" 'centre 'small 'bold))
+```
+
+---
+
+## Same slice, different whole
+
+A slice is a part of its own whole. So two pie charts can only be
+compared slice by slice if their wholes are the same.
+
+Twenty percent of a 3000 budget is 600. Twenty percent of a 2000
+budget is 400. The slices look the same, but the amounts are not.
+
+```figure
+(still
+  (nu2-pie 95 100 45 '(("" 20 warm) ("" 80 paper)))
+  (nu2-pie 220 100 45 '(("" 20 warm) ("" 80 paper))))
+(text 95 40 "whole: 3000" 'centre 'small 'bold)
+(text 220 40 "whole: 2000" 'centre 'small 'bold)
+(if (>= (said) 1)
+  (begin
+    (text 95 175 "20% = 600" 'centre 'small)
+    (text 220 175 "20% = 400" 'centre 'small)
+    (text 160 205 "same slice, not the same amount" 'centre 'small 'bold)))
+```
+
+---
+
+## An example, slowly
+
+How much more goes on rent than on travel?
+
+Rent is 35 percent of 3000: 1050. Travel is 15 percent: 450.
+
+Take away: 1050 take away 450 is 600 more on rent.
+
+A shortcut gives a check. Rent takes 20 percent of the budget more
+than travel: 35 take away 15. And 20 percent of 3000 is 600 as well.
+
+```figure
+(still
+  (nu2-pie 105 118 65 '(("" 35 cool) ("" 20 warm) ("" 15 good) ("" 10 accent) ("" 20 paper)))
+  (nu2-key 190 70 '(("Rent 35%" cool) ("Food 20%" warm) ("Travel 15%" good) ("Bills 10%" accent) ("Other 20%" paper))))
+(if (>= (said) 1)
+  (begin
+    (arc 105 118 70 -36 90 'ink 4)
+    (arc 105 118 70 -162 -108 'ink 4)
+    (text 160 36 "1050 and 450" 'centre 'small)))
+(if (>= (said) 2) (text 160 210 "1050 - 450 = 600" 'centre 'body 'bold))
+(if (>= (said) 3) (text 235 170 "20% of 3000" 'centre 'small))
+```
+
+---
+
+## In short
+
+A pie chart shows how one whole is shared out. The slices add up to
+100 percent.
+
+To turn a slice into an amount, find its percent of the whole. Check
+by eye with quarters and halves, and check that the amounts add up to
+the whole.
+
+Next, the practice: you will read a pie chart yourself.
+
+```figure
+(still
+  (nu2-pie 80 110 45 '(("" 25 cool) ("" 25 warm) ("" 50 paper)))
+  (text 210 90 "slices: 100%" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 210 125 "percent of the whole" 'centre 'small)
+    (text 210 147 "quarters and halves" 'centre 'small)))
+```

@@ -113,3 +113,202 @@ both per item, or both per the same measure.
 
 The unit price is the price divided by the number of items: the price
 of one.
+
+# Lecture
+
+## Two packs
+
+On a shelf, a pack of 6 cans costs 4 dollars 20. Next to it, a pack of
+10 of the same cans costs 6 dollars 50.
+
+By the prices alone, it is hard to tell which is better. The bigger
+pack costs more, but it also holds more.
+
+The price of one can makes it easy. In the first pack, one can costs 70
+cents. In the second, 65 cents. That price of one is the unit price.
+
+```figure
+(still
+  (frame 26 66 76 52 'ink 1.5)
+  (for-range 0 3 (lambda (i) (ring (+ 40 (* 24 i)) 80 9 'ink 1) (ring (+ 40 (* 24 i)) 104 9 'ink 1)))
+  (frame 156 66 124 52 'ink 1.5)
+  (for-range 0 5 (lambda (i) (ring (+ 170 (* 24 i)) 80 9 'ink 1) (ring (+ 170 (* 24 i)) 104 9 'ink 1)))
+  (text 64 144 "6 for 4.20" 'centre 'small)
+  (text 218 144 "10 for 6.50" 'centre 'small))
+(if (= (said) 1) (text 160 186 "which is cheaper per can?" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (text 64 170 "70 cents each" 'centre 'small 'bold)
+    (text 218 170 "65 cents each" 'centre 'small 'bold)
+    (text 160 206 "the unit price" 'centre 'body 'bold)))
+```
+
+---
+
+## The price of one
+
+The unit price is the price of one item, or of one measure of what you
+buy.
+
+To find it, divide the price by the number of items. The price is
+shared out equally among them.
+
+```figure
+(still
+  (text 160 70 "unit price" 'centre 'big 'bold)
+  (text 160 104 "the price of one" 'centre 'small))
+(if (>= (said) 1)
+  (begin
+    (text 160 150 "price / number of items" 'centre 'body 'bold)
+    (text 160 180 "shared out equally" 'centre 'small)))
+```
+
+---
+
+## Cans, slowly
+
+Here is one slowly. A pack of 6 cans costs 4 dollars 20. What does one
+can cost?
+
+Divide the price by the number of cans: 4.20 divided by 6.
+
+If dividing a decimal feels awkward, think in cents. 4 dollars 20 is
+420 cents, and 420 divided by 6 is 70. So one can costs 70 cents,
+or 0.70 dollars.
+
+Check by multiplying back. Six cans at 70 cents each is 420 cents:
+exactly the price of the pack.
+
+```figure
+(still
+  (frame 40 40 76 52 'ink 1.5)
+  (for-range 0 3 (lambda (i) (ring (+ 54 (* 24 i)) 54 9 'ink 1) (ring (+ 54 (* 24 i)) 78 9 'ink 1)))
+  (text 140 72 "4.20 dollars" 'left 'body))
+(if (>= (said) 1) (text 160 124 "4.20 / 6" 'centre 'body))
+(if (>= (said) 2) (text 160 156 "420 cents / 6 = 70 cents" 'centre 'body 'bold))
+(if (>= (said) 3) (text 160 196 "check: 6 x 70 = 420" 'centre 'small))
+```
+
+---
+
+## The right way round
+
+The order of the division matters. The price comes first, then the
+number of items.
+
+Four light bulbs cost 10 dollars. So 10 divided by 4 is 2.50: two
+dollars fifty a bulb.
+
+Divide the other way, 4 by 10, and you get 0.4. That is how much of a
+bulb one dollar buys. It is not the price of one bulb.
+
+A quick sense check helps. One item must cost less than the whole
+pack. If your answer is more than the pack's price, you have multiplied
+by mistake.
+
+```figure
+(still (text 160 50 "price / number" 'centre 'body 'bold))
+(if (>= (said) 1) (text 160 90 "10 / 4 = 2.50 a bulb" 'centre 'body 'bold))
+(if (>= (said) 2) (text 160 130 "not 4 / 10 = 0.4" 'centre 'small))
+(if (>= (said) 3)
+  (begin
+    (text 160 176 "one costs less than the pack" 'centre 'small)
+    (text 160 200 "10 x 4 = 40? no" 'centre 'small)))
+```
+
+---
+
+## Dollars and cents
+
+Unit prices are often less than a dollar. So it helps to move between
+dollars and cents.
+
+A box of 12 eggs costs 3 dollars 60. That is 360 cents, and 360 divided
+by 12 is 30. One egg costs 30 cents.
+
+Written in dollars, 30 cents is 0.30. From dollars to cents, multiply
+by 100. From cents to dollars, divide by 100.
+
+```figure
+(still
+  (frame 70 34 180 50 'ink 1.5)
+  (for-range 0 6 (lambda (i) (ring (+ 90 (* 28 i)) 48 8 'ink 1) (ring (+ 90 (* 28 i)) 70 8 'ink 1))))
+(if (>= (said) 1)
+  (begin
+    (text 160 114 "3.60 dollars = 360 cents" 'centre 'small)
+    (text 160 138 "360 / 12 = 30 cents" 'centre 'body 'bold)))
+(if (>= (said) 2)
+  (begin
+    (text 160 178 "30 cents = 0.30 dollars" 'centre 'small)
+    (text 160 202 "x 100 to cents, / 100 to dollars" 'centre 'small)))
+```
+
+---
+
+## Shelf labels
+
+Many shops do this sum for you. Look at the shelf label. Beside the
+price, often in smaller print, is the unit price.
+
+A pack of toilet rolls costs 5 dollars, and the small print says 20
+cents per roll. That is not money off. It is the price of one roll, and
+it tells you the pack holds 25.
+
+Some labels give a price per item: per roll, per sheet, per wash.
+Others give it per measure of weight or size. To compare, use like with
+like: both per item, or both per the same measure.
+
+```figure
+(still
+  (frame 80 40 160 80 'ink 2)
+  (text 160 82 "5.00" 'centre 'big 'bold)
+  (text 228 108 "0.20 per roll" 'right 'small))
+(if (>= (said) 1) (text 160 156 "5.00 / 0.20 = 25 rolls" 'centre 'small))
+(if (>= (said) 2) (text 160 200 "compare like with like" 'centre 'body 'bold))
+```
+
+---
+
+## A calculator and an estimate
+
+For awkward numbers, use a calculator. Type the price, then divide,
+then the number of items.
+
+A pack of 12 sponges costs 5 dollars 88. And 5.88 divided by 12
+is 0.49: 49 cents a sponge.
+
+Then check with an estimate. 5 dollars 88 is about 6 dollars, and 6
+dollars shared among 12 is 50 cents each. 49 cents is close, so the
+answer makes sense.
+
+Had you typed 12 divided by 5.88, the screen would show about 2.04. An
+estimate catches that at once.
+
+```figure
+(still (frame 70 36 180 56 'ink 2))
+(if (>= (said) 1)
+  (begin
+    (text 236 58 "5.88 / 12 =" 'right 'small)
+    (text 236 84 "0.49" 'right 'big 'bold)))
+(if (>= (said) 2) (text 160 140 "about 6 / 12 = 0.50" 'centre 'body))
+(if (>= (said) 3) (text 160 186 "12 / 5.88 = 2.04: wrong way" 'centre 'small))
+```
+
+---
+
+## In short
+
+The unit price is the price of one: one item, or one measure.
+
+Divide the price by the number of items, price first. Check by
+multiplying back, or with an estimate.
+
+Next, the practice: batteries, shirts and tea bags.
+
+```figure
+(still (text 160 70 "unit price = price / number" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 160 112 "price first" 'centre 'small)
+    (text 160 136 "check: multiply back, or estimate" 'centre 'small)))
+```
