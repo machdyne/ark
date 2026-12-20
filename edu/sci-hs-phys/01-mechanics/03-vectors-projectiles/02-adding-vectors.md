@@ -152,3 +152,249 @@ Now you finish one.
 ---
 
 So vectors add tip to tail, and the resultant runs from the first tail to the last tip; at right angles, its magnitude comes from the Pythagorean theorem.
+
+# Lecture
+
+## One trip, two legs
+
+You walk 4 meters east, then 3 meters north. Each leg of the trip is a
+vector.
+
+Where did you end up? Not 7 meters from the start. You took 7 meters
+of steps, but you turned.
+
+Draw one arrow straight from where you started to where you ended.
+That arrow is the whole trip. It is called the resultant.
+
+Measure it on the grid: 5 meters.
+
+```figure
+(define p (mc-mod (seconds) 9))
+(define wx (+ 60 (* 20 (min 4 p))))
+(define wy (- 190 (* 20 (clamp (- p 4) 0 3))))
+(still
+  (grid 20 20 14 10 20 'grey)
+  (mc-vec 60 190 80 0 'ink "A")
+  (mc-vec 140 190 60 90 'ink "B"))
+(if (< (said) 2) (circle wx wy 5 'warm))
+(if (>= (said) 1)
+  (begin (rect 26 24 150 16 'paper) (text 30 36 "steps: 4 + 3 = 7 m" 'small)))
+(if (>= (said) 2) (arrow 60 190 140 130 'cool 2.5))
+(if (>= (said) 3)
+  (begin (rect 26 24 150 16 'paper) (text 30 36 "resultant R = 5 m" 'small 'bold)))
+```
+
+---
+
+## Tip to tail
+
+This is the rule for adding vectors: tip to tail. Draw the first
+arrow. Start the second one at the tip of the first.
+
+The resultant runs from the tail of the first to the tip of the last.
+
+Does the order matter? Go 3 meters north first, then 4 east. The path
+is different, but the resultant is the same. The two paths are the
+sides of a rectangle, and the resultant is its diagonal.
+
+```figure
+(still (grid 20 20 14 10 20 'grey))
+(mc-vec 60 190 80 0 'ink "A")
+(mc-vec 140 190 60 90 'ink "B")
+(if (= (said) 0) (circle 140 190 4 'warm))
+(if (>= (said) 1) (arrow 60 190 140 130 'cool 2.5))
+(if (>= (said) 2)
+  (begin
+    (mc-vec 60 190 60 90 'grey "B")
+    (mc-vec 60 130 80 0 'grey "A")
+    (rect 166 70 128 16 'paper)
+    (text 170 82 "A + B = B + A" 'small 'bold)))
+```
+
+---
+
+## Along a line
+
+When the vectors lie on one line, tip to tail is just a number line.
+Use signs, and add.
+
+You walk at 1.5 meters per second on an airport's moving walkway. The
+walkway moves at 1 meter per second, the same way. Over the floor, you
+go at 2.5 meters per second.
+
+Now turn and walk against it. Plus 1 and minus 1.5 add to
+minus 0.5. You still move the way you face, but only at half a meter
+per second.
+
+```figure
+(still
+  (line 100 60 100 200 'grey 1)
+  (text 100 52 "0" 'centre 'small))
+(if (>= (said) 1)
+  (begin
+    (arrow 100 100 140 100 'ink 2.5)
+    (text 120 92 "+1" 'centre 'small)
+    (arrow 140 100 200 100 'ink 2.5)
+    (text 170 92 "+1.5" 'centre 'small)
+    (arrow 100 118 200 118 'cool 2.5)
+    (text 210 122 "+2.5 m/s" 'small 'bold)))
+(if (>= (said) 2)
+  (begin
+    (arrow 100 160 140 160 'ink 2.5)
+    (text 120 152 "+1" 'centre 'small)
+    (arrow 140 168 80 168 'ink 2.5)
+    (text 60 172 "-1.5" 'centre 'small)
+    (arrow 100 186 80 186 'cool 2.5)
+    (text 110 200 "-0.5 m/s" 'small 'bold)))
+```
+
+---
+
+## At a right angle
+
+When the two legs are at a right angle, they make a right triangle.
+The resultant is its long side.
+
+So the Pythagorean theorem gives its length: $R = sqrt(A^2 + B^2)$.
+
+```say
+(say "So the Pythagorean theorem gives its length: R equals the square root of A squared plus B squared.")
+```
+
+Put a square on each side. The 4 meter leg has a square of 16. The 3
+meter leg has a square of 9. Together they make 25, the square on the
+resultant. And the square root of 25 is 5.
+
+```figure
+(still
+  (text 300 40 "A = 4 m, B = 3 m" 'right 'small)
+  (line 110 140 174 140 'ink 2.5)
+  (line 174 140 174 92 'ink 2.5)
+  (line 110 140 174 92 'cool 2.5))
+(if (>= (said) 1) (math 250 190 "R = sqrt(A^2 + B^2)" 16))
+(if (>= (said) 2)
+  (begin
+    (frame 110 140 64 64 'ink 1)
+    (text 142 178 "16" 'centre 'body 'bold)
+    (frame 174 92 48 48 'ink 1)
+    (text 198 121 "9" 'centre 'body 'bold)
+    (path '(110 140 174 92 126 28 62 76 110 140) 'ink 1)
+    (text 118 89 "25" 'centre 'body 'bold)))
+```
+
+---
+
+## Never more than the sum
+
+Now keep the lengths, 4 and 3, and turn the second arrow round.
+
+Pointing the same way, the resultant is 7: the most it can be.
+Pointing the opposite way, it is 1: the least.
+
+At every angle between, it is somewhere from 1 to 7. Only at a right
+angle is it 5.
+
+So never just add the sizes of two vectors, unless they point the same
+way.
+
+```figure
+(define d (- 90 (* 90 (cos (/ (* 2 pi (seconds)) 10)))))
+(define r (deg->rad d))
+(define rx (+ 4 (* 3 (cos r))))
+(define ry (* 3 (sin r)))
+(define R (sqrt (+ (* rx rx) (* ry ry))))
+(mc-vec 90 160 80 0 'ink "A")
+(mc-vec 170 160 60 d 'ink "B")
+(if (> R 0.2) (arrow 90 160 (+ 90 (* 20 rx)) (- 160 (* 20 ry)) 'cool 2.5))
+(text 160 40 (string-append "angle " (fmt d 0) "°:  R = " (fmt R 1) " m") 'centre 'body 'bold)
+(if (>= (said) 1) (text 160 196 "same way: 7 m    opposite: 1 m" 'centre 'small))
+(if (>= (said) 2) (text 160 214 "right angle: 5 m" 'centre 'small))
+```
+
+---
+
+## An example, slowly
+
+A robot rolls 5 meters north, then 12 meters east. How far is it from
+where it started?
+
+The legs are at a right angle, so use the theorem. 5 squared is 25.
+And 12 squared is 144.
+
+Add them: 169. The square root of 169 is 13. The robot is 13 meters
+from where it started.
+
+Adding 5 and 12 gives 17. That is how far it rolled. The displacement
+is shorter, as a straight line always is.
+
+```figure
+(still
+  (mc-vec 60 200 60 90 'ink "5 m")
+  (mc-vec 60 140 144 0 'ink "12 m"))
+(text 24 36 "5 m north, then 12 m east" 'small)
+(if (>= (said) 1) (text 24 56 "5^2 + 12^2 = 25 + 144" 'small))
+(if (>= (said) 2)
+  (begin
+    (arrow 60 200 204 140 'cool 2.5)
+    (text 24 76 "sqrt(169) = 13 m" 'small 'bold)))
+(if (>= (said) 3) (text 300 210 "rolled 17 m; displaced 13 m" 'right 'small))
+```
+
+---
+
+## Across a river
+
+Velocities add the same way. A boat aims straight across a river at 3
+meters per second. The current carries it downstream at 4.
+
+Tip to tail, its velocity over the ground is 5 meters per second,
+partly downstream. It lands well downstream of the point it aimed at.
+
+Pilots do the same sum with the wind, on every flight.
+
+```figure
+(define p (min 5 (mc-mod (seconds) 7)))
+(still
+  (line 20 60 300 60 'ink 2)
+  (line 20 190 300 190 'ink 2)
+  (arrow 230 120 280 120 'grey 1.5)
+  (text 255 112 "current" 'centre 'small)
+  (circle 80 60 4 'ink)
+  (text 80 48 "aimed here" 'centre 'small))
+(rect (- (+ 80 (* 34.7 p)) 6) (- (- 190 (* 26 p)) 6) 12 12 'warm)
+(if (>= (said) 1)
+  (begin
+    (arrow 80 190 80 151 'ink 2)
+    (text 72 172 "3" 'right 'small)
+    (arrow 80 151 132 151 'ink 2)
+    (text 106 145 "4" 'centre 'small)
+    (arrow 80 190 132 151 'cool 2.5)
+    (text 140 182 "5 m/s" 'small 'bold)))
+(if (>= (said) 2) (text 160 214 "a plane and the wind: the same sum" 'centre 'small))
+```
+
+---
+
+## In short
+
+To add vectors, draw them tip to tail. The resultant runs from the
+first tail to the last tip.
+
+Along a line, add with signs. At a right angle, use the Pythagorean
+theorem.
+
+The resultant's size is never more than the sizes added. Now you
+practice.
+
+```figure
+(still (grid 20 20 14 10 20 'grey))
+(mc-vec 60 190 80 0 'ink "A")
+(mc-vec 140 190 60 90 'ink "B")
+(arrow 60 190 140 130 'cool 2.5)
+(if (>= (said) 1)
+  (begin (rect 166 60 128 34 'paper)
+    (text 170 72 "line: add signs" 'small)
+    (text 170 88 "right angle: sqrt" 'small)))
+(if (>= (said) 2)
+  (begin (rect 166 110 128 16 'paper) (text 170 122 "R <= A + B" 'small 'bold)))
+```

@@ -155,3 +155,232 @@ $$ Delta T = Q / (m c) $$
 
 So: heat is energy flowing from hot to cold, and warming a mass $m$ by
 $Delta T$ takes $Q = m c Delta T$.
+
+# Lecture
+
+## Heat flows
+
+Put a cold spoon into hot soup. Energy passes from the soup into the
+spoon.
+
+Energy that passes because of a difference in temperature is called
+heat. It always flows by itself from the hotter object to the colder
+one.
+
+It stops when the two reach the same temperature. An object does not
+contain heat. It has thermal energy, and heat is the energy that flows.
+
+```figure
+(define t (seconds))
+(define f (- 1 (exp (/ t -3))))
+(define ts (+ 20 (* 45 f)))
+(define tp (- 70 (* 5 f)))
+(still
+  (arc 160 110 70 180 360 'ink 2)
+  (line 90 110 230 110 'ink 1.5)
+  (line 196 130 256 50 'ink 4))
+(text 60 60 (string-append "soup " (fmt tp 0) " °C") 'small)
+(text 300 40 (string-append "spoon " (fmt ts 0) " °C") 'right 'small)
+(if (>= (said) 1)
+  (begin
+    (arrow 150 140 196 124 'warm 2.5)
+    (text 160 196 "heat: hotter to colder" 'centre 'small 'bold)))
+(if (>= (said) 2) (text 160 214 "it stops when they are equal" 'centre 'small))
+```
+
+---
+
+## More water, more heat
+
+A cup of water and a bathtub of water can be at the same temperature:
+40 degrees Celsius.
+
+But warming the tub by 10 degrees takes far more heat than warming the
+cup by 10 degrees. There is far more water to warm.
+
+The heat needed grows in step with the mass. Twice the water, twice the
+heat.
+
+```figure
+(still
+  (frame 50 130 30 40 'ink 1.5)
+  (rect 52 140 26 28 'cool)
+  (frame 140 110 150 60 'ink 2)
+  (rect 142 120 146 48 'cool))
+(text 65 190 "0.25 kg" 'centre 'small)
+(text 215 190 "150 kg" 'centre 'small)
+(text 160 50 "both at 40 °C" 'centre 'body 'bold)
+(if (>= (said) 1)
+  (begin
+    (text 65 210 "a little heat" 'centre 'small)
+    (text 215 210 "600 times as much" 'centre 'small 'bold)))
+(if (>= (said) 2) (text 160 80 "Q grows with m" 'centre 'small))
+```
+
+---
+
+## The formula
+
+So the heat Q needed to warm a mass m by delta T is: $Q = m c Delta T$.
+
+```say
+(say "So the heat Q needed to warm a mass m by delta T is: Q equals m c delta T.")
+```
+
+c is the specific heat capacity: the energy needed to warm 1 kilogram
+of the material by 1 kelvin. Its unit is joules per kilogram per
+kelvin.
+
+A kelvin is the same size as a Celsius degree. So for a change in
+temperature, the two numbers are the same.
+
+```figure
+(math 160 60 "Q = m c Delta T" 28)
+(if (>= (said) 1)
+  (begin
+    (text 160 120 "c: J to warm 1 kg by 1 K" 'centre 'body)
+    (text 160 144 "unit: J/(kg K)" 'centre 'small)))
+(if (>= (said) 2) (text 160 196 "a change of 1 K = a change of 1 °C" 'centre 'small 'bold))
+```
+
+---
+
+## Materials differ
+
+The same heat warms different materials by different amounts.
+
+Water's c is about 4,186 joules per kilogram per kelvin. Aluminum's is
+900, iron's 452, and copper's only 387.
+
+So warming water by a degree takes about 11 times the heat that the
+same mass of copper needs. Water is slow to warm, and slow to cool.
+
+```figure
+(still (text 160 36 "c, in J/(kg K)" 'centre 'small 'bold))
+(if (>= (said) 1)
+  (wv-bars 86 190 130 4186 '(("water" 4186 cool) ("Al" 900 grey) ("iron" 452 grey) ("Cu" 387 warm))))
+(if (>= (said) 2) (text 300 100 "about 11 x copper" 'right 'small 'bold))
+```
+
+---
+
+## An example, slowly
+
+How much heat brings 1.5 kilograms of water for tea from 20 degrees up
+to 100?
+
+The change in temperature is 100 minus 20: 80 kelvins.
+
+Q is m c delta T: 1.5 times 4,186 times 80. That is about 502,000
+joules, or 502 kilojoules.
+
+A common slip is to use 100 as delta T. Delta T is a change: the end
+minus the start.
+
+A kettle that delivers 2,000 joules every second would take about 250
+seconds: just over 4 minutes, if none of the heat escaped.
+
+```figure
+(text 24 36 "m = 1.5 kg, 20 °C to 100 °C" 'body)
+(if (>= (said) 1) (text 24 64 "Delta T = 100 - 20 = 80 K" 'body))
+(if (>= (said) 2) (text 24 94 "1.5 x 4,186 x 80 = 502,000 J" 'body 'bold))
+(if (>= (said) 3) (text 24 124 "not 100: Delta T is a change" 'small))
+(if (>= (said) 4)
+  (let ((q (min 502 (* 50 (seconds)))))
+    (frame 24 160 250 16 'ink 1)
+    (rect 24 160 (* 250 (/ q 502)) 16 'warm)
+    (text 24 200 (string-append "after " (fmt (/ q 2) 0) " s: " (fmt q 0) " kJ") 'small)))
+```
+
+---
+
+## Turned around
+
+Turn it around to find a temperature change: $Delta T = Q / (m c)$.
+
+```say
+(say "Turn it around to find a temperature change: delta T equals Q over m c.")
+```
+
+Give 9,000 joules to 1 kilogram of aluminum. It warms by 9,000 over
+900: 10 kelvins.
+
+Give the same 9,000 joules to 1 kilogram of water. It warms by only
+about 2 kelvins.
+
+That is why a metal pan gets hot fast on a stove, while the water in it
+takes much longer.
+
+```figure
+(define q (min 9000 (* 2000 (seconds))))
+(still
+  (frame 90 60 20 120 'ink 1.5)
+  (frame 210 60 20 120 'ink 1.5)
+  (text 100 200 "1 kg Al" 'centre 'small)
+  (text 220 200 "1 kg water" 'centre 'small))
+(math 160 40 "Delta T = Q / (m c)" 18)
+(if (>= (said) 1)
+  (begin
+    (rect 92 (- 178 (* 10 (/ q 900))) 16 (* 10 (/ q 900)) 'warm)
+    (text 130 100 (string-append "+" (fmt (/ q 900) 1) " K") 'small)))
+(if (>= (said) 2)
+  (begin
+    (rect 212 (- 178 (* 10 (/ q 4186))) 16 (* 10 (/ q 4186)) 'cool)
+    (text 240 160 (string-append "+" (fmt (/ q 4186) 1) " K") 'small)))
+```
+
+---
+
+## Water and the weather
+
+Water's large c shapes the weather. On a sunny day, the land warms up
+faster than the sea.
+
+Warm air rises over the land, and cooler air from the sea flows in to
+take its place. That is a sea breeze.
+
+Towns by the sea have milder seasons too, because the water warms and
+cools so slowly.
+
+Engines use it as well. Water carries heat away from a car's engine to
+its radiator.
+
+```figure
+(define s (mc-mod (* 0.25 (seconds)) 1))
+(define (loop-pt u)
+  (cond ((< u 0.25) (list (- 250 (* 4 u 160)) 170))
+        ((< u 0.5) (list 90 (- 170 (* 4 (- u 0.25) 100))))
+        ((< u 0.75) (list (+ 90 (* 4 (- u 0.5) 160)) 70))
+        (else (list 250 (+ 70 (* 4 (- u 0.75) 100))))))
+(still
+  (rect 20 190 140 20 'earth)
+  (rect 160 190 140 20 'cool)
+  (text 90 206 "land" 'centre 'small 'bold)
+  (text 230 206 "sea" 'centre 'small 'bold)
+  (circle 40 50 12 'accent)
+  (ring 40 50 12 'ink 1))
+(if (>= (said) 1)
+  (let ((p (loop-pt s)))
+    (arrow 220 170 140 170 'ink 1.5)
+    (arrow 90 150 90 90 'ink 1.5)
+    (circle (car p) (cadr p) 4 'warm)
+    (text 170 130 "sea breeze" 'centre 'small)))
+(if (>= (said) 2) (text 300 40 "milder by the sea" 'right 'small))
+```
+
+---
+
+## In short
+
+Heat is energy that flows from hotter to colder.
+
+Warming a mass m by delta T takes Q equal to m c delta T. Here c, the
+specific heat capacity, depends on the material.
+
+Water's c is large, so water warms and cools slowly. Now you practice.
+
+```figure
+(still (text 160 40 "heat: hotter to colder" 'centre 'body))
+(if (>= (said) 1) (math 160 100 "Q = m c Delta T" 26))
+(if (>= (said) 2) (text 160 170 "water: large c, slow to change" 'centre 'small 'bold))
+```

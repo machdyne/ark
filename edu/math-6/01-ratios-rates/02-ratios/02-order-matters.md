@@ -125,3 +125,210 @@ Now one to finish: the same recipe, the other way round.
 ```
 
 So: write a ratio's numbers in the order the question names the quantities, because swapping them describes a different situation.
+
+# Lecture
+
+## Words and numbers together
+
+Last time, a shelter had 2 cats for every 3 dogs. The ratio of cats to
+dogs was 2 : 3.
+
+You can say the same thing the other way round. The ratio of dogs to
+cats is 3 : 2.
+
+Both are true. When the words swap, the numbers swap with them. Each
+number stays with its own animal.
+
+```figure
+(still
+  (text 160 30 "circles: cats   squares: dogs" 'centre 'small)
+  (m6p1-groups 132 50 1 2 3))
+(text 160 130 "cats to dogs   2 : 3" 'centre 'body 'bold)
+(if (>= (said) 1) (text 160 160 "dogs to cats   3 : 2" 'centre 'body 'bold))
+(if (>= (said) 2) (text 160 200 "each number stays with its animal" 'centre 'small))
+```
+
+---
+
+## Same words, swapped numbers
+
+Now keep the words the same, and swap only the numbers. Here are cats
+to dogs 2 : 3, and cats to dogs 3 : 2.
+
+In the first shelter, there are fewer cats than dogs.
+
+In the second, there are more cats than dogs. Same words, swapped
+numbers: a different shelter.
+
+So the numbers alone are not enough. You need the words as well, to
+know which number goes with which amount.
+
+```figure
+(still
+  (text 160 34 "cats to dogs" 'centre 'body 'bold)
+  (text 100 62 "2 : 3" 'centre 'body 'bold)
+  (m6p1-tapes 70 76 22 '(("cats" 2 "") ("dogs" 3 "")))
+  (text 245 62 "3 : 2" 'centre 'body 'bold)
+  (m6p1-tapes 216 76 22 '(("cats" 3 "") ("dogs" 2 ""))))
+(if (>= (said) 1) (text 100 172 "fewer cats" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (text 245 172 "more cats" 'centre 'small)
+    (text 160 206 "a different shelter" 'centre 'body 'bold)))
+```
+
+---
+
+## Story order, question order
+
+A question does not always name things in the same order as the story.
+A pond has 4 frogs and 9 ducks. What is the ratio of ducks to frogs?
+
+The story names the frogs first. The question names the ducks first.
+Follow the question.
+
+So the ducks' number comes first: 9. Then the frogs: 4. The ratio of
+ducks to frogs is 9 : 4.
+
+A good habit: read the words of the question, then write the numbers
+in that same order.
+
+```figure
+(still
+  (text 160 34 "a pond: 4 frogs, 9 ducks" 'centre 'small)
+  (for-range 0 4 (lambda (i) (circle (+ 84 (* 20 i)) 64 7 'good)))
+  (for-range 0 9 (lambda (i) (circle (+ 84 (* 20 i)) 92 7 'cool)))
+  (text 70 68 "frogs" 'right 'small)
+  (text 70 96 "ducks" 'right 'small))
+(if (>= (said) 1) (text 160 140 "the question: ducks to frogs" 'centre 'small 'bold))
+(if (>= (said) 2) (text 160 184 "ducks to frogs   9 : 4" 'centre 'body 'bold))
+```
+
+---
+
+## First is not more
+
+Here is a slip to watch for. Someone says: "Yellow to blue paint is
+1 : 4, so there is more yellow."
+
+Being named first does not make an amount bigger. The numbers tell you
+how much. The 1 goes with yellow, and the 4 goes with blue.
+
+So there is more blue: for every 1 part of yellow, there are 4 parts
+of blue.
+
+```figure
+(still
+  (text 160 46 "yellow to blue   1 : 4" 'centre 'body 'bold)
+  (m6p1-tapes 110 70 34 '(("yellow" 1 "") ("blue" 4 ""))))
+(text 160 150 "more yellow?" 'centre 'small)
+(if (>= (said) 1) (text 160 176 "named first is not more" 'centre 'small))
+(if (>= (said) 2) (text 160 206 "for every 1 part yellow, 4 parts blue" 'centre 'small 'bold))
+```
+
+---
+
+## Why it matters
+
+Why care about the order? Think of a lemon drink. The recipe gives
+lemon juice to water as 1 : 4.
+
+That is 1 cup of juice for every 4 cups of water. It tastes just right.
+
+Swap the numbers by mistake, and you get 4 cups of juice for every 1
+cup of water. That drink is far too sour!
+
+```figure
+(define (glass x j)
+  (frame x 60 50 120 'ink 2)
+  (for-range 0 5 (lambda (k)
+    (if (< k j) (rect x (- 156 (* 24 k)) 50 24 'warm))
+    (frame x (- 156 (* 24 k)) 50 24 'ink 1))))
+(still
+  (text 160 30 "lemon juice to water" 'centre 'body 'bold)
+  (glass 80 1)
+  (text 105 50 "1 : 4" 'centre 'body 'bold)
+  (text 72 172 "juice" 'right 'small)
+  (text 72 112 "water" 'right 'small))
+(if (>= (said) 1) (text 105 206 "just right" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (glass 190 4)
+    (text 215 50 "4 : 1" 'centre 'body 'bold)
+    (text 248 136 "juice" 'left 'small)
+    (text 248 76 "water" 'left 'small)
+    (text 215 206 "too sour!" 'centre 'small 'bold)))
+```
+
+---
+
+## Say it as a sentence
+
+Here is a way to keep the order straight. Say the ratio as a sentence,
+with each number next to its word.
+
+A farm has 5 goats for every 3 sheep. Someone asks for the ratio of
+sheep to goats.
+
+Start the sentence with sheep: for every 3 sheep, there are 5 goats.
+
+Now read the numbers in that order. Sheep to goats is 3 : 5.
+
+```figure
+(still (text 160 40 "say it as a sentence" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 160 80 "5 goats for every 3 sheep" 'centre 'small)
+    (text 160 102 "sheep to goats?" 'centre 'small)))
+(if (>= (said) 2) (text 160 144 "for every 3 sheep, 5 goats" 'centre 'body))
+(if (>= (said) 3) (text 160 190 "sheep to goats   3 : 5" 'centre 'body 'bold))
+```
+
+---
+
+## An example, slowly
+
+A bike rack holds 6 bikes and 5 scooters. What is the ratio of
+scooters to bikes?
+
+First, find the order. The question names scooters first, then bikes.
+
+Next, find each number. There are 5 scooters and 6 bikes.
+
+Write them in that order: 5 : 6, or 5 to 6. It is not 5 : 11, because
+11 is all of them together.
+
+Check with a sentence: for every 5 scooters, there are 6 bikes. There
+are more bikes, and 6 is the bigger number. It fits.
+
+```figure
+(text 20 34 "6 bikes, 5 scooters" 'body 'bold)
+(if (>= (said) 1) (text 20 66 "order: scooters, then bikes" 'body))
+(if (>= (said) 2) (text 20 96 "scooters 5, bikes 6" 'body))
+(if (>= (said) 3)
+  (begin
+    (text 20 132 "5 : 6" 'big 'bold)
+    (text 90 132 "not 5 : 11 (that is all)" 'small)))
+(if (>= (said) 4) (text 20 180 "for every 5 scooters, 6 bikes" 'body))
+```
+
+---
+
+## In short
+
+A ratio's numbers go in the order the question names the amounts.
+
+Swap the words and the numbers together, and it says the same thing.
+Swap only the numbers, and it is a different situation.
+
+When you are unsure, say it as a sentence: for every 2 of this, 3 of
+that.
+
+```figure
+(still (text 160 50 "named first, written first" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 160 100 "swap both: the same story" 'centre 'small)
+    (text 160 126 "swap only the numbers: a new one" 'centre 'small)))
+(if (>= (said) 2) (text 160 176 "for every 2 of this, 3 of that" 'centre 'body))
+```

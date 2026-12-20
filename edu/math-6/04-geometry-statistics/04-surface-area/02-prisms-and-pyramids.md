@@ -148,3 +148,238 @@ A triangular pyramid has a triangle for its base. So all 4 of its faces are tria
 ```
 
 A triangular prism has 2 triangles and 3 rectangles; a pyramid has 1 base and triangles that meet at a point.
+
+# Lecture
+
+## Prisms
+
+Last time, you opened a box out flat to make a net. A box is a
+rectangular prism.
+
+A prism is a solid with two matching, parallel faces, called its
+bases. Rectangles join the two bases.
+
+In a rectangular prism, the bases are rectangles too. Any pair of
+opposite faces can be the bases.
+
+```figure
+(still
+  (text 160 45 "a rectangular prism" 'centre 'body 'bold)
+  (m6p4-boxo 70 170 4 2 2 30))
+(if (>= (said) 1)
+  (begin
+    (m6p4-shape '(70 170 190 170 190 110 70 110) 'warm)
+    (text 160 205 "bases joined by rectangles" 'centre 'small 'bold)))
+```
+
+---
+
+## A triangular prism
+
+Now make the two bases triangles. You get a triangular prism.
+
+Think of a tent with closed ends. The two ends are matching triangles.
+The two sloping sides and the floor are rectangles.
+
+So a triangular prism has 2 triangles and 3 rectangles: 5 faces in
+all.
+
+```figure
+(still
+  (path '(140 140 240 140 190 60 140 140) 'ink 1.5)
+  (line 50 180 140 140 'ink 1.5)
+  (line 150 180 240 140 'ink 1.5)
+  (line 100 100 190 60 'ink 1.5)
+  (m6p4-shape '(50 180 150 180 100 100) 'warm))
+(if (>= (said) 1) (text 30 50 "like a tent" 'left 'small))
+(if (>= (said) 2)
+  (begin
+    (text 30 70 "2 triangles" 'left 'small)
+    (text 30 88 "3 rectangles" 'left 'small)
+    (text 160 210 "5 faces" 'centre 'body 'bold)))
+```
+
+---
+
+## Its net
+
+Here is a net of a triangular prism. Three rectangles sit side by
+side.
+
+Two triangles are joined to the middle rectangle, one on top and one
+below.
+
+Fold it up. The rectangles roll into a tube, and the triangles close
+its two ends.
+
+```figure
+(still
+  (m6p4-face 60 84 36 72 #f)
+  (m6p4-face 96 84 48 72 #f)
+  (m6p4-face 144 84 60 72 #f))
+(if (>= (said) 1)
+  (begin
+    (m6p4-tri 96 84 144 84 96 48 #f)
+    (m6p4-tri 96 156 144 156 96 192 #f)))
+(if (>= (said) 2)
+  (begin
+    (text 255 110 "a tube" 'centre 'small)
+    (text 255 128 "with 2 ends" 'centre 'small)))
+```
+
+---
+
+## Why 3 rectangles?
+
+Why 3 rectangles? Each side of a triangle base joins one rectangle,
+and a triangle has 3 sides.
+
+A common slip is to say 6 faces, like a box. A box has 4 rectangles
+around its sides, plus 2 bases. A triangular prism has 3, plus 2.
+
+```figure
+(still
+  (text 160 60 "a triangle has 3 sides" 'centre 'body)
+  (text 160 88 "so: 3 rectangles" 'centre 'body))
+(if (>= (said) 1)
+  (begin
+    (text 160 140 "box: 4 + 2 = 6" 'centre 'body)
+    (text 160 170 "triangular prism: 3 + 2 = 5" 'centre 'body 'bold)))
+```
+
+---
+
+## A pyramid
+
+A pyramid is different. It has just one base, which is a polygon.
+
+Its other faces are triangles. They lean in and meet at one point at
+the top.
+
+A square pyramid has a square base and 4 triangles. That is 5 faces.
+
+```figure
+(still (m6p4-shape '(70 180 170 180 215 145 115 145) 'warm))
+(if (>= (said) 1)
+  (begin
+    (line 142 60 70 180 'ink 1.5)
+    (line 142 60 170 180 'ink 1.5)
+    (line 142 60 215 145 'ink 1.5)
+    (line 142 60 115 145 'ink 1)
+    (dot 142 60 'ink)
+    (text 154 58 "top" 'left 'small)))
+(if (>= (said) 2) (text 160 210 "1 square + 4 triangles = 5" 'centre 'small 'bold))
+```
+
+---
+
+## Its net
+
+Here is a net of a square pyramid. The square is in the middle.
+
+A triangle is joined to each of its 4 sides.
+
+Fold the triangles up, and their tips meet at the top.
+
+```figure
+(still (m6p4-face 132 92 56 56 #f))
+(if (>= (said) 1)
+  (begin
+    (m6p4-tri 132 92 188 92 160 22 #f)
+    (m6p4-tri 132 148 188 148 160 218 #f)
+    (m6p4-tri 132 92 132 148 62 120 #f)
+    (m6p4-tri 188 92 188 148 258 120 #f)))
+(if (>= (said) 2) (text 30 45 "tips meet" 'left 'small 'bold))
+```
+
+---
+
+## A triangular pyramid
+
+A pyramid can have a triangle for its base. Then all 4 of its faces
+are triangles.
+
+Its net can be one big triangle, cut into 4 smaller ones. The middle
+one is the base.
+
+Fold the 3 corners up, and they meet at the top.
+
+```figure
+(still
+  (text 160 40 "4 triangles" 'centre 'body 'bold)
+  (m6p4-tri 100 190 220 190 160 86 #f))
+(if (>= (said) 1) (path '(130 138 190 138 160 190 130 138) 'ink 1))
+(if (>= (said) 2) (text 160 68 "fold the 3 corners up" 'centre 'small))
+```
+
+---
+
+## Prism or pyramid?
+
+So how do you tell them apart? A prism has 2 matching bases, joined by
+rectangles.
+
+A pyramid has 1 base, and triangles that meet at a point.
+
+Counting faces is not enough. A triangular prism and a square pyramid
+both have 5 faces. So look at the shapes of the faces too.
+
+```figure
+(still (text 160 50 "prism: 2 bases, rectangles" 'centre 'body))
+(if (>= (said) 1) (text 160 85 "pyramid: 1 base, triangles" 'centre 'body))
+(if (>= (said) 2)
+  (begin
+    (text 160 135 "both have 5 faces:" 'centre 'small 'bold)
+    (text 160 160 "2 triangles + 3 rectangles" 'centre 'small)
+    (text 160 182 "1 square + 4 triangles" 'centre 'small)))
+```
+
+---
+
+## An example, slowly
+
+Which solid has a net of 1 square and 4 triangles?
+
+There is only 1 square, so there is only 1 base.
+
+The other faces are triangles. So it is a pyramid, and its base is a
+square: a square pyramid.
+
+What about 2 squares and 4 triangles? That cannot fold into a pyramid,
+because a pyramid has only one base.
+
+```figure
+(still
+  (m6p4-tri 132 92 188 92 160 22 #f)
+  (m6p4-tri 132 148 188 148 160 218 #f)
+  (m6p4-tri 132 92 132 148 62 120 #f)
+  (m6p4-tri 188 92 188 148 258 120 #f))
+(if (>= (said) 1) (rect 133 93 54 54 'warm))
+(m6p4-face 132 92 56 56 #f)
+(if (>= (said) 2) (text 30 45 "a square pyramid" 'left 'small 'bold))
+(if (>= (said) 3) (text 30 200 "2 squares: no" 'left 'small))
+```
+
+---
+
+## In short
+
+A prism has 2 matching, parallel bases, joined by rectangles. A
+triangular prism has 2 triangles and 3 rectangles.
+
+A pyramid has 1 base, and triangles that meet at one point. A square
+pyramid has 1 square and 4 triangles.
+
+To name a solid from its net, count the bases, and look at the other
+faces.
+
+```figure
+(still
+  (text 160 50 "prism: 2 matching bases" 'centre 'body 'bold)
+  (text 160 75 "triangular: 2 triangles, 3 rectangles" 'centre 'small))
+(if (>= (said) 1)
+  (begin
+    (text 160 120 "pyramid: 1 base, a point" 'centre 'body 'bold)
+    (text 160 145 "square: 1 square, 4 triangles" 'centre 'small)))
+(if (>= (said) 2) (text 160 195 "count the bases" 'centre 'body))
+```

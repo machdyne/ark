@@ -146,3 +146,225 @@ Now you finish one: $47 + w = 60$. Subtract 47 from both sides.
 ```
 
 So: to solve $x + p = q$, subtract p from both sides, so $x = q - p$, then check by putting the solution back.
+
+# Lecture
+
+## Back to the balance
+
+Last time, you found solutions by testing values from a set. That
+works, but it can be slow.
+
+Now you learn a faster way. Look at the balance. On the left is a
+block that weighs x, and 7 unit weights. On the right are 15 unit
+weights.
+
+The balance is level, so both sides weigh the same: x plus 7
+equals 15.
+
+```figure
+(still (m6p3-balance 1 7 0 15 8))
+(if (>= (said) 1)
+  (begin
+    (label 70 40 "x + 7" 'body 'bold)
+    (label 250 40 "15" 'body 'bold)))
+(if (>= (said) 2) (math 160 85 "x + 7 = 15"))
+```
+
+---
+
+## The same from both sides
+
+Now take 1 unit weight off each side. Then another, and another.
+
+The balance stays level the whole time. Both sides lose the same
+weight.
+
+After 7 come off each side, the block is alone on the left. On the
+right, 8 units are left. So x is 8.
+
+```figure
+(define k (if (>= (said) 2) 7 (min 7 (floor (seconds)))))
+(m6p3-balance 1 (- 7 k) 0 (- 15 k) 8)
+(label 70 40 (if (= k 7) "x" (string-append "x + " (fmt (- 7 k) 0))) 'body 'bold)
+(label 250 40 (fmt (- 15 k) 0) 'body 'bold)
+(text 160 40 (string-append "off each side: " (fmt k 0)) 'centre 'small)
+(if (>= (said) 2) (text 160 78 "x = 8" 'centre 'big 'bold))
+```
+
+---
+
+## Both sides, always
+
+What if you take the 7 off the left side only?
+
+Then the left side is lighter, and the balance tips. The sides are no
+longer equal.
+
+So the rule is: whatever you do to one side, do to the other.
+
+```figure
+(if (>= (said) 1)
+  (begin
+    (m6p3-balance 1 0 0 15 8)
+    (text 160 40 "left side only: it tips" 'centre 'small))
+  (m6p3-balance 1 7 0 15 8))
+(if (>= (said) 2) (text 160 75 "do the same to both sides" 'centre 'body 'bold))
+```
+
+---
+
+## In symbols
+
+Here is the same thing without the balance. Start with x plus 7
+equals 15.
+
+Subtract 7 from both sides. On the left, plus 7 and minus 7 cancel. On
+the right, 15 minus 7 is 8.
+
+So x equals 8. Subtracting undoes adding, because they are inverse
+operations.
+
+For any equation x plus p equals q, subtract p from both sides. Then x
+is q minus p.
+
+```figure
+(still (math 160 45 "x + 7 = 15"))
+(if (>= (said) 1) (math 160 90 "x + 7 - 7 = 15 - 7"))
+(if (>= (said) 2) (math 160 135 "x = 8" 24))
+(if (>= (said) 3) (text 160 190 "x + p = q:  x = q - p" 'centre 'body 'bold))
+```
+
+---
+
+## A tape diagram
+
+A tape diagram shows the same idea. The whole tape is 15. One part is
+7, and the other part is x.
+
+To find the missing part, take the known part away from the whole. 15
+minus 7 is 8.
+
+```figure
+(still
+  (frame 20 90 149 40 'ink 1.5)
+  (frame 169 90 131 40 'ink 1.5)
+  (label 95 115 "x" 'body 'bold)
+  (label 235 115 "7" 'body 'bold)
+  (path '(20 84 20 76 300 76 300 84) 'ink 1)
+  (label 160 68 "15" 'body 'bold))
+(if (>= (said) 1) (text 160 180 "x = 15 - 7 = 8" 'centre 'body 'bold))
+```
+
+---
+
+## Check it
+
+Always check a solution by putting it back into the equation. 8 plus 7
+is 15. True, so 8 is the solution.
+
+Checking catches slips. Tova solves n plus 5 equals 11, and gets 16.
+Tova added 5 instead of taking it away.
+
+Put 16 back: 16 plus 5 is 21, not 11. So 16 is wrong. The solution is
+11 minus 5, which is 6.
+
+```figure
+(still
+  (math 160 45 "8 + 7 = 15")
+  (text 160 75 "true" 'centre 'small 'bold))
+(if (>= (said) 1) (text 160 115 "n + 5 = 11:  n = 16 ?" 'centre 'body))
+(if (>= (said) 2)
+  (begin
+    (text 160 150 "16 + 5 = 21, not 11" 'centre 'body)
+    (text 160 185 "n = 11 - 5 = 6" 'centre 'body 'bold)))
+```
+
+---
+
+## Either way round
+
+An equation can have its sides either way round. 25 equals m plus 9
+says the same as m plus 9 equals 25.
+
+Subtract 9 from both sides. m equals 25 minus 9, which is 16.
+
+Check: 16 plus 9 is 25. True.
+
+```figure
+(still
+  (math 160 50 "25 = m + 9")
+  (math 160 85 "m + 9 = 25"))
+(if (>= (said) 1) (math 160 135 "m = 25 - 9 = 16"))
+(if (>= (said) 2) (text 160 185 "16 + 9 = 25   true" 'centre 'body 'bold))
+```
+
+---
+
+## An example, slowly
+
+Solve 47 plus w equals 60.
+
+The 47 is added to w. So subtract 47 from both sides: w equals 60
+minus 47.
+
+Regroup with care. 60 minus 40 is 20. Then 20 minus 7 is 13. So w
+is 13.
+
+Check: 47 plus 13 is 60. True. If you got 107, you added instead of
+subtracting.
+
+```figure
+(still
+  (frame 30 90 204 36 'ink 1.5)
+  (frame 234 90 56 36 'ink 1.5)
+  (label 132 113 "47" 'body 'bold)
+  (label 262 113 "w" 'body 'bold)
+  (path '(30 84 30 76 290 76 290 84) 'ink 1)
+  (label 160 68 "60" 'body 'bold))
+(if (>= (said) 1) (math 160 158 "w = 60 - 47"))
+(if (>= (said) 2) (text 160 190 "60 - 40 = 20,  20 - 7 = 13" 'centre 'small))
+(if (>= (said) 3) (text 160 212 "check: 47 + 13 = 60" 'centre 'small 'bold))
+```
+
+---
+
+## At the shop
+
+Equations like this come up all the time. Say a book and a 4-dollar
+bookmark cost 19 dollars together.
+
+Let b be the price of the book, in dollars. Then b plus 4 equals 19.
+
+Subtract 4 from both sides: b equals 15. Check: 15 plus 4 is 19. So
+the book costs 15 dollars.
+
+```figure
+(still
+  (frame 30 90 205 36 'ink 1.5)
+  (frame 235 90 55 36 'ink 1.5)
+  (label 262 113 "4" 'body 'bold)
+  (path '(30 84 30 76 290 76 290 84) 'ink 1)
+  (label 160 68 "19 dollars" 'body 'bold))
+(label 132 113 (if (>= (said) 1) "b" "book") 'body 'bold)
+(if (>= (said) 1) (math 160 160 "b + 4 = 19"))
+(if (>= (said) 2) (math 160 195 "b = 19 - 4 = 15"))
+```
+
+---
+
+## In short
+
+To solve x plus p equals q, subtract p from both sides. That keeps the
+equation true, like a level balance.
+
+Then x equals q minus p.
+
+And always check: put your solution back, and see that the equation is
+true.
+
+```figure
+(still (math 160 55 "x + p = q"))
+(text 160 95 "subtract p from both sides" 'centre 'body)
+(if (>= (said) 1) (math 160 140 "x = q - p" 24))
+(if (>= (said) 2) (text 160 195 "check: put it back" 'centre 'body 'bold))
+```

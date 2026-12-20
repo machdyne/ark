@@ -146,3 +146,252 @@ Now one to finish: write 0.08 as a percent.
 ```
 
 So: a percent is a number of hundredths, so n% = n/100, and you change between fractions, decimals and percents through hundredths.
+
+# Lecture
+
+## Three names for one amount
+
+Last time, you shaded small squares on a 10 by 10 square. Here 35 of
+the 100 squares are shaded. That is 35%.
+
+35 out of 100 is also a fraction: $35/100$.
+
+```say
+(say "35 out of 100 is also a fraction: thirty-five hundredths.")
+```
+
+And 35 hundredths is a decimal: 0.35. So there are three ways to write
+the same amount.
+
+```figure
+(still (m6p1-hund 30 40 12 35 'cool))
+(text 230 76 "35%" 'centre 'big 'bold)
+(if (>= (said) 1) (text 230 116 "35/100" 'centre 'big 'bold))
+(if (>= (said) 2)
+  (begin
+    (text 230 156 "0.35" 'centre 'big 'bold)
+    (text 160 200 "three ways, one amount" 'centre 'body)))
+```
+
+---
+
+## Hundredths are the key
+
+Why does this work? Percent means per 100. And the second place after
+the decimal point is the hundredths place.
+
+So 35% is 35 hundredths. As a decimal, that is 3 tenths and 5
+hundredths: 0.35.
+
+You can see it on the square. Each column is a tenth. 35 squares are 3
+full columns and 5 more squares.
+
+```figure
+(still
+  (text 160 34 "per 100 = hundredths" 'centre 'body 'bold)
+  (m6p1-hund 30 56 10 35 'cool))
+(text 225 92 "0.35" 'centre 'big 'bold)
+(if (>= (said) 1)
+  (begin
+    (text 225 124 "3 tenths" 'centre 'small)
+    (text 225 144 "5 hundredths" 'centre 'small)))
+(if (>= (said) 2) (text 80 182 "3 columns + 5" 'centre 'small 'bold))
+```
+
+---
+
+## Small percents
+
+Watch the places with small percents. 7% is 7 hundredths. As a
+decimal, that is 0.07.
+
+Some people write 0.7. But 0.7 is 7 tenths, which is 70 hundredths.
+That is 70%, ten times too much.
+
+So a percent under 10 needs a zero in the tenths place. 3% is 0.03,
+and 9% is 0.09.
+
+```figure
+(still
+  (text 160 34 "small percents" 'centre 'body 'bold)
+  (m6p1-hund 40 50 10 7 'cool)
+  (text 90 175 "7% = 0.07" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (m6p1-hund 180 50 10 70 'cool)
+    (text 230 175 "0.7 = 70%" 'centre 'body)))
+(if (>= (said) 2) (text 160 208 "under 10%: a 0 in the tenths" 'centre 'small 'bold))
+```
+
+---
+
+## Round percents
+
+Round percents work the same way. 40% is 40 hundredths, which is 0.40.
+
+The last zero can go. 0.40 and 0.4 are equal, because 4 tenths is 40
+hundredths.
+
+And the whole is 100%. That is 100 hundredths, which is 1 whole.
+
+```figure
+(still (text 160 34 "round percents" 'centre 'body 'bold))
+(define n (if (>= (said) 2) 100 40))
+(m6p1-hund 30 50 12 n 'cool)
+(text 235 90 "40% = 0.40" 'centre 'body 'bold)
+(if (>= (said) 1) (text 235 124 "0.40 = 0.4" 'centre 'body))
+(if (>= (said) 2) (text 235 164 "100% = 1" 'centre 'body 'bold))
+```
+
+---
+
+## From a fraction to a percent
+
+Now go the other way. To turn a fraction into a percent, make its
+denominator 100.
+
+For $1/4$: 4 times 25 is 100. So multiply the top and the bottom
+by 25. $1/4$ is $25/100$, which is 25%.
+
+```say
+(say "For one fourth: 4 times 25 is 100. So multiply the top and the bottom by 25. One fourth is twenty-five hundredths, which is 25 percent.")
+```
+
+For $3/5$: 5 times 20 is 100. So $3/5$ is $60/100$, which is 60%.
+
+```say
+(say "For three fifths: 5 times 20 is 100. So three fifths is sixty hundredths, which is 60 percent.")
+```
+
+```figure
+(still (text 160 34 "make the bottom 100" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (m6p1-hund 40 50 10 25 'cool)
+    (text 90 172 "1/4 = 25/100" 'centre 'small 'bold)
+    (text 90 192 "= 25%" 'centre 'small 'bold)))
+(if (>= (said) 2)
+  (begin
+    (m6p1-hund 180 50 10 60 'cool)
+    (text 230 172 "3/5 = 60/100" 'centre 'small 'bold)
+    (text 230 192 "= 60%" 'centre 'small 'bold)))
+```
+
+---
+
+## From a percent to a fraction
+
+To turn a percent into a fraction, write it over 100. 80% is $80/100$.
+
+```say
+(say "To turn a percent into a fraction, write it over 100. 80 percent is eighty hundredths.")
+```
+
+Then simplify. The greatest common factor of 80 and 100 is 20. Divide
+both by 20, and you get $4/5$.
+
+```say
+(say "Then simplify. The greatest common factor of 80 and 100 is 20. Divide both by 20, and you get four fifths.")
+```
+
+Check on the square. 80 squares are 8 of the 10 columns. That is 4 out
+of every 5.
+
+```figure
+(still
+  (text 160 34 "over 100, then simplify" 'centre 'body 'bold)
+  (m6p1-hund 30 56 10 80 'cool))
+(text 225 92 "80% = 80/100" 'centre 'body)
+(if (>= (said) 1) (text 225 124 "÷ 20: 4/5" 'centre 'body 'bold))
+(if (>= (said) 2)
+  (begin
+    (text 225 160 "8 of 10 columns" 'centre 'small)
+    (text 225 180 "4 of every 5" 'centre 'small)))
+```
+
+---
+
+## From a decimal to a percent
+
+Decimals turn into percents through hundredths too. 0.3 is 3 tenths,
+which is the same as 30 hundredths.
+
+30 hundredths is 30 per 100, so 0.3 is 30%. As a fraction, it is
+$30/100$, or $3/10$.
+
+```say
+(say "30 hundredths is 30 per 100, so 0.3 is 30 percent. As a fraction, it is thirty hundredths, or three tenths.")
+```
+
+A common slip is to read 0.3 as 3%. But 3% is 0.03, which is ten times
+smaller.
+
+```figure
+(still (m6p1-hund 30 50 12 30 'cool))
+(text 235 84 "0.3 = 0.30" 'centre 'body)
+(if (>= (said) 1)
+  (begin
+    (text 235 114 "= 30%" 'centre 'body 'bold)
+    (text 235 142 "= 3/10" 'centre 'body 'bold)))
+(if (>= (said) 2) (text 160 200 "not 3%: that is 0.03" 'centre 'body))
+```
+
+---
+
+## An example, slowly
+
+Here is one slowly. Write $9/25$ as a percent and as a decimal.
+
+```say
+(say "Here is one slowly. Write nine twenty-fifths as a percent and as a decimal.")
+```
+
+First, make the denominator 100. 25 times 4 is 100, so multiply the 9
+by 4 too. You get $36/100$.
+
+```say
+(say "First, make the denominator 100. 25 times 4 is 100, so multiply the 9 by 4 too. You get thirty-six hundredths.")
+```
+
+36 per 100 is 36%.
+
+And 36 hundredths, as a decimal, is 0.36. All three are the same
+amount.
+
+```figure
+(text 20 34 "9/25 as a percent?" 'body 'bold)
+(if (>= (said) 1)
+  (begin
+    (text 20 70 "25 x 4 = 100" 'body)
+    (text 20 94 "9/25 = 36/100" 'body 'bold)))
+(if (>= (said) 2) (text 20 130 "36 per 100 = 36%" 'body 'bold))
+(if (>= (said) 3)
+  (begin
+    (text 20 166 "36 hundredths = 0.36" 'body 'bold)
+    (m6p1-hund 210 60 8 36 'cool)))
+```
+
+---
+
+## In short
+
+A percent is a number of hundredths. So 35% is $35/100$, which is 0.35.
+
+```say
+(say "A percent is a number of hundredths. So 35 percent is thirty-five hundredths, which is 0.35.")
+```
+
+To change a fraction to a percent, make the denominator 100. To change
+a percent to a fraction, write it over 100 and simplify.
+
+And mind the places: 7% is 0.07, but 70% is 0.7.
+
+```figure
+(still (text 160 44 "through hundredths" 'centre 'big 'bold))
+(text 160 84 "35% = 35/100 = 0.35" 'centre 'body)
+(if (>= (said) 1)
+  (begin
+    (text 160 124 "fraction: make the bottom 100" 'centre 'small)
+    (text 160 146 "percent: over 100, simplify" 'centre 'small)))
+(if (>= (said) 2) (text 160 190 "7% = 0.07     70% = 0.7" 'centre 'body 'bold))
+```

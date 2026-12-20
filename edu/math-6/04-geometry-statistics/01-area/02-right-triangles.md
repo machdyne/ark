@@ -13,7 +13,7 @@ Draw a rectangle 6 units by 4 units. A line from one corner to the opposite corn
 ```figure
 (poly '(70 160 220 160 70 60) 'warm)
 (frame 70 60 150 100 'ink 2)
-(line 70 160 220 60 'ink 2)
+(line 70 60 220 160 'ink 2)
 (m6p4-right 70 160 0)
 (text 145 178 "6" 'centre 'small)
 (text 62 114 "4" 'right 'small)
@@ -151,3 +151,228 @@ Now one for you.
 ```
 
 A right triangle is half of a rectangle, so its area is $A = (1/2)bh$.
+
+# Lecture
+
+## Cut a rectangle
+
+Last time, you cut a triangle off a parallelogram and moved it to make
+a rectangle. Now you use a rectangle to find the area of a triangle.
+
+Draw a rectangle 6 units by 4 units. Then draw a line from one corner
+to the opposite corner.
+
+The line cuts the rectangle into 2 right triangles. Each one has a
+right angle, where two sides of the rectangle meet.
+
+```figure
+(still
+  (frame 85 60 150 100 'ink 2)
+  (text 160 180 "6" 'centre 'small 'bold)
+  (text 75 115 "4" 'right 'small 'bold))
+(if (>= (said) 2)
+  (begin
+    (m6p4-shape '(85 60 85 160 235 160) 'warm)
+    (m6p4-right 85 160 0)
+    (m6p4-right 235 60 180)
+    (text 160 205 "2 right triangles" 'centre 'small 'bold)))
+(if (>= (said) 1) (line 85 60 235 160 'ink 2))
+```
+
+---
+
+## They match
+
+Are the 2 triangles the same size? Turn the top one half way round, and
+watch.
+
+It lands exactly on the bottom one. They match, so each triangle is
+exactly half of the rectangle.
+
+```figure
+(still (m6p4-shape '(85 60 85 160 235 160) 'warm))
+(define f (if (>= (said) 1) 1 (clamp (/ (- (seconds) 1) 3) 0 1)))
+(define a (* pi f))
+(define c (cos a))
+(define s (sin a))
+(define (px x y) (+ 160 (- (* c x) (* s y))))
+(define (py x y) (+ 110 (+ (* s x) (* c y))))
+(path (list (px -75 -50) (py -75 -50) (px 75 -50) (py 75 -50)
+            (px 75 50) (py 75 50) (px -75 -50) (py -75 -50)) 'ink 2)
+(if (>= (said) 1) (text 160 212 "each one: half" 'centre 'body 'bold))
+```
+
+---
+
+## Half the area
+
+The rectangle's area is 6 times 4, which is 24 square units.
+
+The triangle is half of that. Half of 24 is 12. So the right triangle
+has an area of 12 square units.
+
+```figure
+(still
+  (m6p4-shape '(85 60 85 160 235 160) 'warm)
+  (grid 85 60 6 4 25)
+  (line 85 60 235 160 'ink 2))
+(text 160 185 "rectangle: 24 square units" 'centre 'small)
+(if (>= (said) 1) (text 160 207 "triangle: 12 square units" 'centre 'small 'bold))
+```
+
+---
+
+## Base and height
+
+A triangle has a base and a height, too. Any side of a triangle can be
+its base.
+
+The height is the distance from the base to the opposite corner. It is
+measured at a right angle to the base.
+
+In a right triangle, the 2 sides at the right angle already meet at a
+right angle. So one of them is the base, and the other is its height.
+
+```figure
+(still
+  (m6p4-shape '(85 60 85 160 235 160) #f)
+  (m6p4-right 85 160 0)
+  (text 160 180 "base 6" 'centre 'small))
+(if (>= (said) 1)
+  (begin
+    (line 85 60 85 160 'cool 3)
+    (text 77 115 "height 4" 'right 'small 'bold)))
+(if (>= (said) 2) (text 160 207 "the sides at the right angle: b and h" 'centre 'small 'bold))
+```
+
+---
+
+## The formula
+
+The rectangle's area is base times height: b times h. The triangle is
+half of it.
+
+So the area of a right triangle is: A equals one half times b times h.
+
+For the 6 by 4 triangle, that is one half times 6 times 4. That gives
+12 square units, as before.
+
+```figure
+(still
+  (text 160 40 "rectangle" 'centre 'small)
+  (math 160 62 "b * h"))
+(if (>= (said) 1) (math 160 110 "A = (1/2)bh" 28))
+(if (>= (said) 2) (math 160 165 "(1/2) * 6 * 4 = 12"))
+```
+
+---
+
+## Not the long side
+
+This right triangle has sides of 3, 4 and 5 units. The long side, 5,
+is across from the right angle.
+
+The long side slants. It does not meet the other sides at a right
+angle, so it is not a height.
+
+Use the 2 sides at the right angle: one half times 4 times 3, which is
+6 square units. Answers like 7.5 or 10 come from using the 5.
+
+```figure
+(still
+  (m6p4-shape '(70 190 190 190 70 100) 'cool)
+  (m6p4-right 70 190 0)
+  (text 130 208 "4" 'centre 'small 'bold)
+  (text 62 150 "3" 'right 'small 'bold)
+  (text 140 140 "5" 'small 'bold))
+(if (>= (said) 1) (text 240 110 "5: it slants" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (math 160 50 "(1/2) * 4 * 3 = 6")
+    (text 240 150 "not 7.5, not 10" 'centre 'small)))
+```
+
+---
+
+## Multiply, then halve
+
+Two other slips are common. One is to forget the half. For the 6 by 4
+triangle, 24 is the whole rectangle, not the triangle.
+
+The other is to add the sides. Half of 6 plus 4 is 5, but that is not
+the area. Multiply first, then take half.
+
+```figure
+(still (text 160 50 "a 6 by 4 right triangle" 'centre 'body 'bold))
+(text 160 95 "24: the whole rectangle" 'centre 'body)
+(if (>= (said) 1)
+  (begin
+    (text 160 130 "5: half of 6 + 4" 'centre 'body)
+    (text 160 185 "12 square units" 'centre 'big 'bold)))
+```
+
+---
+
+## An example, slowly
+
+A right triangle has sides of 5 and a half inches and 4 inches at its
+right angle. What is its area?
+
+Use A equals one half times b times h. That is one half, times 5 and a
+half, times 4.
+
+You can multiply in any order. So take half of 4 first: that is 2.
+
+Then 2 times 5 and a half is 11. So the area is 11 square inches.
+
+```figure
+(still
+  (m6p4-shape '(60 70 60 150 170 150) #f)
+  (m6p4-right 60 150 0)
+  (text 115 168 "5 1/2 in" 'centre 'small)
+  (text 52 112 "4 in" 'right 'small))
+(if (>= (said) 1) (math 245 90 "A = (1/2)bh" 18))
+(if (>= (said) 2) (text 245 130 "half of 4 = 2" 'centre 'small))
+(if (>= (said) 3) (text 160 205 "2 times 5 1/2 = 11 square inches" 'centre 'small 'bold))
+```
+
+---
+
+## A flag
+
+Right triangles are all around: flags, ramps, sails and the ends of
+roofs. Say a flag is a right triangle, with sides of 12 inches and 8
+inches at its right angle.
+
+The cloth it needs is one half times 12 times 8. 12 times 8 is 96, and
+half of 96 is 48 square inches.
+
+```figure
+(still
+  (line 70 40 70 190 'ink 3)
+  (m6p4-shape '(72 50 252 50 72 170) 'warm)
+  (m6p4-right 72 50 270)
+  (text 162 40 "12 in" 'centre 'small)
+  (text 62 115 "8 in" 'right 'small))
+(if (>= (said) 1) (text 160 207 "half of 96 = 48 square inches" 'centre 'small 'bold))
+```
+
+---
+
+## In short
+
+A right triangle is half of a rectangle with the same base and height.
+
+So its area is A equals one half times b times h, using the 2 sides at
+the right angle.
+
+Multiply them, then take half. And leave the long, slanted side out.
+
+```figure
+(still
+  (text 160 40 "half of a rectangle" 'centre 'body 'bold)
+  (frame 85 60 150 100 'grey 1)
+  (m6p4-shape '(85 60 85 160 235 160) 'warm)
+  (m6p4-right 85 160 0))
+(if (>= (said) 1) (math 160 192 "A = (1/2)bh" 24))
+```

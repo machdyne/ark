@@ -151,3 +151,263 @@ with full translation, must copy data between processes instead.
 So: a Zeitlos program uses virtual addresses in its window at
 `0x8000_0000`, and the MTU adds its block's base to give the physical
 address; every other address is physical already.
+
+# Lecture
+
+## One address, many programs
+
+Every Zeitlos program is built to run at the same address, 0x8000_0000.
+Its code and data sit at addresses from there on.
+
+Yet many programs are in main memory at once, each in its own block,
+in different places.
+
+So how can each program believe it is at 0x8000_0000? This lecture
+shows how both can be true.
+
+```figure
+(still
+  (sy2-box 30 40 110 36 "program A" #f)
+  (sy2-box 180 40 110 36 "program B" #f)
+  (text 160 100 "both built for 0x8000_0000" 'centre 'small 'bold))
+(if (>= (said) 1)
+  (begin
+    (frame 30 140 260 26 'ink 1.5)
+    (rect 70 140 40 26 'grey)
+    (frame 70 140 40 26 'ink 1)
+    (rect 200 140 40 26 'grey)
+    (frame 200 140 40 26 'ink 1)
+    (text 90 186 "A" 'centre 'small 'bold)
+    (text 220 186 "B" 'centre 'small 'bold)
+    (text 160 132 "main memory" 'centre 'small)))
+(if (>= (said) 2) (text 160 210 "how can both be true?" 'centre 'body 'bold))
+```
+
+---
+
+## Physical and virtual
+
+There are two kinds of address. The physical address of a byte is
+where it really is in the computer's memory.
+
+A virtual address is the address a program uses. The hardware may
+change it into a different physical address before memory sees it.
+
+That change is called address translation. The program never sees it
+happen.
+
+```figure
+(still (sy2-flow 20 90 76 32 26 '("program" "translate" "memory") -1))
+(if (= (said) 0) (text 211 80 "physical" 'centre 'small 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 109 80 "virtual" 'centre 'small 'bold)
+    (text 211 80 "physical" 'centre 'small 'bold)))
+(if (>= (said) 2)
+  (begin
+    (frame 120 86 80 40 'warm 2)
+    (text 160 170 "address translation" 'centre 'body 'bold)
+    (text 160 195 "unseen by the program" 'centre 'small)))
+```
+
+---
+
+## A window and an offset
+
+The simplest translation adds an offset. A range of virtual addresses
+is set aside as a window.
+
+Every address inside the window has the running process's offset added
+to it. So the window shows that process's own block.
+
+The program uses window addresses for its own code and data. It never
+needs to know where its block really is.
+
+```figure
+(define ph (/ (modulo (seconds) 3) 3))
+(still
+  (text 160 40 "virtual" 'centre 'small 'bold)
+  (frame 30 50 260 24 'ink 1.5)
+  (rect 190 50 60 24 'grey)
+  (frame 190 50 60 24 'ink 1.5)
+  (text 220 92 "window" 'centre 'small))
+(if (>= (said) 1)
+  (begin
+    (text 160 140 "physical" 'centre 'small 'bold)
+    (frame 30 150 260 24 'ink 1.5)
+    (rect 90 150 60 24 'grey)
+    (frame 90 150 60 24 'ink 1.5)
+    (text 120 192 "its block" 'centre 'small)
+    (arrow (lerp 210 200 ph) 76 (lerp 130 110 ph) 148 'ink 1.5)
+    (text 200 118 "+ offset" 'left 'small)))
+(if (>= (said) 2) (text 160 214 "the program never needs to know" 'centre 'small))
+```
+
+---
+
+## Zeitlos's MTU
+
+On Zeitlos, the translating hardware is the MTU, the memory translation
+unit.
+
+It maps the window at 0x8000_0000 onto the block of whichever process
+is running. Every other address passes through unchanged.
+
+As a rule: take the window's start off the virtual address, then add
+the start of the process's block, called its base. Physical equals
+virtual, minus 0x8000_0000, plus base.
+
+```figure
+(still (sy2-box 110 40 100 36 "MTU" #t))
+(if (>= (said) 1)
+  (begin
+    (text 160 100 "window 0x8000_0000: translated" 'centre 'small)
+    (text 160 122 "everything else: unchanged" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (text 160 165 "physical =" 'centre 'body 'bold)
+    (text 160 190 "virtual - 0x8000_0000 + base" 'centre 'body 'bold)))
+```
+
+---
+
+## An example, slowly
+
+Here is one, slowly. A process's block starts at 0x4050_0000. It reads
+the virtual address 0x8000_0A00.
+
+First take off the window's start. 0x8000_0A00 minus 0x8000_0000
+leaves 0xA00. That is how far into the window the address is.
+
+Then add the base. 0x4050_0000 plus 0xA00 is 0x4050_0A00. That is the
+byte really read.
+
+Check it: the answer must lie inside the process's own block, a little
+above its base. It does.
+
+```figure
+(still
+  (text 160 40 "base 0x4050_0000" 'centre 'body)
+  (text 160 62 "reads 0x8000_0A00" 'centre 'body))
+(if (>= (said) 1) (text 160 100 "0x8000_0A00 - 0x8000_0000 = 0xA00" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (text 160 128 "0x4050_0000 + 0xA00" 'centre 'small)
+    (text 160 160 "= 0x4050_0A00" 'centre 'big 'bold)))
+(if (>= (said) 3) (text 160 200 "inside its block: good" 'centre 'small))
+```
+
+---
+
+## The usual slips
+
+The first slip is to stop too early, and give 0x8000_0A00 itself. That
+is the program's own view, not where the byte is.
+
+The second slip is to add the base without taking off 0x8000_0000.
+That gives 0xC050_0A00, which is not in main memory at all.
+
+A quick check catches both. A translated address must land in the
+process's own block.
+
+```figure
+(text 160 50 "0x8000_0A00" 'centre 'body)
+(line 100 45 220 45 'bad 2)
+(text 160 72 "the program's view" 'centre 'small)
+(if (>= (said) 1)
+  (begin
+    (text 160 112 "0xC050_0A00" 'centre 'body)
+    (line 100 107 220 107 'bad 2)
+    (text 160 134 "forgot to take off 0x8000_0000" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (text 160 178 "0x4050_0A00" 'centre 'big 'bold)
+    (text 160 204 "in its own block" 'centre 'small)))
+```
+
+---
+
+## Switching processes
+
+Now two processes. A's block starts at 0x4020_0000, and B's block
+starts at 0x4060_0000. Both use the virtual address 0x8000_0010.
+
+While A runs, the window shows A's block, so A reaches 0x4020_0010.
+When the kernel switches to B, the MTU points the window at B's block,
+and B reaches 0x4060_0010.
+
+Because the window always starts at 0x8000_0000, every program can be
+built for that address. The loader never has to change one.
+
+```figure
+(define p (if (>= (said) 1) (modulo (floor (/ (seconds) 2)) 2) -1))
+(still
+  (sy2-box 20 40 120 40 "0x8000_0010" #t)
+  (text 80 100 "the window" 'centre 'small))
+(sy2-box 180 40 120 40 "A: 0x4020_0010" (= p 0))
+(sy2-box 180 130 120 40 "B: 0x4060_0010" (= p 1))
+(if (>= p 0)
+  (begin
+    (arrow 142 60 178 (if (= p 0) 60 150) 'ink 2.5)
+    (text 80 150 (if (= p 0) "A runs" "B runs") 'centre 'body 'bold)))
+(if (>= (said) 2) (text 160 205 "every program: built for 0x8000_0000" 'centre 'small))
+```
+
+---
+
+## Outside the window
+
+Addresses outside the window are not translated. They are physical,
+and the same for every process.
+
+So any process can name a device register, such as the UART at
+0xF000_0000, or the framebuffer at 0x2000_0000.
+
+This also lets Zeitlos programs share data cheaply. To pass a pointer,
+the kernel turns a window address into a physical one, which means the
+same thing to everyone. Systems with full translation must copy the
+data instead.
+
+```figure
+(define (row y addr what hi)
+  (if hi (rect 40 (- y 14) 240 20 'accent))
+  (if hi (rect 44 (- y 12) 232 16 'paper))
+  (text 50 y addr 'left 'small)
+  (text 270 y what 'right 'small))
+(still (text 160 36 "who is translated?" 'centre 'small 'bold))
+(row 66 "0x2000_0000" "framebuffer: as is" (>= (said) 1))
+(row 92 "0x8000_0000" "window: translated" #f)
+(row 118 "0xF000_0000" "UART: as is" (>= (said) 1))
+(if (>= (said) 2)
+  (begin
+    (text 160 160 "a pointer, made physical" 'centre 'body 'bold)
+    (text 160 185 "the same for everyone" 'centre 'small)
+    (text 160 207 "no copying needed" 'centre 'small)))
+```
+
+```sources
+(source "Zeitlos docs: messaging.md, Why messages aren't serialized")
+```
+
+---
+
+## In short
+
+A virtual address is what a program uses. A physical address is where
+the byte really is.
+
+On Zeitlos, the MTU maps the window at 0x8000_0000 onto the running
+process's block: take off 0x8000_0000, and add the base.
+
+Every other address is physical already, the same for every process.
+
+Next, the practice: translating addresses yourself.
+
+```figure
+(still
+  (sy2-flow 20 70 76 32 26 '("program" "MTU" "memory") 1)
+  (text 109 60 "virtual" 'centre 'small)
+  (text 211 60 "physical" 'centre 'small))
+(if (>= (said) 1) (text 160 150 "virtual - 0x8000_0000 + base" 'centre 'body 'bold))
+(if (>= (said) 2) (text 160 190 "outside the window: as is" 'centre 'small))
+```

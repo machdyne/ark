@@ -197,3 +197,272 @@ around goes dark.
 A lamp lights only in a closed circuit, a loop from one end of the
 battery through the lamp to the other; a gap opens it, and a short
 circuit bypasses it.
+
+# Lecture
+
+## A complete loop
+
+Join a battery to a lamp with wires, in one complete loop, and the lamp
+lights.
+
+Charge flows out of one end of the battery, round through the wires and
+the lamp, and back into the other end. That loop is a circuit.
+
+The battery gives energy to the charge. The lamp turns that energy into
+light, and into thermal energy.
+
+```figure
+(define t (seconds))
+(still
+  (path '(60 60 260 60 260 98) 'ink 1.5)
+  (path '(260 122 260 160 60 160) 'ink 1.5)
+  (el-cell 60 60 160 ""))
+(el-lamp 260 110 1)
+(if (>= (said) 1)
+  (for-range 0 6
+    (lambda (k)
+      (let ((p (el-loop-pt 60 60 200 100 (mc-mod (+ (* 40 t) (* 100 k)) 600))))
+        (dot (car p) (cadr p) 'warm)))))
+(if (>= (said) 2)
+  (begin
+    (text 84 114 "gives energy" 'small)
+    (text 160 196 "the lamp: light and warmth" 'centre 'small 'bold)))
+```
+
+---
+
+## Not used up
+
+Here is a common mistake: thinking the lamp uses up the current, so
+less comes out of it than goes in.
+
+It does not. Every bit of charge that enters the lamp leaves it again.
+The current is the same all the way round the loop.
+
+Think of a bicycle chain. The pedals push it along, and it moves at the
+same rate everywhere around its loop.
+
+What the lamp uses is energy. The charge goes back to the battery, to
+be given more.
+
+```figure
+(define t (seconds))
+(still
+  (path '(60 60 149 60) 'ink 1.5) (path '(171 60 260 60 260 98) 'ink 1.5)
+  (path '(260 122 260 160 171 160) 'ink 1.5) (path '(149 160 60 160) 'ink 1.5)
+  (el-cell 60 60 160 "")
+  (el-meter 160 60 "A")
+  (el-meter 160 160 "A"))
+(el-lamp 260 110 1)
+(for-range 0 6
+  (lambda (k)
+    (let ((p (el-loop-pt 60 60 200 100 (mc-mod (+ (* 40 t) (* 100 k)) 600))))
+      (dot (car p) (cadr p) 'warm))))
+(if (>= (said) 1)
+  (begin
+    (text 160 40 "0.5 A" 'centre 'small 'bold)
+    (text 160 190 "0.5 A" 'centre 'small 'bold)))
+(if (>= (said) 3) (text 160 214 "used up: energy, not charge" 'centre 'small 'bold))
+```
+
+---
+
+## A gap anywhere
+
+Now open a gap anywhere in the loop. The current stops: not just after
+the gap, but everywhere.
+
+A switch makes that gap on purpose. So does a broken wire, or a lamp
+whose thin wire inside has burned through.
+
+Like a broken bicycle chain, a loop with a gap cannot carry anything
+round.
+
+```figure
+(define t (seconds))
+(define on (< (mc-mod t 4) 2))
+(still
+  (path '(60 60 130 60) 'ink 1.5)
+  (path '(180 60 260 60 260 98) 'ink 1.5)
+  (path '(260 122 260 160 60 160) 'ink 1.5)
+  (el-cell 60 60 160 ""))
+(el-switch 130 60 180 60 on)
+(el-lamp 260 110 (if on 1 0))
+(if on
+  (for-range 0 6
+    (lambda (k)
+      (let ((p (el-loop-pt 60 60 200 100 (mc-mod (+ (* 40 t) (* 100 k)) 600))))
+        (dot (car p) (cadr p) 'warm)))))
+(text 160 196 (if on "closed: current everywhere" "open: no current anywhere") 'centre 'small 'bold)
+(if (>= (said) 1) (text 155 40 "switch" 'centre 'small))
+```
+
+---
+
+## Circuit diagrams
+
+Drawing every part as it looks would be slow. So circuits are drawn as
+diagrams: a symbol for each part, and straight lines for wires.
+
+A battery is a long plate and a short one, and the long plate is the
+plus end. A lamp is a circle with a cross. A switch is a little lever.
+
+A dot shows wires that are joined. Where the parts sit on the page does
+not matter, only what is joined to what.
+
+```figure
+(if (< (said) 2)
+  (begin
+    (text 160 40 "symbols and straight lines" 'centre 'body 'bold)
+    (if (>= (said) 1)
+      (begin
+        (el-cell 60 80 140 "")
+        (text 60 170 "battery" 'centre 'small)
+        (el-lamp 160 110 0)
+        (text 160 170 "lamp" 'centre 'small)
+        (el-switch 230 110 270 110 #f)
+        (text 250 170 "switch" 'centre 'small)))))
+(if (>= (said) 2)
+  (begin
+    (path '(60 60 140 60 140 88) 'ink 1.5)
+    (path '(140 112 140 140 60 140) 'ink 1.5)
+    (el-cell 60 60 140 "")
+    (el-lamp 140 100 0)
+    (path '(190 80 276 80 276 88) 'ink 1.5)
+    (path '(276 112 276 120 190 120) 'ink 1.5)
+    (el-cell 190 80 120 "")
+    (el-lamp 276 100 0)
+    (line 60 170 140 170 'ink 1.5)
+    (line 100 170 100 186 'ink 1.5)
+    (dot 100 170)
+    (text 150 176 "a dot: joined wires" 'small)
+    (text 160 214 "drawn two ways: the same circuit" 'centre 'small 'bold)))
+```
+
+---
+
+## Will it light? Slowly
+
+To tell whether a lamp will light, trace the circuit with your finger.
+Start at the plus end of the battery.
+
+Follow the wire into the lamp, through it, and out the other side. Can
+you keep going, all the way to the minus end?
+
+Here, both of the lamp's wires lead back to the plus end. There is no
+path through the lamp to minus, so it stays dark.
+
+Move one wire to the minus end, and the path is complete. Now it
+lights.
+
+```figure
+(still
+  (el-cell 70 60 160 "")
+  (path '(70 60 196 60 196 110 208 110) 'ink 1.5)
+  (path '(232 110 244 110) 'ink 1.5))
+(define a (>= (said) 3))
+(if a
+  (path '(70 160 244 160 244 110) 'ink 1.5)
+  (path '(70 60 70 36 244 36 244 110) 'ink 1.5))
+(el-lamp 220 110 (if a 1 0))
+(if (>= (said) 1)
+  (path '(70 60 196 60 196 110 244 110) 'warm 3))
+(if (and (>= (said) 2) (not a))
+  (begin
+    (path '(244 110 244 36 70 36) 'warm 3)
+    (text 160 200 "back to +: dark" 'centre 'small 'bold)))
+(if a
+  (begin
+    (path '(244 110 244 160 70 160) 'warm 3)
+    (text 160 200 "on to -: it lights" 'centre 'small 'bold)))
+```
+
+---
+
+## A short circuit
+
+A short circuit is a path of plain wire from one end of the battery to
+the other, past the parts meant to use the current.
+
+With almost nothing to hold it back, the current becomes very large.
+The lamp it bypasses goes dark, while the wire and the battery get hot.
+
+So never join the two ends of a battery with a wire, a coin or a key,
+even for a moment. It can get hot enough to burn you, and a damaged or
+shorted lithium battery can catch fire.
+
+```figure
+(define sh (>= (said) 1))
+(still
+  (path '(60 60 260 60 260 98) 'ink 1.5)
+  (path '(260 122 260 160 60 160) 'ink 1.5)
+  (el-cell 60 60 160 "battery"))
+(el-lamp 260 110 (if sh 0 1))
+(if sh
+  (begin
+    (dot 210 60) (dot 210 160)
+    (line 210 60 210 160 'ink 2)
+    (arrow 200 85 200 135 'ink 3)
+    (text 160 196 "a very large current" 'centre 'small 'bold)))
+(if (>= (said) 2) (text 160 214 "never short a real battery" 'centre 'small 'bold))
+```
+
+---
+
+## Fuses and breakers
+
+Homes are protected against this. Each circuit has a fuse or a circuit
+breaker.
+
+If the current grows too large, the fuse's thin wire melts, or the
+breaker switches off. Either way, the circuit opens and the current
+stops.
+
+Mains electricity in a home can kill. Never open sockets or wiring
+yourself: that is work for a qualified electrician.
+
+```figure
+(define t (mc-mod (seconds) 6))
+(define blown (and (>= (said) 1) (> t 3)))
+(still
+  (path '(60 60 130 60) 'ink 1.5)
+  (path '(190 60 260 60 260 98) 'ink 1.5)
+  (path '(260 122 260 160 60 160) 'ink 1.5)
+  (el-cell 60 60 160 "")
+  (frame 130 52 60 16 'ink 1.5)
+  (text 160 40 "fuse" 'centre 'small))
+(if blown
+  (begin (line 130 60 152 60 'ink 1) (line 168 60 190 60 'ink 1))
+  (line 130 60 190 60 'ink 1))
+(el-lamp 260 110 (if blown 0 1))
+(if (>= (said) 1) (text 160 196 (if blown "melted: the circuit is open" "too much current?") 'centre 'small 'bold))
+(if (>= (said) 2) (text 160 214 "mains: leave it to an electrician" 'centre 'small))
+```
+
+---
+
+## In short
+
+A lamp lights only in a closed circuit: a loop from one end of the
+battery, through the lamp, to the other.
+
+The current is the same all round the loop. A gap anywhere stops it
+everywhere.
+
+A short circuit bypasses the lamp, with a dangerously large current.
+Now you practice.
+
+```figure
+(define t (seconds))
+(still
+  (path '(60 60 260 60 260 98) 'ink 1.5)
+  (path '(260 122 260 160 60 160) 'ink 1.5)
+  (el-cell 60 60 160 ""))
+(el-lamp 260 110 1)
+(if (>= (said) 1)
+  (for-range 0 6
+    (lambda (k)
+      (let ((p (el-loop-pt 60 60 200 100 (mc-mod (+ (* 40 t) (* 100 k)) 600))))
+        (dot (car p) (cadr p) 'warm)))))
+(if (>= (said) 2) (text 160 200 "short circuit: never" 'centre 'small 'bold))
+```

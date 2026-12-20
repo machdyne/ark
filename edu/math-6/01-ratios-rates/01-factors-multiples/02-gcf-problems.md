@@ -147,3 +147,258 @@ Now one to finish: a board is 18 inches by 24 inches.
 ```
 
 So: when you share two amounts into the most equal groups, or cut two lengths into the longest equal pieces, find the greatest common factor.
+
+# Lecture
+
+## Spotting the problem
+
+Last time, 36 pencils and 48 erasers made 12 party bags, all the same.
+That was a greatest common factor problem.
+
+Problems like it follow a pattern. There are two amounts. You split
+both into equal groups, or equal pieces. Nothing is left over.
+
+And the question asks for the most groups, or the longest pieces. When
+you hear that, think of the GCF.
+
+```figure
+(still (text 160 40 "36 pencils, 48 erasers" 'centre 'body 'bold))
+(text 160 64 "12 bags, all the same" 'centre 'small)
+(if (>= (said) 1)
+  (begin
+    (text 160 104 "two amounts" 'centre 'body)
+    (text 160 128 "equal groups or pieces" 'centre 'body)
+    (text 160 152 "none left over" 'centre 'body)))
+(if (>= (said) 2) (text 160 196 "the most? the longest? GCF" 'centre 'body 'bold))
+```
+
+---
+
+## A small case
+
+Start small. You have 8 pens and 12 pencils. You want bags that are
+all the same, with every pen and every pencil used.
+
+Try 3 bags. The pencils split into 3 bags of 4. But the pens do not
+split into 3 equal shares: 2 are left over. So 3 bags will not work.
+
+Try 4 bags. The pens make 4 shares of 2, and the pencils make 4 shares
+of 3. That works.
+
+Can you make more than 4? 6 bags splits the pencils, but not the pens.
+8 bags splits the pens, but not the pencils. No number above 4 splits
+both.
+
+```figure
+(still
+  (text 160 28 "8 pens, 12 pencils" 'centre 'body 'bold)
+  (for-range 0 8 (lambda (i) (circle (+ 36 (* 14 i)) 52 5 'ink)))
+  (for-range 0 12 (lambda (i) (rect (+ 30 (* 14 i)) 68 12 12 'cool) (frame (+ 30 (* 14 i)) 68 12 12 'ink 1)))
+  (text 210 56 "pens" 'left 'small)
+  (text 210 79 "pencils" 'left 'small))
+(if (>= (said) 1) (text 160 110 "3 bags: the pens leave 2 over" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (m6p1-groups 36 124 4 2 3)
+    (text 160 192 "4 bags: 2 pens, 3 pencils each" 'centre 'small 'bold)))
+(if (>= (said) 3) (text 160 212 "6 bags? 8 bags? No: 4 is the most" 'centre 'small))
+```
+
+---
+
+## Why a common factor
+
+Why did 4 work? The 8 pens are shared equally among the bags. So the
+number of bags must divide 8.
+
+The 12 pencils are shared among the same bags. So the number of bags
+must divide 12 as well.
+
+A number that divides both is a common factor. The common factors of 8
+and 12 are 1, 2 and 4. The most bags is the greatest one: 4.
+
+```figure
+(still (text 160 36 "8 pens, 12 pencils" 'centre 'body 'bold))
+(m6p1-table 40 60 30 36 '(("8" "1" "2" "4" "8")))
+(text 160 146 "the number of bags divides 8" 'centre 'small)
+(if (>= (said) 1)
+  (begin
+    (m6p1-table 40 86 30 36 '(("12" "1" "2" "3" "4" "6" "12")))
+    (text 160 168 "and it divides 12" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (for-each (lambda (i) (ring (+ 70 (* 36 (+ i 0.5))) 73 11 'ink 1.5)) '(0 1 2))
+    (for-each (lambda (i) (ring (+ 70 (* 36 (+ i 0.5))) 99 11 'ink 1.5)) '(0 1 3))
+    (text 160 200 "common: 1, 2, 4     the most: 4" 'centre 'small 'bold)))
+```
+
+---
+
+## Two answers
+
+Most of these problems have a second question: what goes in each
+group? Take 24 pens and 36 pencils.
+
+The GCF of 24 and 36 is 12. So you can make 12 bags.
+
+Now share. 24 divided by 12 is 2 pens a bag. 36 divided by 12 is 3
+pencils a bag.
+
+Look at 2 and 3. Their only common factor is 1. That tells you the
+bags cannot be split again, so 12 really is the most.
+
+```figure
+(define (bag x y)
+  (frame x y 40 40 'grey 1)
+  (circle (+ x 12) (+ y 11) 4 'ink)
+  (circle (+ x 28) (+ y 11) 4 'ink)
+  (for-range 0 3 (lambda (i) (rect (+ x 5 (* 11 i)) (+ y 22) 8 8 'cool))))
+(still (text 160 28 "24 pens, 36 pencils" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (for-range 0 12 (lambda (k) (bag (+ 24 (* 46 (modulo k 6))) (+ 44 (* 48 (quotient k 6))))))
+    (text 160 156 "GCF of 24 and 36 is 12: 12 bags" 'centre 'small 'bold)))
+(if (>= (said) 2) (text 160 180 "each bag: 2 pens, 3 pencils" 'centre 'small))
+(if (>= (said) 3) (text 160 206 "2 and 3 share only 1" 'centre 'body 'bold))
+```
+
+---
+
+## Equal pieces
+
+The same idea works for lengths. Two ribbons are 42 centimeters and 56
+centimeters long.
+
+You cut both into pieces of one length, as long as you can, with
+nothing left over. So the piece length must divide 42 and 56.
+
+The common factors of 42 and 56 are 1, 2, 7 and 14. The longest piece
+is 14 centimeters.
+
+The short ribbon makes 3 pieces, and the long one makes 4. This time
+the GCF is a length, not a number of groups.
+
+```figure
+(still (text 160 34 "two ribbons" 'centre 'body 'bold))
+(if (< (said) 2)
+  (begin
+    (frame 70 60 150 26 'ink 1.5)
+    (frame 70 100 200 26 'ink 1.5)
+    (text 62 78 "42 cm" 'right 'small 'bold)
+    (text 62 118 "56 cm" 'right 'small 'bold))
+  (m6p1-tapes 70 60 50 '(("42 cm" 3 "14") ("56 cm" 4 "14"))))
+(if (>= (said) 1) (text 160 160 "a piece length divides 42 and 56" 'centre 'small))
+(if (>= (said) 2) (text 160 184 "common: 1, 2, 7, 14   longest: 14 cm" 'centre 'small 'bold))
+(if (>= (said) 3) (text 160 208 "3 pieces and 4 pieces" 'centre 'small))
+```
+
+---
+
+## Square tiles
+
+Here is one more kind. A floor is 48 inches by 60 inches. You cover it
+with square tiles, all the same size, with no cut tiles.
+
+The side of a tile must fit along 48 inches exactly, and along 60
+inches exactly. So it is a common factor of 48 and 60.
+
+The common factors are 1, 2, 3, 4, 6 and 12. The largest tile is 12
+inches on a side.
+
+That makes 4 tiles across and 5 tiles down: 20 tiles in all.
+
+```figure
+(still
+  (frame 100 40 120 150 'ink 2)
+  (text 160 32 "48 in" 'centre 'small 'bold)
+  (text 92 120 "60 in" 'right 'small 'bold))
+(if (>= (said) 2)
+  (begin
+    (grid 100 40 4 5 30)
+    (line 228 40 228 70 'ink 1.5)
+    (text 236 60 "12 in" 'left 'small 'bold)))
+(if (>= (said) 1)
+  (text 160 212 (if (>= (said) 3) "4 across, 5 down: 20 tiles" "a side divides 48 and 60") 'centre 'small))
+```
+
+---
+
+## Three mix-ups
+
+Watch for three mix-ups. Take 30 roses and 45 tulips, made into the
+most bunches that are all the same.
+
+First: stopping too soon. 5 bunches work, with 6 roses and 9 tulips
+each. But 6 and 9 still share 3, so each bunch can split again. The
+GCF is 15: 15 bunches of 2 roses and 3 tulips.
+
+Second: adding. 30 plus 45 is 75. That is the number of flowers, not
+a number of bunches.
+
+Third: a common multiple, such as 90. The bunches share the flowers,
+so there can't be more bunches than the 30 roses. If your answer is
+bigger than the smaller amount, look again.
+
+```figure
+(still (text 160 34 "30 roses, 45 tulips" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 160 70 "5 bunches: 6 roses, 9 tulips" 'centre 'small)
+    (text 160 92 "15 bunches: 2 roses, 3 tulips" 'centre 'small 'bold)))
+(if (>= (said) 2) (text 160 132 "75? that is all the flowers" 'centre 'small))
+(if (>= (said) 3)
+  (begin
+    (text 160 168 "90? a common multiple" 'centre 'small)
+    (text 160 200 "never more than the smaller" 'centre 'body 'bold)))
+```
+
+---
+
+## One more, slowly
+
+A craft club has 54 red beads and 72 blue beads. They make the most
+kits that are all the same, using every bead. How many kits, and what
+is in each?
+
+The factors of 54 are 1, 2, 3, 6, 9, 18, 27 and 54.
+
+Which of these divide 72? 1, 2, 3, 6, 9 and 18 do. 27 and 54 do not.
+So the GCF is 18.
+
+That makes 18 kits. Each gets 54 divided by 18, which is 3 red beads.
+It also gets 72 divided by 18, which is 4 blue beads.
+
+Check: 18 times 3 is 54, and 18 times 4 is 72. And 3 and 4 share only
+1, so the kits can't be split again.
+
+```figure
+(text 20 34 "54 red, 72 blue: most kits?" 'body 'bold)
+(if (>= (said) 1) (text 20 66 "54: 1, 2, 3, 6, 9, 18, 27, 54" 'body))
+(if (>= (said) 2) (text 20 96 "in 72 too: 1, 2, 3, 6, 9, 18" 'body))
+(if (>= (said) 2) (text 20 126 "GCF = 18" 'body 'bold))
+(if (>= (said) 3) (text 20 156 "18 kits: 3 red, 4 blue each" 'body))
+(if (>= (said) 4) (text 20 190 "18 x 3 = 54     18 x 4 = 72" 'body))
+```
+
+---
+
+## In short
+
+To spot a GCF problem, look for two amounts split into equal groups or
+equal pieces, with none left over.
+
+Find the GCF. It is the most groups, the longest piece or the largest
+tile.
+
+Then divide each amount by it, to see what goes in each group. Those
+numbers share only 1.
+
+```figure
+(still (text 160 44 "two amounts, equal groups" 'centre 'body 'bold))
+(text 160 80 "none left over" 'centre 'small)
+(if (>= (said) 1)
+  (begin
+    (text 160 120 "the GCF is the most groups," 'centre 'small)
+    (text 160 140 "the longest piece, the largest tile" 'centre 'small)))
+(if (>= (said) 2) (text 160 186 "then divide to fill each group" 'centre 'body 'bold))
+```

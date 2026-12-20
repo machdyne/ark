@@ -141,3 +141,256 @@ Now you finish one.
 ---
 
 So forces at angles add by components: sum the x parts and the y parts separately, then join them with the Pythagorean theorem.
+
+# Lecture
+
+## Two jobs at once
+
+Pull a sled with a rope tilted up at an angle. Your one pull does two
+jobs at once.
+
+Part of it drags the sled forward. Part of it lifts the sled, a
+little.
+
+Splitting a force into those two parts, one along x and one along y,
+is called finding its components. Once every force is in components,
+forces at any angle add like plain numbers.
+
+```figure
+(define th 40)
+(define fx (* 100 (cos (deg->rad th))))
+(define fy (* 100 (sin (deg->rad th))))
+(still
+  (line 20 170 300 170 'ink 2)
+  (rect 70 140 60 30 'paper)
+  (frame 70 140 60 30 'ink 2))
+(mc-vec 100 155 (* 1.2 100) th 'ink "100 N")
+(angle-mark 100 155 30 0 th "40°")
+(if (>= (said) 1)
+  (begin
+    (arrow 100 155 (+ 100 (* 1.2 fx)) 155 'cool 2)
+    (arrow (+ 100 (* 1.2 fx)) 155 (+ 100 (* 1.2 fx)) (- 155 (* 1.2 fy)) 'cool 2)
+    (text 146 192 "forward" 'centre 'small)
+    (text 200 120 "up" 'small)))
+(if (>= (said) 2) (text 300 40 "x and y: components" 'right 'small 'bold))
+```
+
+---
+
+## A right triangle
+
+The force is the long side of a right triangle. Its components are the
+two short sides.
+
+The side next to the angle is the x component: $F_x = F cos(theta)$.
+
+```say
+(say "The side next to the angle is the x component: F x equals F times the cosine of theta.")
+```
+
+The side across from the angle is the y component: $F_y = F sin(theta)$.
+
+```say
+(say "The side across from the angle is the y component: F y equals F times the sine of theta.")
+```
+
+For 100 newtons at 40 degrees: 100 times cos 40 is 76.6 newtons
+forward. And 100 times sin 40 is 64.3 newtons up.
+
+```figure
+(still
+  (line 60 180 160 180 'grey 1)
+  (line 160 180 160 96 'grey 1)
+  (arrow 60 180 160 96 'ink 2.5)
+  (angle-mark 60 180 30 0 40 "40°")
+  (text 96 128 "F" 'right 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (line 60 180 160 180 'cool 2.5)
+    (text 110 198 "F_x" 'centre 'small)
+    (math 245 70 "F_x = F cos(theta)" 16)))
+(if (>= (said) 2)
+  (begin
+    (line 160 180 160 96 'cool 2.5)
+    (text 168 142 "F_y" 'small)
+    (math 245 110 "F_y = F sin(theta)" 16)))
+(if (>= (said) 3)
+  (begin
+    (text 300 160 "F_x = 76.6 N" 'right 'small 'bold)
+    (text 300 178 "F_y = 64.3 N" 'right 'small 'bold)))
+```
+
+---
+
+## Which is which?
+
+Mixing up sine and cosine is the usual mistake. There is a quick
+check.
+
+Turn the angle down to zero. The rope is level, and the whole pull is
+forward. Cos 0 is 1, so F x is all of F.
+
+Turn it up to 90 degrees. The rope points straight up, and the whole
+pull lifts. Sin 90 is 1.
+
+In between, the pull is shared. More angle: less forward, more lift.
+
+```figure
+(define th (if (= (said) 1) 0 (if (= (said) 2) 90 (if (>= (said) 3) (- 45 (* 45 (cos (/ (* 2 pi (seconds)) 8)))) 40))))
+(define fx (* 100 (cos (deg->rad th))))
+(define fy (* 100 (sin (deg->rad th))))
+(still
+  (line 20 180 300 180 'ink 2)
+  (rect 60 150 60 30 'paper)
+  (frame 60 150 60 30 'ink 2))
+(mc-vec 90 165 100 th 'ink)
+(if (> fx 1) (arrow 90 165 (+ 90 fx) 165 'cool 2))
+(if (> fy 1) (arrow (+ 90 fx) 165 (+ 90 fx) (- 165 fy) 'cool 2))
+(text 300 40 (string-append "angle: " (fmt th 0) "°") 'right 'small 'bold)
+(text 300 60 (string-append "forward: " (fmt fx 1) " N") 'right 'small)
+(text 300 80 (string-append "up: " (fmt fy 1) " N") 'right 'small)
+```
+
+---
+
+## The lift helps
+
+The up component matters. A 25 kilogram sled sits on level snow. Its
+weight is 25 times 9.8: 245 newtons.
+
+Pull it with 120 newtons at 30 degrees. The up part is 120 times sin
+30: 60 newtons. The rope now holds up some of the sled.
+
+Up and down still balance, so the snow pushes up less: 245 minus 60 is
+185 newtons. That is the normal force.
+
+Less normal force means less friction. That is one reason a rope tilted
+up a little can make a heavy load easier to drag.
+
+```figure
+(still
+  (rect 134 104 32 32 'paper)
+  (frame 134 104 32 32 'ink 2)
+  (circle 150 120 2.5 'ink))
+(mc-vec 150 120 73.5 270 'ink "weight 245 N")
+(if (>= (said) 1)
+  (begin
+    (mc-vec 150 120 36 30 'ink "rope 120 N")
+    (arrow 181 120 181 102 'cool 2)
+    (text 188 118 "60 N" 'small)))
+(if (>= (said) 2) (mc-vec 144 120 55.5 90 'ink "F_N 185 N"))
+(if (>= (said) 2) (text 24 120 "245 - 60 = 185" 'small))
+(if (>= (said) 3) (text 300 36 "less F_N: less friction" 'right 'small 'bold))
+```
+
+---
+
+## The recipe
+
+Now take several forces, at any angles. The recipe has three steps.
+
+First, split each force into x and y components, with signs: east and
+north are plus, west and south are minus.
+
+Second, add all the x components, and separately all the y
+components. Along each line, they are just numbers.
+
+Third, join the two sums with the Pythagorean theorem.
+
+```figure
+(still (text 160 40 "forces at any angles" 'centre 'body 'bold))
+(if (>= (said) 1) (text 40 84 "1  split each into x and y" 'body))
+(if (>= (said) 2) (text 40 120 "2  add the x's; add the y's" 'body))
+(if (>= (said) 3)
+  (begin
+    (text 40 156 "3  join them:" 'body)
+    (math 170 194 "F = sqrt(F_x^2 + F_y^2)" 18)))
+```
+
+---
+
+## An example, slowly
+
+Two ropes pull a crate. One pulls 100 newtons east. The other pulls 50
+newtons at 60 degrees north of east.
+
+Split them. The first is all x: 100. The second has x equal to 50 cos
+60, which is 25, and y equal to 50 sin 60, about 43.3.
+
+Add. The x sum is 100 plus 25: 125 newtons. The y sum is 43.3 newtons.
+
+Join them: the square root of 125 squared plus 43.3 squared. That is
+about 132 newtons. Less than 150, since the ropes don't pull the same
+way.
+
+```figure
+(still
+  (rect 66 186 28 28 'paper)
+  (frame 66 186 28 28 'ink 2))
+(mc-vec 80 200 100 0 'ink)
+(text 140 214 "100 N" 'centre 'small)
+(mc-vec 80 200 50 60 'ink "50 N")
+(if (>= (said) 1) (text 24 40 "x: 100 and 25    y: 0 and 43.3" 'small))
+(if (>= (said) 2) (text 24 60 "sums: x = 125 N, y = 43.3 N" 'small))
+(if (>= (said) 2)
+  (begin
+    (arrow 180 200 205 200 'cool 2)
+    (arrow 205 200 205 156.7 'cool 2)))
+(if (>= (said) 3)
+  (begin
+    (arrow 80 200 205 156.7 'warm 2.5)
+    (text 24 84 "sqrt(125^2 + 43.3^2) = 132 N" 'small 'bold)))
+```
+
+---
+
+## A wire never quite straight
+
+Components explain something odd. Hang a 20 newton picture from the
+middle of a wire, and pull the wire nearly straight.
+
+Each half tilts up only 10 degrees. Only its up component holds the
+picture, so each half must give 10 newtons up.
+
+So the pull in each half, T, times sin 10 degrees, is 10. Sin 10 is
+only about 0.17, so T is about 58 newtons: nearly three times the
+picture's weight.
+
+The straighter the wire, the harder it must pull. A loaded wire can
+never be pulled perfectly straight.
+
+```figure
+(define a (if (>= (said) 3) (+ 17.5 (* 12.5 (cos (/ (* 2 pi (seconds)) 8)))) 10))
+(define sag (+ 80 (* 120 (tan (deg->rad a)))))
+(define T (/ 10 (sin (deg->rad a))))
+(still
+  (rect 34 60 6 140 'grey)
+  (rect 280 60 6 140 'grey))
+(line 40 80 160 sag 'ink 1.5)
+(line 160 sag 280 80 'ink 1.5)
+(rect 140 (+ sag 8) 40 30 'paper)
+(frame 140 (+ sag 8) 40 30 'ink 1.5)
+(line 160 sag 160 (+ sag 8) 'ink 1)
+(text 300 40 (string-append "tilt: " (fmt a 0) "°") 'right 'small)
+(if (>= (said) 1) (text 24 40 "each half: 10 N up" 'small))
+(if (>= (said) 2) (text 160 214 (string-append "T = 10 / sin " (fmt a 0) "° = " (fmt T 0) " N") 'centre 'body 'bold))
+```
+
+---
+
+## In short
+
+A force at an angle has components: F cos theta along x, next to the
+angle, and F sin theta along y.
+
+To add forces at angles, add the x parts, add the y parts, and join
+the sums with the Pythagorean theorem.
+
+Check your sine and cosine at zero and 90 degrees. Now you practice.
+
+```figure
+(math 160 50 "F_x = F cos(theta)" 20)
+(math 160 90 "F_y = F sin(theta)" 20)
+(if (>= (said) 1) (text 160 150 "add x's, add y's, then join" 'centre 'body 'bold))
+(if (>= (said) 2) (text 160 190 "0°: all x    90°: all y" 'centre 'small))
+```

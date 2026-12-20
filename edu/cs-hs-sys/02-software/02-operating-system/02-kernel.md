@@ -184,3 +184,313 @@ exchange, each part is small enough to understand on its own.
 So: the kernel is the core of the operating system; Zeitlos keeps it
 small, as a microkernel, and runs its file system, USB and network as
 programs it can restart.
+
+# Lecture
+
+## The core
+
+At the heart of an operating system is its kernel. It is always in
+memory, and it runs with full control of the machine.
+
+The kernel decides which program runs, and which memory each program
+may use.
+
+Programs cannot do those things for themselves. When they need
+something only the kernel may do, they ask it.
+
+```figure
+(still
+  (sy2-box 30 40 70 30 "app" #f)
+  (sy2-box 125 40 70 30 "app" #f)
+  (sy2-box 220 40 70 30 "app" #f)
+  (rect 30 100 260 40 'grey)
+  (frame 30 100 260 40 'ink 3)
+  (sy2-box 100 108 120 24 "kernel" #t)
+  (sy2-box 30 160 260 30 "hardware" #f))
+(if (>= (said) 1) (text 160 212 "decides: who runs, which memory" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (arrow 65 72 65 98 'ink 1.5)
+    (arrow 160 72 160 98 'ink 1.5)
+    (arrow 255 72 255 98 'ink 1.5)))
+```
+
+---
+
+## Drivers
+
+Every device needs a driver: the part of the system that operates that
+one device.
+
+The driver knows which device registers to write, in what order, and
+what the answers mean. You met device registers in the first part of
+this course.
+
+Everything else uses the device through a simpler interface. An app
+says "save this file". Only the SD card's driver knows the card's own
+commands.
+
+```figure
+(still (sy2-flow 25 80 66 32 36 '("app" "driver" "SD card") -1))
+(if (>= (said) 1)
+  (begin
+    (text 211 66 "registers" 'centre 'small)
+    (frame 125 78 70 36 'warm 2)))
+(if (>= (said) 2)
+  (begin
+    (text 109 140 "save" 'centre 'small 'bold)
+    (text 211 140 "card commands" 'centre 'small 'bold)
+    (text 160 190 "the details stay in the driver" 'centre 'small)))
+```
+
+---
+
+## How much in the core?
+
+So here is the biggest choice in designing an operating system: how
+much of it belongs in the kernel?
+
+Deciding who runs and handing out memory must be in the kernel. But
+what about drivers, the network, and the file systems, the software
+that keeps named files on a storage device?
+
+There are two main answers.
+
+```figure
+(still
+  (rect 40 70 120 80 'grey)
+  (frame 40 70 120 80 'ink 3)
+  (sy2-box 55 80 90 26 "who runs" #f)
+  (sy2-box 55 114 90 26 "memory" #f)
+  (text 100 170 "kernel" 'centre 'small 'bold))
+(if (>= (said) 1)
+  (begin
+    (sy2-box 200 60 90 26 "drivers" #f)
+    (sy2-box 200 97 90 26 "network" #f)
+    (sy2-box 200 134 90 26 "files" #f)
+    (text 180 115 (if (= 0 (modulo (floor (seconds)) 2)) "in?" "out?") 'centre 'small 'bold)))
+(if (>= (said) 2) (text 160 205 "two answers" 'centre 'body 'bold))
+```
+
+---
+
+## Monolithic
+
+The first answer is a monolithic kernel. Everything goes into one big
+privileged program: who runs, memory, drivers, networking and file
+systems.
+
+Linux is monolithic. Inside it, every part can call every other part
+directly, and that is fast.
+
+```figure
+(still
+  (sy2-box 40 30 240 36 "apps" #f)
+  (rect 40 84 240 110 'grey)
+  (frame 40 84 240 110 'ink 3)
+  (sy2-box 60 104 90 30 "files" #f)
+  (sy2-box 170 104 90 30 "network" #f)
+  (sy2-box 60 144 90 30 "usb" #f)
+  (sy2-box 170 144 90 30 "who runs" #f))
+(text 160 214 "one big kernel" 'centre 'small 'bold)
+(if (>= (said) 1)
+  (begin
+    (arrow 152 119 168 119 'ink 1.5)
+    (arrow 105 136 105 142 'ink 1.5)
+    (arrow 152 159 168 159 'ink 1.5)))
+```
+
+---
+
+## One bug, all down
+
+But every part also runs with the kernel's full power. Say the USB
+driver has a bug that writes over the wrong memory.
+
+Nothing stops it. It can scribble over the file system's data, or the
+kernel's own tables. The whole system can crash.
+
+And the bigger the kernel grows, the more places such a bug can hide.
+
+```figure
+(define t (seconds))
+(still
+  (rect 40 50 240 110 'grey)
+  (frame 40 50 240 110 'ink 3)
+  (sy2-box 60 70 90 30 "files" #f)
+  (sy2-box 170 70 90 30 "network" #f)
+  (sy2-box 170 110 90 30 "who runs" #f))
+(sy2-box 60 110 90 30 "usb" #t)
+(if (= 0 (modulo (floor (* 2 t)) 2)) (frame 56 106 98 38 'bad 2))
+(if (>= (said) 1)
+  (begin
+    (path (list 105 108 120 96 98 88 140 80 110 72) 'bad 2)
+    (path (list 150 118 180 104 200 92 230 112 250 84) 'bad 2)
+    (text 160 190 "the whole system can crash" 'centre 'body 'bold)))
+(if (>= (said) 2) (text 160 214 "bigger kernel, more hiding places" 'centre 'small))
+```
+
+---
+
+## Microkernel
+
+The second answer is a microkernel. It keeps only the essentials:
+deciding who runs, memory, messages and interrupts.
+
+File systems, drivers and networking run outside it, as ordinary
+programs.
+
+They ask each other for work with messages. A message is a small piece
+of data that one program sends to another, through the kernel.
+
+```figure
+(define ph (/ (modulo (seconds) 2) 2))
+(still
+  (rect 40 150 240 50 'grey)
+  (frame 40 150 240 50 'ink 3)
+  (sy2-box 90 162 140 26 "small kernel" #t))
+(if (>= (said) 1)
+  (begin
+    (sy2-box 20 40 60 36 "app" #f)
+    (sy2-box 90 40 60 36 "fs" #f)
+    (sy2-box 160 40 60 36 "usb" #f)
+    (sy2-box 230 40 70 36 "net" #f)
+    (text 160 110 "ordinary programs" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (line 50 78 140 160 'ink 1)
+    (line 140 160 120 78 'ink 1)
+    (circle (if (< ph 0.5) (lerp 50 140 (* 2 ph)) (lerp 140 120 (- (* 2 ph) 1)))
+            (if (< ph 0.5) (lerp 78 160 (* 2 ph)) (lerp 160 78 (- (* 2 ph) 1))) 5 'warm)
+    (text 248 120 "a message" 'centre 'small 'bold)))
+```
+
+---
+
+## Zeitlos is a microkernel
+
+Zeitlos is a microkernel. Its kernel decides who runs, manages memory,
+passes messages, routes interrupts and enforces memory protection.
+
+It keeps a few small services of its own, such as the console. The file
+system, the USB host and the network are driver programs, called fs,
+usb and net.
+
+They are loaded from flash or from the card, and they share the CPU
+like any other program. The kernel itself must fit in 160 kilobytes of
+flash.
+
+```figure
+(still
+  (rect 30 110 260 50 'grey)
+  (frame 30 110 260 50 'ink 3)
+  (sy2-box 46 122 120 26 "Zeitlos kernel" #t)
+  (text 160 182 "who runs, memory, messages," 'centre 'small)
+  (text 160 200 "interrupts, protection" 'centre 'small))
+(if (>= (said) 1)
+  (begin
+    (sy2-box 184 122 90 26 "console" #f)
+    (sy2-box 40 46 60 30 "fs" #f)
+    (sy2-box 130 46 60 30 "usb" #f)
+    (sy2-box 220 46 60 30 "net" #f)))
+(if (>= (said) 2) (text 160 99 "kernel: fits in 160 KB" 'centre 'small 'bold))
+```
+
+```sources
+(source "Zeitlos docs: kernel.md, The kernel; The kernel image budget")
+```
+
+---
+
+## When a driver crashes
+
+Here is the reward. Say fs, the file system program, crashes.
+
+In a monolithic kernel, that could bring down everything. In Zeitlos,
+it is one program that stopped. The kernel starts fs again a second
+later.
+
+It will not do this without end, though: at most three times a
+minute.
+
+```figure
+(define t (if (>= (said) 1) (modulo (seconds) 6) 0))
+(define up (or (< t 2) (>= t 3)))
+(sy2-box 110 50 100 36 "fs" up)
+(if (not up)
+  (begin
+    (line 110 50 210 86 'bad 2)
+    (line 110 86 210 50 'bad 2)))
+(text 160 114 (cond ((< t 2) "running") ((< t 3) "crashed") (else "started again")) 'centre 'small 'bold)
+(if (>= (said) 1)
+  (begin
+    (line 40 150 280 150 'ink 1)
+    (circle (+ 40 (* 40 t)) 150 4 'warm)
+    (line 120 144 120 156 'ink 1.5)
+    (text 120 172 "crash" 'centre 'small)
+    (line 160 144 160 156 'ink 1.5)
+    (text 168 172 "1 s later" 'left 'small)))
+(if (>= (said) 2) (text 160 208 "at most 3 restarts a minute" 'centre 'small 'bold))
+```
+
+```sources
+(source "Zeitlos docs: fs_driver.md, Restarting")
+```
+
+---
+
+## The price
+
+A microkernel pays for this safety with time. Asking a driver for work
+is a message there and a message back, where a monolithic kernel would
+make one direct call.
+
+Careful design keeps that cost small. And in exchange, each part is
+small enough to understand on its own.
+
+```figure
+(define ph (/ (modulo (seconds) 2) 2))
+(still
+  (text 30 52 "monolithic" 'left 'small 'bold)
+  (sy2-box 40 60 80 28 "caller" #f)
+  (sy2-box 200 60 80 28 "files" #f)
+  (arrow 122 74 198 74 'ink 1.5)
+  (text 160 108 "one call" 'centre 'small)
+  (text 30 132 "microkernel" 'left 'small 'bold)
+  (sy2-box 40 140 80 28 "app" #f)
+  (sy2-box 200 140 80 28 "fs" #f)
+  (line 122 154 198 154 'ink 1))
+(circle (if (< ph 0.5) (lerp 124 196 (* 2 ph)) (lerp 196 124 (- (* 2 ph) 1))) 154 4 'warm)
+(text 160 186 "a message there, one back" 'centre 'small)
+(if (>= (said) 1) (text 160 210 "small parts, easy to follow" 'centre 'small 'bold))
+```
+
+---
+
+## In short
+
+The kernel is the core of the operating system. It is always in memory,
+in full control, and decides who runs and what memory each program may
+use.
+
+A monolithic kernel holds everything. A microkernel holds only the
+essentials, and the rest run as programs that send messages.
+
+Zeitlos is a microkernel. Its fs, usb and net run as programs that the
+kernel can restart.
+
+Next, the practice: kernels, drivers and messages.
+
+```figure
+(still
+  (rect 40 130 240 44 'grey)
+  (frame 40 130 240 44 'ink 3)
+  (sy2-box 100 139 120 26 "kernel" #t))
+(if (>= (said) 1)
+  (begin
+    (sy2-box 40 50 70 30 "fs" #f)
+    (sy2-box 125 50 70 30 "usb" #f)
+    (sy2-box 210 50 70 30 "net" #f)
+    (text 160 112 "programs, with messages" 'centre 'small)))
+(if (>= (said) 2) (text 160 205 "Zeitlos: a microkernel" 'centre 'body 'bold))
+```

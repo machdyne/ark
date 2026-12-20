@@ -173,3 +173,262 @@ mostly salty water.
 Conductors have free electrons, insulators hold theirs tightly, and
 semiconductors free more electrons with heat, light or a little of
 another element.
+
+# Lecture
+
+## Where does the charge go?
+
+Rub one end of a plastic rod, and that end stays charged. The other end
+stays neutral.
+
+Give a metal ball some charge, and the charge is all over it at once.
+
+The difference lies inside the materials: in how tightly their atoms
+hold on to their electrons.
+
+```figure
+(still
+  (rect 30 70 140 20 'grey)
+  (frame 30 70 140 20 'ink 1.5)
+  (text 100 60 "plastic" 'centre 'small))
+(for-range 0 4 (lambda (i) (el-charge (+ 40 (* 12 i)) 80 -1 5)))
+(if (>= (said) 1)
+  (begin
+    (circle 240 140 36 'grey)
+    (ring 240 140 36 'ink 1.5)
+    (text 240 200 "metal" 'centre 'small)
+    (for-range 0 8
+      (lambda (i)
+        (let ((a (* i 0.785)))
+          (el-charge (+ 240 (* 36 (cos a))) (- 140 (* 36 (sin a))) -1 5))))))
+(if (>= (said) 2) (text 24 150 "it is in the atoms" 'small 'bold))
+```
+
+---
+
+## Free electrons
+
+In a metal, each atom lets go of one or more of its outer electrons.
+
+These free electrons wander through the whole piece of metal. They
+belong to no one atom.
+
+A material in which charge moves easily is a conductor. Copper,
+aluminum and silver are good conductors.
+
+The atoms themselves stay in their places. Only the electrons move.
+
+```figure
+(define t (seconds))
+(define (fr u) (- u (floor u)))
+(still
+  (frame 30 40 260 150 'ink 1.5)
+  (for-range 0 20
+    (lambda (i) (circle (+ 56 (* 52 (modulo i 5))) (+ 62 (* 34 (quotient i 5))) 9 'grey))))
+(if (>= (said) 1)
+  (for-range 0 12
+    (lambda (i)
+      (dot (+ 36 (* 248 (fr (+ (* i 0.37) (* t (+ 0.03 (* 0.006 (modulo i 5))) (if (odd? i) 1 -1))))))
+           (+ 78 (* 34 (modulo i 4)) (* 6 (sin (+ i (* 1.3 t)))))
+           'ink))))
+(if (>= (said) 2) (text 160 212 "a conductor: copper, aluminum, silver" 'centre 'small 'bold))
+(if (>= (said) 3) (text 300 32 "atoms: grey, staying put" 'right 'tiny))
+```
+
+---
+
+## Held tight
+
+In plastic, rubber, glass, dry wood and dry air, each electron is held
+tightly by its own atom.
+
+Charge cannot move through such a material. It is an insulator.
+
+So the rubbed end of a plastic rod stays charged. The extra electrons
+stay right where the rubbing put them.
+
+```figure
+(define t (seconds))
+(still
+  (frame 30 40 260 150 'ink 1.5)
+  (for-range 0 20
+    (lambda (i) (circle (+ 56 (* 52 (modulo i 5))) (+ 62 (* 34 (quotient i 5))) 9 'grey))))
+(for-range 0 12
+  (lambda (i)
+    (let ((ax (+ 56 (* 52 (modulo (* i 3) 5)))) (ay (+ 62 (* 34 (modulo i 4)))))
+      (dot (+ ax (* 13 (cos (+ i (* 2 t))))) (+ ay (* 13 (sin (+ i (* 2 t))))) 'ink))))
+(if (>= (said) 1) (text 160 212 "an insulator: each electron stays home" 'centre 'small 'bold))
+```
+
+---
+
+## Spreading out
+
+On a conductor, extra charge spreads out. Like charges repel, so extra
+electrons push each other as far apart as they can.
+
+They end up spread over the outer surface.
+
+Stand a charged metal ball on a glass rod, and it keeps its charge. The
+glass will not let the charge flow away.
+
+```figure
+(define f (min 1 (/ (seconds) 4)))
+(still
+  (circle 160 100 50 'grey)
+  (ring 160 100 50 'ink 1.5))
+(for-range 0 8
+  (lambda (i)
+    (let* ((a0 (+ 3.6 (* 0.12 i)))
+           (a1 (* i 0.785))
+           (a (+ a0 (* f (- a1 a0)))))
+      (el-charge (+ 160 (* 44 (cos a))) (- 100 (* 44 (sin a))) -1 5))))
+(if (>= (said) 1) (text 300 40 "spread over the surface" 'right 'small))
+(if (>= (said) 2)
+  (begin
+    (rect 154 150 12 50 'paper)
+    (frame 154 150 12 50 'ink 1.5)
+    (line 120 200 200 200 'ink 2)
+    (text 180 186 "glass" 'small)))
+```
+
+---
+
+## Sharing, slowly
+
+Here is one slowly. Metal ball A carries 40 extra electrons. It
+touches ball B, the same size and neutral, which stands on glass.
+
+The two balls now make one conductor. The extra electrons repel each
+other, and spread over both.
+
+The balls are the same, so they share equally: 20 each. Pull them
+apart, and each carries minus 20 e.
+
+The total is still minus 40 e. Charge was moved, not made.
+
+Had ball B been plastic, almost nothing would have moved. The electrons
+could not spread into it.
+
+```figure
+(still
+  (ring 110 110 34 'ink 1.5)
+  (ring 178 110 34 'ink 1.5)
+  (text 110 170 "A" 'centre 'body 'bold)
+  (text 178 170 "B" 'centre 'body 'bold))
+(define n (if (>= (said) 2) 20 (if (= (said) 1) (min 20 (floor (* 4 (seconds)))) 0)))
+(text 110 114 (string-append "-" (fmt (- 40 n) 0) " e") 'centre 'small 'bold)
+(text 178 114 (if (= n 0) "0" (string-append "-" (fmt n 0) " e")) 'centre 'small 'bold)
+(if (>= (said) 3) (text 160 200 "total: -40 e, before and after" 'centre 'small))
+(if (>= (said) 4) (text 300 40 "plastic B: almost no flow" 'right 'small))
+```
+
+---
+
+## In between
+
+Between the two are semiconductors, such as silicon.
+
+At room temperature, few of a semiconductor's electrons are free. Warm
+it, or shine light on it, and more break free, so it conducts better.
+
+Adding a tiny amount of another element also changes how well it
+conducts. That control is what makes computer chips, LEDs and solar
+cells possible.
+
+```figure
+(define t (seconds))
+(define (fr u) (- u (floor u)))
+(define w (if (>= (said) 1) (- 0.5 (* 0.5 (cos (/ (* 2 pi t) 8)))) 0))
+(define n (+ 2 (floor (* 8 w))))
+(still
+  (frame 30 40 260 150 'ink 1.5)
+  (for-range 0 20
+    (lambda (i) (circle (+ 56 (* 52 (modulo i 5))) (+ 62 (* 34 (quotient i 5))) 9 'grey))))
+(for-range 0 n
+  (lambda (i)
+    (dot (+ 36 (* 248 (fr (+ (* i 0.37) (* t 0.04 (if (odd? i) 1 -1))))))
+         (+ 78 (* 34 (modulo i 4)))
+         'ink)))
+(text 160 32 "silicon" 'centre 'small 'bold)
+(if (>= (said) 1) (text 160 210 (string-append "free electrons: " (fmt n 0) "  (warmer: more)") 'centre 'small))
+(if (>= (said) 2) (text 300 32 "chips, LEDs" 'right 'tiny))
+```
+
+---
+
+## You conduct, too
+
+Water with salts in it conducts, and your body is mostly salty water.
+So you are a conductor too.
+
+Walk across a carpet in dry weather, then reach for a metal doorknob.
+A small spark jumps, as charge rushes between you and the metal.
+
+Reach for a wooden door instead, and you feel nothing. Dry wood is an
+insulator.
+
+```figure
+(still
+  (circle 220 110 14 'grey)
+  (ring 220 110 14 'ink 1.5)
+  (rect 234 104 40 12 'grey)
+  (text 240 150 "metal knob" 'centre 'small))
+(define x (+ 60 (* 30 (min 1 (/ (mc-mod (seconds) 3) 2)))))
+(line 30 110 (+ x 70) 110 'ink 6)
+(if (and (>= (said) 1) (> (mc-mod (seconds) 3) 2))
+  (path (list (+ x 72) 110 (+ x 80) 104 (+ x 88) 116 (+ x 96) 106 206 110) 'ink 2))
+(if (>= (said) 0) (text 24 60 "salty water: a conductor" 'small))
+(if (>= (said) 2) (text 160 200 "dry wood: no spark" 'centre 'small 'bold))
+```
+
+---
+
+## Using both, safely
+
+A power cord uses both kinds. Copper inside carries the charge where it
+is needed. A plastic coat keeps it from reaching your hand.
+
+So never touch or use a cord whose plastic coat is cracked, or worn
+through to the metal. Charge could flow from the bare wire through your
+body. Leave it unplugged, and have it replaced.
+
+And keep plugs, sockets and switches away from water and wet hands.
+
+```figure
+(still
+  (circle 100 110 40 'paper)
+  (ring 100 110 40 'ink 2)
+  (circle 100 110 20 'grey)
+  (ring 100 110 20 'ink 1)
+  (text 100 176 "copper inside" 'centre 'small)
+  (text 100 192 "plastic coat" 'centre 'small))
+(if (>= (said) 1)
+  (begin
+    (line 180 110 290 110 'ink 6)
+    (rect 226 104 22 12 'paper)
+    (line 226 110 248 110 'grey 3)
+    (text 237 140 "worn: do not use" 'centre 'small 'bold)))
+(if (>= (said) 2) (text 300 40 "keep away from water" 'right 'small 'bold))
+```
+
+---
+
+## In short
+
+Conductors, like metals, have free electrons, so charge moves easily
+through them.
+
+Insulators, like plastic, glass and rubber, hold their electrons tight.
+
+Semiconductors, like silicon, conduct a little, and more with heat,
+light or a trace of another element. Now you practice.
+
+```figure
+(text 40 70 "conductor" 'body 'bold)
+(text 170 70 "free electrons" 'small)
+(if (>= (said) 1)
+  (begin (text 40 110 "insulator" 'body 'bold) (text 170 110 "held tight" 'small)))
+(if (>= (said) 2)
+  (begin (text 40 150 "semiconductor" 'body 'bold) (text 170 150 "more when warm" 'small)))
+```

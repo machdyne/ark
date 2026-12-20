@@ -149,3 +149,257 @@ Now you finish one.
 ---
 
 So in uniform circular motion the velocity keeps turning, which is an acceleration toward the center, the centripetal acceleration $a_c = v^2 / r$.
+
+# Lecture
+
+## A steady speed, still accelerating
+
+A car drives round a circular track at a steady 20 meters per second.
+Its speedometer needle never moves.
+
+Is it accelerating? Yes. Acceleration is any change in velocity, and
+the direction of this velocity keeps turning.
+
+So accelerating does not only mean speeding up. Slowing down counts,
+and so does turning.
+
+```figure
+(still
+  (ring 110 120 70 'ink 1.5)
+  (circle 110 120 3 'ink))
+(define ang (* 360 (/ (mc-mod (seconds) 6) 6)))
+(mc-round 110 120 70 ang (if (>= (said) 1) 40 0) 0 'warm)
+(text 300 50 "speed: 20 m/s" 'right 'small 'bold)
+(if (>= (said) 1) (text 300 70 "direction: turning" 'right 'small))
+(if (>= (said) 2)
+  (begin
+    (text 300 150 "speeding up," 'right 'small)
+    (text 300 168 "slowing down," 'right 'small)
+    (text 300 186 "or turning" 'right 'small 'bold)))
+```
+
+---
+
+## Which way?
+
+Which way is this acceleration? Take the velocity at two nearby
+points, and put the two arrows tail to tail.
+
+The arrow from the first tip to the second tip is the change in
+velocity, delta v.
+
+It points into the circle. Bring the two points closer together, and
+it points straight at the center.
+
+```figure
+(define d (if (>= (said) 2) (+ 10 (* 15 (+ 1 (cos (/ (* 2 pi (seconds)) 6))))) 40))
+(define r (deg->rad d))
+(define a (deg->rad (+ 90 d)))
+(define px (+ 130 (* 70 (cos a))))
+(define py (- 120 (* 70 (sin a))))
+(still
+  (ring 130 120 70 'ink 1)
+  (circle 130 120 3 'ink))
+(mc-vec 130 50 50 180 'ink "v1")
+(mc-vec px py 50 (+ 180 d) 'ink "v2")
+(if (>= (said) 1)
+  (begin
+    (text 250 40 "tails together" 'centre 'small)
+    (mc-vec 270 80 50 180 'ink)
+    (mc-vec 270 80 50 (+ 180 d) 'ink)
+    (arrow 220 80 (- 270 (* 50 (cos r))) (+ 80 (* 50 (sin r))) 'warm 2)
+    (text 250 170 "delta v" 'centre 'small 'bold)))
+(if (>= (said) 2) (text 250 200 "points inward" 'centre 'small))
+```
+
+---
+
+## Seeking the center
+
+So the acceleration points toward the center. It is called centripetal
+acceleration, from Latin words for seeking the center.
+
+All the way round, the velocity points along the circle, and the
+acceleration points inward, at a right angle to it.
+
+Because it is always sideways to the motion, it turns the object
+without speeding it up or slowing it down.
+
+```figure
+(still
+  (ring 120 120 70 'ink 1.5)
+  (circle 120 120 3 'ink))
+(define ang (* 360 (/ (mc-mod (seconds) 6) 6)))
+(mc-round 120 120 70 ang (if (>= (said) 1) 40 0) 30 'warm)
+(text 300 50 "a: toward the center" 'right 'small 'bold)
+(if (>= (said) 1) (text 300 70 "v: along the circle" 'right 'small))
+(if (>= (said) 2) (text 300 200 "sideways: turns it" 'right 'small))
+```
+
+---
+
+## How big?
+
+How big is it? For an object at speed v on a circle of radius r:
+$a_c = v^2 / r$.
+
+```say
+(say "How big is it? For an object at speed v on a circle of radius r: a c equals v squared over r.")
+```
+
+Check the units. Meters per second, squared, is meters squared per
+second squared. Divide by meters, and you are left with meters per
+second squared: an acceleration.
+
+So more speed means more acceleration, and a tighter circle means more
+too.
+
+```figure
+(math 160 60 "a_c = v^2 / r" 28)
+(if (>= (said) 1)
+  (begin
+    (text 160 120 "(m/s)^2 / m = m^2/s^2 / m" 'centre 'small)
+    (text 160 140 "= m/s^2" 'centre 'small 'bold)))
+(if (>= (said) 2)
+  (begin
+    (text 160 184 "faster: more" 'centre 'body)
+    (text 160 206 "tighter circle: more" 'centre 'body)))
+```
+
+---
+
+## Why the square?
+
+Why is the speed squared? Double the speed, and two things happen.
+
+The velocity arrow is twice as long. So turning it by the same angle
+is twice the change.
+
+And the object goes round twice as fast, so it turns that arrow twice
+as quickly. Two times two: four times the acceleration.
+
+```figure
+(still
+  (ring 80 110 50 'ink 1)
+  (ring 240 110 50 'ink 1)
+  (text 80 190 "speed v" 'centre 'small)
+  (text 240 190 "speed 2v" 'centre 'small))
+(define t (seconds))
+(mc-round 80 110 50 (* 360 (/ (mc-mod t 4) 4)) (if (>= (said) 1) 20 0) (if (>= (said) 2) 8 0) 'warm)
+(mc-round 240 110 50 (* 360 (/ (mc-mod t 2) 2)) (if (>= (said) 1) 40 0) (if (>= (said) 2) 32 0) 'warm)
+(if (>= (said) 2)
+  (begin
+    (text 80 210 "a" 'centre 'small 'bold)
+    (text 240 210 "4 a" 'centre 'small 'bold)))
+```
+
+---
+
+## An example, slowly
+
+A cyclist rounds a curve of radius 16 meters at 8 meters per second.
+What is the cyclist's centripetal acceleration?
+
+Square the speed first: 8 squared is 64.
+
+Divide by the radius: 64 over 16 is 4 meters per second squared,
+toward the center of the curve.
+
+A common slip is v over r, which gives only 0.5. Square the speed.
+Compared with g, 4 is about 0.4 g.
+
+```figure
+(define f (mc-mod (seconds) 4))
+(define ang (+ 270 (* 22.5 f)))
+(still (arc 170 60 110 270 360 'grey 1.5))
+(mc-round 170 60 110 ang 0 30 'warm)
+(text 24 36 "v = 8 m/s, r = 16 m" 'body)
+(if (>= (said) 1) (text 24 64 "8^2 = 64" 'body))
+(if (>= (said) 2) (text 24 92 "64 / 16 = 4 m/s^2" 'body 'bold))
+(if (>= (said) 3) (text 24 120 "not 8 / 16 = 0.5" 'small))
+```
+
+---
+
+## Slow down for curves
+
+This is why roads post lower speeds on sharp curves. Take a curve of
+radius 25 meters.
+
+At 10 meters per second, a car needs 100 over 25: 4 meters per second
+squared.
+
+At 20 meters per second, it needs 400 over 25: 16. That is more than
+g, far more than tires on a road can give. The car cannot turn that
+tightly, and runs wide, off the outside of the curve.
+
+```figure
+(define f (/ (mc-mod (seconds) 4) 4))
+(still
+  (arc 60 200 110 0 90 'ink 2)
+  (text 300 40 "r = 25 m" 'right 'small))
+(if (>= (said) 1)
+  (begin
+    (circle (+ 60 (* 110 (sin (* f 1.5708)))) (- 200 (* 110 (cos (* f 1.5708)))) 5 'cool)
+    (text 300 170 "10 m/s: 4 m/s^2" 'right 'small)))
+(if (>= (said) 2)
+  (begin
+    (circle (+ 60 (* 200 f)) 90 5 'warm)
+    (text 300 190 "20 m/s: 16 m/s^2" 'right 'small 'bold)
+    (text 300 210 "more than g" 'right 'small)))
+```
+
+---
+
+## You are accelerating now
+
+Even you are accelerating right now. At the equator, the Earth's turn
+carries you at about 465 meters per second, on a circle of radius
+6,378 kilometers.
+
+465 squared, over 6,378,000 meters, is about 0.034 meters per second
+squared.
+
+That is about 300 times smaller than g. Far too small to notice.
+
+```figure
+(still
+  (circle 80 120 55 'sky)
+  (ring 80 120 55 'ink 1.5)
+  (circle 80 120 3 'ink))
+(define ang (* 360 (/ (mc-mod (seconds) 8) 8)))
+(mc-round 80 120 55 ang 0 20 'warm)
+(text 148 60 "v = about 465 m/s" 'small)
+(text 148 80 "r = 6,378 km" 'small)
+(if (>= (said) 1) (text 148 120 "a = 465^2 / 6,378,000" 'small))
+(if (>= (said) 1) (text 148 140 "= 0.034 m/s^2" 'small 'bold))
+(if (>= (said) 2) (text 148 180 "about g / 300" 'small))
+```
+
+```sources
+(source "NASA, Earth Fact Sheet")
+```
+
+---
+
+## In short
+
+Going round a circle at a steady speed is still accelerating, because
+the velocity turns.
+
+The acceleration points toward the center: centripetal acceleration.
+Its size is v squared over r.
+
+Double the speed, and it grows four times. Now you practice.
+
+```figure
+(still
+  (ring 80 120 50 'ink 1.5)
+  (circle 80 120 3 'ink))
+(define ang (* 360 (/ (mc-mod (seconds) 5) 5)))
+(mc-round 80 120 50 ang 30 20 'warm)
+(text 160 50 "steady speed," 'small)
+(text 160 68 "v keeps turning" 'small)
+(if (>= (said) 1) (math 220 120 "a_c = v^2 / r" 22))
+(if (>= (said) 2) (text 160 190 "2 v: 4 a" 'small 'bold))
+```

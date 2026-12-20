@@ -129,3 +129,224 @@ Now one for you.
 ```
 
 Packing with 1/2-unit cubes and multiplying the edge lengths give the same volume.
+
+# Lecture
+
+## A bigger box
+
+Last time, you saw that 8 cubes with edges of one half unit fill a
+unit cube. So each one is one eighth of a cubic unit.
+
+Now use them to fill a bigger box. This rectangular prism is 2 and a
+half units long, 1 unit wide, and 1 and a half units tall.
+
+This is a drawing of a solid. The edges that go back are drawn shorter
+and slanted.
+
+```figure
+(still (text 160 45 "a small cube: 1/8 cubic unit" 'centre 'small 'bold))
+(if (>= (said) 1)
+  (begin
+    (m6p4-boxo 60 190 2.5 1 1.5 52)
+    (text 125 210 "2 1/2" 'centre 'small)
+    (text 52 155 "1 1/2" 'right 'small)
+    (text 222 188 "1" 'small)))
+(if (>= (said) 2) (text 160 75 "a drawing of a solid" 'centre 'small))
+```
+
+---
+
+## Halves along each edge
+
+Fill it with the small cubes. How many fit along each edge?
+
+2 and a half units hold 5 halves. So 5 cubes fit across.
+
+1 unit holds 2 halves, so 2 cubes fit from front to back. And 1 and a
+half units hold 3 halves, so 3 cubes fit up.
+
+```figure
+(still (m6p4-box 60 190 5 2 3 26))
+(if (>= (said) 1) (text 125 210 "5 across" 'centre 'small 'bold))
+(if (>= (said) 2)
+  (begin
+    (text 52 155 "3 up" 'right 'small 'bold)
+    (text 218 180 "2 back" 'left 'small 'bold)))
+```
+
+---
+
+## Count by layers
+
+Count them layer by layer. The bottom layer is 5 across and 2 back.
+That is 10 cubes.
+
+There are 3 layers like that. 3 times 10 is 30. So 30 small cubes fill
+the prism.
+
+```figure
+(m6p4-box 60 190 5 2 (if (>= (said) 1) 3 1) 26)
+(text 255 60 "1 layer: 10" 'centre 'small)
+(if (>= (said) 1) (text 255 85 "3 layers: 30" 'centre 'small 'bold))
+```
+
+---
+
+## From cubes to cubic units
+
+But 30 is a count of small cubes, not the volume in cubic units. Each
+small cube is only one eighth of a cubic unit.
+
+So the volume is 30 eighths. Every 8 small cubes make 1 cubic unit. 24
+of them make 3 cubic units, and 6 are left over.
+
+6 eighths is 3 quarters. So the volume is 3 and 3 quarters cubic
+units.
+
+```figure
+(still (math 160 50 "30 * (1/8) = 30/8"))
+(if (>= (said) 1)
+  (begin
+    (text 160 100 "24 cubes: 3 cubic units" 'centre 'body)
+    (text 160 125 "6 left: 6/8" 'centre 'body)))
+(if (>= (said) 2) (math 160 175 "30/8 = 3 3/4" 24))
+```
+
+---
+
+## Multiply the edges
+
+Now multiply the three edge lengths instead.
+
+2 and a half is 5 halves, and 1 and a half is 3 halves. So the product
+is 5 halves, times 1, times 3 halves.
+
+That is 15 quarters, which is 3 and 3 quarters. It is the same volume
+as counting gave.
+
+```figure
+(still (math 160 50 "2 1/2 * 1 * 1 1/2"))
+(if (>= (said) 1) (math 160 100 "(5/2) * 1 * (3/2)"))
+(if (>= (said) 2)
+  (begin
+    (math 160 150 "= 15/4 = 3 3/4" 24)
+    (text 160 195 "the same as counting" 'centre 'small 'bold)))
+```
+
+---
+
+## Why they agree
+
+Why do the two ways agree? Write the 1 unit as 2 halves.
+
+Then the tops of the fractions are 5, 2 and 3. Their product, 30,
+counts the small cubes.
+
+The bottoms are 2, 2 and 2. Their product, 8, is how many small cubes
+fill a unit cube. So the product is 30 eighths, just as you counted.
+
+```figure
+(still (math 160 55 "(5/2) * (2/2) * (3/2)"))
+(if (>= (said) 1) (text 160 110 "tops: 5, 2, 3 make 30 cubes" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (text 160 140 "bottoms: 2, 2, 2 make 8" 'centre 'small)
+    (math 160 185 "30/8" 24)))
+```
+
+---
+
+## Three slips
+
+Three slips are common. One is to count only one layer, 10, or only
+the front, 15.
+
+Another is to give 30 as the volume. 30 is the number of small cubes.
+Divide by 8 to get cubic units.
+
+The last is to add the edges. 2 and a half plus 1 plus 1 and a half is
+5, but volume multiplies the edges.
+
+```figure
+(text 160 60 "10 or 15: not every cube" 'centre 'body)
+(if (>= (said) 1) (text 160 110 "30: cubes, not cubic units" 'centre 'body))
+(if (>= (said) 2)
+  (begin
+    (text 160 160 "5: added, not multiplied" 'centre 'body)
+    (text 160 205 "volume: 3 3/4 cubic units" 'centre 'small 'bold)))
+```
+
+---
+
+## An example, slowly
+
+Find the volume of a prism 2 by 1 and a half by 1 units, by packing
+it.
+
+Count halves along each edge: 4 across, 3 back and 2 up.
+
+That makes 4 times 3 times 2, or 24 small cubes. 24 eighths is 3
+cubic units.
+
+Check by multiplying the edges: 2 times 1 and a half is 3, and 3 times
+1 is 3. The two ways agree.
+
+```figure
+(still
+  (m6p4-box 40 190 4 3 2 26)
+  (text 92 208 "2" 'centre 'small)
+  (text 32 168 "1" 'right 'small)
+  (text 184 182 "1 1/2" 'left 'small))
+(if (>= (said) 1)
+  (begin
+    (text 245 70 "4 across" 'centre 'small)
+    (text 245 88 "3 back" 'centre 'small)
+    (text 245 106 "2 up" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (text 245 140 "24 cubes" 'centre 'small 'bold)
+    (text 245 160 "24/8 = 3" 'centre 'small 'bold)))
+(if (>= (said) 3) (text 160 212 "check: 2 times 1 1/2 times 1 = 3" 'centre 'small))
+```
+
+---
+
+## A toy chest
+
+Packing like this works for real boxes too. Say a toy chest is 2 and a
+half feet long, 1 foot wide and 1 and a half feet tall.
+
+It is the same shape as the first prism. So it holds 3 and 3 quarters
+cubic feet.
+
+That is 30 cubes with edges of half a foot, which is 6 inches.
+
+```figure
+(still
+  (m6p4-boxo 60 190 2.5 1 1.5 52)
+  (text 125 210 "2 1/2 ft" 'centre 'small)
+  (text 38 150 "1 1/2" 'centre 'small)
+  (text 38 164 "ft" 'centre 'small)
+  (text 222 188 "1 ft" 'small))
+(if (>= (said) 1) (text 160 50 "3 3/4 cubic feet" 'centre 'body 'bold))
+(if (>= (said) 2) (text 160 75 "30 cubes, edges 6 in" 'centre 'small))
+```
+
+---
+
+## In short
+
+To find the volume of a prism with fraction edges, pack it with cubes
+of edge one half. Count them: across, back and up.
+
+Each small cube is one eighth of a cubic unit, so divide the count
+by 8.
+
+Multiplying the edge lengths gives the same volume.
+
+```figure
+(still (m6p4-box 60 190 5 2 3 26))
+(text 255 70 "30 cubes" 'centre 'body)
+(if (>= (said) 1) (math 255 110 "30/8"))
+(if (>= (said) 2) (text 255 150 "= 3 3/4" 'centre 'body 'bold))
+```

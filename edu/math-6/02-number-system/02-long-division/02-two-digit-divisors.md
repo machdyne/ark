@@ -133,3 +133,223 @@ When what is left is as big as the divisor or bigger, make the digit bigger.
 ```
 
 To divide by a two-digit number, estimate each digit by rounding the divisor, then make it smaller or bigger if the product or what is left shows it is wrong.
+
+# Lecture
+
+## A bigger divisor
+
+Last time, you divided by one-digit numbers. Now the divisor has two
+digits: 7,848 divided by 24.
+
+The steps are the same: divide, multiply, subtract, bring down. But
+how many 24s fit in a number is hard to see at a glance.
+
+So you estimate each digit of the quotient. Then you check it.
+
+```figure
+(still
+  (text 160 30 "7,848 ÷ 24" 'centre 'body 'bold)
+  (m6p2-ldiv 140 60 "24" "7848" "" 0 '()))
+(if (>= (said) 1)
+  (begin
+    (text 160 140 "divide, multiply," 'centre 'body)
+    (text 160 162 "subtract, bring down" 'centre 'body)))
+(if (>= (said) 2) (text 160 204 "estimate each digit, then check" 'centre 'small 'bold))
+```
+
+---
+
+## Estimate by rounding
+
+24 does not fit in 7, so start with 78.
+
+Round 24 to 20. About how many 20s fit in 78? 3, because 4 twenties
+would make 80.
+
+Try 3. 3 times 24 is 72, and 78 minus 72 is 6.
+
+6 is less than 24, so the 3 is right. It goes over the 8.
+
+```figure
+(m6p2-ldiv 90 40 "24" "7848" (if (>= (said) 2) "3" "") 1
+  (if (>= (said) 2) '(("72" 1 #t) ("6" 1 #f)) '()))
+(if (= (said) 0)
+  (text 180 70 "not in 7: use 78" 'left 'small)
+  (begin
+    (text 180 70 "24: about 20" 'left 'small)
+    (text 180 90 "78 ÷ 20: about 3" 'left 'small)))
+(if (>= (said) 2) (text 180 120 "3 x 24 = 72" 'left 'small))
+(if (>= (said) 3) (text 180 140 "6 < 24: right" 'left 'small 'bold))
+```
+
+---
+
+## A guess that is too big
+
+Bring down the 4. Now you have 64.
+
+Round again: 64 divided by 20 is about 3. But 3 times 24 is 72, and
+72 is more than 64.
+
+The guess is too big, so try one less. 2 times 24 is 48, and 64 minus
+48 is 16.
+
+When the product is more than the number you are dividing, make the
+digit smaller.
+
+```figure
+(m6p2-ldiv 90 30 "24" "7848" (if (>= (said) 2) "32" "3") (if (>= (said) 2) 2 1)
+  (if (>= (said) 2)
+    '(("72" 1 #t) ("64" 2 #f) ("48" 2 #t) ("16" 2 #f))
+    '(("72" 1 #t) ("64" 2 #f))))
+(if (>= (said) 1)
+  (begin
+    (text 172 70 "64 ÷ 20: about 3" 'left 'small)
+    (text 172 90 "3 x 24 = 72" 'left 'small)
+    (text 172 108 "too big!" 'left 'small 'bold)))
+(if (>= (said) 2) (text 172 136 "2 x 24 = 48" 'left 'small))
+(if (>= (said) 3) (text 160 200 "product too big: smaller digit" 'centre 'small 'bold))
+```
+
+---
+
+## The last digit
+
+Bring down the 8. Now you have 168.
+
+168 divided by 20 is about 8. But 8 times 24 is 192. That is too big
+again.
+
+Try 7. 7 times 24 is exactly 168, so nothing is left.
+
+The quotient is 327. Check: 327 times 24 is 7,848.
+
+```figure
+(m6p2-ldiv 90 30 "24" "7848" (if (>= (said) 2) "327" "32") (if (>= (said) 2) 3 2)
+  (if (>= (said) 2)
+    '(("72" 1 #t) ("64" 2 #f) ("48" 2 #t) ("168" 3 #f) ("168" 3 #t) ("0" 3 #f))
+    '(("72" 1 #t) ("64" 2 #f) ("48" 2 #t) ("168" 3 #f))))
+(if (>= (said) 1)
+  (begin
+    (text 172 70 "168 ÷ 20: about 8" 'left 'small)
+    (text 172 90 "8 x 24 = 192" 'left 'small)
+    (text 172 108 "too big!" 'left 'small 'bold)))
+(if (>= (said) 2) (text 172 136 "7 x 24 = 168" 'left 'small))
+(if (>= (said) 3) (text 160 206 "327 x 24 = 7,848" 'centre 'body 'bold))
+```
+
+---
+
+## Why the guess misses
+
+Why was the guess too big twice? You rounded 24 down to 20.
+
+A 20 is smaller than a 24, so more 20s fit in a number. Eight 20s fit
+in 168, but only seven 24s do. So the estimate comes out a little too
+big.
+
+If you round a divisor up, the estimate can come out too small
+instead. Either way, multiplying shows you.
+
+```figure
+(still (text 160 34 "168" 'centre 'body 'bold))
+(frame 34 70 252 24 'grey 1)
+(text 160 62 "in 20s: 8 fit, 8 left" 'centre 'small)
+(for-range 0 8 (lambda (i) (frame (+ 34 (* 30 i)) 70 30 24 'ink 1.5)))
+(if (>= (said) 1)
+  (begin
+    (text 160 122 "in 24s: 7 fit" 'centre 'small)
+    (for-range 0 7 (lambda (i) (frame (+ 34 (* 36 i)) 130 36 24 'ink 1.5)))))
+(if (>= (said) 2)
+  (begin
+    (text 160 186 "round down: maybe too big" 'centre 'small 'bold)
+    (text 160 206 "round up: maybe too small" 'centre 'small 'bold)))
+```
+
+---
+
+## A guess that is too small
+
+Now a guess that is too small. How many 17s fit in 87?
+
+Round 17 up to 20. 87 divided by 20 is about 4. 4 times 17 is 68, and
+87 minus 68 is 19.
+
+But 19 is more than 17. Another 17 fits! The guess is too small.
+
+Try 5. 5 times 17 is 85, and 2 is left. When what is left is as big
+as the divisor or bigger, make the digit bigger.
+
+```figure
+(still (text 160 34 "how many 17s fit in 87?" 'centre 'small 'bold))
+(m6p2-ldiv 90 60 "17" "87" (cond ((>= (said) 3) "5") ((>= (said) 1) "4") (else "")) 1
+  (cond ((>= (said) 3) '(("85" 1 #t) ("2" 1 #f)))
+        ((>= (said) 1) '(("68" 1 #t) ("19" 1 #f)))
+        (else '())))
+(if (>= (said) 1)
+  (begin
+    (text 168 90 "87 ÷ 20: about 4" 'left 'small)
+    (text 168 110 "4 x 17 = 68" 'left 'small)))
+(if (>= (said) 2) (text 168 134 "19 left: too small" 'left 'small 'bold))
+(if (>= (said) 3)
+  (begin
+    (text 168 158 "5 x 17 = 85" 'left 'small)
+    (text 160 204 "too much left: bigger digit" 'centre 'small 'bold)))
+```
+
+---
+
+## An example, slowly
+
+Here is one slowly: 4,368 divided by 52.
+
+52 does not fit in 4 or in 43. So start with 436. The quotient starts
+over the 6.
+
+Round 52 to 50. 436 divided by 50 is about 8. 8 times 52 is 416, and
+436 minus 416 is 20.
+
+20 is less than 52, so the 8 stays. Bring down the 8, and you
+have 208.
+
+208 divided by 50 is about 4. 4 times 52 is 208, and nothing is left.
+The quotient is 84.
+
+Check: 84 times 52 is 4,368.
+
+```figure
+(m6p2-ldiv 80 30 "52" "4368" (cond ((>= (said) 4) "84") ((>= (said) 2) "8") (else "")) (if (>= (said) 4) 3 2)
+  (cond ((>= (said) 4) '(("416" 2 #t) ("208" 3 #f) ("208" 3 #t) ("0" 3 #f)))
+        ((>= (said) 3) '(("416" 2 #t) ("208" 3 #f)))
+        ((>= (said) 2) '(("416" 2 #t) ("20" 2 #f)))
+        (else '())))
+(if (>= (said) 1) (text 172 52 "start with 436" 'left 'small))
+(if (>= (said) 2)
+  (begin
+    (text 172 76 "436 ÷ 50: about 8" 'left 'small)
+    (text 172 96 "8 x 52 = 416" 'left 'small)))
+(if (>= (said) 3) (text 172 120 "20 < 52: keep 8" 'left 'small))
+(if (>= (said) 4) (text 172 144 "4 x 52 = 208" 'left 'small))
+(if (>= (said) 5) (text 160 200 "84 x 52 = 4,368" 'centre 'body 'bold))
+```
+
+---
+
+## In short
+
+To divide by a two-digit number, use the same four steps.
+
+Estimate each digit by rounding the divisor. Then multiply to check
+your guess.
+
+If the product is too big, make the digit smaller. If what is left is
+as big as the divisor, make the digit bigger.
+
+```figure
+(still (text 160 50 "the same four steps" 'centre 'big 'bold))
+(if (>= (said) 1) (text 160 96 "round the divisor to estimate" 'centre 'body))
+(if (>= (said) 2)
+  (begin
+    (text 160 140 "product too big: smaller" 'centre 'body)
+    (text 160 166 "too much left: bigger" 'centre 'body)))
+```

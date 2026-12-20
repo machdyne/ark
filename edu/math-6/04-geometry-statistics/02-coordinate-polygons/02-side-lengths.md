@@ -135,3 +135,210 @@ Now one for you.
 ```
 
 For a level or upright side, add the distances from the axis when the ends are on opposite sides, and subtract them when they are on the same side.
+
+# Lecture
+
+## Across the axis
+
+Last time, you drew a rectangle with A at negative 3, 2 and B at
+4, 2. Now you find how long side AB is, from its coordinates alone.
+
+Why add? The two points have the same y-coordinate, so the side is
+level. Only the x-coordinates matter.
+
+A is 3 units left of the y-axis: that is the absolute value of
+negative 3. B is 4 units right of it.
+
+The side crosses the axis, so its two parts add up: 3 plus 4 is 7
+units.
+
+```figure
+(still (m6p4-plane4 20 20 20 5 1))
+(graph 20 20 200 200 -5 5 -5 5)
+(line (gx -3) (gy 2) (gx 4) (gy 2) 'ink 2.5)
+(plot-point -3 2 'ink "A")
+(plot-point 4 2 'ink "B")
+(if (>= (said) 2)
+  (begin
+    (line (gx -3) (+ (gy 2) 8) (gx 0) (+ (gy 2) 8) 'warm 3)
+    (line (gx 0) (+ (gy 2) 14) (gx 4) (+ (gy 2) 14) 'cool 3)
+    (text 265 60 "|-3| = 3" 'centre 'small)
+    (text 265 80 "|4| = 4" 'centre 'small)))
+(if (>= (said) 3) (text 265 120 "3 + 4 = 7" 'centre 'small 'bold))
+```
+
+---
+
+## On the same side
+
+Now take the points 1, negative 2 and 5, negative 2. Again the
+y-coordinates match, so the side is level.
+
+This time, both points are right of the y-axis. One is 1 unit away,
+and the other is 5.
+
+The side does not cross the axis. It is the 5 units, minus the 1 unit
+it does not cover. 5 minus 1 is 4 units.
+
+```figure
+(still (m6p4-plane4 20 20 20 5 1))
+(graph 20 20 200 200 -5 5 -5 5)
+(line (gx 1) (gy -2) (gx 5) (gy -2) 'ink 2.5)
+(plot-point 1 -2 'ink "")
+(plot-point 5 -2 'ink "")
+(if (>= (said) 1)
+  (begin
+    (line (gx 0) (+ (gy -2) 8) (gx 1) (+ (gy -2) 8) 'warm 3)
+    (line (gx 0) (+ (gy -2) 14) (gx 5) (+ (gy -2) 14) 'cool 3)
+    (text 265 60 "1 away" 'centre 'small)
+    (text 265 80 "5 away" 'centre 'small)))
+(if (>= (said) 2) (text 265 120 "5 - 1 = 4" 'centre 'small 'bold))
+```
+
+---
+
+## Both on the left
+
+It works the same on the left. Take negative 5, 4 and negative 2, 4.
+
+They are 5 units and 2 units left of the y-axis. Both are on the same
+side, so subtract: 5 minus 2 is 3 units.
+
+Adding them would give 7, which is far too long. Count the squares:
+there are 3.
+
+```figure
+(still (m6p4-plane4 20 20 20 5 1))
+(graph 20 20 200 200 -5 5 -5 5)
+(line (gx -5) (gy 4) (gx -2) (gy 4) 'ink 2.5)
+(plot-point -5 4 'ink "")
+(plot-point -2 4 'ink "")
+(if (>= (said) 1) (text 265 80 "5 - 2 = 3" 'centre 'small 'bold))
+(if (>= (said) 2) (text 265 110 "not 5 + 2" 'centre 'small))
+```
+
+---
+
+## Upright sides
+
+Some sides go straight up and down. Then the x-coordinates match, and
+you use the y-coordinates.
+
+Take C, at 4, 2, and D, at 4, negative 1. C is 2 units above the
+x-axis. D is 1 unit below it.
+
+They are on opposite sides of the x-axis, so add: 2 plus 1 is 3 units.
+
+```figure
+(still (m6p4-plane4 20 20 20 5 1))
+(graph 20 20 200 200 -5 5 -5 5)
+(line (gx 4) (gy 2) (gx 4) (gy -1) 'ink 2.5)
+(plot-point 4 2 'ink "C")
+(plot-point 4 -1 'ink "D")
+(if (>= (said) 1)
+  (begin
+    (line (- (gx 4) 8) (gy 0) (- (gx 4) 8) (gy 2) 'warm 3)
+    (line (- (gx 4) 14) (gy 0) (- (gx 4) 14) (gy -1) 'cool 3)
+    (text 265 60 "2 up" 'centre 'small)
+    (text 265 80 "1 down" 'centre 'small)))
+(if (>= (said) 2) (text 265 120 "2 + 1 = 3" 'centre 'small 'bold))
+```
+
+---
+
+## Which coordinates?
+
+So first look at which coordinate matches. If the y-coordinates match,
+the side is level: use the x-coordinates.
+
+If the x-coordinates match, the side is upright: use the
+y-coordinates.
+
+The matching coordinates do not give the length. The length is how far
+apart the other two are.
+
+And if no coordinate matches, the side slants. This lesson does not
+measure those.
+
+```figure
+(still (text 160 50 "same y: level, use the x's" 'centre 'body))
+(if (>= (said) 1) (text 160 90 "same x: upright, use the y's" 'centre 'body))
+(if (>= (said) 2) (text 160 140 "the matching ones: not the length" 'centre 'small))
+(if (>= (said) 3) (text 160 185 "none match: it slants" 'centre 'body 'bold))
+```
+
+---
+
+## An example, slowly
+
+Find the length of the side from 3, negative 5 to 3, negative 1.
+
+The x-coordinates match, so the side is upright. Use the
+y-coordinates.
+
+Both points are below the x-axis: 5 units down and 1 unit down. They
+are on the same side, so subtract.
+
+5 minus 1 is 4. The side is 4 units long. Count the squares to check:
+there are 4.
+
+```figure
+(still (m6p4-plane4 20 20 20 5 1))
+(graph 20 20 200 200 -5 5 -5 5)
+(plot-point 3 -5 'ink "")
+(plot-point 3 -1 'ink "")
+(if (>= (said) 1) (line (gx 3) (gy -5) (gx 3) (gy -1) 'ink 2.5))
+(if (>= (said) 2)
+  (begin
+    (text 265 70 "5 down" 'centre 'small)
+    (text 265 88 "1 down" 'centre 'small)))
+(if (>= (said) 3) (text 265 120 "5 - 1 = 4" 'centre 'small 'bold))
+```
+
+---
+
+## On a map
+
+Coordinates are used on maps. Say a straight road runs from 0,
+negative 3 to 0, 5. Each unit is 1 mile.
+
+The x-coordinates match, so the road runs up and down. One end is 3
+below the x-axis, and the other is 5 above.
+
+The ends are on opposite sides, so add: 3 plus 5 is 8 miles.
+
+```figure
+(still (m6p4-plane4 20 20 20 5 1))
+(graph 20 20 200 200 -5 5 -5 5)
+(line (gx 0) (gy -3) (gx 0) (gy 5) 'warm 4)
+(plot-point 0 -3 'ink "")
+(plot-point 0 5 'ink "")
+(text 265 50 "1 unit = 1 mile" 'centre 'small)
+(if (>= (said) 1)
+  (begin
+    (text 265 90 "3 down" 'centre 'small)
+    (text 265 108 "5 up" 'centre 'small)))
+(if (>= (said) 2) (text 265 140 "8 miles" 'centre 'body 'bold))
+```
+
+---
+
+## In short
+
+For a level side, use the x-coordinates. For an upright side, use the
+y-coordinates.
+
+Find how far each end is from the axis. That is the absolute value of
+its coordinate.
+
+If the ends are on opposite sides of the axis, add. If they are on the
+same side, subtract.
+
+```figure
+(still (text 160 50 "level: x's    upright: y's" 'centre 'body))
+(if (>= (said) 1) (text 160 95 "distance from the axis: |-3| = 3" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (text 160 145 "opposite sides: add" 'centre 'body 'bold)
+    (text 160 175 "same side: subtract" 'centre 'body 'bold)))
+```
