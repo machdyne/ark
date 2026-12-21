@@ -174,3 +174,174 @@ The bar is level. There are 4 masses of 1 kg in the other pan.
 ```
 
 Now you can measure mass in grams (g) for light things and kilograms (kg) for heavy things.
+
+# Lecture
+
+## How much mass?
+
+You know that a balance shows which thing has more mass.
+
+Now you want a number. How much mass does this toy have?
+
+For that, you need a unit. A unit is a mass that everyone agrees on.
+
+```figure
+(ms-balance "toy" (if (>= (said) 1) "?" #f) -1)
+(if (>= (said) 1) (text 160 36 "how much?" 'centre 'body 'bold))
+(if (>= (said) 2) (text 160 214 "you need a unit" 'centre 'small))
+```
+
+---
+
+## The gram
+
+A gram is a small unit of mass.
+
+A paper clip has a mass of about 1 gram.
+
+You write grams with the letter g. So 1 gram is 1 g, and 5 grams is 5 g.
+
+```figure
+(still (text 160 36 "gram: a small unit" 'centre 'body 'bold))
+(if (>= (said) 1) (ms-balance "clip" "1 g" 0) (ms-balance #f #f 0))
+(if (>= (said) 2) (text 160 214 "1 gram = 1 g" 'centre 'small 'bold))
+```
+
+---
+
+## Measuring a toy
+
+To measure, put the toy in one pan.
+
+Then put 100 g masses in the other pan, one at a time. The toy side stays down.
+
+With 3 masses, the bar is level. So the toy has the same mass as 3 masses of 100 g. That is 300 g.
+
+```figure
+(define n (cond ((= (said) 0) 0) ((= (said) 1) (modulo (floor (/ (seconds) 1.2)) 3)) (else 3)))
+(ms-balance "toy" (string-append (fmt n 0) " x 100 g") (if (< n 3) -1 0))
+(if (>= (said) 2)
+  (begin
+    (text 160 36 "level: 300 g" 'centre 'body 'bold)
+    (text 160 214 "3 x 100 = 300" 'centre 'small)))
+```
+
+---
+
+## The kilogram
+
+For heavy things, the number of grams gets very big. So there is a bigger unit, the kilogram.
+
+1 kilogram is 1000 grams. That is about the mass of 1000 paper clips.
+
+You write kilograms as kg. You use them for heavy things, like a dog or a bag of potatoes.
+
+```figure
+(still (text 160 36 "kilogram: a big unit" 'centre 'body 'bold))
+(if (>= (said) 1) (ms-balance "1 kg" "1000 g" 0) (ms-balance #f #f 0))
+(if (>= (said) 1) (text 160 214 "about 1000 paper clips" 'centre 'small))
+```
+
+---
+
+## Grams or kilograms?
+
+How do you choose? Think about how heavy the thing is.
+
+Use grams for light things, like a coin, a pencil or a leaf.
+
+Use kilograms for heavy things, like a bike, a chair or a person.
+
+Ask yourself: is it about as light as a few paper clips? Then grams fit best.
+
+```figure
+(still
+  (text 90 50 "grams: g" 'centre 'body 'bold)
+  (text 230 50 "kilograms: kg" 'centre 'body 'bold)
+  (line 160 36 160 170 'ink 1))
+(if (>= (said) 1)
+  (begin
+    (text 90 90 "a coin" 'centre 'small)
+    (text 90 114 "a pencil" 'centre 'small)
+    (text 90 138 "a leaf" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (text 230 90 "a bike" 'centre 'small)
+    (text 230 114 "a chair" 'centre 'small)
+    (text 230 138 "a person" 'centre 'small)))
+(if (>= (said) 3) (text 160 200 "light: grams. heavy: kilograms." 'centre 'small 'bold))
+```
+
+---
+
+## Add up the masses
+
+Often the other pan holds masses of different sizes.
+
+This apple balances 1 mass of 100 g and 2 masses of 50 g.
+
+Add them all up. 100 + 50 + 50 = 200. So the apple is 200 g.
+
+```figure
+(if (>= (said) 1) (ms-balance "apple" "100+50+50" 0) (ms-balance "apple" #f -1))
+(if (>= (said) 2)
+  (begin
+    (text 160 36 "the apple: 200 g" 'centre 'body 'bold)
+    (text 160 214 "100 + 50 + 50 = 200" 'centre 'small)))
+```
+
+---
+
+## A slip to watch for
+
+A toy balances 4 masses. Each mass is 20 g.
+
+Some people say the toy is 4 g. But 4 is how many masses there are, not how many grams.
+
+Count the grams instead: 20, 40, 60, 80. The toy is 80 g.
+
+```figure
+(still (ms-balance "toy" "4 x 20 g" 0))
+(if (>= (said) 1) (text 160 36 "not 4 g" 'centre 'body))
+(if (>= (said) 2)
+  (begin
+    (text 160 192 "20, 40, 60, 80" 'centre 'small)
+    (text 160 214 "the toy: 80 g" 'centre 'body 'bold)))
+```
+
+---
+
+## An example, slowly
+
+A pumpkin balances a 2 kg mass and 2 masses of 1 kg.
+
+First, look at the bar. It is level. So the pumpkin has the same mass as the masses.
+
+Next, add the masses. 2 + 1 + 1 = 4.
+
+Last, write the unit. The pumpkin is 4 kg, not 4 g.
+
+```figure
+(still (ms-balance "pumpkin" "2+1+1 kg" 0))
+(if (>= (said) 1) (text 160 36 "level: the same mass" 'centre 'small))
+(if (>= (said) 2) (text 160 192 "2 + 1 + 1 = 4" 'centre 'small))
+(if (>= (said) 3) (text 160 214 "4 kg" 'centre 'body 'bold))
+```
+
+---
+
+## In short
+
+A gram is a small unit. A paper clip is about 1 g.
+
+A kilogram is a big unit. 1 kilogram is 1000 grams, written 1 kg.
+
+Always write the unit. 1 kg is much more than 1 g, even though both say 1.
+
+```figure
+(still
+  (ms-balance "1 kg" "1 g" -1)
+  (text 160 36 "1 g: about 1 paper clip" 'centre 'small))
+(if (>= (said) 1) (text 160 192 "1 kg = 1000 g" 'centre 'body 'bold))
+(if (>= (said) 2) (text 160 214 "always write the unit" 'centre 'small))
+```

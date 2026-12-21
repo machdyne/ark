@@ -102,3 +102,186 @@ $1/4$ is 1 small part of 1 whole.
 ```
 
 So: any whole number can be written over 1, like $3 = 3/1$.
+
+# Lecture
+
+## More than 1 whole
+
+You know that 4 fourths is 1 whole. All the parts make the whole.
+
+Now take 3 wholes. These wholes are not cut at all.
+
+How can you write 3 as a fraction?
+
+```figure
+(if (= (said) 0)
+  (begin
+    (frac-bar-at 40 60 240 44 4 4 'warm)
+    (math 160 170 "4/4 = 1" 28)))
+(if (>= (said) 1)
+  (for-range 0 3
+    (lambda (i)
+      (frac-bar-at (+ 50 (* 80 i)) 60 60 44 1 1 'warm)
+      (text (+ 80 (* 80 i)) 126 "1 whole" 'centre 'small))))
+(if (>= (said) 2) (text 160 185 "3 = ?" 'centre 'big 'bold))
+```
+
+---
+
+## Not cut: 1 part
+
+Remember what the denominator counts. It counts the equal parts in 1 whole.
+
+These wholes are not cut. Each whole is just 1 part. So the denominator is 1.
+
+The numerator counts the parts you have. There are 3 parts, so the numerator is 3.
+
+So 3 is the same as 3 over 1.
+
+```figure
+(still
+  (for-range 0 3 (lambda (i) (frac-bar-at (+ 50 (* 80 i)) 30 60 40 1 1 'warm))))
+(if (>= (said) 1)
+  (begin
+    (line 108 138 132 138 'ink 2)
+    (text 120 162 "1" 'centre 'big 'bold)
+    (text 150 160 "parts in 1 whole" 'left 'small)))
+(if (>= (said) 2)
+  (begin
+    (text 120 130 "3" 'centre 'big 'bold)
+    (text 150 128 "parts you have" 'left 'small)))
+(if (>= (said) 3) (math 160 212 "3 = 3/1" 24))
+```
+
+---
+
+## On the number line
+
+Now put it on a number line. Each jump is 1 whole.
+
+1 jump is 1 over 1. 2 jumps is 2 over 1. 3 jumps is 3 over 1.
+
+3 over 1 lands right on 3. It is the same point.
+
+```figure
+(still (fr-line 30 290 140 4 1 'whole))
+(define j (if (>= (said) 1) 3 1))
+(for-range 0 j
+  (lambda (i)
+    (nl-jump i (+ i 1) 'warm)
+    (math (nl-x (+ i 1)) 100 (fr-s (+ i 1) 1) 15)))
+(if (>= (said) 2)
+  (begin
+    (nl-mark 3 'warm)
+    (text 160 205 "3/1 is at 3" 'centre 'body 'bold)))
+```
+
+---
+
+## Any whole number
+
+This works for any whole number.
+
+2 is 2 wholes, so 2 is the same as 2 over 1.
+
+5 is 5 wholes, so 5 is the same as 5 over 1.
+
+The whole number goes on top. The 1 goes on the bottom.
+
+```figure
+(still (text 160 36 "any whole number" 'centre 'body))
+(if (>= (said) 1)
+  (begin
+    (for-range 0 2 (lambda (i) (frac-bar-at (+ 110 (* 36 i)) 64 30 30 1 1 'warm)))
+    (math 60 90 "2 = 2/1" 20)))
+(if (>= (said) 2)
+  (begin
+    (for-range 0 5 (lambda (i) (frac-bar-at (+ 110 (* 36 i)) 124 30 30 1 1 'warm)))
+    (math 60 150 "5 = 5/1" 20)))
+(if (>= (said) 3) (text 160 205 "the whole number on top, 1 below" 'centre 'small 'bold))
+```
+
+---
+
+## Do not mix them up
+
+Here are 2 fractions that look alike: 4 over 1, and 1 over 4.
+
+1 over 4 is 1 fourth. It is a small part of 1 whole, close to 0.
+
+4 over 1 is 4 wholes. It is way over at 4.
+
+Here is one more slip. 3 thirds is not 3. It is all 3 parts of 1 whole, so it is 1.
+
+```figure
+(still
+  (math 110 60 "4/1" 26)
+  (math 210 60 "1/4" 26)
+  (fr-line 30 290 120 4 4 'whole))
+(if (>= (said) 1) (fr-point 1 4 'cool))
+(if (>= (said) 2)
+  (begin
+    (nl-mark 4 'warm)
+    (math (nl-x 4) 94 "4/1" 15)))
+(if (>= (said) 3) (text 160 200 "3/3 = 1, not 3" 'centre 'body 'bold))
+```
+
+---
+
+## An example, slowly
+
+What whole number is 6 over 1?
+
+Look at the bottom number first. It is 1, so each whole is not cut.
+
+Now look at the top number. It counts the wholes. There are 6.
+
+So 6 over 1 is 6.
+
+Some people answer 1, because they see a 1. But that 1 only says each whole is 1 part.
+
+```figure
+(still (math 75 100 "6/1" 40))
+(if (>= (said) 1) (text 130 96 "bottom: not cut" 'left 'small))
+(if (>= (said) 2)
+  (begin
+    (text 130 66 "top: 6 wholes" 'left 'small)
+    (for-range 0 6 (lambda (i) (frac-bar-at (+ 40 (* 42 i)) 124 36 30 1 1 'warm)))))
+(if (>= (said) 3) (text 160 186 "6/1 = 6" 'centre 'body 'bold))
+(if (>= (said) 4) (text 160 210 "not 1: that 1 is the bottom" 'centre 'small))
+```
+
+---
+
+## Whole pizzas
+
+A shop has 3 whole pizzas. None of them are cut yet.
+
+Each pizza is 1 part. So the shop has 3 over 1 pizzas. That is 3 pizzas.
+
+Now the cook cuts each pizza in half. There are 6 halves. That is still 3 pizzas. You will see more of this soon.
+
+```figure
+(define cut (>= (said) 2))
+(for-range 0 3
+  (lambda (i) (frac-circle (+ 70 (* 90 i)) 100 35 (if cut 2 1) (if cut 2 1) 'warm)))
+(if (>= (said) 1) (math 100 195 "3/1 = 3" 22))
+(if (>= (said) 2) (math 225 195 "6/2 = 3" 22))
+```
+
+---
+
+## In short
+
+A denominator of 1 means each whole is not cut.
+
+So any whole number can be written over 1. 3 is the same as 3 over 1.
+
+Keep the order right. 4 over 1 is 4, but 1 over 4 is just 1 fourth.
+
+```figure
+(still
+  (for-range 0 3 (lambda (i) (frac-bar-at (+ 50 (* 80 i)) 40 60 40 1 1 'warm))))
+(if (>= (said) 1) (math 160 140 "3 = 3/1" 30))
+(if (>= (said) 2) (text 160 200 "4/1 = 4, but 1/4 < 1" 'centre 'body 'bold))
+```

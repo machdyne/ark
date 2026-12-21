@@ -141,3 +141,194 @@ A path is 16 feet by 5 feet. Split 16 into 10 and 6. 5 x 10 = 50.
 ```
 
 Now you can split a rectangle into 2 smaller rectangles and add their areas.
+
+# Lecture
+
+## A garden too big for a fact
+
+A garden is 13 feet long and 4 feet wide.
+
+Its area is 4 times 13 square feet. But 4 times 13 is not a fact you know yet.
+
+So split the garden into 2 smaller rectangles.
+
+```figure
+(still (ms-rect 56 70 234 72 "13 ft" "4 ft" 'warm))
+(if (>= (said) 1) (text 160 180 "4 x 13 = ?" 'centre 'body 'bold))
+(if (>= (said) 2) (line 236 66 236 146 'ink 4))
+```
+
+---
+
+## Split off a 10
+
+Split the 13 feet into 10 feet and 3 feet.
+
+Now there are 2 rectangles. One is 10 feet by 4 feet. The other is 3 feet by 4 feet.
+
+Why 10? Because multiplying by 10 is easy.
+
+```figure
+(still
+  (ms-rect 56 70 180 72 "10 ft" "4 ft" 'warm)
+  (ms-rect 236 70 54 72 "3 ft" #f 'cool)
+  (line 236 66 236 146 'ink 4)
+  (text 160 180 "13 = 10 + 3" 'centre 'body))
+(if (>= (said) 1) (text 160 202 "10 by 4, and 3 by 4" 'centre 'small))
+(if (>= (said) 2) (text 160 214 "x 10 is easy" 'centre 'small 'bold))
+```
+
+---
+
+## Find each part, then add
+
+4 times 10 is 40. The big part is 40 square feet.
+
+4 times 3 is 12. The small part is 12 square feet.
+
+Add the 2 parts. 40 + 12 = 52. The garden is 52 square feet.
+
+```figure
+(still
+  (ms-rect 56 70 180 72 "10 ft" "4 ft" 'warm)
+  (ms-rect 236 70 54 72 "3 ft" #f 'cool)
+  (line 236 66 236 146 'ink 4)
+  (text 146 172 "4 x 10 = 40" 'centre 'small))
+(if (>= (said) 1) (text 263 172 "4 x 3 = 12" 'centre 'small))
+(if (>= (said) 2) (text 160 206 "40 + 12 = 52 square feet" 'centre 'body 'bold))
+```
+
+---
+
+## Why you can add
+
+Why can you add the 2 areas? Look at the unit squares, each 1 foot on a side.
+
+The cut does not add any squares. It does not take any away.
+
+So the 2 parts together cover the same area as the whole garden: 40 squares and 12 squares.
+
+```figure
+(define g (if (= (said) 1) (* 10 (abs (sin (* 1.2 (seconds))))) 0))
+(ms-tiles 56 70 10 4 18 'warm)
+(ms-tiles (+ 236 g) 70 3 4 18 'cool)
+(if (>= (said) 2)
+  (begin
+    (text 146 172 "40 squares" 'centre 'small)
+    (text 263 172 "12 squares" 'centre 'small)
+    (text 160 206 "52 squares in all" 'centre 'body 'bold)))
+```
+
+---
+
+## One equation
+
+You can write it all in one line: $4 * 13 = 4 * 10 + 4 * 3$.
+
+```say
+(say "You can write it all in one line: 4 times 13 equals 4 times 10, plus 4 times 3.")
+```
+
+This is the distributive property again. You break 1 factor into 2 parts.
+
+The cut keeps the 4 feet in both parts. Only the 13 is split.
+
+```figure
+(still (math 160 80 "4 * 13 = 4 * 10 + 4 * 3" 24))
+(if (>= (said) 1) (text 160 130 "13 = 10 + 3" 'centre 'body))
+(if (>= (said) 2)
+  (begin
+    (ms-rect 70 160 120 30 #f "4" 'warm)
+    (ms-rect 190 160 36 30 #f #f 'cool)
+    (text 236 180 "4 in both" 'left 'small)))
+```
+
+---
+
+## A wall
+
+A wall is 14 meters long and 6 meters high.
+
+Split 14 into 10 and 4. 6 times 10 is 60. 6 times 4 is 24.
+
+Add them: 60 + 24 = 84. The wall is 84 square meters.
+
+Other splits work too, like 8 and 6. But 10 is usually the easiest.
+
+```figure
+(still
+  (ms-rect 56 50 160 96 "10 m" "6 m" 'warm)
+  (ms-rect 216 50 64 96 "4 m" #f 'cool)
+  (line 216 46 216 150 'ink 4))
+(if (>= (said) 1) (text 160 172 "6 x 10 = 60     6 x 4 = 24" 'centre 'small))
+(if (>= (said) 2) (text 160 194 "60 + 24 = 84 square meters" 'centre 'body 'bold))
+(if (>= (said) 3) (text 160 214 "or 8 and 6: 48 + 36 = 84" 'centre 'small))
+```
+
+---
+
+## A slip to watch for
+
+Here is a slip people make. They add the sides: 13 + 4 = 17. But that is not an area.
+
+Another slip is to stop after the big part. 40 is only the 10 by 4 part.
+
+Find both areas. Then add them: 40 + 12 = 52.
+
+```figure
+(still
+  (ms-rect 56 70 180 72 "10 ft" "4 ft" 'warm)
+  (ms-rect 236 70 54 72 "3 ft" #f 'cool)
+  (line 236 66 236 146 'ink 4)
+  (text 160 172 "not 13 + 4" 'centre 'small))
+(if (>= (said) 1)
+  (begin
+    (frame 53 67 186 78 'ink 3)
+    (text 160 192 "not just 40" 'centre 'small)))
+(if (>= (said) 2) (text 160 214 "40 + 12 = 52" 'centre 'body 'bold))
+```
+
+---
+
+## An example, slowly
+
+A playground is 17 meters long and 3 meters wide. What is its area?
+
+Split 17 into 10 and 7.
+
+3 times 10 is 30. 3 times 7 is 21.
+
+Add them: 30 + 21 = 51. The playground is 51 square meters.
+
+```figure
+(still (text 160 40 "17 m by 3 m" 'centre 'body))
+(if (>= (said) 1)
+  (begin
+    (ms-rect 56 80 130 39 "10 m" "3 m" 'warm)
+    (ms-rect 186 80 91 39 "7 m" #f 'cool)
+    (line 186 76 186 123 'ink 4)))
+(if (>= (said) 2)
+  (begin
+    (text 121 150 "3 x 10 = 30" 'centre 'small)
+    (text 231 150 "3 x 7 = 21" 'centre 'small)))
+(if (>= (said) 3) (text 160 190 "30 + 21 = 51 square meters" 'centre 'body 'bold))
+```
+
+---
+
+## In short
+
+When a rectangle is too big for a fact you know, split it into 2 rectangles.
+
+Splitting off a 10 makes easy facts.
+
+Find the area of each part. Then add the 2 areas.
+
+```figure
+(still
+  (ms-rect 56 70 180 72 "10 ft" "4 ft" 'warm)
+  (ms-rect 236 70 54 72 "3 ft" #f 'cool)
+  (line 236 66 236 146 'ink 4))
+(if (>= (said) 1) (text 160 176 "split off a 10" 'centre 'small))
+(if (>= (said) 2) (text 160 204 "40 + 12 = 52" 'centre 'body 'bold))
+```

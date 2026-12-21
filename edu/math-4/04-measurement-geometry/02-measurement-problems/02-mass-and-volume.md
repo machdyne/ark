@@ -126,3 +126,215 @@ In the same way, 1/2 kg = 500 g.
 ```
 
 To solve mass and liquid volume problems, write the amounts in the same unit, then add, subtract, multiply or divide.
+
+# Lecture
+
+## The same unit first
+
+A jug holds 2 liters of juice. You pour 4 glasses of 250 milliliters
+each. How much juice is left?
+
+The jug is in liters. The glasses are in milliliters. First, write both
+in the same unit.
+
+1 liter is 1,000 milliliters. So 2 liters is 2,000 milliliters.
+
+```figure
+(still
+  (rect 42 30 76 160 'warm)
+  (frame 40 30 80 160 'ink 2)
+  (for-range 1 5
+    (lambda (k)
+      (line 120 (- 190 (* 40 k)) 128 (- 190 (* 40 k)) 'ink 1))))
+(if (>= (said) 1) (text 245 80 "L and mL?" 'centre 'body))
+(if (>= (said) 2)
+  (begin
+    (text 132 154 "500 mL" 'small)
+    (text 132 114 "1,000 mL" 'small)
+    (text 132 74 "1,500 mL" 'small)
+    (text 132 34 "2,000 mL" 'small)
+    (text 160 215 "2 L = 2,000 mL" 'centre 'body 'bold)))
+```
+
+---
+
+## Pour, then subtract
+
+Now pour. Each glass takes 250 milliliters out of the jug.
+
+4 glasses take 4 times 250. That is 1,000 milliliters.
+
+Then subtract. 2,000 minus 1,000 is 1,000. There are 1,000 milliliters
+left. That is 1 liter.
+
+```figure
+(define k (if (>= (said) 1) 4 (min 4 (floor (modulo (seconds) 6)))))
+(define h (* 0.08 (- 2000 (* 250 k))))
+(still
+  (frame 40 30 80 160 'ink 2)
+  (text 132 114 "1,000 mL" 'small)
+  (text 132 34 "2,000 mL" 'small))
+(rect 42 (- 190 h) 76 h 'warm)
+(for-range 0 4
+  (lambda (i)
+    (if (< i k) (rect (+ 202 (* 24 i)) 160 18 30 'warm))
+    (frame (+ 200 (* 24 i)) 150 22 40 'ink 1.5)))
+(if (>= (said) 1) (text 240 70 "4 x 250 = 1,000" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (text 240 100 "2,000 - 1,000" 'centre 'small)
+    (text 240 120 "= 1,000 mL" 'centre 'small 'bold)
+    (text 160 215 "1 liter left" 'centre 'body 'bold)))
+```
+
+---
+
+## Half and a quarter
+
+Some problems use parts of a unit. What is half a liter?
+
+Half of 1,000 milliliters is 1,000 divided by 2. That is 500
+milliliters.
+
+A quarter of a liter is 1 of 4 equal parts. 1,000 divided by 4 is 250
+milliliters.
+
+Kilograms work the same way. Half a kilogram is 500 grams. A quarter of
+a kilogram is 250 grams.
+
+```figure
+(still
+  (text 35 70 "1 L" 'centre 'small)
+  (text 35 140 "1 L" 'centre 'small))
+(frac-bar-at 60 50 220 30 2 1 'warm)
+(if (>= (said) 1) (text 170 105 "1/2 L = 500 mL" 'centre 'body))
+(if (>= (said) 2)
+  (begin
+    (frac-bar-at 60 120 220 30 4 1 'cool)
+    (text 170 175 "1/4 L = 250 mL" 'centre 'body)))
+(if (>= (said) 3) (text 160 210 "1/2 kg = 500 g    1/4 kg = 250 g" 'centre 'small 'bold))
+```
+
+---
+
+## A decimal of a unit
+
+Sometimes the part is a decimal. 0.5 is 5 tenths, and 5 tenths is a
+half.
+
+So 0.5 liter is 500 milliliters.
+
+A pot holds 1.5 liters of soup. That is 1 liter, and a half liter more.
+
+So it holds 1,000 plus 500. That makes 1,500 milliliters.
+
+```figure
+(text 160 50 "0.5 = 5/10 = 1/2" 'centre 'body)
+(if (>= (said) 1) (text 160 80 "0.5 L = 500 mL" 'centre 'body))
+(if (>= (said) 2)
+  (begin
+    (m4p3-wholes 110 110 170 28 3 2 'warm)
+    (text 100 130 "1 L" 'right 'small)
+    (text 100 166 "0.5 L" 'right 'small)))
+(if (>= (said) 3) (text 160 210 "1,000 + 500 = 1,500 mL" 'centre 'body 'bold))
+```
+
+---
+
+## How many days?
+
+Kofi's dog eats 250 grams of food each day. A bag holds 3 kilograms.
+How many days does the bag last?
+
+Same unit first. 3 kilograms is 3,000 grams.
+
+Now share 3,000 grams into parts of 250 grams each.
+
+4 parts of 250 make 1,000 grams, 1 kilogram. So 3 kilograms make 3
+times 4 parts. That is 12. The bag lasts 12 days.
+
+```figure
+(define k (if (>= (said) 3) (min 12 (floor (* 1.5 (modulo (seconds) 10)))) 0))
+(still
+  (frac-bar-at 70 50 200 28 4 0 'warm)
+  (frac-bar-at 70 86 200 28 4 0 'warm)
+  (frac-bar-at 70 122 200 28 4 0 'warm))
+(if (>= (said) 1)
+  (begin
+    (text 40 69 "1 kg" 'centre 'small)
+    (text 40 105 "1 kg" 'centre 'small)
+    (text 40 141 "1 kg" 'centre 'small)
+    (text 160 30 "3 kg = 3,000 g" 'centre 'small 'bold)))
+(if (>= (said) 2) (text 160 178 "each part: 250 g" 'centre 'small))
+(if (> k 0) (m4p3-wholes 70 50 200 28 k 4 'warm))
+(if (>= (said) 3) (text 160 210 (string-append (fmt k 0) (if (= k 1) " day" " days")) 'centre 'big 'bold))
+```
+
+---
+
+## A mistake to watch for
+
+Watch out for mixed units. A bucket holds 2 liters of water. Then 300
+milliliters spill out.
+
+Some people write 300 minus 2, and get 298. But the 2 means liters,
+not milliliters.
+
+Change first. 2 liters is 2,000 milliliters.
+
+Now subtract. 2,000 minus 300 is 1,700 milliliters left.
+
+```figure
+(still (text 160 36 "2 L, then 300 mL spill" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 160 80 "300 - 2 = 298" 'centre 'body)
+    (line 100 76 220 76 'bad 2)))
+(if (>= (said) 2) (text 160 125 "2 L = 2,000 mL" 'centre 'body))
+(if (>= (said) 3) (text 160 180 "2,000 - 300 = 1,700 mL" 'centre 'big 'bold))
+```
+
+---
+
+## An example, slowly
+
+Let's solve one slowly. A loaf of bread needs half a kilogram of flour.
+How much flour do 3 loaves need?
+
+Half a kilogram is 500 grams.
+
+3 loaves need 3 times 500. That is 1,500 grams.
+
+1,500 grams is 1 kilogram and 500 grams. That is 1 and a half
+kilograms.
+
+```figure
+(still (text 160 36 "3 loaves, 1/2 kg each" 'centre 'body 'bold))
+(for-range 0 3
+  (lambda (i)
+    (circle (+ 80 (* 80 i)) 90 26 'warm)
+    (ring (+ 80 (* 80 i)) 90 26 'ink 1.5)
+    (if (>= (said) 1) (text (+ 80 (* 80 i)) 140 "500 g" 'centre 'small))))
+(if (>= (said) 2) (text 160 175 "3 x 500 = 1,500 g" 'centre 'body 'bold))
+(if (>= (said) 3) (text 160 205 "= 1 kg and 500 g" 'centre 'body))
+```
+
+---
+
+## In short
+
+Write every amount in the same unit first.
+
+Then add, subtract, multiply or divide, as the problem needs.
+
+Half a liter is 500 milliliters, and a quarter is 250. Grams in a
+kilogram work the same way.
+
+```figure
+(still (text 160 50 "same unit first" 'centre 'big 'bold))
+(if (>= (said) 1) (text 160 100 "then add, subtract, multiply or divide" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (text 160 155 "1/2 L = 500 mL   1/4 L = 250 mL" 'centre 'small)
+    (text 160 180 "1/2 kg = 500 g   1/4 kg = 250 g" 'centre 'small)))
+```

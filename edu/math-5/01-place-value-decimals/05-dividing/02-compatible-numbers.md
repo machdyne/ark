@@ -142,3 +142,242 @@ about how big the answer is, or to check one.
 
 So: round the divisor, then change the dividend to a nearby number that
 divides easily.
+
+# Lecture
+
+## Cookies in tins
+
+A bakery has 2,350 cookies. It packs 58 cookies in each tin.
+
+How many tins does it need? That is 2,350 divided by 58.
+
+To order tins in time, the bakery only needs to know about how many. So
+you will estimate.
+
+```figure
+(still
+  (text 160 60 "2,350 cookies" 'centre 'big 'bold)
+  (text 160 92 "58 in each tin" 'centre 'body))
+(if (>= (said) 1) (text 160 145 "2,350 ÷ 58 = ?" 'centre 'big 'bold))
+(if (>= (said) 2) (text 160 190 "about how many?" 'centre 'body))
+```
+
+---
+
+## Round the divisor
+
+In the last lesson, 2,400 divided by 60 was easy. Both numbers had end
+zeros, and a basic fact did the work.
+
+Here, 58 has no end zero. So first round the divisor. It is between 50
+and 60.
+
+It is much closer to 60. So use 60 as the divisor.
+
+```figure
+(still (text 160 40 "2,350 ÷ 58" 'centre 'big 'bold))
+(if (>= (said) 1)
+  (begin
+    (m5p1-nl 30 290 120 50 60 1 10 0)
+    (nl-mark 58 'warm)
+    (text (nl-x 58) 104 "58" 'centre 'small 'bold)))
+(if (>= (said) 2)
+  (begin
+    (arrow 246 84 286 84 'ink 1.5)
+    (text 160 180 "58 is about 60" 'centre 'body 'bold)))
+```
+
+---
+
+## Find a friendly number
+
+Now look at 2,350. Is there a number near it that 60 divides easily?
+
+Think of facts for 6. 6 times 3 is 18, 6 times 4 is 24, and 6 times 5
+is 30.
+
+The first two digits of 2,350 are 23. That is close to 24. So change
+2,350 to 2,400.
+
+Why not 2,300? Because 6 does not go evenly into 23. But 2,400 is near,
+and it is easy.
+
+```figure
+(still (text 160 40 "2,350 ÷ 60" 'centre 'big 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 100 80 "6 × 3 = 18" 'centre 'body)
+    (text 100 104 "6 × 4 = 24" 'centre 'body)
+    (text 100 128 "6 × 5 = 30" 'centre 'body)))
+(if (>= (said) 2)
+  (begin
+    (frame 45 88 110 22 'ink 2)
+    (text 235 104 "23 is near 24" 'centre 'small)
+    (text 160 170 "use 2,400" 'centre 'big 'bold)))
+(if (>= (said) 3) (text 160 205 "6 does not go evenly into 23" 'centre 'small))
+```
+
+---
+
+## Divide, and a name
+
+Now divide: 2,400 divided by 60. Take a zero from each, and you get 240
+divided by 6.
+
+24 divided by 6 is 4. So 240 divided by 6 is 40.
+
+So $2400 ÷ 60 = 40$, and 2,350 divided by 58 is about 40.
+
+```say
+(say "So 2,400 divided by 60 equals 40, and 2,350 divided by 58 is about 40.")
+```
+
+Numbers like 2,400 and 60 have a name. They are close to the real
+numbers, and easy to divide. They are called compatible numbers.
+
+```figure
+(still (text 160 40 "2,400 ÷ 60" 'centre 'big 'bold))
+(text 160 76 "= 240 ÷ 6" 'centre 'body)
+(if (>= (said) 1) (text 160 104 "24 ÷ 6 = 4, so 240 ÷ 6 = 40" 'centre 'body))
+(if (>= (said) 2) (text 160 142 "2,350 ÷ 58 is about 40" 'centre 'body 'bold))
+(if (>= (said) 3)
+  (begin
+    (text 160 185 "compatible numbers" 'centre 'big 'bold)
+    (text 160 207 "close, and easy to divide" 'centre 'small)))
+```
+
+---
+
+## How close is it?
+
+How good is this estimate? Multiply to check. 58 times 40 is 2,320.
+
+That is only 30 less than 2,350. So 40 tins hold almost all the
+cookies. One more tin takes the last 30.
+
+On a number line, 2,350 and 2,400 sit close together. That is why the
+estimate works so well.
+
+An estimate is not the exact answer. It tells you about how big the
+answer is.
+
+```figure
+(still (text 160 40 "58 × 40 = 2,320" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 160 62 "30 less than 2,350" 'centre 'small)
+    (text 160 82 "40 tins, and 1 more" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (m5p1-nl 50 270 140 2000 2800 100 400 0)
+    (nl-mark 2350 'cool)
+    (nl-mark 2400 'warm)
+    (text (nl-x 2350) 122 "2,350" 'right 'small)))
+(if (>= (said) 3) (text 160 205 "close to the answer, not equal" 'centre 'small 'bold))
+```
+
+---
+
+## Pick the closest fact
+
+Sometimes two facts are near. Estimate 4,120 divided by 73.
+
+The divisor, 73, is about 70. Now look for facts for 7 near 41.
+
+7 times 5 is 35, and 7 times 6 is 42. And 41 is much closer to 42. So
+use 4,200.
+
+Then 4,200 divided by 70 is the same as 420 divided by 7. That is 60.
+So 4,120 divided by 73 is about 60.
+
+```figure
+(still (text 160 40 "4,120 ÷ 73" 'centre 'big 'bold))
+(if (>= (said) 1) (text 160 74 "about 4,120 ÷ 70" 'centre 'body))
+(if (>= (said) 2)
+  (begin
+    (text 100 106 "7 × 5 = 35" 'centre 'body)
+    (text 100 130 "7 × 6 = 42" 'centre 'body)
+    (frame 45 114 110 22 'ink 2)
+    (text 235 130 "41 is near 42" 'centre 'small)))
+(if (>= (said) 3)
+  (begin
+    (text 160 170 "4,200 ÷ 70 = 420 ÷ 7" 'centre 'body)
+    (text 160 200 "about 60" 'centre 'big 'bold)))
+```
+
+---
+
+## A common slip
+
+Pim estimates 5,530 divided by 91. Pim uses 5,400 and 90. That is a
+good choice.
+
+Then Pim thinks: 54 divided by 9 is 6. So the answer must be 6.
+
+Check it. 6 times 90 is only 540. That is far less than 5,400.
+
+The zeros got lost. 5,400 is 540 tens, and 90 is 9 tens. And 540
+divided by 9 is 60. The estimate is 60.
+
+```figure
+(still
+  (text 160 36 "5,530 ÷ 91" 'centre 'big 'bold)
+  (text 160 62 "about 5,400 ÷ 90" 'centre 'body))
+(if (>= (said) 1) (text 160 102 "54 ÷ 9 = 6, so 6?" 'centre 'big))
+(if (>= (said) 2)
+  (begin
+    (line 75 95 245 95 'ink 2)
+    (text 160 126 "6 × 90 = 540: far too small" 'centre 'small)))
+(if (>= (said) 3)
+  (begin
+    (text 160 168 "540 ÷ 9 = 60" 'centre 'big 'bold)
+    (text 160 198 "60 × 90 = 5,400" 'centre 'body)))
+```
+
+---
+
+## An example, slowly
+
+Let us estimate 2,760 divided by 38.
+
+First the divisor. 38 is about 40.
+
+Now facts for 4. 4 times 7 is 28, and 27 is close to 28. So use 2,800.
+
+Then 2,800 divided by 40 is 280 divided by 4, which is 70.
+
+So 2,760 divided by 38 is about 70. Check: 70 times 40 is 2,800. It
+fits.
+
+```figure
+(still (text 160 36 "2,760 ÷ 38" 'centre 'big 'bold))
+(if (>= (said) 1) (text 160 70 "38 is about 40" 'centre 'body))
+(if (>= (said) 2) (text 160 98 "4 × 7 = 28: use 2,800" 'centre 'body))
+(if (>= (said) 3) (text 160 126 "2,800 ÷ 40 = 280 ÷ 4 = 70" 'centre 'body))
+(if (>= (said) 4)
+  (begin
+    (text 160 170 "about 70" 'centre 'big 'bold)
+    (text 160 198 "check: 70 × 40 = 2,800" 'centre 'body)))
+```
+
+---
+
+## In short
+
+Back to the cookies: the bakery needs about 40 tins.
+
+To estimate a quotient, round the divisor first.
+
+Then change the dividend to a nearby number that the divisor goes into
+easily. A basic fact shows you which.
+
+Those two numbers are compatible numbers. Next, you will pick some
+yourself.
+
+```figure
+(still (text 160 40 "2,350 ÷ 58" 'centre 'big 'bold))
+(text 160 76 "about 2,400 ÷ 60 = 40" 'centre 'body 'bold)
+(if (>= (said) 1) (text 160 116 "round the divisor" 'centre 'body))
+(if (>= (said) 2) (text 160 146 "change the dividend: use a fact" 'centre 'small))
+(if (>= (said) 3) (text 160 195 "compatible numbers" 'centre 'big 'bold))
+```

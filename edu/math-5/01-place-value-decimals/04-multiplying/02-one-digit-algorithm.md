@@ -144,3 +144,214 @@ $304 * 6 = 1824$, written 1,824.
 
 So: multiply each place from the ones, add the regrouped digit, and
 write it above the next place.
+
+# Lecture
+
+## Seven weeks of apples
+
+A farm stand sells 2,436 apples each week. How many does it sell in 7
+weeks?
+
+That is 2,436 times 7. In the last lesson, you estimated products. Now
+you will find the exact answer.
+
+You will use the standard algorithm. It is a short way to write the
+work, with the answer on one row.
+
+```figure
+(still (text 160 36 "2,436 apples a week, for 7 weeks" 'centre 'small))
+(if (>= (said) 1) (m5p1-mult 200 80 2436 7 '() '() '() 0))
+(if (>= (said) 2) (text 160 190 "the standard algorithm" 'centre 'body 'bold))
+```
+
+---
+
+## Each place times 7
+
+First, see what the algorithm does. 2,436 is 2 thousands, 4 hundreds, 3
+tens and 6 ones.
+
+Multiply each part by 7. 6 times 7 is 42. And 30 times 7 is 210.
+
+Then 400 times 7 is 2,800. And 2,000 times 7 is 14,000.
+
+Add the four parts, and you get 17,052. The standard algorithm finds
+the same answer. It just adds as it goes.
+
+```figure
+(still (text 160 36 "2,436 = 2,000 + 400 + 30 + 6" 'centre 'small))
+(if (>= (said) 1)
+  (begin
+    (m5p1-digits "42" 200 66 16 'body 'ink)
+    (m5p1-digits "210" 200 88 16 'body 'ink)
+    (text 222 66 "6 × 7" 'left 'small)
+    (text 222 88 "30 × 7" 'left 'small)))
+(if (>= (said) 2)
+  (begin
+    (m5p1-digits "2800" 200 110 16 'body 'ink)
+    (m5p1-digits "14000" 200 132 16 'body 'ink)
+    (text 222 110 "400 × 7" 'left 'small)
+    (text 222 132 "2,000 × 7" 'left 'small)))
+(if (>= (said) 3)
+  (begin
+    (line 120 140 208 140 'ink 1.5)
+    (m5p1-digits "17052" 200 162 16 'body 'bold)
+    (text 160 205 "the algorithm adds as it goes" 'centre 'small)))
+```
+
+---
+
+## Ones first
+
+Now the algorithm. Write 2,436, with the 7 under its ones. Start at the
+ones.
+
+6 times 7 is 42. That is 4 tens and 2 ones.
+
+Write the 2 in the ones place of the answer.
+
+The 4 tens cannot stay in the ones. Regroup them: write a small 4 above
+the tens. You will add it in the next step.
+
+```figure
+(m5p1-mult 200 70 2436 7 (if (>= (said) 3) '("4" "") '()) '() '() 0)
+(if (>= (said) 2) (m5p1-digits "2" 200 120 16 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 160 170 "6 × 7 = 42" 'centre 'body 'bold)
+    (text 160 195 "4 tens and 2 ones" 'centre 'small)))
+```
+
+---
+
+## Then the tens
+
+Next come the tens. 3 tens times 7 is 21 tens.
+
+Now add the small 4. 21 tens plus 4 tens is 25 tens.
+
+That is 2 hundreds and 5 tens. Write the 5 in the tens. Write a small 2
+above the hundreds.
+
+```figure
+(m5p1-mult 200 70 2436 7 (if (>= (said) 2) '("2" "4" "") '("4" "")) '() '() 0)
+(m5p1-digits (if (>= (said) 2) "52" "2") 200 120 16 'body 'bold)
+(text 160 170 (list-ref '("3 × 7 = 21" "21 + 4 = 25" "write 5, regroup 2") (min 2 (said))) 'centre 'body 'bold)
+```
+
+---
+
+## Hundreds and thousands
+
+Hundreds: 4 times 7 is 28. Add the small 2, and you get 30.
+
+Write the 0 in the hundreds, and a small 3 above the thousands.
+
+Thousands: 2 times 7 is 14. Add the small 3, and you get 17.
+
+There is no place left to the left, so write all of 17. So the answer
+is 17,052.
+
+```figure
+(m5p1-mult 200 70 2436 7 (if (>= (said) 1) '("3" "2" "4" "") '("2" "4" "")) '() '() 0)
+(m5p1-digits (list-ref '("52" "052" "052" "17052") (min 3 (said))) 200 120 16 'body 'bold)
+(text 160 170 (list-ref '("4 × 7 + 2 = 30" "write 0, regroup 3" "2 × 7 + 3 = 17" "2,436 × 7 = 17,052") (min 3 (said))) 'centre 'body 'bold)
+```
+
+---
+
+## Multiply first, then add
+
+Here is a common slip. Look at 58 times 4.
+
+Ones: 8 times 4 is 32. Write 2, and regroup 3.
+
+Some people add the small 3 first. 5 plus 3 is 8, and 8 times 4 is 32.
+That gives 322, which is wrong.
+
+The small 3 is 3 tens already made. So multiply first: 5 times 4 is 20.
+Then add the 3 to get 23. So 58 times 4 is 232.
+
+```figure
+(m5p1-mult 150 70 58 4 (if (>= (said) 1) '("3" "") '()) '() '() 0)
+(if (>= (said) 1) (m5p1-digits (if (>= (said) 3) "232" "2") 150 120 16 'body 'bold))
+(if (= (said) 2)
+  (begin
+    (text 240 80 "(5 + 3) × 4 = 32" 'centre 'small)
+    (text 240 102 "gives 322: wrong" 'centre 'small 'bold)))
+(if (>= (said) 3)
+  (begin
+    (text 160 170 "5 × 4 = 20, then 20 + 3 = 23" 'centre 'body)
+    (text 160 205 "58 × 4 = 232" 'centre 'big 'bold)))
+```
+
+---
+
+## A zero inside
+
+What if there is a 0 inside the number? Try 304 times 6.
+
+Ones: 4 times 6 is 24. Write 4, and regroup 2.
+
+Tens: 0 times 6 is 0. But do not forget the small 2. That makes 2 tens,
+so write a 2.
+
+Hundreds: 3 times 6 is 18. Write 18. The answer is 1,824, not 1,804.
+
+```figure
+(m5p1-mult 200 70 304 6 (if (>= (said) 1) '("2" "") '()) '() '() 0)
+(if (>= (said) 1) (m5p1-digits (list-ref '("4" "4" "24" "1824") (min 3 (said))) 200 120 16 'body 'bold))
+(if (>= (said) 1)
+  (text 160 170 (list-ref '("" "4 × 6 = 24" "0 × 6 + 2 = 2" "304 × 6 = 1,824") (min 3 (said))) 'centre 'body 'bold))
+```
+
+---
+
+## An example, slowly
+
+Let us find 1,875 times 4, one place at a time.
+
+Ones: 5 times 4 is 20. Write 0, and regroup 2.
+
+Tens: 7 times 4 is 28, plus 2 is 30. Write 0, and regroup 3.
+
+Hundreds: 8 times 4 is 32, plus 3 is 35. Write 5, and regroup 3.
+
+Thousands: 1 times 4 is 4, plus 3 is 7. Write 7. The answer is 7,500.
+
+```figure
+(define s (min 4 (said)))
+(m5p1-mult 200 70 1875 4 (list-ref '(() ("2" "") ("3" "2" "") ("3" "3" "2" "") ("3" "3" "2" "")) s) '() '() 0)
+(if (>= s 1) (m5p1-digits (list-ref '("" "0" "00" "500" "7500") s) 200 120 16 'body 'bold))
+(if (>= s 1)
+  (text 160 170 (list-ref '("" "5 × 4 = 20" "7 × 4 + 2 = 30" "8 × 4 + 3 = 35" "1 × 4 + 3 = 7") s) 'centre 'body 'bold))
+(if (>= s 4) (text 160 205 "1,875 × 4 = 7,500" 'centre 'big 'bold))
+```
+
+---
+
+## Does it make sense?
+
+Always ask if your answer makes sense. Go back to 2,436 times 7.
+
+The first factor, 2,436, is between 2,000 and 3,000. So the product is
+between 14,000 and 21,000.
+
+The answer, 17,052, sits between them. It makes sense.
+
+Start at the ones. Multiply each place, add the small digit, and
+regroup to the next place. Next, you will try it yourself.
+
+```figure
+(still (text 160 40 "2,436 × 7 = 17,052" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (m5p1-nl 50 270 130 14000 21000 1000 7000 0)
+    (text 62 105 "2,000 × 7" 'centre 'small)
+    (text 258 105 "3,000 × 7" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (nl-mark 17052 'warm)
+    (text (nl-x 17052) 118 "17,052" 'centre 'small 'bold)))
+(if (>= (said) 3) (text 160 205 "multiply, add, regroup" 'centre 'body 'bold))
+```

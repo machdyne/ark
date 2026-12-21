@@ -205,3 +205,226 @@ number, makes BASIC say SYNTAX ERROR.
 ```
 
 So: a BASIC program is lines with line numbers, and RUN makes the computer follow them, smallest number first.
+
+# Lecture
+
+## A language for computers
+
+You know that a computer follows a program. But you must write the program in a language the computer knows.
+
+BASIC is one of those languages. It is old and simple. That makes it good for learning.
+
+Your computer has a BASIC computer of its own, in a window. When it opens, it shows its name. Then it shows one short word: READY.
+
+READY means BASIC is waiting for you to type.
+
+```figure
+(still
+  (frame 38 12 244 160 'ink 1)
+  (rect 38 12 244 20 'ink)
+  (text 160 27 "BASIC" 'centre 'small 'bold 'paper))
+(if (= (said) 0) (text 160 205 "a language the computer knows" 'centre 'body))
+(if (= (said) 1) (text 160 205 "BASIC: old and simple" 'centre 'body 'bold))
+(if (>= (said) 2) (text 50 56 "READY" 'body))
+(if (and (>= (said) 3) (< (modulo (seconds) 1) 0.6)) (rect 50 64 9 14 'ink))
+(if (>= (said) 3) (text 160 205 "waiting for you" 'centre 'body 'bold))
+```
+
+---
+
+## A line of a program
+
+Now type this line, and press Enter: 10 PRINT "HELLO".
+
+The 10 at the start is the line number. Every line of a program starts with one.
+
+PRINT is an instruction. It tells the computer to show the words in the quotes on the screen.
+
+You can type small letters too. The word print in small letters works just as well.
+
+```figure
+(still (text 80 100 "10 PRINT \"HELLO\"" 'big 'bold))
+(if (>= (said) 1)
+  (begin
+    (arrow 90 140 90 108 'ink 1.5)
+    (text 90 156 "line number" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (arrow 135 50 135 80 'ink 1.5)
+    (text 135 40 "instruction" 'centre 'small)
+    (arrow 205 140 205 108 'ink 1.5)
+    (text 205 156 "words to show" 'centre 'small)))
+(if (>= (said) 3) (text 160 205 "print works too" 'centre 'body))
+```
+
+---
+
+## Kept, not done
+
+You press Enter. And nothing is printed. Is something wrong?
+
+No! A line with a line number is not done right away. BASIC only keeps it. Then it waits for the next line.
+
+It is like writing down a recipe. Writing it down does not cook the food yet.
+
+```figure
+(still
+  (frame 38 12 244 110 'ink 1)
+  (text 50 40 "10 PRINT \"HELLO\"" 'body))
+(if (< (modulo (seconds) 1) 0.6) (rect 50 46 9 14 'ink))
+(if (= (said) 0) (text 160 150 "nothing printed?" 'centre 'body 'bold))
+(if (>= (said) 1) (text 160 150 "BASIC keeps the line" 'centre 'body 'bold))
+(if (>= (said) 2) (text 160 190 "written down, not done yet" 'centre 'body))
+```
+
+---
+
+## Running the program
+
+To run a program is to make the computer follow its instructions.
+
+So type RUN and press Enter. RUN has no line number. It is not a line of the program. It starts the program.
+
+Now the computer does line 10. HELLO appears on the screen.
+
+```figure
+(still
+  (frame 38 12 244 150 'ink 1)
+  (text 50 40 "10 PRINT \"HELLO\"" 'body))
+(if (>= (said) 1) (text 50 58 "RUN" 'body 'bold))
+(if (>= (said) 2) (text 50 76 "HELLO" 'body))
+(if (= (said) 0) (text 160 200 "run: follow the instructions" 'centre 'body))
+(if (= (said) 1) (text 160 200 "RUN has no line number" 'centre 'body))
+(if (>= (said) 2) (text 160 200 "line 10 is done" 'centre 'body 'bold))
+```
+
+---
+
+## Three lines
+
+A program can have many lines. This one has three. Line 10 prints HELLO. Line 20 prints I AM A PROGRAM. Line 30 prints GOODBYE.
+
+Type all three lines, and press Enter after each one. Then type RUN.
+
+The screen shows three lines: HELLO, I AM A PROGRAM, and GOODBYE. Each PRINT line prints one line.
+
+```figure
+(still
+  (text 40 34 "10 PRINT \"HELLO\"" 'body)
+  (text 40 52 "20 PRINT \"I AM A PROGRAM\"" 'body)
+  (text 40 70 "30 PRINT \"GOODBYE\"" 'body))
+(if (>= (said) 1) (text 40 94 "RUN" 'body 'bold))
+(if (>= (said) 2)
+  (begin
+    (frame 38 108 244 76 'ink 1)
+    (text 50 132 "HELLO" 'body)
+    (text 50 150 "I AM A PROGRAM" 'body)
+    (text 50 168 "GOODBYE" 'body)
+    (text 160 210 "3 PRINT lines, 3 lines printed" 'centre 'small 'bold)))
+```
+
+---
+
+## Smallest number first
+
+The computer runs the lines in order of their line numbers. The smallest number goes first.
+
+Say you type the lines in a jumble. First you type line 30, which prints THREE. Then line 10, which prints ONE. Then line 20, which prints TWO.
+
+BASIC sorts them for you. Line 10 runs first, then line 20, then line 30. The screen shows ONE, TWO, THREE.
+
+People often number lines in tens: 10, 20, 30. You will find out why in a later lesson.
+
+```figure
+(still (text 160 212 "smallest line number first" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 24 40 "you typed" 'small 'bold)
+    (text 24 64 "30 PRINT \"THREE\"" 'small)
+    (text 24 84 "10 PRINT \"ONE\"" 'small)
+    (text 24 104 "20 PRINT \"TWO\"" 'small)))
+(if (>= (said) 2)
+  (begin
+    (text 180 40 "it runs" 'small 'bold)
+    (text 180 64 "10 PRINT \"ONE\"" 'small)
+    (text 180 84 "20 PRINT \"TWO\"" 'small)
+    (text 180 104 "30 PRINT \"THREE\"" 'small)
+    (text 160 146 "ONE   TWO   THREE" 'centre 'body 'bold)))
+(if (>= (said) 3) (text 160 178 "count in tens: 10, 20, 30" 'centre 'small))
+```
+
+---
+
+## A common mistake
+
+Here is a mistake many people make. They type PRINT "HI" with no line number.
+
+BASIC does not keep that line. It says SYNTAX ERROR. That means the line is not written the way BASIC needs.
+
+Every line of your program needs a line number. RUN is different. It starts the program, so it has no number.
+
+```figure
+(still
+  (frame 38 12 244 110 'ink 1)
+  (text 50 40 "PRINT \"HI\"" 'body))
+(if (= (said) 0) (text 160 150 "no line number!" 'centre 'body 'bold))
+(if (>= (said) 1) (text 160 150 "BASIC says: SYNTAX ERROR" 'centre 'body 'bold))
+(if (>= (said) 2)
+  (begin
+    (text 60 180 "10 PRINT \"HI\"" 'body)
+    (text 250 180 "kept" 'right 'body)
+    (text 60 204 "RUN" 'body)
+    (text 250 204 "starts it" 'right 'body)))
+```
+
+---
+
+## An example, slowly
+
+Let's write one together. It prints RED, then GREEN, then BLUE, each on its own line.
+
+Each line printed needs its own PRINT line. The first one is 10 PRINT "RED".
+
+The next one gets a bigger number: 20 PRINT "GREEN".
+
+The last one is 30 PRINT "BLUE". If you gave it line 5, BLUE would come first!
+
+Now type RUN. Three colors appear, in order.
+
+```figure
+(still (text 160 212 "RED, then GREEN, then BLUE" 'centre 'body))
+(if (>= (said) 1) (text 40 40 "10 PRINT \"RED\"" 'body))
+(if (>= (said) 2) (text 40 58 "20 PRINT \"GREEN\"" 'body))
+(if (>= (said) 3)
+  (begin
+    (text 40 76 "30 PRINT \"BLUE\"" 'body)
+    (text 280 76 "not 5!" 'right 'small 'bold)))
+(if (>= (said) 4)
+  (begin
+    (text 40 100 "RUN" 'body 'bold)
+    (frame 38 110 244 76 'ink 1)
+    (text 50 134 "RED" 'body)
+    (text 50 152 "GREEN" 'body)
+    (text 50 170 "BLUE" 'body)))
+```
+
+---
+
+## In short
+
+BASIC is a language for writing programs.
+
+Every line of a program starts with a line number. RUN makes the computer follow the lines, smallest number first.
+
+Next, you will type your first program yourself.
+
+```figure
+(still
+  (text 160 50 "BASIC" 'centre 'big 'bold)
+  (text 160 74 "a language for programs" 'centre 'small))
+(if (>= (said) 1)
+  (begin
+    (text 160 120 "10 PRINT \"HELLO\"" 'centre 'body)
+    (text 160 144 "a line number on every line" 'centre 'small)
+    (text 160 180 "RUN: smallest number first" 'centre 'body 'bold)))
+```

@@ -119,3 +119,238 @@ packet needs to be sent again, not the whole message.
 
 So: a message is cut into small packets so that many computers can
 share the wires, and only lost packets need to be sent again.
+
+# Lecture
+
+## Small pieces
+
+In the last lesson, a message went across the Internet, from network to network. But it does not travel in one piece.
+
+Before it is sent, the message is cut into small pieces.
+
+Each small piece is called a packet. The packets travel one by one.
+
+```figure
+(define msg "HELLO GRANDMA")
+(define (piece k) (substring msg (* 3 k) (min 13 (+ 3 (* 3 k)))))
+(still (text 160 50 msg 'centre 'big 'bold))
+(if (>= (said) 1)
+  (for-range 0 5
+    (lambda (k)
+      (frame (+ 20 (* 56 k)) 80 48 30 'ink 1.5)
+      (text (+ 44 (* 56 k)) 100 (piece k) 'centre 'body 'bold))))
+(define t (modulo (seconds) 8))
+(if (>= (said) 2)
+  (for-range 0 5
+    (lambda (k)
+      (if (>= t (* 0.8 k))
+          (cs2-packet (+ 40 (clamp (* 80 (- t (* 0.8 k))) 0 240)) 170 (piece k))))))
+(if (>= (said) 2) (text 160 210 "packets, one by one" 'centre 'body))
+```
+
+---
+
+## How many packets?
+
+Here is a message: HELLO GRANDMA. It has 13 letters and spaces. The space counts too.
+
+Say each packet holds 3. The first packet is H, E, L. The next is L, O and the space.
+
+Then G, R, A. Then N, D, M. The last packet holds just one letter: the final A.
+
+So this message needs 5 packets. The last one does not have to be full.
+
+```figure
+(define msg "HELLO GRANDMA")
+(still
+  (for-range 0 13
+    (lambda (i)
+      (if (= i 5)
+          (dot (+ 40 (* 20 i)) 54 'grey)
+          (text (+ 40 (* 20 i)) 58 (substring msg i (+ i 1)) 'centre 'body 'bold)))))
+(define (group k)
+  (frame (+ 30 (* 60 k)) 38 (if (= k 4) 20 60) 28 'ink 1.5)
+  (text (+ (+ 30 (* 60 k)) (if (= k 4) 10 30)) 32 (cs1-n (+ k 1)) 'centre 'small))
+(if (>= (said) 1) (begin (group 0) (group 1)))
+(if (>= (said) 2) (begin (group 2) (group 3) (group 4)))
+(if (>= (said) 3)
+  (begin
+    (text 160 120 "3 + 3 + 3 + 3 + 1 = 13" 'centre 'body)
+    (text 160 160 "13 letters and spaces: 5 packets" 'centre 'small 'bold)))
+```
+
+---
+
+## Across, and back together
+
+The packets travel across the network one by one. They do not all go at once.
+
+At the end, the packets are put back together. The whole message is there again.
+
+```figure
+(define msg "HELLO GRANDMA")
+(define (piece k) (substring msg (* 3 k) (min 13 (+ 3 (* 3 k)))))
+(still (cs2-net #f))
+(define s (modulo (seconds) 10))
+(define (tk k) (- (* 1.2 s) (* 0.9 k)))
+(for-range 0 5
+  (lambda (k)
+    (if (and (> (tk k) 0) (< (tk k) 4))
+        (let ((p (cs2-hop '(0 1 2 4 5) (tk k))))
+          (cs2-packet (car p) (- (cadr p) 26) (piece k))))))
+(define arrived (if (>= (tk 4) 4) 5 (if (>= (tk 3) 4) 4 (if (>= (tk 2) 4) 3 (if (>= (tk 1) 4) 2 (if (>= (tk 0) 4) 1 0))))))
+(if (and (>= (said) 1) (> arrived 0))
+  (text 160 214 (substring msg 0 (min 13 (* 3 arrived))) 'centre 'body 'bold))
+```
+
+---
+
+## Sharing the wires
+
+Why cut a message up at all? Because many computers share the same wires.
+
+They take turns to send.
+
+Now think of one huge message, like a long video. If it went in one piece, everyone else would wait until it was done.
+
+```figure
+(define (pc y s)
+  (frame 24 (- y 12) 36 24 'ink 1.5)
+  (text 42 (+ y 5) s 'centre 'small 'bold)
+  (line 60 y 100 120 'ink 1.5))
+(still
+  (pc 60 "A")
+  (pc 120 "B")
+  (pc 180 "C")
+  (line 100 120 290 120 'ink 2))
+(if (>= (said) 1) (text 200 100 "one wire, shared" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (rect 110 114 170 12 'grey)
+    (frame 110 114 170 12 'ink 1)
+    (text 195 148 "one long video" 'centre 'small 'bold)
+    (text 160 205 "everyone else waits ..." 'centre 'body)))
+```
+
+---
+
+## Short turns
+
+In small packets, each turn is short. A packet goes, and then someone else's packet can go.
+
+So packets from many people take turns on the same wire. Nobody waits long.
+
+It is like a line for a slide. Everyone gets a short turn, again and again.
+
+```figure
+(define (pc y s)
+  (frame 24 (- y 12) 36 24 'ink 1.5)
+  (text 42 (+ y 5) s 'centre 'small 'bold)
+  (line 60 y 100 120 'ink 1.5))
+(still
+  (pc 60 "A")
+  (pc 120 "B")
+  (pc 180 "C")
+  (line 100 120 290 120 'ink 2))
+(define t (seconds))
+(for-range 0 4
+  (lambda (k)
+    (cs2-packet (+ 116 (modulo (+ (* 40 t) (* 40 k)) 160)) 120
+                (cs1-nth '("A" "B" "C" "A") k))))
+(if (>= (said) 1) (text 200 160 "turns: A, B, C, A ..." 'centre 'small))
+(if (>= (said) 2) (text 160 205 "a short turn each, again and again" 'centre 'small 'bold))
+```
+
+---
+
+## A lost packet
+
+Sometimes a packet is lost or broken on the way.
+
+Then only that one packet needs to be sent again. Not the whole message.
+
+Say a photo is sent in 100 packets, and packet 37 is lost. The other 99 arrived safely. So only packet 37 is sent again.
+
+```figure
+(still
+  (for-range 0 100
+    (lambda (i)
+      (if (= i 36)
+          (frame (+ 90 (* 14 (modulo i 10))) (+ 30 (* 14 (floor (/ i 10)))) 12 12 'ink 1)
+          (rect (+ 90 (* 14 (modulo i 10))) (+ 30 (* 14 (floor (/ i 10)))) 12 12 'ink)))))
+(text 236 82 "37: lost" 'small 'bold)
+(define f (clamp (/ (modulo (seconds) 4) 3) 0 1))
+(if (>= (said) 1) (cs2-packet (lerp 40 180 f) (lerp 190 78 f) "37"))
+(if (>= (said) 2) (text 160 210 "99 arrived: send only 37" 'centre 'body 'bold))
+```
+
+---
+
+## In one piece
+
+Now think of a long video sent in one piece, with no packets.
+
+Part of it breaks on the way. There is no small part to send again.
+
+So the whole video must be sent again, from the start. Packets save all that.
+
+```figure
+(still
+  (frame 40 90 240 30 'ink 2)
+  (text 160 80 "one long video" 'centre 'small 'bold))
+(if (>= (said) 1)
+  (begin
+    (rect 150 88 14 34 'paper)
+    (line 150 90 156 120 'ink 1.5)
+    (line 164 90 158 120 'ink 1.5)
+    (text 157 140 "broken" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (text 160 180 "send it all again!" 'centre 'big 'bold)
+    (text 160 210 "with packets: just the lost one" 'centre 'small)))
+```
+
+---
+
+## An example, slowly
+
+Let's try one together. A message is sent in 20 packets. Packets 4 and 9 are lost.
+
+How many arrived safely? 20 take away 2 is 18.
+
+How many must be sent again? Only the lost ones. That is 2 packets: number 4 and number 9.
+
+Not all 20! That is what packets are good for.
+
+```figure
+(still
+  (for-range 0 20
+    (lambda (i)
+      (let ((x (+ 30 (* 26 (modulo i 10)))) (y (+ 40 (* 30 (floor (/ i 10))))))
+        (if (or (= i 3) (= i 8))
+            (begin
+              (frame x y 22 22 'ink 1)
+              (text (+ x 11) (+ y 16) (cs1-n (+ i 1)) 'centre 'small))
+            (begin
+              (rect x y 22 22 'ink)
+              (text (+ x 11) (+ y 16) (cs1-n (+ i 1)) 'centre 'small 'paper)))))))
+(if (>= (said) 1) (text 160 130 "20 - 2 = 18 arrived" 'centre 'body))
+(if (>= (said) 2) (text 160 165 "send again: 4 and 9" 'centre 'big 'bold))
+(if (>= (said) 3) (text 160 205 "not all 20" 'centre 'body 'bold))
+```
+
+---
+
+## In short
+
+A long message is cut into small pieces, called packets.
+
+Packets let many computers share the wires, with short turns.
+
+And if a packet is lost, only that one is sent again.
+
+```figure
+(still (text 160 50 "packets: small pieces" 'centre 'big 'bold))
+(if (>= (said) 1) (text 160 110 "short turns on shared wires" 'centre 'body))
+(if (>= (said) 2) (text 160 160 "lost? send just that one again" 'centre 'body 'bold))
+```

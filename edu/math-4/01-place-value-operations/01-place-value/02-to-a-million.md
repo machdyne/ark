@@ -173,3 +173,297 @@ It has 7 digits and 2 commas. One million is 1,000 thousands.
 ```
 
 So: read the thousands group, say "thousand", then read the last 3 digits.
+
+# Lecture
+
+## A city
+
+Say a city has 254,870 people in it. That number has 6 digits.
+
+It is bigger than the numbers you read last time. How do you read it?
+
+By the end, you will read and write numbers like this. You will even meet one million.
+
+```figure
+(still (text 160 90 "254,870" 40 'centre))
+(if (>= (said) 1) (text 160 140 "How do you read it?" 'centre 'body))
+(if (>= (said) 2) (text 160 180 "up to 1,000,000" 'centre 'body 'bold))
+```
+
+---
+
+## A new place
+
+You know the places up to the ten thousands. Now count in ten thousands.
+
+Ten of them make 100,000, one hundred thousand. That needs a new place.
+
+It is the hundred thousands place. It sits just left of the ten thousands. A 1 there is worth 100,000.
+
+```figure
+(define (pv y n hi)
+  (frame 27 y 266 74 'ink 1.5)
+  (line 27 (+ y 30) 293 (+ y 30) 'ink 1)
+  (let loop ((k 5) (x 27))
+    (if (>= k 0)
+      (let* ((w (list-ref '(36 36 44 50 50 50) k)) (cx (+ x (/ w 2))) (h (list-ref m4p1-heads k)))
+        (if (< k 5) (line x y x (+ y 74) 'ink (if (= k 2) 2.5 1)))
+        (label cx (+ y 12) (car h) 'tiny)
+        (label cx (+ y 24) (cadr h) 'tiny)
+        (if (< k (string-length (fmt n 0))) (label cx (+ y 62) (fmt (m4p1-digit n k) 0) 'big 'bold))
+        (if (and (= k 3) (>= n 1000)) (label (+ cx 13) (+ y 66) "," 'big 'bold))
+        (if (= k hi) (frame x y w 74 'ink 3))
+        (loop (- k 1) (+ x w))))))
+(define n (min 10 (floor (* 1.5 (seconds)))))
+(pv 30 (if (>= (said) 1) 100000 10000) (if (>= (said) 2) 5 4))
+(for-range 0 n (lambda (i) (rect (+ 32 (* 26 i)) 125 22 22 'grey)))
+(text 160 168 "each block is 10,000" 'centre 'small)
+(if (>= (said) 1) (text 160 200 "10 ten thousands = 100,000" 'centre 'body 'bold))
+```
+
+---
+
+## Six places
+
+Here is 254,870 in the chart. It has 6 digits, so it fills all 6 places.
+
+Read the places from the right. Ones, tens, hundreds, thousands, ten thousands, hundred thousands.
+
+The 2 is at the front. It is in the hundred thousands place. Its value is 200,000.
+
+```figure
+(define (pv y n hi)
+  (frame 27 y 266 74 'ink 1.5)
+  (line 27 (+ y 30) 293 (+ y 30) 'ink 1)
+  (let loop ((k 5) (x 27))
+    (if (>= k 0)
+      (let* ((w (list-ref '(36 36 44 50 50 50) k)) (cx (+ x (/ w 2))) (h (list-ref m4p1-heads k)))
+        (if (< k 5) (line x y x (+ y 74) 'ink (if (= k 2) 2.5 1)))
+        (label cx (+ y 12) (car h) 'tiny)
+        (label cx (+ y 24) (cadr h) 'tiny)
+        (if (< k (string-length (fmt n 0))) (label cx (+ y 62) (fmt (m4p1-digit n k) 0) 'big 'bold))
+        (if (and (= k 3) (>= n 1000)) (label (+ cx 13) (+ y 66) "," 'big 'bold))
+        (if (= k hi) (frame x y w 74 'ink 3))
+        (loop (- k 1) (+ x w))))))
+(define names '("ones" "tens" "hundreds" "thousands" "ten thousands" "hundred thousands"))
+(define hi (if (>= (said) 2) 5 (if (= (said) 1) (modulo (floor (seconds)) 6) -1)))
+(pv 30 254870 hi)
+(if (>= hi 0) (text 160 140 (list-ref names hi) 'centre 'body 'bold))
+(if (>= (said) 2) (text 160 185 "2 hundred thousands = 200,000" 'centre 'body 'bold))
+```
+
+---
+
+## Every digit
+
+A digit's value is the digit times its place. That works in every place.
+
+The 5 is 5 ten thousands, or 50,000. The 4 is 4 thousands, or 4,000.
+
+The 8 is 8 hundreds, or 800. The 7 is 7 tens, or 70. The zero holds the ones place.
+
+Add all the values, and you get the number back.
+
+```figure
+(define (pv y n hi)
+  (frame 27 y 266 74 'ink 1.5)
+  (line 27 (+ y 30) 293 (+ y 30) 'ink 1)
+  (let loop ((k 5) (x 27))
+    (if (>= k 0)
+      (let* ((w (list-ref '(36 36 44 50 50 50) k)) (cx (+ x (/ w 2))) (h (list-ref m4p1-heads k)))
+        (if (< k 5) (line x y x (+ y 74) 'ink (if (= k 2) 2.5 1)))
+        (label cx (+ y 12) (car h) 'tiny)
+        (label cx (+ y 24) (cadr h) 'tiny)
+        (if (< k (string-length (fmt n 0))) (label cx (+ y 62) (fmt (m4p1-digit n k) 0) 'big 'bold))
+        (if (and (= k 3) (>= n 1000)) (label (+ cx 13) (+ y 66) "," 'big 'bold))
+        (if (= k hi) (frame x y w 74 'ink 3))
+        (loop (- k 1) (+ x w))))))
+(still (pv 20 254870 -1))
+(if (>= (said) 1)
+  (begin
+    (text 160 118 "5 ten thousands = 50,000" 'centre 'small)
+    (text 160 134 "4 thousands = 4,000" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (text 160 150 "8 hundreds = 800" 'centre 'small)
+    (text 160 166 "7 tens = 70" 'centre 'small)))
+(if (>= (said) 3)
+  (begin
+    (text 160 190 "200,000 + 50,000 + 4,000 + 800 + 70" 'centre 'small)
+    (text 160 212 "= 254,870" 'centre 'body 'bold)))
+```
+
+---
+
+## Reading in two groups
+
+The comma splits 254,870 into two groups of 3 digits.
+
+Read the first group like a 3-digit number: two hundred fifty-four. Then say "thousand".
+
+Then read the second group: eight hundred seventy.
+
+All together, it is two hundred fifty-four thousand, eight hundred seventy.
+
+```figure
+(still
+  (text 100 80 "254" 40 'centre)
+  (text 148 80 "," 40 'centre)
+  (text 205 80 "870" 40 'centre))
+(if (>= (said) 1)
+  (begin
+    (text 110 120 "two hundred fifty-four" 'centre 'small)
+    (text 148 142 "thousand" 'centre 'small 'bold)))
+(if (>= (said) 2) (text 205 164 "eight hundred seventy" 'centre 'small))
+(if (>= (said) 3)
+  (begin
+    (text 160 194 "two hundred fifty-four thousand," 'centre 'small 'bold)
+    (text 160 212 "eight hundred seventy" 'centre 'small 'bold)))
+```
+
+---
+
+## Writing from words
+
+Now go the other way. You hear: four hundred six thousand, fifty-two.
+
+The part before "thousand" is four hundred six. Write 406, then a comma.
+
+After the comma there are always 3 digits. Fifty-two has only 2, so a zero goes first: 052.
+
+The number is 406,052.
+
+```figure
+(still (text 160 40 "four hundred six thousand, fifty-two" 'centre 'small))
+(if (>= (said) 1)
+  (begin
+    (text 100 110 "406" 40 'centre)
+    (text 148 110 "," 40 'centre)))
+(if (>= (said) 2)
+  (begin
+    (text 205 110 "052" 40 'centre)
+    (text 205 145 "3 digits" 'centre 'small)))
+(if (>= (said) 3) (text 160 200 "406,052" 'centre 'big 'bold))
+```
+
+---
+
+## A common mistake
+
+Here is a slip people make. You hear: one hundred thirty thousand, nine.
+
+Some people write 1,309. But the group after the comma needs 3 digits.
+
+Nine is 9 ones. As 3 digits, it is 009.
+
+So the number is 130,009. The number 1,309 is only one thousand, three hundred nine. That is far too small.
+
+```figure
+(still (text 160 40 "one hundred thirty thousand, nine" 'centre 'small))
+(if (>= (said) 1)
+  (begin
+    (text 160 90 "1,309" 'centre 'big)
+    (line 125 84 195 84 'ink 2)
+    (text 160 112 "not this" 'centre 'small)))
+(if (>= (said) 2) (text 160 145 "nine = 009" 'centre 'body))
+(if (>= (said) 3)
+  (begin
+    (text 160 180 "130,009" 'centre 'big 'bold)
+    (text 160 208 "1,309 is far too small" 'centre 'small)))
+```
+
+---
+
+## One million
+
+What is the greatest number with 6 digits? It is 999,999. Every place holds a 9.
+
+Now add 1. Ten ones make a ten. Then ten tens make a hundred, and on it goes.
+
+Every place regroups, all the way along. You get 1,000,000: one million.
+
+It has 7 digits and 2 commas. One million is 1,000 thousands.
+
+```figure
+(still (text 160 55 "999,999" 'centre 'big 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 112 88 "+" 'centre 'big)
+    (text 195 88 "1" 'right 'big)
+    (line 100 100 210 100 'ink 2)))
+(if (>= (said) 2)
+  (begin
+    (text 160 135 "1,000,000" 'centre 'big 'bold)
+    (text 160 165 "one million" 'centre 'body)))
+(if (>= (said) 3) (text 160 205 "1,000 thousands = 1,000,000" 'centre 'small 'bold))
+```
+
+---
+
+## An example, slowly
+
+Let's find the place and the value of the 9 in 491,250.
+
+Count from the right. There are 0 ones, 5 tens, 2 hundreds and 1 thousand.
+
+The 9 comes next. It is in the ten thousands place, not the hundred thousands.
+
+So its value is 9 ten thousands. That is 90,000.
+
+```figure
+(define (pv y n hi)
+  (frame 27 y 266 74 'ink 1.5)
+  (line 27 (+ y 30) 293 (+ y 30) 'ink 1)
+  (let loop ((k 5) (x 27))
+    (if (>= k 0)
+      (let* ((w (list-ref '(36 36 44 50 50 50) k)) (cx (+ x (/ w 2))) (h (list-ref m4p1-heads k)))
+        (if (< k 5) (line x y x (+ y 74) 'ink (if (= k 2) 2.5 1)))
+        (label cx (+ y 12) (car h) 'tiny)
+        (label cx (+ y 24) (cadr h) 'tiny)
+        (if (< k (string-length (fmt n 0))) (label cx (+ y 62) (fmt (m4p1-digit n k) 0) 'big 'bold))
+        (if (and (= k 3) (>= n 1000)) (label (+ cx 13) (+ y 66) "," 'big 'bold))
+        (if (= k hi) (frame x y w 74 'ink 3))
+        (loop (- k 1) (+ x w))))))
+(define hi (if (>= (said) 2) 4 (if (= (said) 1) (modulo (floor (seconds)) 4) -1)))
+(pv 20 491250 hi)
+(if (>= (said) 1)
+  (begin
+    (text 160 125 "0 ones, 5 tens," 'centre 'small)
+    (text 160 143 "2 hundreds, 1 thousand" 'centre 'small)))
+(if (>= (said) 2) (text 160 175 "9 is in the ten thousands place" 'centre 'small))
+(if (>= (said) 3) (text 160 208 "9 ten thousands = 90,000" 'centre 'body 'bold))
+```
+
+---
+
+## In short
+
+Six digits fill the chart, up to the hundred thousands place. A digit's value is the digit times its place.
+
+To read, read the group before the comma, say "thousand", then read the rest. To write, put 3 digits after every comma.
+
+One more than 999,999 is one million. Next, you will practice.
+
+```figure
+(define (pv y n hi)
+  (frame 27 y 266 74 'ink 1.5)
+  (line 27 (+ y 30) 293 (+ y 30) 'ink 1)
+  (let loop ((k 5) (x 27))
+    (if (>= k 0)
+      (let* ((w (list-ref '(36 36 44 50 50 50) k)) (cx (+ x (/ w 2))) (h (list-ref m4p1-heads k)))
+        (if (< k 5) (line x y x (+ y 74) 'ink (if (= k 2) 2.5 1)))
+        (label cx (+ y 12) (car h) 'tiny)
+        (label cx (+ y 24) (cadr h) 'tiny)
+        (if (< k (string-length (fmt n 0))) (label cx (+ y 62) (fmt (m4p1-digit n k) 0) 'big 'bold))
+        (if (and (= k 3) (>= n 1000)) (label (+ cx 13) (+ y 66) "," 'big 'bold))
+        (if (= k hi) (frame x y w 74 'ink 3))
+        (loop (- k 1) (+ x w))))))
+(still
+  (pv 20 406052 -1)
+  (text 160 125 "value = digit x place" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 160 155 "read: group, \"thousand\", group" 'centre 'small)
+    (text 160 175 "3 digits after every comma" 'centre 'small)))
+(if (>= (said) 2) (text 160 205 "999,999 + 1 = 1,000,000" 'centre 'body 'bold))
+```

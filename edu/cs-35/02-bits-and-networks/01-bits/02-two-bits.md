@@ -147,3 +147,220 @@ That makes 8 patterns, and none of them is left out.
 
 So: 2 bits make 4 patterns and 3 bits make 8, and each pattern is a
 different row of 1s and 0s.
+
+# Lecture
+
+## More than one bit
+
+One bit has two states, 0 or 1. So it can answer just one yes-or-no question.
+
+You saw that a computer puts many bits side by side. So let's start with two bits.
+
+How many different patterns can two bits make? Let's find out.
+
+```figure
+(define n (modulo (floor (/ (seconds) 1.2)) 4))
+(if (= (said) 0) (cs2-lamps 80 1 (modulo n 2) 110))
+(if (= (said) 1) (cs2-lamps 80 2 2 110))
+(if (>= (said) 2)
+  (begin
+    (cs2-lamps 80 2 n 110)
+    (text 160 190 "how many patterns?" 'centre 'body 'bold)))
+```
+
+---
+
+## Every way
+
+The first bit can be 0 or 1. The second bit can be 0 or 1 too.
+
+Both off is 0 0. First off and second on is 0 1.
+
+First on and second off is 1 0. And both on is 1 1.
+
+That is all of them. Two bits make 4 patterns.
+
+```figure
+(define (row k y)
+  (cs2-lamp 100 y 10 (= 1 (cs2-bit k 1)))
+  (cs2-lamp 170 y 10 (= 1 (cs2-bit k 0)))
+  (text 250 (+ y 9) (cs2-bin k 2) 'centre 'big 'bold))
+(still
+  (text 100 24 "first" 'centre 'small 'bold)
+  (text 170 24 "second" 'centre 'small 'bold))
+(if (= (said) 0) (text 160 120 "0 or 1, and 0 or 1" 'centre 'body))
+(if (>= (said) 1) (begin (row 0 50) (row 1 90)))
+(if (>= (said) 2) (begin (row 2 130) (row 3 170)))
+(if (>= (said) 3) (text 160 212 "2 bits: 4 patterns" 'centre 'body 'bold))
+```
+
+---
+
+## A way to be sure
+
+How can you be sure you have them all? Here is a trick. First, set the first bit to 0.
+
+Now the second bit can be 0 or 1. That gives 00 and 01.
+
+Then set the first bit to 1. Again, the second bit can be 0 or 1. That gives 10 and 11.
+
+Two choices, and then two more for each one. That makes 4.
+
+```figure
+(still (circle 40 120 4 'ink))
+(line 44 118 110 70 'ink 1.5)
+(text 125 77 "0" 'centre 'big 'bold)
+(if (>= (said) 1)
+  (begin
+    (line 136 66 212 45 'ink 1.5)
+    (line 136 74 212 95 'ink 1.5)
+    (text 235 52 "00" 'centre 'big 'bold)
+    (text 235 102 "01" 'centre 'big 'bold)))
+(if (>= (said) 2)
+  (begin
+    (line 44 122 110 170 'ink 1.5)
+    (text 125 177 "1" 'centre 'big 'bold)
+    (line 136 166 212 145 'ink 1.5)
+    (line 136 174 212 195 'ink 1.5)
+    (text 235 152 "10" 'centre 'big 'bold)
+    (text 235 202 "11" 'centre 'big 'bold)))
+(if (>= (said) 3) (text 290 127 "4" 'centre 'big 'bold))
+```
+
+---
+
+## Order matters
+
+Look at 01 and 10. Both have one 1 and one 0.
+
+But they are not the same pattern. In 01, the first lamp is off. In 10, the first lamp is on.
+
+The lamps look different, so the patterns are different. Where the 1 sits matters.
+
+```figure
+(still
+  (cs2-lamp 60 90 13 #f)
+  (cs2-lamp 120 90 13 #t)
+  (text 90 145 "01" 'centre 'big 'bold)
+  (cs2-lamp 200 90 13 #t)
+  (cs2-lamp 260 90 13 #f)
+  (text 230 145 "10" 'centre 'big 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 90 175 "first lamp off" 'centre 'small)
+    (text 230 175 "first lamp on" 'centre 'small)))
+(if (>= (said) 2) (text 160 210 "different patterns" 'centre 'body 'bold))
+```
+
+---
+
+## Both off counts
+
+A common mistake is to forget 00. Both lamps off does not look like much.
+
+But it is a pattern too. Think of two lamps in a window, used as signals. Dark and dark can mean: nobody is home.
+
+So two bits make 4 patterns, not 3.
+
+```figure
+(still (cs2-lamps 70 2 0 110))
+(text 160 145 "00 is easy to forget" 'centre 'body)
+(if (>= (said) 1) (text 160 175 "dark, dark: nobody home" 'centre 'body))
+(if (>= (said) 2) (text 160 208 "4 patterns, not 3" 'centre 'body 'bold))
+```
+
+---
+
+## Three bits
+
+Now add a third bit. Here is a neat way to list all its patterns.
+
+Write the 4 patterns of two bits. Put a 0 in front of each one: 000, 001, 010, 011.
+
+Write them again, with a 1 in front: 100, 101, 110, 111.
+
+That makes 8 patterns, and none is left out.
+
+```figure
+(still (text 160 30 "3 bits" 'centre 'big 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 90 60 "0 in front" 'centre 'small 'bold)
+    (for-range 0 4 (lambda (k) (text 90 (+ 88 (* 28 k)) (cs2-bin k 3) 'centre 'big)))))
+(if (>= (said) 2)
+  (begin
+    (text 230 60 "1 in front" 'centre 'small 'bold)
+    (for-range 0 4 (lambda (k) (text 230 (+ 88 (* 28 k)) (cs2-bin (+ k 4) 3) 'centre 'big)))))
+(if (>= (said) 3) (text 160 208 "4 + 4 = 8 patterns" 'centre 'body 'bold))
+```
+
+---
+
+## Not 6
+
+Some people think a third bit adds just 2 more patterns. That would make 6.
+
+But the new bit goes in front of every one of the 4 patterns. And each time, it can be 0 or 1.
+
+So you get 4, and then 4 more. That is 8.
+
+```figure
+(if (= (said) 0) (text 160 40 "4 + 2 = 6 ?" 'centre 'big 'bold))
+(if (>= (said) 1) (text 160 40 "0 or 1 in front of each one" 'centre 'small 'bold))
+(for-range 0 4
+  (lambda (k)
+    (text (+ 70 (* 60 k)) 95 (cs2-bin k 2) 'centre 'big 'bold)))
+(if (>= (said) 1)
+  (for-range 0 4
+    (lambda (k)
+      (line (+ 70 (* 60 k)) 102 (- (+ 70 (* 60 k)) 15) 126 'ink 1)
+      (line (+ 70 (* 60 k)) 102 (+ (+ 70 (* 60 k)) 15) 126 'ink 1)
+      (text (- (+ 70 (* 60 k)) 15) 140 (cs2-bin k 3) 'centre 'small)
+      (text (+ (+ 70 (* 60 k)) 15) 140 (cs2-bin (+ k 4) 3) 'centre 'small))))
+(if (>= (said) 2) (text 160 190 "4 and 4 more: 8" 'centre 'big 'bold))
+```
+
+---
+
+## An example, slowly
+
+Let's write the 4 patterns of three bits that start with 1.
+
+First, take the 4 patterns of two bits: 00, 01, 10, 11.
+
+Then put a 1 in front of each one.
+
+That gives 100, 101, 110 and 111. Each one has three digits, and each starts with 1.
+
+```figure
+(if (= (said) 0) (text 160 100 "3 bits, starting with 1" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (for-range 0 4 (lambda (k) (text (+ 70 (* 60 k)) 90 (cs2-bin k 2) 'centre 'big 'bold))))
+(if (>= (said) 2)
+  (begin
+    (text 160 40 "put a 1 in front" 'centre 'small 'bold)
+    (for-range 0 4 (lambda (k) (arrow (+ 70 (* 60 k)) 100 (+ 70 (* 60 k)) 130 'ink 1.5)))))
+(if (>= (said) 3)
+  (for-range 0 4 (lambda (k) (text (+ 70 (* 60 k)) 160 (cs2-bin (+ k 4) 3) 'centre 'big 'bold))))
+```
+
+---
+
+## In short
+
+Two bits make 4 patterns: 00, 01, 10 and 11.
+
+Three bits make 8. Write the 4 patterns twice: once with 0 in front, and once with 1 in front.
+
+Order matters, and 00 counts too.
+
+```figure
+(still (text 160 50 "2 bits: 4 patterns" 'centre 'big 'bold))
+(text 160 78 "00  01  10  11" 'centre 'body)
+(if (>= (said) 1)
+  (begin
+    (text 160 124 "3 bits: 8 patterns" 'centre 'big 'bold)
+    (text 160 152 "000 001 010 011" 'centre 'body)
+    (text 160 172 "100 101 110 111" 'centre 'body)))
+(if (>= (said) 2) (text 160 210 "order matters; 00 counts" 'centre 'body))
+```

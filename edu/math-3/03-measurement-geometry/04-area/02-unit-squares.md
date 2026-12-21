@@ -180,3 +180,198 @@ The squares must not lie on top of each other. An overlap counts the same space 
 ```
 
 Now you can measure area: cover the shape with unit squares, no gaps or overlaps, and count them.
+
+# Lecture
+
+## Which one is bigger?
+
+Here are 2 shapes. One is long and thin. One is wide and short.
+
+Neither one fits inside the other. So laying one on the other cannot tell you which has more area.
+
+You need to measure. And to measure, you need a unit.
+
+```figure
+(still
+  (rect 24 70 156 30 'cool)
+  (frame 24 70 156 30 'ink 2)
+  (rect 200 60 90 60 'warm)
+  (frame 200 60 90 60 'ink 2)
+  (label 102 124 "long and thin" 'small)
+  (label 245 144 "wide and short" 'small))
+(if (>= (said) 1) (text 160 184 "which has more area?" 'centre 'body))
+(if (>= (said) 2) (text 160 210 "you need a unit" 'centre 'body 'bold))
+```
+
+---
+
+## The unit square
+
+For length, you use a unit, like 1 inch. For area, the unit is a square.
+
+A unit square is a square whose sides are each 1 unit long.
+
+A unit square has an area of 1 square unit.
+
+```figure
+(still
+  (line 40 50 100 50 'ink 2)
+  (line 40 44 40 56 'ink 2)
+  (line 100 44 100 56 'ink 2)
+  (text 120 54 "1 unit: a length" 'left 'small))
+(if (>= (said) 1)
+  (begin
+    (ms-tiles 130 90 1 1 60 'warm)
+    (text 160 84 "1 unit" 'centre 'small)
+    (text 124 124 "1 unit" 'right 'small)))
+(if (>= (said) 2) (text 160 200 "area: 1 square unit" 'centre 'body 'bold))
+```
+
+---
+
+## Cover and count
+
+Now cover a shape with unit squares.
+
+Put them side by side, edge to edge. Count them as you go.
+
+6 unit squares cover this shape. So its area is 6 square units.
+
+```figure
+(still (frame 85 50 150 100 'ink 2))
+(define k (cond ((= (said) 0) 0) ((= (said) 1) (modulo (floor (/ (seconds) 0.8)) 7)) (else 6)))
+(for-range 0 k
+  (lambda (i)
+    (let ((x (+ 85 (* 50 (modulo i 3)))) (y (+ 50 (* 50 (quotient i 3)))))
+      (rect (+ x 2) (+ y 2) 46 46 'cool)
+      (frame x y 50 50 'ink 1))))
+(if (>= (said) 1) (text 160 180 (string-append (fmt k 0) " squares") 'centre 'body))
+(if (>= (said) 2) (text 160 206 "area: 6 square units" 'centre 'body 'bold))
+```
+
+---
+
+## No gaps
+
+The squares must cover the whole shape. There can be no gaps.
+
+Here, 3 squares sit on a shape, with gaps between them.
+
+The gaps are part of the shape too. If you count only 3, you miss them. The area is more than 3 square units.
+
+```figure
+(still
+  (rect 60 50 200 120 'grey)
+  (frame 60 50 200 120 'ink 2))
+(if (>= (said) 1)
+  (for-range 0 3
+    (lambda (i)
+      (rect (+ 70 (* i 66)) 60 46 46 'paper)
+      (frame (+ 70 (* i 66)) 60 46 46 'ink 1.5))))
+(if (>= (said) 2) (text 160 200 "grey: not counted" 'centre 'body 'bold))
+```
+
+---
+
+## No overlaps
+
+The squares must not lie on top of each other.
+
+Here, 2 squares overlap. The strip in the middle is covered 2 times.
+
+So that space gets counted twice. The count comes out too big.
+
+```figure
+(still
+  (frame 60 60 160 80 'ink 2)
+  (rect 62 62 76 76 'warm)
+  (frame 62 62 76 76 'ink 1.5)
+  (rect 112 62 76 76 'cool)
+  (frame 112 62 76 76 'ink 1.5)
+  (line 138 62 138 138 'ink 1))
+(if (>= (said) 1)
+  (begin
+    (frame 110 58 30 84 'ink 3)
+    (text 125 166 "covered 2 times" 'centre 'small)))
+(if (>= (said) 2) (text 160 200 "the count is too big" 'centre 'body 'bold))
+```
+
+---
+
+## An example, slowly
+
+Unit squares cover this rectangle, with no gaps or overlaps.
+
+There are 3 rows. Each row has 4 squares.
+
+Count them all, row by row: 4, 8, 12.
+
+So the area is 12 square units.
+
+```figure
+(still (ms-tiles 80 40 4 3 40 'warm))
+(if (>= (said) 1) (text 60 104 "3 rows" 'right 'small))
+(if (>= (said) 2)
+  (begin
+    (text 256 64 "4" 'left 'body)
+    (text 256 104 "8" 'left 'body)
+    (text 256 144 "12" 'left 'body)))
+(if (>= (said) 3) (text 160 200 "12 square units" 'centre 'body 'bold))
+```
+
+---
+
+## A slip to watch for
+
+Here is a slip people make. They count 4 squares along the top, and 3 down the side.
+
+Then they add: 4 + 3 = 7. But that is not the area.
+
+The area is every square inside. Count them all. There are 12.
+
+```figure
+(define all (>= (said) 2))
+(ms-tiles 80 50 4 3 40 (if all 'cool #f))
+(if (not all)
+  (begin
+    (for-range 0 4 (lambda (i) (rect (+ 82 (* 40 i)) 52 36 36 'warm)))
+    (for-range 1 3 (lambda (i) (rect 82 (+ 52 (* 40 i)) 36 36 'warm)))))
+(text 160 42 "4" 'centre 'small)
+(text 72 114 "3" 'right 'small)
+(if (= (said) 1) (text 160 200 "4 + 3 = 7?" 'centre 'body))
+(if all (text 160 200 "12 square units" 'centre 'body 'bold))
+```
+
+---
+
+## Tiles on a floor
+
+You see unit squares on many floors. Square tiles cover the floor, with no gaps or overlaps.
+
+Count the tiles, and you know the area of the floor, in tiles. This floor has 24.
+
+Soon, you will use unit squares of real sizes, like squares 1 inch on each side.
+
+```figure
+(still (ms-tiles 64 36 6 4 32 'grey))
+(if (>= (said) 1) (text 160 190 "24 tiles" 'centre 'body 'bold))
+(if (>= (said) 2) (text 160 212 "next: real sizes" 'centre 'small))
+```
+
+---
+
+## In short
+
+A unit square has sides 1 unit long. Its area is 1 square unit.
+
+To measure area, cover the shape with unit squares. Leave no gaps, and no overlaps.
+
+Then count the squares. That many square units is the area.
+
+```figure
+(still
+  (ms-tiles 50 60 1 1 40 'warm)
+  (text 72 124 "1 square unit" 'centre 'small))
+(if (>= (said) 1) (ms-tiles 140 40 4 2 40 'cool))
+(if (>= (said) 2) (text 220 160 "8 square units" 'centre 'body 'bold))
+```

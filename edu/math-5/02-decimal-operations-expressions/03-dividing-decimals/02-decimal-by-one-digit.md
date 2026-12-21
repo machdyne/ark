@@ -155,3 +155,242 @@ $$ 6.24 ÷ 6 = 1.04 $$
 ```
 
 So: divide place by place from the left, regroup what is left into the next place, and put the decimal point after the ones.
+
+# Lecture
+
+## Lemonade money
+
+Five friends sell lemonade. They earn 7.35 dollars, and they share it
+equally.
+
+How much does each friend get? That is 7.35 divided by 5.
+
+Sharing squares works, but it is slow. Today you will divide on paper,
+place by place, as with whole numbers.
+
+```figure
+(still (text 160 50 "7.35 dollars" 'centre 'big 'bold))
+(if (>= (said) 1)
+  (begin
+    (for-range 0 5 (lambda (i) (circle (+ 80 (* 40 i)) 100 12 'grey)))
+    (text 160 150 "7.35 ÷ 5 = ?" 'centre 'big 'bold)))
+(if (>= (said) 2) (text 160 195 "place by place" 'centre 'body))
+```
+
+---
+
+## Start at the greatest place
+
+Write 7.35, and divide by 5. Start with the greatest place, the ones.
+
+Share 7 ones among 5, and each gets 1 one. That uses 5 ones, so 2 ones
+are left.
+
+Why start at the left? Leftovers can be broken into smaller parts. You
+pass them on to the right.
+
+```figure
+(still
+  (m5p2-digits "7.35" 200 110 'big)
+  (text 232 110 "÷ 5" 'left 'big 'bold)
+  (line 130 84 210 84 'ink 1.5)
+  (text 120 70 "each:" 'right 'small))
+(if (>= (said) 1)
+  (begin
+    (m5p2-digits "1" 140 70 'big)
+    (text 160 165 "7 ÷ 5 = 1, 2 left" 'centre 'body 'bold)))
+(if (>= (said) 2)
+  (begin
+    (arrow 140 128 176 128 'ink 1.5)
+    (text 160 200 "pass leftovers to the right" 'centre 'small)))
+```
+
+---
+
+## Regroup into tenths
+
+The 2 ones left over cannot be shared as ones. So break them into
+tenths.
+
+Then 2 ones are 20 tenths. Add the 3 tenths already there. That makes
+23 tenths.
+
+Share 23 tenths among 5, and each gets 4 tenths. That uses 20 tenths,
+so 3 tenths are left.
+
+```figure
+(still
+  (m5p2-digits "7.35" 200 110 'big)
+  (text 232 110 "÷ 5" 'left 'big 'bold)
+  (line 130 84 210 84 'ink 1.5)
+  (text 120 70 "each:" 'right 'small))
+(define q (if (>= (said) 2) "1.4" "1"))
+(m5p2-digits q (+ 140 (* 20 (- (string-length q) 1))) 70 'big)
+(text 160 150 "2 ones = 20 tenths" 'centre 'body)
+(if (>= (said) 1) (text 160 175 "20 + 3 = 23 tenths" 'centre 'body))
+(if (>= (said) 2) (text 160 200 "23 ÷ 5 = 4, 3 left" 'centre 'body 'bold))
+```
+
+---
+
+## Then the hundredths
+
+The 3 tenths left become 30 hundredths. With the 5 hundredths, that is
+35 hundredths.
+
+Share 35 hundredths among 5, and each gets 7 hundredths. Nothing is
+left.
+
+So each friend gets 1 one, 4 tenths and 7 hundredths. That is 1.47
+dollars.
+
+```figure
+(still
+  (m5p2-digits "7.35" 200 110 'big)
+  (text 232 110 "÷ 5" 'left 'big 'bold)
+  (line 130 84 210 84 'ink 1.5)
+  (text 120 70 "each:" 'right 'small))
+(define q (if (>= (said) 1) "1.47" "1.4"))
+(m5p2-digits q (+ 140 (* 20 (- (string-length q) 1))) 70 'big)
+(text 160 150 "30 + 5 = 35 hundredths" 'centre 'body)
+(if (>= (said) 1) (text 160 175 "35 ÷ 5 = 7, none left" 'centre 'body))
+(if (>= (said) 2) (text 160 205 "1.47 dollars each" 'centre 'big 'bold))
+```
+
+---
+
+## Where the decimal point goes
+
+Look at where each digit of the quotient came from.
+
+The 1 came from sharing ones. The 4 came from tenths, and the 7 from
+hundredths.
+
+So the decimal point goes right after the ones. It sits just above the
+decimal point in 7.35.
+
+Check by multiplying: 1.47 times 5 is 7.35. It works.
+
+```figure
+(still
+  (m5p2-digits "7.35" 200 110 'big)
+  (m5p2-digits "1.47" 200 70 'big)
+  (text 232 110 "÷ 5" 'left 'big 'bold)
+  (line 130 84 210 84 'ink 1.5))
+(if (= (said) 1)
+  (begin
+    (frame 130 48 20 70 'ink 2)
+    (frame 170 48 20 70 'ink 2)
+    (frame 190 48 20 70 'ink 2)))
+(if (>= (said) 2) (frame 150 48 20 70 'ink 2))
+(if (>= (said) 2) (text 160 150 "decimal point over decimal point" 'centre 'small))
+(if (>= (said) 3) (text 160 185 "check: 1.47 × 5 = 7.35" 'centre 'body 'bold))
+```
+
+---
+
+## When the ones run out
+
+Sometimes the first place is too small to share. Try 2.16 divided by 3.
+
+Share 2 ones among 3, and each gets 0 ones. Write a 0 in the ones of
+the quotient. All 2 ones are left.
+
+Break them into 20 tenths. With the 1 tenth, that is 21 tenths. And 21
+divided by 3 is 7.
+
+Then 6 hundredths divided by 3 is 2. So 2.16 divided by 3 is 0.72.
+
+```figure
+(still
+  (m5p2-digits "2.16" 200 110 'big)
+  (text 232 110 "÷ 3" 'left 'big 'bold)
+  (line 130 84 210 84 'ink 1.5))
+(define s (min 3 (said)))
+(define q (list-ref '("" "0" "0.7" "0.72") s))
+(if (>= s 1) (m5p2-digits q (+ 140 (* 20 (- (string-length q) 1))) 70 'big))
+(if (>= s 1) (text 160 165 (list-ref '("" "2 ÷ 3 = 0, 2 left" "21 ÷ 3 = 7" "6 ÷ 3 = 2") s) 'centre 'body))
+(if (>= s 3) (text 160 205 "2.16 ÷ 3 = 0.72" 'centre 'big 'bold))
+```
+
+---
+
+## A common slip
+
+Here is a common slip. Try 6.24 divided by 6.
+
+Ones: 6 divided by 6 is 1.
+
+Tenths: 2 tenths divided by 6 is 0 tenths, with 2 left. Some people
+skip this place. Write the 0!
+
+Then 24 hundredths divided by 6 is 4. So the answer is 1.04, not 1.4.
+
+Check: 1.4 times 6 is 8.4, far from 6.24. But 1.04 times 6 is 6.24.
+
+```figure
+(still
+  (m5p2-digits "6.24" 200 110 'big)
+  (text 232 110 "÷ 6" 'left 'big 'bold)
+  (line 130 84 210 84 'ink 1.5))
+(define s (min 4 (said)))
+(define q (list-ref '("" "1" "1.0" "1.04" "1.04") s))
+(if (>= s 1) (m5p2-digits q (+ 140 (* 20 (- (string-length q) 1))) 70 'big))
+(if (= s 2) (frame 170 48 20 30 'ink 2))
+(if (and (>= s 1) (< s 4))
+  (text 160 165 (list-ref '("" "6 ÷ 6 = 1" "2 ÷ 6 = 0, 2 left" "24 ÷ 6 = 4") s) 'centre 'body 'bold))
+(if (>= s 4)
+  (begin
+    (text 160 160 "1.4 × 6 = 8.4: no" 'centre 'body)
+    (text 160 185 "1.04 × 6 = 6.24: yes" 'centre 'body 'bold)))
+```
+
+---
+
+## An example, slowly
+
+Let us find 9.45 divided by 7.
+
+Ones: 9 divided by 7 is 1, with 2 left.
+
+Tenths: 2 ones are 20 tenths. With 4 more, that makes 24 tenths. And
+24 divided by 7 is 3, with 3 left.
+
+Hundredths: 3 tenths are 30 hundredths. With 5 more, that makes 35
+hundredths. And 35 divided by 7 is 5.
+
+So 9.45 divided by 7 is 1.35. Check: 1.35 times 7 is 9.45.
+
+```figure
+(still
+  (m5p2-digits "9.45" 200 110 'big)
+  (text 232 110 "÷ 7" 'left 'big 'bold)
+  (line 130 84 210 84 'ink 1.5))
+(define s (min 4 (said)))
+(define q (list-ref '("" "1" "1.3" "1.35" "1.35") s))
+(if (>= s 1) (m5p2-digits q (+ 140 (* 20 (- (string-length q) 1))) 70 'big))
+(if (>= s 1)
+  (text 160 165 (list-ref '("" "9 ÷ 7 = 1, 2 left" "24 ÷ 7 = 3, 3 left" "35 ÷ 7 = 5" "check: 1.35 × 7 = 9.45") s) 'centre 'body 'bold))
+```
+
+---
+
+## Does it make sense?
+
+Back to the lemonade money. Does 1.47 dollars each make sense?
+
+The 7.35 dollars is between 5 and 10 dollars. So each share is between
+1 and 2 dollars. And 1.47 fits.
+
+Go place by place from the left, and regroup what is left. Put the
+decimal point after the ones. Next, you will try it yourself.
+
+```figure
+(still (text 160 40 "7.35 ÷ 5 = 1.47" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (m5p2-line 50 270 130 0 3 6 2)
+    (nl-mark 1.47 'warm)
+    (text (nl-x 1.47) 112 "1.47" 'centre 'small 'bold)))
+(if (>= (said) 2) (text 160 200 "place by place, from the left" 'centre 'body))
+```

@@ -141,3 +141,201 @@ The point $1/3$ is at the end of 1 whole part.
 
 So: to place $1/6$, cut 0 to 1 into 6 equal parts and go 1 part from
 0. Every unit fraction works the same way.
+
+# Lecture
+
+## One part from 0
+
+In the last lesson, you cut the interval from 0 to 1 into equal parts. Now you will name a point.
+
+Here the interval is cut into 4 equal parts. Look at the first part. It goes from 0 to the next mark.
+
+That part is 1 fourth of the whole interval. So the mark at its end is the point one fourth.
+
+```figure
+(fr-line 40 280 120 1 4 'whole)
+(if (>= (said) 1)
+  (begin
+    (rect 40 152 60 10 'warm)
+    (frame 40 152 60 10 'ink 1)
+    (text 70 184 "1 part" 'centre 'small)))
+(if (>= (said) 2) (fr-point 1 4 'warm))
+```
+
+---
+
+## How far from 0
+
+Think of an ant walking from 0. It walks the length of 1 equal part, and stops.
+
+It stops at one fourth. The point tells how far the ant has gone from 0.
+
+That is what a fraction on a number line means. It is a distance from 0.
+
+```figure
+(fr-line 40 280 120 1 4 'whole)
+(define x (lerp 40 100 (clamp (/ (seconds) 2.5) 0 1)))
+(rect 40 152 (- x 40) 10 'warm)
+(circle x 112 4 'ink)
+(circle (- x 7) 113 3 'ink)
+(if (>= (said) 1) (fr-point 1 4 'warm))
+(if (>= (said) 2) (text 160 204 "a distance from 0" 'centre 'body 'bold))
+```
+
+---
+
+## Cut, then go
+
+Here is how to place any unit fraction. Look at the denominator first.
+
+The denominator says how many equal parts to cut. For one third, cut the interval into 3 parts.
+
+The numerator, 1, says how many parts to go from 0. So go 1 part, and mark the point.
+
+```figure
+(still (math 250 50 "1/3" 26))
+(fr-line 40 280 120 1 (if (>= (said) 1) 3 1) 'whole)
+(if (>= (said) 1) (text 160 186 "cut 3 equal parts" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (rect 40 152 80 10 'warm)
+    (frame 40 152 80 10 'ink 1)
+    (fr-point 1 3 'warm)
+    (text 160 208 "go 1 part from 0" 'centre 'small 'bold)))
+```
+
+---
+
+## Every unit fraction
+
+Every unit fraction works the same way. Watch.
+
+For one half, cut 2 parts and go 1. For one eighth, cut 8 parts and go 1.
+
+See how the point moves. With more parts, each part is shorter. So the point gets closer to 0.
+
+```figure
+(define t (floor (/ (seconds) 2)))
+(define b (if (= (said) 1) (if (even? t) 2 8) (list-ref '(2 3 4 6 8) (modulo t 5))))
+(fr-line 40 280 120 1 b 'whole)
+(rect 40 152 (/ 240 b) 10 'warm)
+(frame 40 152 (/ 240 b) 10 'ink 1)
+(fr-point 1 b 'warm)
+(text 160 196 (string-append (fmt b 0) " parts, go 1") 'centre 'body)
+(if (>= (said) 2) (text 160 216 "more parts: closer to 0" 'centre 'small 'bold))
+```
+
+---
+
+## Is 8 far?
+
+Here is a slip people make. They think one eighth is far from 0, because 8 is a big number.
+
+But 8 counts the parts. Eighths are short parts. So one eighth is close to 0.
+
+One half is 1 long part from 0. It is right in the middle. One eighth is much closer to 0.
+
+```figure
+(fr-line 40 280 70 1 2 'whole)
+(if (>= (said) 2) (fr-point 1 2 'warm))
+(fr-line 40 280 160 1 8 'whole)
+(if (>= (said) 1) (fr-point 1 8 'warm))
+(if (>= (said) 2)
+  (begin
+    (text 160 208 "1/8 is closer to 0" 'centre 'small 'bold)))
+```
+
+---
+
+## Start at 0
+
+Here is another slip. Max puts one third at the 3rd mark after 0.
+
+But that mark is 3 parts from 0. It is at 1, the end of the whole interval.
+
+So start at 0. It is where you begin, not a part. Go just 1 part. That first mark is one third.
+
+```figure
+(fr-line 40 280 120 1 3 'whole)
+(if (< (said) 2) (nl-mark 1 'ink "Max"))
+(if (= (said) 1)
+  (begin
+    (nl-jump 0 (/ 1 3) 'ink "1")
+    (nl-jump (/ 1 3) (/ 2 3) 'ink "2")
+    (nl-jump (/ 2 3) 1 'ink "3")))
+(if (>= (said) 2)
+  (begin
+    (nl-jump 0 (/ 1 3) 'warm "1 part")
+    (nl-mark (/ 1 3) 'warm)
+    (math (nl-x (/ 1 3)) 184 "1/3" 18)))
+```
+
+---
+
+## An example, slowly
+
+Let's put one sixth on a number line, step by step.
+
+First, draw the interval from 0 to 1.
+
+The denominator is 6. So cut the interval into 6 equal parts. That takes 5 new marks.
+
+The numerator is 1. So go 1 part from 0, and mark the point. That point is one sixth.
+
+```figure
+(still (math 250 50 "1/6" 26))
+(if (>= (said) 1) (fr-line 40 280 120 1 (if (>= (said) 2) 6 1) 'whole))
+(if (>= (said) 2) (text 160 186 "6 equal parts" 'centre 'small))
+(if (>= (said) 3)
+  (begin
+    (rect 40 152 40 10 'warm)
+    (frame 40 152 40 10 'ink 1)
+    (fr-point 1 6 'warm)
+    (text 160 208 "go 1 part: 1/6" 'centre 'small 'bold)))
+```
+
+---
+
+## A walk to the park
+
+Fractions on a line help on a walk. Say the path from your home to the park is 1 mile.
+
+Signs cut the path into 4 equal parts. At the first sign, you have walked one fourth of a mile.
+
+You are 1 part of 4 from home. The point tells how far you have gone.
+
+```figure
+(still
+  (poly '(28 92 52 92 40 78) 'ink)
+  (frame 31 92 18 16 'ink 1.5)
+  (line 280 92 280 112 'ink 2)
+  (circle 280 84 11 'grey)
+  (text 40 166 "home" 'centre 'small)
+  (text 280 166 "park" 'centre 'small)
+  (text 160 196 "1 mile" 'centre 'body))
+(fr-line 40 280 120 1 4 'whole)
+(if (>= (said) 1)
+  (begin
+    (for-range 1 4 (lambda (i) (rect (+ 37 (* 60 i)) 128 6 12 'grey)))
+    (fr-point 1 4 'warm)))
+(if (>= (said) 2) (text 160 216 "1 part of 4" 'centre 'small 'bold))
+```
+
+---
+
+## In short
+
+To place a unit fraction, cut the interval from 0 to 1 into equal parts.
+
+The denominator says how many parts. Then go 1 part from 0, and mark the point.
+
+The more parts there are, the closer the point is to 0.
+
+```figure
+(fr-line 40 280 120 1 8 'whole)
+(if (>= (said) 1) (fr-point 1 4 'warm))
+(if (>= (said) 2)
+  (begin
+    (fr-point 1 8 'cool)
+    (text 160 196 "1/8 is closer to 0 than 1/4" 'centre 'small 'bold)))
+```

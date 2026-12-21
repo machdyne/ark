@@ -179,7 +179,7 @@ one half is one eighth.
 ```figure
 (m6p4-box 30 200 2 2 2 60)
 (text 262 60 "8 fill 1" 'centre 'body 'bold)
-(if (>= (said) 1) (math 262 110 "each = 1/8" 18))
+(if (>= (said) 1) (begin (text 262 96 "each" 'centre 'small) (math 262 122 "1/8" 18)))
 (if (>= (said) 2) (math 160 226 "(1/2) * (1/2) * (1/2) = 1/8" 16))
 ```
 
@@ -228,7 +228,7 @@ third times one third.
 (m6p4-box 30 200 3 (if (>= (said) 1) 3 1) 3 40)
 (text 90 222 "edges: 1/3 unit" 'centre 'small)
 (if (>= (said) 1) (text 262 60 "9 x 3 = 27" 'centre 'body 'bold))
-(if (>= (said) 2) (math 262 110 "each = 1/27" 18))
+(if (>= (said) 2) (begin (text 262 96 "each" 'centre 'small) (math 262 122 "1/27" 18)))
 ```
 
 ---
@@ -267,7 +267,7 @@ unit cube.
 (m6p4-boxo 30 200 2 2 2 60)
 (m6p4-box 30 200 2 1 1 60)
 (m6p4-box 30 140 1 1 1 60)
-(if (>= (said) 1) (math 262 60 "1 cube = 1/8" 16))
+(if (>= (said) 1) (begin (text 262 46 "1 cube" 'centre 'small) (math 262 72 "1/8" 16)))
 (if (>= (said) 2) (math 262 110 "3 * (1/8) = 3/8" 16))
 ```
 

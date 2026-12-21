@@ -138,3 +138,234 @@ $$ (3/4) * 10 = 10 * (3/4) = 30/4 $$
 
 To multiply a fraction by a whole number, multiply by the numerator
 and divide by the denominator: $(a/b) * q = (a * q)/b$.
+
+# Lecture
+
+## It does not cut evenly
+
+Two thirds of six is easy. Six cuts evenly into three parts of two,
+and two of those parts make four.
+
+Now find three fourths of ten. Can you cut ten into four equal whole
+numbers?
+
+Four parts of two make only eight. Four parts of three make twelve.
+Ten falls in between.
+
+```figure
+(still (m5p3-tape 40 70 240 40 4 0 'cool "10" "?"))
+(if (>= (said) 1) (text 160 165 "10 in 4 equal parts?" 'centre 'body))
+(if (>= (said) 2) (text 160 200 "4 x 2 = 8      4 x 3 = 12" 'centre 'body 'bold))
+```
+
+---
+
+## Each part is a fraction
+
+But you know that a fraction is a division. Ten divided by four is ten
+fourths.
+
+So each part is ten fourths. That is two and two fourths, or two and a
+half.
+
+Three fourths of ten is three of these parts. Three times ten fourths
+is thirty fourths.
+
+```figure
+(m5p3-tape 40 70 240 40 4 (if (>= (said) 2) 3 0) 'cool "10" "10/4")
+(if (>= (said) 1) (text 160 160 "each part: 10/4 = 2 1/2" 'centre 'body))
+(if (>= (said) 2) (math 160 205 "3 * (10/4) = 30/4" 20))
+```
+
+---
+
+## Multiply, then divide
+
+So here is a shorter way: $(3/4) * 10 = (3 * 10)/4$.
+
+```say
+(say "So here is a shorter way: three fourths times ten equals three times ten, over four.")
+```
+
+First multiply ten by the numerator, three. That makes thirty.
+
+Then divide by the denominator, four. The answer is thirty fourths.
+
+This works for any fraction and whole number. Multiply by the top, and
+divide by the bottom.
+
+```figure
+(still (math 160 70 "(3/4) * 10 = (3 * 10)/4" 24))
+(if (>= (said) 1) (text 160 118 "3 x 10 = 30" 'centre 'body))
+(if (>= (said) 2) (math 160 172 "30/4" 26))
+(if (>= (said) 3) (text 160 210 "times the top, then divide by the bottom" 'centre 'small 'bold))
+```
+
+---
+
+## A mixed number
+
+Thirty fourths is thirty divided by four. Four goes into thirty seven
+times, with two left over.
+
+So thirty fourths is seven and two fourths. Two fourths is one half,
+so that is seven and a half.
+
+On the number line, seven and a half is halfway between seven and
+eight.
+
+```figure
+(still
+  (m5p3-line 30 290 130 10 1 'whole)
+  (text 160 205 "30 ÷ 4 = 7 R 2" 'centre 'body))
+(math 160 60 (if (>= (said) 1) "30/4 = 7 2/4 = 7 1/2" "30/4 = 30 ÷ 4") 20)
+(if (>= (said) 2)
+  (begin
+    (dot 225 130 'warm)
+    (math 225 108 "7 1/2" 16)))
+```
+
+---
+
+## Does it make sense?
+
+Always check the size. Three fourths is less than one. So three fourths
+of ten is less than ten.
+
+Three fourths is more than one half. So the answer is more than half of
+ten, which is five.
+
+Seven and a half is between five and ten. It makes sense.
+
+```figure
+(still (m5p3-line 30 290 140 10 1 'whole))
+(text 160 40 "3/4 < 1: less than 10" 'centre 'body)
+(if (>= (said) 1)
+  (begin
+    (text 160 66 "3/4 > 1/2: more than 5" 'centre 'body)
+    (rect 160 112 130 10 'cool)
+    (frame 160 112 130 10 'ink 1)))
+(if (>= (said) 2)
+  (begin
+    (dot 225 140 'warm)
+    (math 225 200 "7 1/2" 18)))
+```
+
+---
+
+## Turn it around
+
+Now look at ten times three fourths. That is ten groups of three
+fourths.
+
+You know this from grade 4. Ten groups of three fourths is thirty
+fourths.
+
+That is the same as three fourths of ten. The order of the factors does
+not change the product.
+
+This is the commutative property. It works for fractions too.
+
+```figure
+(still
+  (for-range 0 10
+    (lambda (i)
+      (frac-bar-at (+ 30 (* 52 (modulo i 5))) (+ 36 (* 34 (floor (/ i 5)))) 46 20 4 3 'cool))))
+(if (>= (said) 1) (text 160 130 "10 groups of 3 fourths = 30 fourths" 'centre 'small))
+(if (>= (said) 2) (math 160 180 "10 * (3/4) = (3/4) * 10 = 30/4" 18))
+(if (>= (said) 3) (text 160 212 "the commutative property" 'centre 'small 'bold))
+```
+
+---
+
+## The slip to avoid
+
+A common slip is to multiply the denominator too. Then three fourths
+times ten becomes thirty fortieths.
+
+But thirty fortieths is just three fourths again. It is less than one,
+far too small.
+
+Multiply only the numerator. The parts are still fourths. You just have
+more of them.
+
+```figure
+(still
+  (math 90 90 "30/40" 30)
+  (line 60 50 120 100 'bad 2)
+  (line 60 100 120 50 'bad 2))
+(if (>= (said) 1) (text 90 140 "= 3/4, too small" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (math 230 90 "30/4" 30)
+    (text 230 140 "still fourths" 'centre 'small 'bold)
+    (text 160 200 "multiply only the top" 'centre 'body 'bold)))
+```
+
+---
+
+## One example, slowly
+
+Lina has eight meters of ribbon, and uses two fifths of it. How many
+meters is that?
+
+Multiply by the numerator: two times eight is sixteen.
+
+Divide by the denominator. That gives sixteen fifths.
+
+Sixteen divided by five is three, with one left over. So it is three
+and one fifth meters.
+
+Check: two fifths is less than half. Half of eight is four, and three
+and one fifth is less than four.
+
+```figure
+(still (m5p3-tape 40 50 240 34 5 2 'cool "8 meters" "8/5"))
+(if (>= (said) 1)
+  (text 160 128 (if (>= (said) 4) "3 1/5 < 4, half of 8" "2 x 8 = 16") 'centre 'body))
+(if (>= (said) 2) (math 160 165 "(2/5) * 8 = 16/5" 18))
+(if (>= (said) 3) (math 160 205 "16/5 = 3 1/5" 18))
+```
+
+---
+
+## In the kitchen
+
+A recipe needs three fourths of a cup of oats. You make three batches.
+
+That is three times three fourths: nine fourths.
+
+Nine divided by four is two, with one left over. You need two and one
+fourth cups.
+
+```figure
+(still
+  (for-range 0 3
+    (lambda (i)
+      (frac-bar-at 95 (+ 30 (* 30 i)) 180 20 4 3 'cool)
+      (text 85 (+ 45 (* 30 i)) (string-append "batch " (fmt (+ i 1) 0)) 'right 'small))))
+(if (>= (said) 1) (math 160 160 "3 * (3/4) = 9/4" 20))
+(if (>= (said) 2)
+  (begin
+    (math 145 205 "9/4 = 2 1/4" 20)
+    (text 215 205 "cups" 'left 'body)))
+```
+
+---
+
+## In short
+
+To multiply a fraction by a whole number, multiply by the numerator.
+Then divide by the denominator.
+
+The answer may be a fraction greater than one. You can write it as a
+mixed number.
+
+The order does not matter, and the parts keep their size. Next, try
+some yourself.
+
+```figure
+(still (math 160 70 "(a/b) * q = (a * q)/b" 24))
+(if (>= (said) 1) (math 160 140 "30/4 = 7 1/2" 20))
+(if (>= (said) 2) (math 160 200 "(3/4) * 10 = 10 * (3/4)" 20))
+```

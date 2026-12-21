@@ -205,7 +205,7 @@ So the strip is 1 and 3 eighths inches long.
 (if (>= (said) 2)
   (for-range 1 4
     (lambda (k) (text (+ 115 (* 11.25 k)) 60 (fmt k 0) 'centre 'tiny 'bold))))
-(if (>= (said) 3) (math 160 190 "1 3/8 inches" 22))
+(if (>= (said) 3) (begin (math 130 190 "1 3/8" 22) (text 162 190 "inches" 'body 'bold)))
 ```
 
 ---
@@ -255,7 +255,7 @@ So to the nearest eighth inch, the strip is 2 and 2 eighths inches.
   (begin
     (arrow (+ 25 (* 90 2.25)) 160 (+ 25 (* 90 2.25)) 130 'good 2)
     (text 160 180 "closer to this mark" 'centre 'small)))
-(if (>= (said) 2) (math 160 215 "2 2/8 inches" 22))
+(if (>= (said) 2) (begin (math 130 210 "2 2/8" 22) (text 162 210 "inches" 'body 'bold)))
 ```
 
 ---
@@ -327,7 +327,7 @@ inches.
 (line 25 72 x1 72 'ink 1)
 (if (>= (said) 1) (arrow 205 160 205 128 'ink 1.5))
 (if (>= (said) 2) (text 100 160 "7 eighths after 2" 'centre 'small 'bold))
-(if (>= (said) 3) (math 160 195 "2 7/8 inches" 22))
+(if (>= (said) 3) (begin (math 130 195 "2 7/8" 22) (text 162 195 "inches" 'body 'bold)))
 ```
 
 ---
@@ -348,6 +348,7 @@ If the end falls between marks, choose the nearest one.
   (begin
     (rect 25 66 (* 90 (+ 1 (/ 3 8))) 18 'warm)
     (frame 25 66 (* 90 (+ 1 (/ 3 8))) 18 'ink 1)
-    (math 160 180 "1 3/8 inches" 22)))
+    (math 130 180 "1 3/8" 22)
+    (text 162 180 "inches" 'body 'bold)))
 (if (>= (said) 2) (text 160 220 "between marks: the nearest one" 'centre 'small))
 ```

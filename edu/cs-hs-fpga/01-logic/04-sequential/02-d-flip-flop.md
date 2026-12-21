@@ -153,3 +153,281 @@ slider to a rising edge.
 
 So: a D flip-flop copies D to Q at each rising clock edge and holds it
 until the next one; flip-flops are the memory of sequential circuits.
+
+# Lecture
+
+## Circuits that remember
+
+Every circuit so far forgets. Change its inputs back, and its outputs
+go back too. The top lamp is on only while the button is held.
+
+The bottom lamp should stay on after one press. For that, the circuit
+must remember that the press happened.
+
+A circuit whose outputs depend on what it has stored, not only on its
+inputs now, is a sequential circuit.
+
+```figure
+(define p (if (< (modulo (seconds) 3) 1) 1 0))
+(define (btn y v)
+  (if (= v 1) (rect 40 (- y 12) 40 24 'grey))
+  (frame 40 (- y 12) 40 24 'ink 1.5)
+  (text 60 (+ y 5) "push" 'centre 'small))
+(btn 80 p)
+(fp1-wire 80 80 180 80 p)
+(fp1-lamp 192 80 p)
+(text 212 85 "while held" 'small)
+(if (>= (said) 1)
+  (begin
+    (btn 150 p)
+    (fp1-wire 80 150 110 150 p)
+    (fp1-box 110 135 60 30 "memory")
+    (fp1-wire 170 150 180 150 1)
+    (fp1-lamp 192 150 1)
+    (text 212 155 "stays on" 'small)))
+(if (>= (said) 2) (text 160 205 "sequential: it remembers" 'centre 'small 'bold))
+```
+
+---
+
+## The D flip-flop
+
+The memory of a sequential circuit is built from flip-flops. Each
+flip-flop stores one bit.
+
+The most used kind is the D flip-flop. It has a data input, D, a clock
+input, and an output, Q. Q shows the bit it stores.
+
+In its symbol, the small triangle marks the clock input.
+
+```figure
+(still
+  (fp1-box 110 60 100 100 "")
+  (path '(110 126 122 134 110 142) 'ink 1.5)
+  (line 50 90 110 90 'ink 1.5)
+  (line 50 134 110 134 'ink 1.5)
+  (line 210 90 270 90 'ink 1.5))
+(if (= (said) 0) (text 160 115 "1 bit" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 122 95 "D" 'small 'bold)
+    (text 196 95 "Q" 'small 'bold)
+    (text 44 95 "D" 'small 'right)
+    (text 44 139 "clk" 'small 'right)
+    (text 276 95 "Q" 'small)
+    (text 160 200 "D flip-flop" 'centre 'body 'bold)))
+(if (>= (said) 2) (arrow 160 178 126 140 'ink 1.5))
+```
+
+---
+
+## The rule
+
+Here is the whole rule. At each rising edge of the clock, Q takes the
+value that D has just before the edge.
+
+At every other moment, Q keeps its value, whatever D does.
+
+Think of a camera that takes one photo at each rising edge. Q shows
+the latest photo of D. Between photos, D can move around, and the
+photo does not change.
+
+```figure
+(define d '(0 1 1 1 1 0 0 1 0 0 0 1))
+(still
+  (fp1-wave 70 70 18 24 (fp1-clock 3) "clk")
+  (fp1-wave 70 115 18 24 d "D")
+  (fp1-wave 70 160 18 24 (fp1-dff d 0) "Q")
+  (for-range 0 3 (lambda (i) (line (+ 106 (* 72 i)) 64 (+ 106 (* 72 i)) 188 'grey 1))))
+(define s (said))
+(if (>= s 2) (for-range 0 3 (lambda (i) (text (+ 106 (* 72 i)) 58 "snap" 'centre 'small))))
+(text 160 210
+  (cond ((= s 0) "rising edge: Q takes D")
+        ((= s 1) "between edges: Q holds")
+        (else "a photo of D at each edge"))
+  'centre 'small 'bold)
+```
+
+---
+
+## Watch it
+
+Now watch a timing diagram drawn as time passes. Q starts at 0.
+
+At each rising edge, look at D just before it. Edge 1: D is 0, so Q
+stays 0. Edge 2: D is 1, so Q becomes 1.
+
+Edge 3: D is 0, so Q drops to 0. Edge 4: D is 0 again. Edge 5: D is 1,
+and Q rises.
+
+Notice that Q only ever changes at a rising edge. Every step in Q lines
+up with a step up in the clock.
+
+```figure
+(define d '(0 0 0 1 1 1 1 1 1 0 0 1 0 0 0 1 1 1 1 1))
+(define q (fp1-dff d 0))
+(define clk (fp1-clock 5))
+(define k (min 20 (+ 1 (modulo (floor (* 2 (seconds))) 24))))
+(define (ex e) (+ 60 (* 11 (- (* 4 e) 2))))
+(fp1-wavef 60 45 11 24 k (lambda (j) (list-ref clk j)) "clk")
+(fp1-wavef 60 100 11 24 k (lambda (j) (list-ref d j)) "D")
+(fp1-wavef 60 155 11 24 k (lambda (j) (list-ref q j)) "Q")
+(if (>= (said) 1)
+  (for-range 1 6
+    (lambda (e) (if (> k (- (* 4 e) 2)) (text (ex e) 36 (fmt e 0) 'centre 'small)))))
+(if (>= (said) 3)
+  (for-range 1 6 (lambda (e) (line (ex e) 40 (ex e) 184 'grey 1))))
+```
+
+---
+
+## Two mistakes
+
+The first mistake is to let Q follow D at once, as a wire would.
+Between edges 3 and 4, D goes up to 1 for a moment.
+
+A wire would pass that pulse on. The flip-flop does not. At edge 4, D
+is back at 0, so the pulse is never stored.
+
+The second mistake is to be one edge late, giving Q the D of the edge
+before. At each edge, Q takes the D of that same edge, from just
+before it.
+
+```figure
+(define d '(0 0 0 1 1 1 1 1 1 0 0 1 0 0 0 1 1 1 1 1))
+(define (ex e) (+ 60 (* 11 (- (* 4 e) 2))))
+(still
+  (fp1-wave 60 45 11 24 (fp1-clock 5) "clk")
+  (fp1-wave 60 100 11 24 d "D")
+  (fp1-wave 60 155 11 24 (fp1-dff d 0) "Q")
+  (for-range 1 6 (lambda (e) (text (ex e) 36 (fmt e 0) 'centre 'small))))
+(define s (said))
+(if (<= s 1) (frame 175 94 24 36 'ink 1.5))
+(if (= s 1) (frame 175 149 24 36 'ink 1.5))
+(if (= s 0) (text 160 207 "a short pulse on D" 'centre 'small))
+(if (= s 1) (text 160 207 "never stored: Q stays 0" 'centre 'small 'bold))
+(if (>= s 2)
+  (begin
+    (line (ex 2) 40 (ex 2) 184 'grey 1)
+    (frame (- (ex 2) 13) 94 12 36 'ink 1.5)
+    (text 160 207 "Q takes the D just before this edge" 'centre 'small 'bold)))
+```
+
+---
+
+## An example, slowly
+
+Here is an example. Q starts at 1. Just before the next four rising
+edges, D is 0, 0, 1 and 1.
+
+Edge 1: D is 0, so Q drops to 0. It held a 1, but the flip-flop copies
+D, whatever it held before.
+
+Edge 2: D is still 0, so Q stays 0.
+
+Edge 3: D is now 1, so Q becomes 1. Edge 4: D is 1 again, and Q
+stays 1.
+
+So after the four edges, Q is 0, 0, 1, 1: the D values, one for each
+edge.
+
+```figure
+(define d '(0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1))
+(define q (fp1-dff d 1))
+(define s (said))
+(define (ex e) (+ 70 (* 13 (- (* 4 e) 2))))
+(define qn (cond ((= s 0) 2) ((= s 1) 6) ((= s 2) 10) (else 16)))
+(still
+  (fp1-wave 70 50 13 24 (fp1-clock 4) "clk")
+  (fp1-wave 70 100 13 24 d "D")
+  (for-range 1 5 (lambda (e) (text (ex e) 38 (fmt e 0) 'centre 'small))))
+(fp1-wavef 70 150 13 24 qn (lambda (j) (list-ref q j)) "Q")
+(if (and (>= s 1) (<= s 3)) (line (ex s) 44 (ex s) 178 'grey 1))
+(if (= s 3) (line (ex 4) 44 (ex 4) 178 'grey 1))
+(if (>= s 4) (text 160 207 "Q after each edge: 0 0 1 1" 'centre 'small 'bold))
+```
+
+---
+
+## Why an edge?
+
+Why only at an edge? Gates take a little time to settle after their
+inputs change. For a moment, their outputs can even be wrong.
+
+A flip-flop that takes its photo only at the edge ignores all of that.
+By the time the edge comes, the values have settled.
+
+And every flip-flop on the same clock steps at the same instant. The
+whole circuit moves in clean, separate steps.
+
+There is a catch: D must be steady for a short time before the edge.
+That is the next lesson.
+
+```figure
+(still
+  (fp1-wave 80 40 25 24 (fp1-clock 2) "clk")
+  (fp1-wave 80 85 25 24 '(0 0 0 1 0 1 1 1) "gate"))
+(define s (said))
+(if (= s 0) (frame 150 78 60 38 'ink 1.5))
+(if (>= s 1)
+  (begin
+    (line 230 34 230 115 'grey 1)
+    (text 220 130 "settled by the edge" 'centre 'small)))
+(if (>= s 2)
+  (begin
+    (fp1-box 60 140 50 26 "FF")
+    (fp1-box 135 140 50 26 "FF")
+    (fp1-box 210 140 50 26 "FF")
+    (line 50 180 235 180 'ink 1.5)
+    (for-range 0 3 (lambda (i) (line (+ 85 (* 75 i)) 166 (+ 85 (* 75 i)) 180 'ink 1.5)))
+    (text 44 184 "clk" 'right 'small)))
+(if (>= s 3) (text 160 210 "D steady before the edge: next" 'centre 'small 'bold))
+```
+
+---
+
+## Everywhere
+
+Flip-flops are the memory inside every digital chip. One flip-flop
+holds one bit, so 8 bits need 8 flip-flops, side by side on one clock.
+
+Soon you will put them in rows to make registers, and add gates to make
+counters and shift registers.
+
+```figure
+(define n (list-ref '(178 77 200 15) (modulo (floor (/ (seconds) 2)) 4)))
+(still
+  (for-range 0 8
+    (lambda (k)
+      (frame (+ 50 (* 30 k)) 80 24 30 'ink 1.5)
+      (line (+ 62 (* 30 k)) 110 (+ 62 (* 30 k)) 130 'ink 1.5)))
+  (line 50 130 284 130 'ink 1.5)
+  (text 44 134 "clk" 'right 'small)
+  (text 160 60 "8 flip-flops, one clock" 'centre 'small 'bold))
+(for-range 0 8
+  (lambda (k) (text (+ 62 (* 30 k)) 101 (if (= 1 (fp1-bit n (- 7 k))) "1" "0") 'centre 'body 'bold)))
+(if (>= (said) 1) (text 160 190 "register, counter, shift register" 'centre 'small))
+```
+
+---
+
+## In short
+
+A sequential circuit remembers. Its memory is made of flip-flops, each
+storing one bit.
+
+A D flip-flop copies D to Q at each rising clock edge, using the value
+D has just before the edge.
+
+Between edges, Q holds, whatever D does. Next, the practice.
+
+```figure
+(still
+  (fp1-box 110 40 100 80 "")
+  (path '(110 96 122 104 110 112) 'ink 1.5)
+  (text 122 70 "D" 'small 'bold)
+  (text 196 70 "Q" 'small 'bold))
+(if (= (said) 0) (text 160 160 "flip-flop: 1 bit" 'centre 'body 'bold))
+(if (>= (said) 1) (text 160 160 "rising edge: Q takes D" 'centre 'body 'bold))
+(if (>= (said) 2) (text 160 190 "between edges: Q holds" 'centre 'body))
+```

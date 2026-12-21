@@ -173,3 +173,294 @@ first edge: `q2` reads the new `q1`, and `q3` the new `q2`.
 
 So: `<=` reads the old values and loads together, so it is right for
 clocked blocks; `=` takes effect at once, for `always @(*)`.
+
+# Lecture
+
+## Two arrows
+
+Verilog has two ways to assign: a plain equals sign, and the arrow made
+of a less-than sign and an equals sign. Mixing them up is the most
+common beginner's mistake.
+
+Last time you used the arrow, the non-blocking assignment, for
+flip-flops.
+
+The plain equals sign is the blocking assignment. This lecture shows
+what each one does, and when each is right.
+
+```figure
+(still
+  (text 100 70 "=" 'centre 'big 'bold)
+  (text 220 70 "<=" 'centre 'big 'bold))
+(if (>= (said) 1) (text 220 95 "non-blocking" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (text 100 95 "blocking" 'centre 'small 'bold)
+    (text 160 170 "which one, and when?" 'centre 'body 'bold)))
+```
+
+---
+
+## At once
+
+A blocking assignment takes effect at once. The next line already sees
+the new value.
+
+Say x is 1, and a clocked block says x equals 5, then y equals x. The
+first line makes x 5. The second reads that 5, so y is 5.
+
+Write the same with arrows, and y reads x from before the edge, so y
+gets 1. Every arrow reads the old values.
+
+```figure
+(define s (said))
+(still
+  (text 160 35 "x is 1 before the edge" 'centre 'small)
+  (line 160 50 160 170 'grey 1)
+  (text 50 75 "x = 5;" 'body)
+  (text 50 97 "y = x;" 'body))
+(if (>= s 1) (text 85 140 "y = 5" 'centre 'big 'bold))
+(if (>= s 2)
+  (begin
+    (text 200 75 "x <= 5;" 'body)
+    (text 200 97 "y <= x;" 'body)
+    (text 235 140 "y = 1" 'centre 'big 'bold)
+    (text 160 200 "the arrow reads old values" 'centre 'small)))
+```
+
+---
+
+## Why the names
+
+Why these names? A blocking assignment blocks: the next line waits
+until it is done. The lines go one after another: read, write, read,
+write.
+
+A non-blocking assignment does not hold up the next line. All the
+arrows read first. Then all of them write, together, at the edge.
+
+That second way is how real flip-flops work. Every flip-flop on a
+clock samples at the same instant.
+
+```figure
+(define s (said))
+(still
+  (text 45 67 "=" 'right 'body 'bold)
+  (fp2-box 60 50 50 24 "read")
+  (fp2-box 115 50 50 24 "write")
+  (fp2-box 170 50 50 24 "read")
+  (fp2-box 225 50 50 24 "write"))
+(if (>= s 1)
+  (begin
+    (text 45 127 "<=" 'right 'body 'bold)
+    (fp2-box 60 110 50 24 "read")
+    (fp2-box 115 110 50 24 "read")
+    (fp2-box-on 170 110 105 24 "write all")))
+(if (>= s 2) (text 160 195 "all flip-flops: one instant" 'centre 'body 'bold))
+```
+
+---
+
+## A shift register with arrows
+
+Now part 1's shift register: three flip-flops in a row. q1 takes in,
+q2 takes q1, and q3 takes q2, all with arrows.
+
+All three start at 0, and in is 1 for the first edge only. After edge
+1, the 1 is in q1. After edge 2, it is in q2. After edge 3, in q3.
+
+Each arrow read the old value of the stage before it, so the bit moves
+one place per edge.
+
+```figure
+(define e (if (>= (said) 1) (modulo (floor (/ (seconds) 1.5)) 4) 0))
+(define v (list-ref '("000" "100" "010" "001") e))
+(still
+  (text 40 50 "q1 <= in;" 'small)
+  (text 40 66 "q2 <= q1;" 'small)
+  (text 40 82 "q3 <= q2;" 'small)
+  (for-range 0 3
+    (lambda (i) (text (+ 117 (* 40 i)) 162 (string-append "q" (number->string (+ i 1))) 'centre 'small))))
+(for-range 0 3
+  (lambda (i)
+    (let ((x (+ 100 (* 40 i))) (b (substring v i (+ i 1))))
+      (if (string=? b "1") (rect x 110 34 34 'cool))
+      (frame x 110 34 34 'ink 1.2)
+      (text (+ x 17) 133 b 'centre 'body 'bold))))
+(text 160 195 (string-append "after " (number->string e) (if (= e 1) " edge" " edges")) 'centre 'body)
+```
+
+---
+
+## The same with equals signs
+
+Now write every line with a plain equals sign. At the first edge, q1
+takes the 1. Then q2 reads the new q1, and takes 1. Then q3 does the
+same.
+
+So all three hold 1 after one edge, and all three hold 0 after the
+next. Nothing shifts. The three flip-flops act as one.
+
+```figure
+(define e (if (>= (said) 1) (modulo (floor (/ (seconds) 1.5)) 4) 1))
+(define v (list-ref '("000" "111" "000" "000") e))
+(still
+  (text 40 50 "q1 = in;" 'small)
+  (text 40 66 "q2 = q1;" 'small)
+  (text 40 82 "q3 = q2;" 'small)
+  (for-range 0 3
+    (lambda (i) (text (+ 117 (* 40 i)) 162 (string-append "q" (number->string (+ i 1))) 'centre 'small))))
+(for-range 0 3
+  (lambda (i)
+    (let ((x (+ 100 (* 40 i))) (b (substring v i (+ i 1))))
+      (if (string=? b "1") (rect x 110 34 34 'cool))
+      (frame x 110 34 34 'ink 1.2)
+      (text (+ x 17) 133 b 'centre 'body 'bold))))
+(text 160 195 (string-append "after " (number->string e) (if (= e 1) " edge" " edges")) 'centre 'body)
+(if (>= (said) 1) (text 240 66 "no shift" 'centre 'body 'bold))
+```
+
+---
+
+## Order
+
+There is a twist. With equals signs, the order of the lines changes
+the circuit. Write them backwards, q3 first, and each line reads a
+value not yet changed. Then it does shift.
+
+That is fragile. Move one line, and you have a different circuit. With
+arrows, the order never matters, because every line reads the old
+values.
+
+So do not rely on the order. In a clocked block, use arrows.
+
+```figure
+(define s (said))
+(still
+  (text 85 45 "backwards, with =" 'centre 'small 'bold)
+  (text 50 70 "q3 = q2;" 'small)
+  (text 50 86 "q2 = q1;" 'small)
+  (text 50 102 "q1 = in;" 'small)
+  (text 85 130 "shifts" 'centre 'small))
+(if (>= s 1)
+  (begin
+    (line 160 35 160 140 'grey 1)
+    (text 235 45 "with <=" 'centre 'small 'bold)
+    (text 235 75 "any order:" 'centre 'small)
+    (text 235 93 "shifts" 'centre 'small)
+    (text 160 170 "move a line of =: a new circuit" 'centre 'small)))
+(if (>= s 2) (text 160 200 "clocked block: use <=" 'centre 'body 'bold))
+```
+
+---
+
+## An example, slowly
+
+An example, slowly. Registers a and b hold 4 and 1. At an edge: a
+arrow a plus b, and b arrow a.
+
+Both lines read the old values, 4 and 1. a gets 4 plus 1, which is 5.
+b gets the old a, which is 4.
+
+So after the edge, a is 5 and b is 4.
+
+With equals signs, a becomes 5 at once, and b copies the new a: both
+end up 5. That is a different circuit.
+
+Keep clocking the arrow version. 4 and 1 become 5 and 4, then 9 and 5,
+then 14 and 9. Each new a is the sum of the two before.
+
+```figure
+(define s (said))
+(still
+  (text 40 42 "a <= a + b;" 'small 'bold)
+  (text 40 58 "b <= a;" 'small 'bold)
+  (text 230 50 "a = 4, b = 1" 'centre 'small))
+(if (>= s 1)
+  (begin
+    (text 60 92 "a: 4 + 1 = 5" 'body)
+    (text 60 114 "b: old a = 4" 'body)))
+(if (>= s 2) (text 160 142 "after: a = 5, b = 4" 'centre 'body 'bold))
+(if (>= s 3) (text 160 167 "with =:  a = 5, b = 5" 'centre 'small))
+(if (>= s 4) (text 160 197 "(4,1) (5,4) (9,5) (14,9)" 'centre 'small 'bold))
+```
+
+---
+
+## Where = belongs
+
+So where does the plain equals sign belong? In always at-star blocks:
+the combinational ones you wrote before.
+
+There, one line often works out a value that the next line uses. Here
+t is a and b, then y is t or c. With equals signs, y uses the new t at
+once, just as one gate feeds the next.
+
+t is declared as a reg at the top of the module, never inside the
+block.
+
+```figure
+(define s (said))
+(still
+  (text 40 40 "module and_or (" 'small)
+  (text 40 56 "  input a, input b, input c," 'small)
+  (text 40 72 "  output reg y);" 'small)
+  (text 40 88 "  reg t;" 'small)
+  (text 40 104 "  always @(*) begin" 'small)
+  (text 40 120 "    t = a & b;" 'small)
+  (text 40 136 "    y = t | c;" 'small)
+  (text 40 152 "  end" 'small)
+  (text 40 168 "endmodule" 'small))
+(if (= s 0) (frame 50 92 132 16 'ink 1.5))
+(if (= s 1) (frame 64 108 104 32 'ink 1.5))
+(if (= s 2) (frame 50 76 66 16 'ink 1.5))
+(if (>= s 1) (text 250 130 "t, then y" 'centre 'small 'bold))
+```
+
+---
+
+## The rule
+
+So here is the rule. In an always block with posedge, use the arrow.
+
+In an always block with a star, use the plain equals sign.
+
+And never mix the two in one block. Each block is either clocked or
+combinational, and its assignments should say which.
+
+```figure
+(define s (said))
+(still
+  (fp2-box-on 40 50 160 36 "always @(posedge clk)")
+  (arrow 200 68 230 68 'ink 1.5)
+  (text 250 74 "<=" 'centre 'big 'bold))
+(if (>= s 1)
+  (begin
+    (fp2-box 40 110 160 36 "always @(*)")
+    (arrow 200 128 230 128 'ink 1.5)
+    (text 250 134 "=" 'centre 'big 'bold)))
+(if (>= s 2) (text 160 195 "never mix them in one block" 'centre 'body 'bold))
+```
+
+---
+
+## In short
+
+A blocking assignment, the equals sign, takes effect at once: the next
+line sees the new value.
+
+A non-blocking assignment, the arrow, reads the old values, and all of
+them load together at the edge, like real flip-flops.
+
+Arrows in clocked blocks, equals signs in combinational ones. Next,
+the practice.
+
+```figure
+(define s (said))
+(still (text 160 50 "=  at once" 'centre 'body 'bold))
+(if (>= s 1) (text 160 95 "<=  old values, all together" 'centre 'body 'bold))
+(if (>= s 2)
+  (begin
+    (text 160 150 "posedge: <=" 'centre 'body)
+    (text 160 175 "@(*): =" 'centre 'body)))
+```

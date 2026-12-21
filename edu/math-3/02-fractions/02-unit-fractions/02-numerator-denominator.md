@@ -151,3 +151,176 @@ them to the bar.
 
 So: the denominator counts the equal parts of the whole, and the
 numerator counts the parts you mean.
+
+# Lecture
+
+## Two numbers, two jobs
+
+A fraction has 2 numbers. One is above the line. One is below it.
+
+Each number has its own job, and its own name.
+
+Today you will learn both names, and what each number counts.
+
+```figure
+(still (math 110 130 "3/4" 40))
+(if (>= (said) 1)
+  (begin
+    (text 160 106 "above the line" 'left 'small)
+    (text 160 164 "below the line" 'left 'small)))
+(if (>= (said) 2) (text 160 210 "2 numbers, 2 jobs" 'centre 'body 'bold))
+```
+
+---
+
+## The denominator
+
+The number below the line is the denominator.
+
+It counts how many equal parts the whole is cut into.
+
+In one sixth, the denominator is 6. The bar has 6 equal parts.
+
+Here is a way to remember. Denominator and down both start with d. The denominator is down below.
+
+```figure
+(still (frac-bar-at 40 30 240 40 6 1 'warm))
+(math 90 160 "1/6" 30)
+(text 130 176 "denominator" 'left 'small 'bold)
+(if (>= (said) 1) (text 130 150 "how many equal parts?" 'left 'small))
+(if (>= (said) 2)
+  (for-range 0 6
+    (lambda (i) (text (+ 60 (* 40 i)) 90 (fmt (+ i 1) 0) 'centre 'small))))
+(if (>= (said) 3) (text 160 212 "d for down" 'centre 'body 'bold))
+```
+
+---
+
+## The numerator
+
+The number above the line is the numerator.
+
+It counts how many of those equal parts you mean.
+
+In three fourths, the numerator is 3. The whole has 4 equal parts, and you mean 3 of them.
+
+```figure
+(define k (if (>= (said) 2) (clamp (+ 1 (floor (/ (seconds) 0.8))) 1 3) 0))
+(frac-bar-at 40 30 240 44 4 k 'warm)
+(math 90 160 "3/4" 30)
+(if (< (said) 2) (text 116 150 "numerator" 'left 'small 'bold))
+(if (= (said) 1) (text 116 176 "the parts you mean" 'left 'small))
+(if (>= (said) 2)
+  (begin
+    (text 116 150 "numerator: 3 parts" 'left 'small 'bold)
+    (text 116 176 "denominator: 4 equal parts" 'left 'small)))
+```
+
+---
+
+## Match them to the bar
+
+Watch the fraction change. The bar changes with it.
+
+The denominator says how many equal parts to cut. The numerator says how many to shade.
+
+Two thirds: 3 equal parts, 2 shaded. Five sixths: 6 equal parts, 5 shaded.
+
+```figure
+(define t (floor (/ (seconds) 2.5)))
+(define c (if (>= (said) 2) (if (< (seconds) 3.5) 1 3) (modulo t 5)))
+(define a (list-ref '(1 2 3 5 3) c))
+(define b (list-ref '(2 3 4 6 8) c))
+(frac-bar-at 40 30 240 44 b a 'warm)
+(math 160 130 (fr-s a b) 30)
+(if (>= (said) 1)
+  (begin
+    (text 160 180 (string-append "numerator " (fmt a 0) ": parts shaded") 'centre 'small)
+    (text 160 202 (string-append "denominator " (fmt b 0) ": equal parts") 'centre 'small)))
+```
+
+---
+
+## Count all the parts
+
+Here is a slip people make. This bar has 8 equal parts, and 3 are shaded.
+
+Some people write 3 over 5. They count only the parts not shaded for the denominator.
+
+But the denominator counts all the equal parts, shaded or not. There are 8.
+
+And do not flip the numbers. The 8 goes below the line. The fraction is three eighths.
+
+```figure
+(still (frac-bar-at 40 30 240 44 8 3 'cool))
+(if (>= (said) 1)
+  (begin
+    (math 70 150 "3/5" 30)
+    (text 70 200 "no" 'centre 'body)))
+(if (>= (said) 2)
+  (for-range 0 8
+    (lambda (i) (text (+ 55 (* 30 i)) 92 (fmt (+ i 1) 0) 'centre 'small))))
+(if (>= (said) 3)
+  (begin
+    (math 160 150 "8/3" 30)
+    (text 160 200 "no" 'centre 'body)
+    (math 250 150 "3/8" 30)
+    (text 250 200 "yes" 'centre 'body 'bold)))
+```
+
+---
+
+## An example, slowly
+
+Let's write one slowly. A bar has 6 equal parts, and 5 are shaded.
+
+Count all the equal parts: 6. That is the denominator, so it goes below the line.
+
+Count the shaded parts: 5. That is the numerator, so it goes above the line.
+
+The fraction is five sixths. The numerator is 5, and the denominator is 6.
+
+```figure
+(still (frac-bar-at 40 30 240 44 6 5 'warm))
+(if (>= (said) 1) (text 130 176 "denominator: 6" 'left 'small))
+(if (>= (said) 2) (text 130 150 "numerator: 5" 'left 'small))
+(if (>= (said) 3)
+  (begin
+    (math 90 160 "5/6" 30)
+    (text 160 212 "five sixths" 'centre 'body 'bold)))
+```
+
+---
+
+## Pizza for lunch
+
+Fractions are everywhere food is shared. A pizza is cut into 6 equal slices.
+
+The whole pizza has 6 equal parts. So a fraction of this pizza has the denominator 6.
+
+You eat 2 slices. The numerator is 2. You ate two sixths of the pizza.
+
+```figure
+(frac-circle 100 110 70 6 (if (>= (said) 2) 2 0) 'warm)
+(if (>= (said) 1) (text 240 186 "denominator: 6" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (math 240 120 "2/6" 30)
+    (text 240 206 "numerator: 2" 'centre 'small)))
+```
+
+---
+
+## In short
+
+A fraction has 2 numbers, one above the line and one below.
+
+The denominator is below. It counts all the equal parts of the whole.
+
+The numerator is above. It counts the parts you mean.
+
+```figure
+(still (math 70 130 "3/4" 40))
+(if (>= (said) 1) (text 110 164 "denominator: all the parts" 'left 'small))
+(if (>= (said) 2) (text 110 106 "numerator: parts you mean" 'left 'small))
+```

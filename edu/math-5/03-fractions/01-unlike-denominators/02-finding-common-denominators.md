@@ -170,3 +170,259 @@ The product $3 * 9 = 27$ works too, but 9 is easier.
 
 A common denominator is a common multiple of the denominators: the
 product always works, and a smaller one is often easier.
+
+# Lecture
+
+## One size for both
+
+To add one fourth and one sixth, the parts must be the same size. You
+saw why last time.
+
+But which size? You need a part that fourths and sixths can both be cut
+into.
+
+That size gives a common denominator. Today you will learn how to find
+one.
+
+```figure
+(still
+  (frac-bar 0 4 1 'cool "1/4")
+  (frac-bar 1 6 1 'warm "1/6"))
+(if (>= (said) 1) (text 160 150 "one size for both?" 'centre 'body 'bold))
+(if (>= (said) 2) (text 160 185 "a common denominator" 'centre 'body))
+```
+
+---
+
+## Count by 4s and by 6s
+
+Count by 4s: 4, 8, 12, 16, 20 and 24. These are multiples of 4.
+
+Now count by 6s: 6, 12, 18, 24, 30 and 36.
+
+Some numbers are in both lists: 12 and 24. They are common multiples of
+4 and 6.
+
+Any common multiple of the denominators can be a common denominator.
+
+```figure
+(still (text 30 50 "multiples of 4:" 'left 'body))
+(for-range 1 7 (lambda (i) (text (+ 20 (* i 42)) 80 (fmt (* 4 i) 0) 'centre 'body 'bold)))
+(if (>= (said) 1)
+  (begin
+    (text 30 120 "multiples of 6:" 'left 'body)
+    (for-range 1 7 (lambda (i) (text (+ 20 (* i 42)) 150 (fmt (* 6 i) 0) 'centre 'body 'bold)))))
+(if (>= (said) 2)
+  (begin
+    (ring 146 75 15 'ink 1.5)
+    (ring 272 75 15 'ink 1.5)
+    (ring 104 145 15 'ink 1.5)
+    (ring 188 145 15 'ink 1.5)))
+(if (>= (said) 3) (text 160 200 "12 and 24: common multiples" 'centre 'body))
+```
+
+---
+
+## Why a common multiple works
+
+Why does a common multiple work? Take 12. It is 4 times 3.
+
+So cut each fourth into 3 equal parts. Now the whole bar has 12 parts.
+They are twelfths.
+
+And 12 is also 6 times 2. So cut each sixth into 2 parts. That bar has
+12 parts too.
+
+Now both bars are cut into twelfths. The parts are the same size.
+
+```figure
+(frac-bar 0 (if (>= (said) 1) 12 4) (if (>= (said) 1) 3 1) 'cool (if (>= (said) 1) "3/12" "1/4"))
+(frac-bar 1 (if (>= (said) 2) 12 6) (if (>= (said) 2) 2 1) 'warm (if (>= (said) 2) "2/12" "1/6"))
+(text 160 150 "4 × 3 = 12" 'centre 'body)
+(if (>= (said) 2) (text 160 174 "6 × 2 = 12" 'centre 'body))
+(if (>= (said) 3) (text 160 208 "all twelfths: the same size" 'centre 'body 'bold))
+```
+
+---
+
+## New names, same amounts
+
+Now write each fraction in twelfths. Each fourth was cut into 3 parts,
+so multiply the top and the bottom by 3.
+
+That makes one fourth into 3 twelfths: $1/4 = (1 * 3)/(4 * 3) = 3/12$.
+
+```say
+(say "That makes one fourth into 3 twelfths: one fourth equals 1 times 3 over 4 times 3, which is 3 twelfths.")
+```
+
+Each sixth was cut into 2 parts. So multiply the top and the bottom
+by 2. One sixth becomes 2 twelfths.
+
+The shaded amounts did not change. These are equivalent fractions.
+
+```figure
+(still
+  (frac-bar 0 12 3 'cool "3/12")
+  (frac-bar 1 12 2 'warm "2/12"))
+(if (>= (said) 1) (math 90 180 "1/4 = 3/12" 22))
+(if (>= (said) 2) (math 230 180 "1/6 = 2/12" 22))
+(if (>= (said) 3) (text 160 214 "the same amounts" 'centre 'small 'bold))
+```
+
+---
+
+## The product always works
+
+Here is a sure way to find a common denominator. Multiply the
+denominators.
+
+For fourths and sixths, that gives 4 times 6, which is 24. It is 6
+fours, and also 4 sixes. So it is a multiple of both.
+
+So 24 works here. One fourth is 6 twenty-fourths. One sixth is 4
+twenty-fourths.
+
+```figure
+(define p (>= (said) 2))
+(frac-bar 0 (if p 24 4) (if p 6 1) 'cool (if p "6/24" "1/4"))
+(frac-bar 1 (if p 24 6) (if p 4 1) 'warm (if p "4/24" "1/6"))
+(text 160 150 "multiply the denominators" 'centre 'body)
+(if (>= (said) 1) (text 160 185 "4 × 6 = 24" 'centre 'big 'bold))
+```
+
+---
+
+## Smaller is easier
+
+So which is better, 12 or 24? Both work, and both give the right
+answer.
+
+With 12, one fourth plus one sixth is 3 twelfths plus 2 twelfths. That
+is 5 twelfths.
+
+With 24, it is 6 plus 4, or 10 twenty-fourths. That is the same amount
+as 5 twelfths.
+
+But 12 means smaller numbers and fewer parts. Smaller numbers are
+easier to work with.
+
+```figure
+(if (>= (said) 1)
+  (begin
+    (m5p3-sum 80 40 216 30 12 3 2)
+    (math 40 62 "5/12" 20)))
+(if (>= (said) 2)
+  (begin
+    (m5p3-sum 80 110 216 30 24 6 4)
+    (math 40 132 "10/24" 20)
+    (line 170 32 170 148 'bad 2)))
+(if (= (said) 0) (text 160 100 "12 or 24?" 'centre 'big 'bold))
+(if (>= (said) 3) (text 160 195 "smaller numbers: easier" 'centre 'body 'bold))
+```
+
+---
+
+## One is a multiple of the other
+
+Sometimes it is even easier. Look at one third and five ninths.
+
+Since 3 times 3 is 9, the 9 is a multiple of 3. So ninths already work
+for both.
+
+Change only the one third. Cut each third into 3 parts. Then one third
+is 3 ninths.
+
+The product, 27, would work too. But 9 is much easier.
+
+```figure
+(define c (>= (said) 2))
+(frac-bar 0 (if c 9 3) (if c 3 1) 'cool (if c "3/9" "1/3"))
+(frac-bar 1 9 5 'warm "5/9")
+(if (>= (said) 1) (text 160 150 "3 × 3 = 9" 'centre 'body))
+(if (>= (said) 3) (text 160 190 "27 works too, but 9 is easier" 'centre 'small 'bold))
+```
+
+---
+
+## A common slip
+
+Here is a common slip. For one fourth and one tenth, some people add 4
+and 10, and get 14.
+
+But 14 is not a multiple of 4 or of 10. Fourths cannot be cut evenly
+into fourteenths.
+
+Count by 10s instead: 10, then 20. And 20 is a multiple of 4, since 4
+times 5 is 20.
+
+So use 20. Use multiples of the denominators. Never just add them.
+
+```figure
+(still
+  (math 115 55 "1/4" 22)
+  (text 160 50 "and" 'centre 'body)
+  (math 205 55 "1/10" 22))
+(text 160 95 "4 + 10 = 14 ?" 'centre 'body)
+(if (>= (said) 1)
+  (begin
+    (line 100 90 220 90 'ink 2)
+    (text 160 118 "14 is not a multiple of 4 or 10" 'centre 'small)))
+(if (>= (said) 2) (text 160 160 "10, 20: and 20 = 4 × 5" 'centre 'body))
+(if (>= (said) 3) (text 160 200 "use 20" 'centre 'big 'bold))
+```
+
+---
+
+## An example, slowly
+
+Let us find a common denominator for two thirds and one fifth.
+
+Count by the bigger denominator, 5. You get 5, 10, 15. Is each one a
+multiple of 3?
+
+Not 5, and not 10. But 15 is, since 3 times 5 is 15. Here that is just
+the product.
+
+Now write both. One fifth is 3 fifteenths. Two thirds is 10 fifteenths,
+since 2 times 5 is 10.
+
+```figure
+(still
+  (math 115 52 "2/3" 22)
+  (text 160 47 "and" 'centre 'body)
+  (math 205 52 "1/5" 22))
+(if (>= (said) 1)
+  (begin
+    (text 110 90 "5" 'centre 'body 'bold)
+    (text 160 90 "10" 'centre 'body 'bold)
+    (text 210 90 "15" 'centre 'body 'bold)))
+(if (>= (said) 2) (ring 210 85 15 'ink 1.5))
+(if (>= (said) 3)
+  (begin
+    (frac-bar-at 80 125 216 26 15 10 'cool)
+    (math 40 146 "10/15" 20)
+    (frac-bar-at 80 170 216 26 15 3 'warm)
+    (math 40 191 "3/15" 20)))
+```
+
+---
+
+## In short
+
+A common denominator is a common multiple of the denominators.
+
+The product always works. A smaller common multiple is often easier.
+
+Then multiply the top and the bottom by the same number. Next, you will
+find some yourself.
+
+```figure
+(still (text 160 50 "common denominator" 'centre 'big 'bold))
+(text 160 80 "= a common multiple" 'centre 'body)
+(if (>= (said) 1)
+  (begin
+    (text 160 120 "the product always works" 'centre 'body)
+    (text 160 145 "a smaller one is often easier" 'centre 'body)))
+(if (>= (said) 2) (text 160 190 "top and bottom × the same number" 'centre 'small 'bold))
+```

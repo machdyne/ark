@@ -138,3 +138,193 @@ gives 0: 7 × 0 = 0. Multiplying by 1 leaves a number the same:
 ```
 
 So: any number times 1 is that number, and any number times 0 is 0.
+
+# Lecture
+
+## Two easy numbers
+
+Some facts take work. But two numbers make multiplying very easy. They are 1 and 0.
+
+Today you learn to multiply by 1 and by 0 at once.
+
+You will also see why each answer is right. A rule you can explain is a rule you can trust.
+
+```figure
+(still
+  (text 100 90 "× 1" 'centre 'big 'bold)
+  (text 220 90 "× 0" 'centre 'big 'bold))
+(if (>= (said) 1) (text 160 150 "at once" 'centre 'body))
+(if (>= (said) 2) (text 160 190 "and say why" 'centre 'body 'bold))
+```
+
+---
+
+## Groups of 1
+
+Look at 4 times 1. That means 4 groups, with 1 in each group.
+
+Count them: 1, 2, 3, 4. That is 4 in all.
+
+So 4 times 1 is 4. Each group holds just 1, so you only count the groups.
+
+```figure
+(still (md-groups 18 40 4 1 32 4 'ink))
+(text 160 140 "4 groups, 1 in each" 'centre 'body)
+(if (>= (said) 1)
+  (begin
+    (text 50 30 "1" 'centre 'small 'bold)
+    (text 122 30 "2" 'centre 'small 'bold)
+    (text 194 30 "3" 'centre 'small 'bold)
+    (text 266 30 "4" 'centre 'small 'bold)))
+(if (>= (said) 2) (text 160 190 "4 × 1 = 4" 'centre 'big 'bold))
+```
+
+---
+
+## 1 group
+
+Now look at 1 times 4. That is 1 group of 4. That is 4 too.
+
+This fits the commutative property. 4 times 1 and 1 times 4 have the same product.
+
+Any number times 1 is that same number. 8 times 1 is 8. 1 times 7 is 7.
+
+This is true for every number. So it is a property of multiplication.
+
+```figure
+(still (md-groups 128 30 1 4 32 4 'ink))
+(text 160 120 "1 × 4 = 4" 'centre 'body 'bold)
+(if (>= (said) 1) (text 160 148 "4 × 1 = 1 × 4" 'centre 'body))
+(if (>= (said) 2) (text 160 176 "8 × 1 = 8      1 × 7 = 7" 'centre 'body))
+(if (>= (said) 3) (text 160 208 "any number × 1 = that number" 'centre 'small 'bold))
+```
+
+---
+
+## Empty groups
+
+Now try 0. 5 times 0 means 5 groups with 0 in each.
+
+Think of 5 plates with no cookies on them. All the plates are empty.
+
+How many cookies are there in all? None. So 5 times 0 is 0.
+
+```figure
+(still (md-groups 14 40 5 0 26 5 'ink))
+(text 160 120 "5 groups, 0 in each" 'centre 'body)
+(if (>= (said) 1) (text 160 150 "5 empty plates" 'centre 'small))
+(if (>= (said) 2) (text 160 196 "5 × 0 = 0" 'centre 'big 'bold))
+```
+
+---
+
+## No groups
+
+What about 0 times 5? That means 0 groups of 5.
+
+With no groups, there is nothing to count. So 0 times 5 is 0 too.
+
+Any number times 0 is 0. Even a big number! 1,000 times 0 is still 0.
+
+```figure
+(still
+  (frame 90 36 140 70 'ink 1)
+  (text 160 76 "no groups" 'centre 'small))
+(text 160 26 "0 groups of 5" 'centre 'small)
+(if (>= (said) 1) (text 160 150 "0 × 5 = 0" 'centre 'big 'bold))
+(if (>= (said) 2) (text 160 196 "1,000 × 0 = 0" 'centre 'body))
+```
+
+---
+
+## Times 0 is not plus 0
+
+Here is a slip people make. Adding 0 and multiplying by 0 are not the same.
+
+7 plus 0 is 7. Nothing is added, so 7 stays 7.
+
+But 7 times 0 is 0. That is 7 empty groups.
+
+It is times 1 that keeps a number the same. 7 times 1 is 7.
+
+```figure
+(still (text 160 30 "+ 0 and × 0 are not the same" 'centre 'small))
+(if (>= (said) 1)
+  (begin
+    (text 50 76 "7 + 0 = 7" 'left 'big)
+    (text 180 74 "adds nothing" 'left 'small)))
+(if (>= (said) 2)
+  (begin
+    (text 50 126 "7 × 0 = 0" 'left 'big 'bold)
+    (text 180 124 "7 empty groups" 'left 'small)))
+(if (>= (said) 3)
+  (begin
+    (text 50 176 "7 × 1 = 7" 'left 'big 'bold)
+    (text 180 174 "7 groups of 1" 'left 'small)))
+```
+
+---
+
+## An example, slowly
+
+Let's find 1 times 10, and then 10 times 0.
+
+1 times 10 is 1 group of 10. That is just 10.
+
+10 times 0 is 10 groups with 0 in each. Every group is empty, so it is 0.
+
+So 1 times 10 is 10, and 10 times 0 is 0.
+
+```figure
+(if (>= (said) 1)
+  (begin
+    (md-groups 40 40 1 10 40 1 'ink)
+    (text 80 150 "1 × 10 = 10" 'centre 'body)))
+(if (>= (said) 2)
+  (begin
+    (md-groups 168 50 10 0 9 5 'ink)
+    (text 230 150 "10 × 0 = 0" 'centre 'body)))
+(if (= (said) 0) (text 160 110 "1 × 10 = ?     10 × 0 = ?" 'centre 'body))
+(if (>= (said) 3) (text 160 200 "10 and 0" 'centre 'big 'bold))
+```
+
+---
+
+## All around you
+
+You can see 1 and 0 all around you. A car has 1 steering wheel.
+
+So 6 cars have 6 times 1 steering wheels. That is 6.
+
+A fish has no legs at all. So 9 fish have 9 times 0 legs. That is 0 legs!
+
+```figure
+(define (wheel x y)
+  (ring x y 12 'ink 1.5)
+  (line (- x 12) y (+ x 12) y 'ink 1)
+  (line x y x (+ y 12) 'ink 1))
+(define (fish x y)
+  (circle x y 10 'grey)
+  (poly (list (+ x 8) y (+ x 20) (- y 8) (+ x 20) (+ y 8)) 'grey))
+(still
+  (for-range 0 6 (lambda (i) (wheel (+ 46 (* 34 (modulo i 3))) (+ 60 (* 34 (quotient i 3))))))
+  (for-range 0 9 (lambda (i) (fish (+ 194 (* 34 (modulo i 3))) (+ 50 (* 30 (quotient i 3)))))))
+(if (>= (said) 1) (text 80 160 "6 × 1 = 6" 'centre 'body 'bold))
+(if (>= (said) 2) (text 228 160 "9 × 0 = 0" 'centre 'body 'bold))
+```
+
+---
+
+## In short
+
+Any number times 1 is that same number. Each group holds just 1.
+
+Any number times 0 is 0. Empty groups, or no groups, make nothing.
+
+And do not mix up times 0 with plus 0.
+
+```figure
+(still (text 160 60 "any number × 1 = that number" 'centre 'small 'bold))
+(if (>= (said) 1) (text 160 110 "any number × 0 = 0" 'centre 'body 'bold))
+(if (>= (said) 2) (text 160 170 "7 × 0 = 0, but 7 + 0 = 7" 'centre 'body))
+```

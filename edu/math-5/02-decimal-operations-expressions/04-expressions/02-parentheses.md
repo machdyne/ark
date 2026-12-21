@@ -139,3 +139,226 @@ $$ (6 + 4) * (5 - 2) = 10 * 3 = 30 $$
 ```
 
 So: to evaluate an expression, work inside the parentheses first, then multiply and divide, then add and subtract.
+
+# Lecture
+
+## Two bags of fruit
+
+Each bag holds 8 apples and 7 pears. You buy 2 bags. How many pieces
+of fruit is that?
+
+Each bag holds 8 plus 7. Two bags hold 2 times that. You can write it
+as $2 * (8 + 7)$.
+
+```say
+(say "Each bag holds 8 plus 7. Two bags hold 2 times that. You can write it as 2 times, 8 plus 7, with 8 plus 7 in parentheses.")
+```
+
+The parentheses keep 8 plus 7 together, as one bag.
+
+```figure
+(still
+  (for-range 0 2 (lambda (i)
+    (frame (+ 50 (* 130 i)) 40 90 60 'ink 1.5)
+    (text (+ 95 (* 130 i)) 76 "8 + 7" 'centre 'body))))
+(if (>= (said) 1) (text 160 150 "2 × (8 + 7)" 'centre 'big 'bold))
+(if (>= (said) 2) (text 160 195 "( ) holds one bag together" 'centre 'small))
+```
+
+---
+
+## A new word: evaluate
+
+To evaluate an expression means to find its value. It is a new word for
+a job you already know.
+
+Parentheses tell you what to do first. Whatever is inside them comes
+before anything else.
+
+That is why parentheses are at the top of the order of operations.
+
+```figure
+(still
+  (text 160 50 "evaluate" 'centre 'big 'bold)
+  (text 160 76 "= find the value" 'centre 'body))
+(if (>= (said) 1) (text 160 125 "( ) first" 'centre 'big 'bold))
+(if (>= (said) 2)
+  (begin
+    (text 160 165 "then × and ÷" 'centre 'body)
+    (text 160 190 "then + and -" 'centre 'body)))
+```
+
+---
+
+## Inside first
+
+Evaluate 2 times, 8 plus 7. Start inside the parentheses: 8 plus 7
+is 15.
+
+Now the expression is 2 times 15. That is 30.
+
+So $2 * (8 + 7) = 30$. Two bags hold 30 pieces of fruit.
+
+```say
+(say "So 2 times, 8 plus 7, equals 30. Two bags hold 30 pieces of fruit.")
+```
+
+```figure
+(still (text 160 40 "2 × (8 + 7)" 'centre 'big 'bold))
+(text 160 72 "= 2 × 15" 'centre 'body)
+(if (>= (said) 1) (text 160 102 "= 30" 'centre 'big 'bold))
+(if (>= (said) 2) (m5p2-tape 30 160 260 30 2 "8 + 7" "30"))
+```
+
+---
+
+## Without the parentheses
+
+Now take the parentheses away. You get 2 times 8, plus 7.
+
+With no parentheses, multiply first. 2 times 8 is 16. Then add 7 to
+get 23.
+
+That tells a different story: 2 bags of 8 apples, and 7 pears on their
+own.
+
+Same numbers, same signs, but different values. The parentheses change
+the order.
+
+```figure
+(still (m5p2-tape 30 50 260 30 2 "8 + 7" "2 × (8 + 7) = 30"))
+(text 160 110 "2 × 8 + 7" 'centre 'body)
+(if (>= (said) 1)
+  (begin
+    (rect 30 140 (* 260 (/ 16 30)) 30 'cool)
+    (frame 30 140 (* 260 (/ 16 30)) 30 'ink 1.5)
+    (line (+ 30 (* 130 (/ 16 30))) 141 (+ 30 (* 130 (/ 16 30))) 169 'paper 3)
+    (line (+ 30 (* 130 (/ 16 30))) 140 (+ 30 (* 130 (/ 16 30))) 170 'ink 1)
+    (rect (+ 30 (* 260 (/ 16 30))) 140 (* 260 (/ 7 30)) 30 'warm)
+    (frame (+ 30 (* 260 (/ 16 30))) 140 (* 260 (/ 7 30)) 30 'ink 1.5)
+    (text 160 132 "2 × 8 + 7 = 23" 'centre 'small 'bold)))
+(if (>= (said) 2) (text 160 192 "2 bags of 8, and 7 more" 'centre 'small))
+(if (>= (said) 3) (text 160 212 "30 and 23, drawn to scale" 'centre 'small 'bold))
+```
+
+---
+
+## Parentheses anywhere
+
+Parentheses can sit at the start, in the middle or at the end. Try
+$(20 - 8) ÷ 4 + 1$.
+
+```say
+(say "Parentheses can sit at the start, in the middle or at the end. Try 20 minus 8, in parentheses, divided by 4, plus 1.")
+```
+
+Inside first: 20 minus 8 is 12. Now it is 12 divided by 4, plus 1.
+
+Then the order of operations takes over. Divide: 12 divided by 4 is 3.
+
+Then add: 3 plus 1 is 4. The value is 4.
+
+```figure
+(still (text 160 50 "(20 - 8) ÷ 4 + 1" 'centre 'big 'bold))
+(if (>= (said) 1) (text 160 92 "12 ÷ 4 + 1" 'centre 'big))
+(if (>= (said) 2) (text 160 134 "3 + 1" 'centre 'big))
+(if (>= (said) 3) (text 160 180 "4" 'centre 'big 'bold))
+```
+
+---
+
+## Two pairs
+
+An expression can have two pairs of parentheses. Try
+$(6 + 4) * (5 - 2)$.
+
+```say
+(say "An expression can have two pairs of parentheses. Try 6 plus 4, in parentheses, times 5 minus 2, in parentheses.")
+```
+
+Work inside each pair. 6 plus 4 is 10, and 5 minus 2 is 3.
+
+Then multiply: 10 times 3 is 30. Picture 3 rows of 10 squares.
+
+```figure
+(still (text 160 40 "(6 + 4) × (5 - 2)" 'centre 'big 'bold))
+(if (>= (said) 1) (text 160 78 "10 × 3" 'centre 'big))
+(if (>= (said) 2)
+  (begin
+    (grid 60 100 10 3 20)
+    (text 160 192 "3 rows of 10 = 30" 'centre 'body 'bold)))
+```
+
+---
+
+## A common slip
+
+Here is a common slip. Evaluate $7 * (10 - 4)$.
+
+```say
+(say "Here is a common slip. Evaluate 7 times, 10 minus 4, with 10 minus 4 in parentheses.")
+```
+
+Some people start with 7 times 10, which is 70. Then they take away 4,
+and get 66.
+
+But the parentheses come first. 10 minus 4 is 6, and 7 times 6 is 42.
+
+So read the whole expression before you start. Find the parentheses
+first.
+
+```figure
+(still (text 160 40 "7 × (10 - 4)" 'centre 'big 'bold))
+(if (>= (said) 1) (text 160 85 "70 - 4 = 66 ?" 'centre 'body))
+(if (>= (said) 2)
+  (begin
+    (line 100 80 220 80 'ink 2)
+    (text 160 125 "10 - 4 = 6" 'centre 'body)
+    (text 160 160 "7 × 6 = 42" 'centre 'big 'bold)))
+(if (>= (said) 3) (text 160 205 "find the ( ) first" 'centre 'body))
+```
+
+---
+
+## An example, slowly
+
+Let us evaluate $50 - (12 + 3) * 2$.
+
+```say
+(say "Let us evaluate 50 minus, 12 plus 3 in parentheses, times 2.")
+```
+
+Parentheses first: 12 plus 3 is 15. Now it is 50 minus 15 times 2.
+
+Next, multiply: 15 times 2 is 30. Now it is 50 minus 30.
+
+Last, subtract: 50 minus 30 is 20. The value is 20.
+
+```figure
+(still (text 160 40 "50 - (12 + 3) × 2" 'centre 'big 'bold))
+(if (>= (said) 1) (text 160 85 "50 - 15 × 2" 'centre 'big))
+(if (>= (said) 2) (text 160 130 "50 - 30" 'centre 'big))
+(if (>= (said) 3) (text 160 180 "20" 'centre 'big 'bold))
+```
+
+---
+
+## In short
+
+Parentheses group numbers that belong together, like the fruit in one
+bag.
+
+To evaluate, work inside the parentheses first.
+
+Then multiply and divide, then add and subtract, from left to right.
+Next, you will evaluate some yourself.
+
+```figure
+(still (text 160 45 "2 × (8 + 7) = 30" 'centre 'big 'bold))
+(if (>= (said) 1) (text 160 100 "( ) first" 'centre 'body 'bold))
+(if (>= (said) 2)
+  (begin
+    (text 160 130 "then × and ÷" 'centre 'body)
+    (text 160 155 "then + and -" 'centre 'body)
+    (text 160 185 "left to right" 'centre 'small)))
+```

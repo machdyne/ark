@@ -138,3 +138,223 @@ even.
 ```
 
 So: count by 3s or use double plus one more for 3s, and double the 2s for 4s.
+
+# Lecture
+
+## Counting by 3s
+
+In the last lesson, you learned the 2s, 5s and 10s. Now come the 3s and the 4s.
+
+Count by 3s with me: 3, 6, 9, 12, 15, 18, 21, 24, 27, 30.
+
+Each number is 3 more than the one before. These are the first 10 multiples of 3.
+
+```figure
+(number-line 30 290 110 0 30 3 6)
+(define k (if (>= (said) 2) 10 (if (= (said) 1) (clamp (floor (/ (seconds) 0.7)) 0 10) 0)))
+(md-jumps 0 k 3 'ink)
+(if (>= (said) 1) (text 160 160 "3, 6, 9, 12, 15, 18, 21, 24, 27, 30" 'centre 'small))
+(if (>= (said) 2) (text 160 200 "multiples of 3" 'centre 'body 'bold))
+```
+
+---
+
+## No last-digit clue
+
+For 2s, 5s and 10s, the last digit gave you a clue. For 3s, it does not.
+
+13 has a 3 in it. But the 3s count goes 12, 15. It skips 13.
+
+21 ends in 1. But 21 is a multiple of 3. 3 times 7 is 21.
+
+So for 3s, you need to know the count, or work it out.
+
+```figure
+(still
+  (for-range 0 10
+    (lambda (i)
+      (text (+ 64 (* 48 (modulo i 5))) (+ 50 (* 30 (quotient i 5))) (fmt (* 3 (+ i 1)) 0) 'centre 'body))))
+(if (>= (said) 1)
+  (begin
+    (text 90 140 "13" 'centre 'big)
+    (line 76 134 104 134 'ink 2)
+    (text 90 164 "not on the list" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (ring 112 75 14 'ink 1.5)
+    (text 230 140 "21" 'centre 'big 'bold)
+    (text 230 164 "3 × 7 = 21" 'centre 'small)))
+(if (>= (said) 3) (text 160 206 "know the count" 'centre 'body 'bold))
+```
+
+---
+
+## Double, plus one more
+
+Here is a trick for 3s. 3 times a number is double the number, plus the number once more.
+
+Try 3 times 7. Here are 3 rows of 7.
+
+The first 2 rows are double 7. That is 14.
+
+The last row is one more 7. 14 plus 7 is 21. So 3 times 7 is 21.
+
+```figure
+(still (dot-array 88 50 3 7 24 'ink))
+(if (>= (said) 2)
+  (begin
+    (frame 74 36 172 52 'ink 1.5)
+    (text 270 68 "14" 'centre 'body 'bold)
+    (text 160 150 "double 7 is 14" 'centre 'body)))
+(if (>= (said) 3)
+  (begin
+    (frame 74 88 172 24 'ink 1.5)
+    (text 270 106 "7" 'centre 'body 'bold)
+    (text 160 176 "14 + 7 = 21" 'centre 'body)
+    (text 160 210 "3 × 7 = 21" 'centre 'big 'bold)))
+```
+
+---
+
+## An example, slowly
+
+Let's find 3 times 9, one step at a time.
+
+First, double 9. 9 plus 9 is 18.
+
+Then add one more 9. 18 plus 2 is 20. Then 7 more makes 27.
+
+So 3 times 9 is 27.
+
+```figure
+(still (text 60 50 "3 × 9 = ?" 'left 'big))
+(if (>= (said) 1) (text 60 90 "9 + 9 = 18" 'left 'body))
+(if (>= (said) 2)
+  (begin
+    (text 60 124 "18 + 9" 'left 'body)
+    (text 60 148 "18 + 2 = 20, 20 + 7 = 27" 'left 'body)))
+(if (>= (said) 3) (text 60 196 "3 × 9 = 27" 'left 'big 'bold))
+```
+
+---
+
+## Fours: double, then double again
+
+Now the 4s. 4 is double 2. So a 4s fact is double a 2s fact.
+
+Try 4 times 7. Here are 4 rows of 7. The top 2 rows show 2 times 7. That is 14.
+
+The bottom 2 rows show 14 more. Double 14 is 28.
+
+So 4 times 7 is 28. You double, and then you double again.
+
+```figure
+(still (dot-array 88 40 4 7 24 'ink))
+(if (>= (said) 1)
+  (begin
+    (frame 74 26 172 48 'ink 1.5)
+    (text 270 56 "14" 'centre 'body 'bold)
+    (text 160 158 "2 × 7 = 14" 'centre 'body)))
+(if (>= (said) 2)
+  (begin
+    (frame 74 76 172 48 'ink 1.5)
+    (text 270 106 "14" 'centre 'body 'bold)
+    (text 160 182 "14 + 14 = 28" 'centre 'body)))
+(if (>= (said) 3) (text 160 212 "4 × 7 = 28" 'centre 'big 'bold))
+```
+
+---
+
+## Fours are even
+
+Count by 4s: 4, 8, 12, 16, 20, 24, 28, 32, 36, 40.
+
+Every one of them is even. The last digits go 4, 8, 2, 6, 0, and then again.
+
+That makes sense. Each 4s fact is a double, and a double is always even.
+
+So every 4s number is on the 2s count too. The 4s just skip every other one.
+
+```figure
+(define n (if (>= (said) 1) 10 (clamp (+ 1 (floor (/ (seconds) 0.6))) 1 10)))
+(for-range 0 n
+  (lambda (i)
+    (let ((x (+ 64 (* 48 (modulo i 5)))) (y (+ 60 (* 40 (quotient i 5)))) (v (* 4 (+ i 1))))
+      (text x y (fmt v 0) 'centre 'big)
+      (if (>= (said) 1)
+        (if (< v 10) (line (- x 5) (+ y 5) (+ x 5) (+ y 5) 'ink 2)
+                     (line x (+ y 5) (+ x 10) (+ y 5) 'ink 2))))))
+(if (>= (said) 1) (text 160 150 "4, 8, 2, 6, 0, and again" 'centre 'body))
+(if (>= (said) 2) (text 160 178 "a double is always even" 'centre 'body 'bold))
+(if (>= (said) 3) (text 160 208 "2s: 2, 4, 6, 8, 10, 12 ..." 'centre 'small))
+```
+
+---
+
+## Double twice
+
+Here is a slip to watch for. Find 4 times 8.
+
+2 times 8 is 16. Some people stop there. But 16 is only 2 eights.
+
+You must double again. 16 plus 16 is 32. So 4 times 8 is 32.
+
+And do not just add 4 and 8. That makes 12, which is far too small.
+
+```figure
+(still (text 160 44 "4 × 8 = ?" 'centre 'big))
+(if (>= (said) 1)
+  (begin
+    (text 160 86 "2 × 8 = 16" 'centre 'body)
+    (text 160 106 "only 2 eights: not done" 'centre 'small)))
+(if (>= (said) 2) (text 160 146 "16 + 16 = 32" 'centre 'big 'bold))
+(if (>= (said) 3)
+  (begin
+    (text 160 196 "4 + 8 = 12" 'centre 'body)
+    (line 112 191 208 191 'ink 2)))
+```
+
+---
+
+## Legs and wheels
+
+Threes and fours are all around you. A table has 4 legs.
+
+So 7 tables have 7 times 4 legs. That is the same as 4 times 7: 28 legs.
+
+A tricycle has 3 wheels. 5 tricycles have 5 times 3 wheels. Count by 3s: 3, 6, 9, 12, 15.
+
+```figure
+(define (tab x)
+  (rect x 40 28 5 'ink)
+  (line (+ x 2) 45 (+ x 2) 64 'ink 1.5)
+  (line (+ x 9) 45 (+ x 9) 60 'ink 1.5)
+  (line (+ x 19) 45 (+ x 19) 60 'ink 1.5)
+  (line (+ x 26) 45 (+ x 26) 64 'ink 1.5))
+(define (trike x)
+  (ring x 146 9 'ink 1.5)
+  (ring (+ x 24) 150 5 'ink 1.5)
+  (ring (+ x 36) 150 5 'ink 1.5)
+  (line x 146 (+ x 30) 146 'ink 1.5))
+(still
+  (for-range 0 7 (lambda (i) (tab (+ 30 (* 38 i)))))
+  (for-range 0 5 (lambda (i) (trike (+ 40 (* 52 i))))))
+(if (>= (said) 1) (text 160 98 "7 × 4 = 28 legs" 'centre 'body 'bold))
+(if (>= (said) 2) (text 160 196 "5 × 3 = 15 wheels" 'centre 'body 'bold))
+```
+
+---
+
+## In short
+
+For 3s, count by 3s. Or double the number, and add it once more.
+
+For 4s, double the 2s fact. That is double, then double again.
+
+And every multiple of 4 is even.
+
+```figure
+(still (text 160 60 "3s: double, plus one more" 'centre 'body 'bold))
+(if (>= (said) 1) (text 160 110 "4s: double, then double again" 'centre 'body 'bold))
+(if (>= (said) 2) (text 160 160 "multiples of 4 are even" 'centre 'body))
+```

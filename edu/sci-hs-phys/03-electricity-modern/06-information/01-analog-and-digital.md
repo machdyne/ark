@@ -314,7 +314,7 @@ A slip to avoid: 3 bits do not give 6 patterns. It is 2 times 2 times
     (text 20 120 "3 bits:" 'small 'bold)
     (text 100 120 "000 001 010 011" 'small)
     (text 100 138 "100 101 110 111" 'small)
-    (math 160 176 "n bits: 2^n patterns" 20)))
+    (text 160 176 "n bits: 2^n patterns" 'centre 'body 'bold)))
 (if (>= (said) 3) (text 160 222 "2 x 2 x 2 = 8, not 6" 'centre 'small 'bold))
 ```
 
@@ -478,7 +478,7 @@ closer copy. Next, the practice.
               (let ((u (/ i 50))) (loop (- i 1) (cons (+ 30 (* 260 u)) (cons (- 150 (* 50 (sig u))) pts))))))
         'grey 1.5))
 (text 160 30 "analog: smooth.  digital: bits." 'centre 'small 'bold)
-(if (>= (said) 1) (math 160 64 "n bits: 2^n" 20))
+(if (>= (said) 1) (text 160 64 "n bits: 2^n patterns" 'centre 'body 'bold))
 (if (>= (said) 2)
   (for-range 0 16
     (lambda (i) (dot (+ 30 (* 260 (/ i 16))) (- 150 (* 50 (sig (/ i 16)))) 'ink))))

@@ -185,3 +185,269 @@ value of each variable after it runs.
 ```
 
 So: A = A + 1 works out A + 1 with the old value, then puts the answer back into A.
+
+# Lecture
+
+## A strange line
+
+Look at this line: twenty, A equals A plus 1.
+
+In math, this can never be true. No number is equal to itself plus 1.
+
+But in BASIC, it is not a math sentence. It is an instruction. It tells the computer to change A.
+
+```figure
+(still (text 160 70 "20 A = A + 1" 'centre 'big 'bold))
+(if (>= (said) 1) (text 160 120 "in math: never true" 'centre 'body))
+(if (>= (said) 2) (text 160 160 "in BASIC: an instruction" 'centre 'body 'bold))
+```
+
+---
+
+## Two parts
+
+The line has two parts. The computer does them in order.
+
+First, it works out A plus 1. It uses the value A has now. Say A holds 5. Then A plus 1 is 6.
+
+Second, it puts the answer, 6, into A. The old 5 is gone.
+
+So the line makes A one more than it was.
+
+```figure
+(still
+  (text 160 34 "A = A + 1" 'centre 'big 'bold)
+  (frame 40 80 90 70 'ink 2)
+  (text 85 72 "A" 'centre 'big 'bold))
+(text 85 124 (if (>= (said) 2) "6" "5") 'centre 'big 'bold)
+(if (>= (said) 1)
+  (begin
+    (text 230 76 "first: work it out" 'centre 'small)
+    (text 230 106 "5 + 1 = 6" 'centre 'big 'bold)))
+(if (>= (said) 2)
+  (begin
+    (arrow 200 134 138 134 'ink 2)
+    (text 230 164 "then: put it in A" 'centre 'small)))
+(if (>= (said) 3) (text 160 205 "one more than before" 'centre 'body 'bold))
+```
+
+---
+
+## Right side first
+
+Here is a good way to read the line. Start on the right of the equals sign.
+
+Work out the right side with the old value. Then the answer goes to the left, into the variable.
+
+You can say it like this: A becomes A plus 1.
+
+```figure
+(still (text 160 100 "A = A + 1" 'centre 'big 'bold))
+(line 155 108 205 108 'ink 2)
+(text 180 130 "start here" 'centre 'small)
+(if (>= (said) 1)
+  (begin
+    (arrow 180 72 122 72 'ink 2)
+    (text 150 56 "the answer goes here" 'centre 'small)))
+(if (>= (said) 2) (text 160 190 "A becomes A + 1" 'centre 'big 'bold))
+```
+
+---
+
+## Two mistakes
+
+People often make two mistakes with this line.
+
+Some think it puts 1 into A. It does not. If A holds 5, A becomes 6, not 1.
+
+Some think it does nothing, because it can never be true. But it is not a question. It is an instruction, so the computer does it.
+
+```figure
+(still (text 160 40 "A holds 5, then A = A + 1" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 40 100 "A is now 1?" 'body)
+    (text 280 100 "no: 6" 'right 'body 'bold)))
+(if (>= (said) 2)
+  (begin
+    (text 40 150 "nothing happens?" 'body)
+    (text 280 150 "no: 6" 'right 'body 'bold)))
+```
+
+---
+
+## Step by step
+
+Here is a program that adds 5 to S two times. Let's follow it one line at a time.
+
+Line ten puts 0 in S.
+
+Line twenty works out 0 plus 5, which is 5. It puts 5 in S.
+
+Line thirty works out 5 plus 5, which is 10. Now S holds 10.
+
+Line forty prints S. The screen shows 10.
+
+```figure
+(still
+  (text 34 40 "10 S = 0" 'body)
+  (text 34 64 "20 S = S + 5" 'body)
+  (text 34 88 "30 S = S + 5" 'body)
+  (text 34 112 "40 PRINT S" 'body)
+  (frame 200 40 80 60 'ink 2)
+  (text 240 32 "S" 'centre 'big 'bold))
+(if (>= (said) 1)
+  (begin
+    (arrow 8 (+ 11 (* 24 (said))) 28 (+ 11 (* 24 (said))) 'ink 2)
+    (text 240 80 (cs1-nth '("0" "0" "5" "10" "10") (min (said) 4)) 'centre 'big 'bold)))
+(if (= (said) 2) (text 240 130 "0 + 5 = 5" 'centre 'big 'bold))
+(if (= (said) 3) (text 240 130 "5 + 5 = 10" 'centre 'big 'bold))
+(if (>= (said) 4)
+  (begin
+    (text 40 140 "Screen" 'small)
+    (frame 40 146 240 50 'ink 1.5)
+    (text 56 178 "10" 'big 'bold)))
+```
+
+---
+
+## Other changes
+
+Adding is not the only change. A equals A minus 1 makes A one less.
+
+A equals A times 2 doubles A. The star means times.
+
+And A equals A plus B adds the value of B to A.
+
+Try this one. X starts at 3. Then X equals X times 2. So X becomes 6, and PRINT X shows 6.
+
+```figure
+(text 40 50 "A = A - 1" 'body)
+(text 280 50 "one less" 'right 'body)
+(if (>= (said) 1)
+  (begin
+    (text 40 80 "A = A * 2" 'body)
+    (text 280 80 "doubles A" 'right 'body)))
+(if (>= (said) 2)
+  (begin
+    (text 40 110 "A = A + B" 'body)
+    (text 280 110 "adds B to A" 'right 'body)))
+(if (>= (said) 3)
+  (begin
+    (text 160 160 "X = 3, then X = X * 2" 'centre 'body)
+    (text 160 192 "3 * 2 = 6" 'centre 'big 'bold)))
+```
+
+---
+
+## Keep a table
+
+When a program changes a variable many times, it is easy to lose track. So keep a table on paper.
+
+Write each line, and the value after it runs. Line ten puts 2 in A. So A is 2.
+
+Line twenty works out 2 plus 3. So A is 5.
+
+Line thirty works out 5 times 2. So A is 10. Always use the newest value, not the first one.
+
+```figure
+(still
+  (text 50 40 "Line" 'body 'bold)
+  (text 240 40 "A" 'centre 'body 'bold)
+  (line 30 48 290 48 'ink 1.5)
+  (line 200 26 200 140 'ink 1.5))
+(if (>= (said) 1)
+  (begin
+    (text 50 72 "10 A = 2" 'body)
+    (text 240 72 "2" 'centre 'body 'bold)))
+(if (>= (said) 2)
+  (begin
+    (text 50 100 "20 A = A + 3" 'body)
+    (text 240 100 "5" 'centre 'body 'bold)))
+(if (>= (said) 3)
+  (begin
+    (text 50 128 "30 A = A * 2" 'body)
+    (text 240 128 "10" 'centre 'body 'bold)
+    (text 160 190 "use the newest value" 'centre 'body 'bold)))
+```
+
+---
+
+## An example, slowly
+
+Let's follow one together. B starts at 1. Then three lines each say B equals B times 2. Then line fifty prints B.
+
+Line twenty: 1 times 2 is 2. So B is 2.
+
+Line thirty: 2 times 2 is 4. So B is 4.
+
+Line forty: 4 times 2 is 8. So B is 8.
+
+So the program shows 8. Each line doubled the newest value.
+
+```figure
+(still
+  (text 30 34 "10 B = 1" 'body)
+  (text 30 56 "20 B = B * 2" 'body)
+  (text 30 78 "30 B = B * 2" 'body)
+  (text 30 100 "40 B = B * 2" 'body)
+  (text 30 122 "50 PRINT B" 'body)
+  (frame 200 40 80 60 'ink 2)
+  (text 240 32 "B" 'centre 'big 'bold))
+(define k (min (said) 4))
+(arrow 6 (+ 29 (* 22 k)) 24 (+ 29 (* 22 k)) 'ink 2)
+(text 240 80 (cs1-nth '("1" "2" "4" "8" "8") k) 'centre 'big 'bold)
+(if (= k 1) (text 240 140 "1 * 2 = 2" 'centre 'big 'bold))
+(if (= k 2) (text 240 140 "2 * 2 = 4" 'centre 'big 'bold))
+(if (= k 3) (text 240 140 "4 * 2 = 8" 'centre 'big 'bold))
+(if (= k 4)
+  (begin
+    (text 40 154 "Screen" 'small)
+    (frame 40 160 240 44 'ink 1.5)
+    (text 56 190 "8" 'big 'bold)))
+```
+
+---
+
+## Keeping score
+
+You saw that a game can keep your score in a variable. Now you know how the score changes.
+
+Each time you win a point, the game can run a line like S equals S plus 1. The score goes up by one.
+
+Lose a life, and a line like L equals L minus 1 takes one away.
+
+```figure
+(still
+  (frame 50 70 90 70 'ink 2)
+  (text 95 60 "S" 'centre 'big 'bold)
+  (text 95 160 "score" 'centre 'small))
+(text 95 116 (cs1-n (if (>= (said) 1) (modulo (floor (seconds)) 10) 0)) 'centre 'big 'bold)
+(if (>= (said) 1) (text 95 190 "S = S + 1" 'centre 'body 'bold))
+(if (>= (said) 2)
+  (begin
+    (frame 180 70 90 70 'ink 2)
+    (text 225 60 "L" 'centre 'big 'bold)
+    (text 225 160 "lives" 'centre 'small)
+    (text 225 116 (cs1-n (- 3 (modulo (floor (seconds)) 3))) 'centre 'big 'bold)
+    (text 225 190 "L = L - 1" 'centre 'body 'bold)))
+```
+
+---
+
+## In short
+
+A equals A plus 1 is an instruction, not a math sentence.
+
+First the computer works out the right side, with the value A has now. Then it puts the answer back into A.
+
+Next, you will follow programs like these yourself, one line at a time.
+
+```figure
+(still (text 160 60 "A = A + 1" 'centre 'big 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 160 110 "first: work out A + 1" 'centre 'body)
+    (text 160 140 "then: put it in A" 'centre 'body)))
+(if (>= (said) 2) (text 160 190 "follow it line by line" 'centre 'body 'bold))
+```

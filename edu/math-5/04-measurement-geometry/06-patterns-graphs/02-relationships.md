@@ -98,3 +98,203 @@ Pattern C: start at 0, add 2. Pattern D: start at 0, add 8. D adds 4 times as mu
 ```
 
 When two patterns start at 0, and one adds n times as much each step, its terms are n times the other's.
+
+# Lecture
+
+## Look across
+
+Here are two patterns, lined up in a table. Both start at zero. Pattern
+A adds three, and pattern B adds six.
+
+Look across each row. Three and six. Six and twelve. Nine and eighteen.
+
+Each term of B is two times its term in A. That is a relationship
+between corresponding terms.
+
+```figure
+(still (m5p4-table 40 20 80 '(("term" "A: add 3" "B: add 6") ("1st" "0" "0") ("2nd" "3" "6") ("3rd" "6" "12") ("4th" "9" "18") ("5th" "12" "24"))))
+(define k (+ 2 (modulo (floor (seconds)) 3)))
+(if (>= (said) 1) (frame 36 (+ 18 (* 22 k)) 248 26 'ink 3))
+(if (>= (said) 2) (text 160 190 "B is 2 times A" 'centre 'body 'bold))
+```
+
+---
+
+## Check every row
+
+Be careful. One row is not enough to find the rule.
+
+Three plus three is six. So is the rule "add three"? Try the next row.
+Six plus three is nine, not twelve.
+
+Two times works in every row. So check every row before you decide.
+
+```figure
+(still (m5p4-table 40 20 80 '(("term" "A: add 3" "B: add 6") ("1st" "0" "0") ("2nd" "3" "6") ("3rd" "6" "12") ("4th" "9" "18") ("5th" "12" "24"))))
+(if (= (said) 0) (frame 36 62 248 26 'ink 3))
+(if (>= (said) 1)
+  (begin
+    (frame 36 84 248 26 'ink 3)
+    (text 160 176 "6 + 3 = 9, not 12: not add 3" 'centre 'small)))
+(if (>= (said) 2) (text 160 204 "2 times: every row" 'centre 'body 'bold))
+```
+
+---
+
+## Why it keeps going
+
+Why does it always work? Both patterns start at zero.
+
+Each step, A adds one three. B adds six, which is two threes. After
+three steps, A has three threes and B has six.
+
+So after any number of steps, B has twice as many threes as A. The two
+times never breaks.
+
+```figure
+(define k (if (>= (said) 1) (+ 1 (modulo (floor (/ (seconds) 1.2)) 5)) 1))
+(define (blocks y n role)
+  (for-range 0 n
+    (lambda (i)
+      (rect (+ 60 (* 20 i)) y 20 22 role)
+      (frame (+ 60 (* 20 i)) y 20 22 'ink 1)
+      (text (+ 70 (* 20 i)) (+ y 16) "3" 'centre 'small))))
+(still
+  (text 40 86 "A" 'right 'body 'bold)
+  (text 40 146 "B" 'right 'body 'bold))
+(text 160 40 (string-append "after " (fmt k 0) (if (= k 1) " step" " steps")) 'centre 'body)
+(blocks 70 k 'paper)
+(blocks 130 (* 2 k) 'cool)
+(if (>= (said) 2) (text 160 200 "B: twice as many 3s" 'centre 'body 'bold))
+```
+
+---
+
+## A shortcut
+
+This rule is a shortcut. You do not have to list every term.
+
+Say the fiftieth term of A is one hundred forty-seven.
+
+Then the fiftieth term of B is two times that: two hundred ninety-four.
+
+```figure
+(still (text 160 50 "a shortcut: B = 2 x A" 'centre 'body 'bold))
+(if (>= (said) 1) (text 160 110 "50th term of A: 147" 'centre 'body))
+(if (>= (said) 2) (text 160 150 "50th term of B: 2 x 147 = 294" 'centre 'small 'bold))
+```
+
+---
+
+## Another pair
+
+Try another pair. E starts at zero and adds four. F starts at zero and
+adds twelve.
+
+Look across the rows: four and twelve, eight and twenty-four, twelve
+and thirty-six.
+
+Each term of F is three times its term in E. That is because twelve is
+three times four.
+
+```figure
+(still (m5p4-table 40 20 80 '(("term" "E: add 4" "F: add 12") ("1st" "0" "0") ("2nd" "4" "12") ("3rd" "8" "24") ("4th" "12" "36"))))
+(define k (+ 2 (modulo (floor (seconds)) 3)))
+(if (>= (said) 1) (frame 36 (+ 18 (* 22 k)) 248 26 'ink 3))
+(if (>= (said) 2)
+  (begin
+    (text 160 160 "F is 3 times E" 'centre 'body 'bold)
+    (text 160 186 "12 is 3 times 4" 'centre 'small)))
+```
+
+---
+
+## Find the times number
+
+Here is a quick way to find the times number. Divide one step by the
+other.
+
+Twelve divided by four is three. So F is three times E.
+
+Do not subtract. Twelve minus four is eight, but F is not E plus eight.
+Eight plus eight is sixteen, not twenty-four.
+
+```figure
+(still (text 160 40 "F adds 12, E adds 4" 'centre 'body))
+(if (>= (said) 1) (text 160 90 "12 ÷ 4 = 3: F is 3 times E" 'centre 'body 'bold))
+(if (>= (said) 2)
+  (begin
+    (text 160 150 "12 - 4 = 8: E + 8?" 'centre 'body)
+    (line 90 145 230 145 'bad 2)
+    (text 160 178 "8 + 8 = 16, not 24" 'centre 'small)))
+```
+
+---
+
+## Start at zero
+
+There is one catch. Both patterns must start at zero.
+
+Start both at one instead. Adding three gives one, four, seven. Adding
+six gives one, seven, thirteen.
+
+Seven is not two times four, so the two-times rule breaks. Starting at
+zero is what makes it work.
+
+```figure
+(still (text 160 40 "start at 0" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 160 90 "start 1, add 3: 1, 4, 7, 10" 'centre 'body)
+    (text 160 118 "start 1, add 6: 1, 7, 13, 19" 'centre 'body)))
+(if (>= (said) 2)
+  (begin
+    (text 160 168 "7 is not 2 x 4" 'centre 'body 'bold)
+    (text 160 196 "a times rule needs a start at 0" 'centre 'small)))
+```
+
+---
+
+## One example, slowly
+
+Kim walks two kilometers each day. Lou rides a bike ten kilometers each
+day. Both start at zero.
+
+Their totals make two patterns. Kim has zero, two, four, six. Lou has
+zero, ten, twenty, thirty.
+
+Ten divided by two is five. So Lou's total is always five times Kim's.
+
+When Kim has walked fourteen kilometers, Lou has gone five times as
+far: seventy kilometers.
+
+Check: Kim takes seven days to walk fourteen. In seven days, Lou rides
+ten times seven, which is seventy.
+
+```figure
+(still (text 160 30 "Kim: add 2 km     Lou: add 10 km" 'centre 'small))
+(if (>= (said) 1)
+  (m5p4-table 40 40 80 '(("day" "Kim (km)" "Lou (km)") ("start" "0" "0") ("1" "2" "10") ("2" "4" "20") ("3" "6" "30"))))
+(if (>= (said) 2) (text 160 164 "10 ÷ 2 = 5: Lou is 5 x Kim" 'centre 'body))
+(if (>= (said) 3) (text 160 188 "Kim 14 km: Lou 5 x 14 = 70 km" 'centre 'small 'bold))
+(if (>= (said) 4) (text 160 210 "7 days: 10 x 7 = 70" 'centre 'small))
+```
+
+---
+
+## In short
+
+Look across the rows to find how two patterns are related. Check every
+row.
+
+When both start at zero, divide the steps to find the times number.
+
+The rule keeps going, so you can use it far down the patterns. Next,
+you will try some yourself.
+
+```figure
+(still (m5p4-table 40 20 80 '(("term" "A: add 3" "B: add 6") ("1st" "0" "0") ("2nd" "3" "6") ("3rd" "6" "12"))))
+(text 160 130 "check every row" 'centre 'body)
+(if (>= (said) 1) (text 160 160 "start at 0: divide the steps" 'centre 'body))
+(if (>= (said) 2) (text 160 196 "the rule keeps going" 'centre 'body 'bold))
+```

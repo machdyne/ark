@@ -100,3 +100,246 @@ Leo measures how much each of 6 plants grew in a week.
 ```
 
 Write the measurements with a common denominator, then add or subtract.
+
+# Lecture
+
+## Questions for a plot
+
+Last time, you made line plots. Now you use one to answer questions.
+
+Noor measured seven bean seeds, to the nearest eighth inch. Here is the
+line plot.
+
+There are two questions. How long are the seeds all together? And how
+much longer is the longest seed than the shortest?
+
+```figure
+(still
+  (text 160 36 "Seed lengths (inches)" 'centre 'small)
+  (m5p4-plot 40 280 160 0 8 8 '(0 0 0 2 2 1 2 0 0)))
+(if (>= (said) 2)
+  (begin
+    (text 160 70 "all together?" 'centre 'body)
+    (text 160 96 "longest - shortest?" 'centre 'body)))
+```
+
+---
+
+## Read every X
+
+First, read the plot. Each X is one seed.
+
+Two Xs at three eighths means two seeds of three eighths. Then there
+are two of one half, one of five eighths, and two of three fourths.
+
+That is seven Xs for seven seeds.
+
+```figure
+(still (m5p4-plot 40 280 160 0 8 8 '(0 0 0 2 2 1 2 0 0)))
+(if (>= (said) 1) (text 160 44 "3/8, 3/8, 1/2, 1/2, 5/8, 3/4, 3/4" 'centre 'small))
+(if (>= (said) 2) (text 160 80 "7 Xs: 7 seeds" 'centre 'body 'bold))
+```
+
+---
+
+## All in eighths
+
+To add these, the parts must be the same size. Halves, fourths and
+eighths are unlike denominators.
+
+Eight works as a common denominator. Both two and four divide eight.
+
+One half is four eighths. Three fourths is six eighths.
+
+Now the list is three, three, four, four, five, six and six eighths.
+
+```figure
+(define (row l y)
+  (for-range 0 7
+    (lambda (i) (text (+ 40 (* 40 i)) y (list-ref l i) 'centre 'body))))
+(still (row '("3/8" "3/8" "1/2" "1/2" "5/8" "3/4" "3/4") 60))
+(if (= (said) 1) (text 160 110 "common denominator: 8" 'centre 'body))
+(if (>= (said) 2) (text 160 110 "1/2 = 4/8      3/4 = 6/8" 'centre 'body))
+(if (>= (said) 3)
+  (begin
+    (row '("3/8" "3/8" "4/8" "4/8" "5/8" "6/8" "6/8") 160)
+    (text 160 205 "all in eighths" 'centre 'small 'bold)))
+```
+
+---
+
+## The total
+
+Now lay the seeds end to end, one after another.
+
+In eighths, add the numerators: three, three, four, four, five, six and
+six. That makes thirty-one.
+
+So the total is thirty-one eighths of an inch.
+
+Thirty-one divided by eight is three, with seven left over. That is
+three and seven eighths inches.
+
+```figure
+(define lens '(3 3 4 4 5 6 6))
+(still
+  (text 160 36 "the seeds end to end" 'centre 'small)
+  (number-line 30 270 150 0 4 1 1))
+(define n (if (>= (said) 1) 7 (min 7 (+ 1 (floor (/ (seconds) 0.8))))))
+(let loop ((l lens) (i 0) (x 30))
+  (if (and (pair? l) (< i n))
+    (begin
+      (rect x 100 (* 7.5 (car l)) 22 (if (even? i) 'cool 'warm))
+      (frame x 100 (* 7.5 (car l)) 22 'ink 1)
+      (loop (cdr l) (+ i 1) (+ x (* 7.5 (car l)))))))
+(if (>= (said) 1) (text 160 70 "3+3+4+4+5+6+6 = 31" 'centre 'body))
+(if (>= (said) 2) (math 160 205 (if (>= (said) 3) "31/8 = 3 7/8" "31/8") 22))
+(if (>= (said) 3) (line 262.5 92 262.5 150 'bad 1.5))
+```
+
+---
+
+## A stack is a shortcut
+
+A stack of Xs is a shortcut. Two seeds are three fourths of an inch
+each.
+
+Together they are three fourths plus three fourths. That is six
+fourths.
+
+Six fourths is one and two fourths, or one and a half inches. You could
+also say two times three fourths.
+
+```figure
+(still (number-line 30 290 150 0 2 0.25 1))
+(rect 30 100 97.5 22 'cool)
+(frame 30 100 97.5 22 'ink 1)
+(text 78.75 92 "3/4" 'centre 'small)
+(if (>= (said) 1)
+  (begin
+    (rect 127.5 100 97.5 22 'warm)
+    (frame 127.5 100 97.5 22 'ink 1)
+    (text 176.25 92 "3/4" 'centre 'small)
+    (text 160 50 "3/4 + 3/4 = 6/4" 'centre 'body)))
+(if (>= (said) 2)
+  (begin
+    (dot 225 150 'warm)
+    (text 160 205 "6/4 = 1 1/2 = 2 x (3/4)" 'centre 'body 'bold)))
+```
+
+---
+
+## Longest minus shortest
+
+Now the second question. How much longer is the longest seed than the
+shortest?
+
+The longest is three fourths of an inch. The shortest is three eighths.
+
+Write three fourths as six eighths. Six eighths minus three eighths is
+three eighths.
+
+So the longest seed is three eighths of an inch longer. On the plot,
+that is three marks apart.
+
+```figure
+(still (m5p4-plot 40 280 160 0 8 8 '(0 0 0 2 2 1 2 0 0)))
+(if (>= (said) 1)
+  (begin
+    (text 130 60 "shortest" 'centre 'small)
+    (arrow 130 66 130 120 'ink 1)
+    (text 220 60 "longest" 'centre 'small)
+    (arrow 220 66 220 120 'ink 1)))
+(if (>= (said) 2) (text 160 36 "6/8 - 3/8 = 3/8" 'centre 'body 'bold))
+(if (>= (said) 3)
+  (begin
+    (line 130 108 220 108 'ink 1.5)
+    (line 130 103 130 113 'ink 1.5)
+    (line 220 103 220 113 'ink 1.5)
+    (text 175 100 "3 marks" 'centre 'small)))
+```
+
+---
+
+## The long seeds
+
+A plot can answer other questions too. Which seeds are longer than one
+half inch?
+
+Look to the right of the half mark. There are three Xs: one at five
+eighths, and two at three fourths.
+
+Together they are five eighths plus six eighths plus six eighths. That
+is seventeen eighths, or two and one eighth inches.
+
+```figure
+(still (m5p4-plot 40 280 160 0 8 8 '(0 0 0 2 2 1 2 0 0)))
+(text 160 40 "longer than 1/2 inch?" 'centre 'body)
+(if (>= (said) 1) (frame 176 118 58 40 'ink 2))
+(if (>= (said) 1) (text 205 108 "3 seeds" 'centre 'small 'bold))
+(if (>= (said) 2) (text 160 212 "5/8 + 6/8 + 6/8 = 17/8 = 2 1/8" 'centre 'small 'bold))
+```
+
+---
+
+## Two slips
+
+Watch for two slips.
+
+Thirty-one is not the answer. The total is thirty-one eighths of an
+inch, which is three and seven eighths.
+
+And add every X, not every mark. Two Xs at one mark means two seeds, so
+add that length twice.
+
+```figure
+(still (text 160 40 "two slips" 'centre 'big 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 160 90 "31 inches?" 'centre 'body)
+    (line 110 85 210 85 'bad 2)
+    (text 160 116 "31/8 = 3 7/8 inches" 'centre 'body 'bold)))
+(if (>= (said) 2)
+  (begin
+    (text 160 166 "every X counts:" 'centre 'body)
+    (text 160 192 "2 Xs = add it twice" 'centre 'body 'bold)))
+```
+
+---
+
+## Does it make sense?
+
+Always check a total with a quick estimate.
+
+There are seven seeds, each about half an inch. Seven halves is three
+and a half inches.
+
+Our total, three and seven eighths inches, is close to that. It makes
+sense.
+
+```figure
+(still (text 160 50 "estimate" 'centre 'big 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 160 100 "7 seeds, about 1/2 inch each" 'centre 'body)
+    (text 160 126 "7 halves = 3 1/2 inches" 'centre 'body)))
+(if (>= (said) 2) (text 160 180 "3 7/8 is close: good" 'centre 'body 'bold))
+```
+
+---
+
+## In short
+
+A line plot holds the measurements. Each X is one of them.
+
+To find a total or a difference, write the lengths with a common
+denominator. Then add or subtract.
+
+Give the answer in the unit, and check it with an estimate. Next, you
+will try some yourself.
+
+```figure
+(still (m5p4-plot 40 280 120 0 8 8 '(0 0 0 2 2 1 2 0 0)))
+(if (>= (said) 1) (text 160 175 "common denominator first" 'centre 'body))
+(if (>= (said) 2) (text 160 205 "the unit, and an estimate" 'centre 'body 'bold))
+```

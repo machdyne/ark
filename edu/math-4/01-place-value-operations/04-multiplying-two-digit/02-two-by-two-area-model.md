@@ -138,3 +138,275 @@ Each part is one piece of the top times one piece of the side.
 ```
 
 So: cut both factors into tens and ones, find the 4 parts, and add them all.
+
+# Lecture
+
+## Two big factors
+
+In an area model, you cut one factor into tens and ones. Now try 23 times 14.
+
+Both factors have two digits. So you cut both sides of the rectangle.
+
+That makes 4 parts instead of 2. Find each one, then add all 4.
+
+```figure
+(still (text 160 45 "23 × 14" 'centre 'big 'bold))
+(if (>= (said) 1)
+  (begin
+    (frame 90 75 140 90 'ink 1.5)
+    (line 192 75 192 165 'ink 2)
+    (line 90 130 230 130 'ink 2)))
+(if (>= (said) 2) (text 160 200 "4 parts, then add" 'centre 'body 'bold))
+```
+
+---
+
+## Cut both sides
+
+Cut 23 along the top, into 20 and 3.
+
+Then cut 14 down the side, into 10 and 4.
+
+The two cuts make 4 smaller rectangles. Each one is easy to find.
+
+```figure
+(define parts '((72 42 156 76) (232 42 56 76) (72 122 156 36) (232 122 56 36)))
+(still
+  (frame 70 40 220 120 'ink 1.5)
+  (line 230 40 230 160 'ink 2)
+  (text 150 32 "20" 'centre 'body 'bold)
+  (text 260 32 "3" 'centre 'body 'bold)
+  (text 160 212 "not to scale" 'centre 'small))
+(if (>= (said) 2)
+  (let ((p (list-ref parts (modulo (floor (seconds)) 4))))
+    (rect (car p) (cadr p) (caddr p) (cadddr p) 'grey)))
+(if (>= (said) 1)
+  (begin
+    (line 70 120 290 120 'ink 2)
+    (text 62 85 "10" 'right 'body 'bold)
+    (text 62 145 "4" 'right 'body 'bold))
+  (text 62 105 "14" 'right 'body 'bold))
+(if (>= (said) 2) (text 160 188 "4 parts" 'centre 'body 'bold))
+```
+
+---
+
+## Each part is a product
+
+Each part is one piece of the top times one piece of the side.
+
+The big part is 20 times 10. Tens times tens give hundreds, so it is 200.
+
+Beside it is 3 times 10, which is 30. Below are 20 times 4, which is 80, and 3 times 4, which is 12.
+
+```figure
+(still
+  (frame 70 40 160 80 'ink 1.5) (frame 230 40 60 80 'ink 1.5)
+  (frame 70 120 160 40 'ink 1.5) (frame 230 120 60 40 'ink 1.5)
+  (text 150 32 "20" 'centre 'body 'bold) (text 260 32 "3" 'centre 'body 'bold)
+  (text 62 85 "10" 'right 'body 'bold) (text 62 145 "4" 'right 'body 'bold)
+  (text 160 212 "not to scale" 'centre 'small))
+(if (= (said) 0) (text 160 188 "top piece × side piece" 'centre 'body))
+(if (>= (said) 1) (text 150 85 "200" 'centre 'body 'bold))
+(if (>= (said) 2)
+  (begin
+    (text 260 85 "30" 'centre 'body 'bold)
+    (text 150 145 "80" 'centre 'body 'bold)
+    (text 260 145 "12" 'centre 'body 'bold)))
+```
+
+---
+
+## Add all 4
+
+The 4 parts fill the whole rectangle. So add all 4.
+
+200 plus 80 is 280. And 30 plus 12 is 42.
+
+Then 280 plus 42 is 322. So 23 times 14 is 322.
+
+```figure
+(still
+  (frame 70 40 160 80 'ink 1.5) (frame 230 40 60 80 'ink 1.5)
+  (frame 70 120 160 40 'ink 1.5) (frame 230 120 60 40 'ink 1.5)
+  (text 150 32 "20" 'centre 'body 'bold) (text 260 32 "3" 'centre 'body 'bold)
+  (text 62 85 "10" 'right 'body 'bold) (text 62 145 "4" 'right 'body 'bold)
+  (text 150 85 "200" 'centre 'body 'bold) (text 260 85 "30" 'centre 'body 'bold)
+  (text 150 145 "80" 'centre 'body 'bold) (text 260 145 "12" 'centre 'body 'bold))
+(if (>= (said) 1) (text 160 185 "200 + 80 = 280     30 + 12 = 42" 'centre 'small))
+(if (>= (said) 2) (text 160 212 "23 × 14 = 322" 'centre 'big 'bold))
+```
+
+---
+
+## A common mistake
+
+Here is a slip people make. They multiply tens by tens, and ones by ones. Then they stop.
+
+For 23 times 14, that gives 200 plus 12, which is only 212.
+
+But look at the rectangle. Two parts are left empty.
+
+Every piece of the top meets every piece of the side. That makes 4 parts, and all 4 count. The answer is 322.
+
+```figure
+(still
+  (frame 70 40 160 80 'ink 1.5) (frame 230 40 60 80 'ink 1.5)
+  (frame 70 120 160 40 'ink 1.5) (frame 230 120 60 40 'ink 1.5)
+  (text 150 32 "20" 'centre 'body 'bold) (text 260 32 "3" 'centre 'body 'bold)
+  (text 62 85 "10" 'right 'body 'bold) (text 62 145 "4" 'right 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 150 85 "200" 'centre 'body 'bold)
+    (text 260 145 "12" 'centre 'body 'bold)
+    (text 160 185 "200 + 12 = 212?" 'centre 'body)))
+(if (= (said) 2)
+  (begin
+    (text 260 85 "?" 'centre 'big 'bold)
+    (text 150 145 "?" 'centre 'big 'bold)))
+(if (>= (said) 3)
+  (begin
+    (line 90 180 230 180 'ink 2)
+    (text 260 85 "30" 'centre 'body 'bold)
+    (text 150 145 "80" 'centre 'body 'bold)
+    (text 160 212 "all 4 parts: 322" 'centre 'body 'bold)))
+```
+
+---
+
+## Another one
+
+Try 36 times 25. The top is 30 and 6. The side is 20 and 5.
+
+30 times 20 is 6 hundreds, or 600. And 6 times 20 is 120.
+
+Below them, 30 times 5 is 150. And 6 times 5 is 30.
+
+Add all 4: 600, 120, 150 and 30 make 900. A nice round answer!
+
+```figure
+(still
+  (frame 70 40 160 80 'ink 1.5) (frame 230 40 60 80 'ink 1.5)
+  (frame 70 120 160 40 'ink 1.5) (frame 230 120 60 40 'ink 1.5)
+  (text 150 32 "30" 'centre 'body 'bold) (text 260 32 "6" 'centre 'body 'bold)
+  (text 62 85 "20" 'right 'body 'bold) (text 62 145 "5" 'right 'body 'bold)
+  (text 160 212 "not to scale" 'centre 'small))
+(if (>= (said) 1)
+  (begin
+    (text 150 85 "600" 'centre 'body 'bold)
+    (text 260 85 "120" 'centre 'body 'bold)))
+(if (>= (said) 2)
+  (begin
+    (text 150 145 "150" 'centre 'body 'bold)
+    (text 260 145 "30" 'centre 'body 'bold)))
+(if (>= (said) 3) (text 160 188 "600 + 120 + 150 + 30 = 900" 'centre 'body 'bold))
+```
+
+---
+
+## An example, slowly
+
+Let's find 64 times 27.
+
+Cut 64 into 60 and 4. Cut 27 into 20 and 7.
+
+60 times 20 is 12 hundreds, or 1,200. And 4 times 20 is 80.
+
+Below them, 60 times 7 is 420. And 4 times 7 is 28.
+
+Now add. 1,200 plus 80 is 1,280. Then 420 more is 1,700. Then 28 more is 1,728.
+
+```figure
+(still
+  (frame 70 40 160 80 'ink 1.5) (frame 230 40 60 80 'ink 1.5)
+  (frame 70 120 160 40 'ink 1.5) (frame 230 120 60 40 'ink 1.5)
+  (text 160 212 "not to scale" 'centre 'small))
+(if (>= (said) 1)
+  (begin
+    (text 150 32 "60" 'centre 'body 'bold) (text 260 32 "4" 'centre 'body 'bold)
+    (text 62 85 "20" 'right 'body 'bold) (text 62 145 "7" 'right 'body 'bold)))
+(if (>= (said) 2)
+  (begin
+    (text 150 85 "1,200" 'centre 'body 'bold)
+    (text 260 85 "80" 'centre 'body 'bold)))
+(if (>= (said) 3)
+  (begin
+    (text 150 145 "420" 'centre 'body 'bold)
+    (text 260 145 "28" 'centre 'body 'bold)))
+(if (>= (said) 4) (text 160 188 "64 × 27 = 1,728" 'centre 'big 'bold))
+```
+
+---
+
+## Chairs in a hall
+
+Say a hall has 32 rows, with 47 chairs in each row. How many chairs is that?
+
+You need 47 times 32. Cut 47 into 40 and 7, and 32 into 30 and 2.
+
+The 4 parts are 1,200, 210, 80 and 14.
+
+Add 1,200 and 210 to get 1,410. Add 80 and 14 more, and you get 1,504 chairs.
+
+```figure
+(still (text 160 20 "47 × 32" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (frame 70 50 160 80 'ink 1.5) (frame 230 50 60 80 'ink 1.5)
+    (frame 70 130 160 30 'ink 1.5) (frame 230 130 60 30 'ink 1.5)
+    (text 150 44 "40" 'centre 'body 'bold) (text 260 44 "7" 'centre 'body 'bold)
+    (text 62 95 "30" 'right 'body 'bold) (text 62 150 "2" 'right 'body 'bold)
+    (text 160 212 "not to scale" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (text 150 95 "1,200" 'centre 'body 'bold) (text 260 95 "210" 'centre 'body 'bold)
+    (text 150 150 "80" 'centre 'body 'bold) (text 260 150 "14" 'centre 'body 'bold)))
+(if (>= (said) 3) (text 160 188 "1,504 chairs" 'centre 'big 'bold))
+```
+
+---
+
+## The biggest part
+
+Look at the sizes of the 4 parts. The part with tens times tens is the biggest.
+
+For 23 times 14, that part is 200. The whole answer, 322, is not far above it.
+
+So the big part gives you a quick check. If your answer is less than it, look again.
+
+```figure
+(still
+  (frame 60 40 174 100 'ink 1.5) (frame 234 40 26 100 'ink 1.5)
+  (frame 60 140 174 40 'ink 1.5) (frame 234 140 26 40 'ink 1.5)
+  (text 147 32 "20" 'centre 'body 'bold) (text 247 32 "3" 'centre 'body 'bold)
+  (text 52 95 "10" 'right 'body 'bold) (text 52 165 "4" 'right 'body 'bold)
+  (text 247 95 "30" 'centre 'small) (text 147 165 "80" 'centre 'small)
+  (text 247 165 "12" 'centre 'small))
+(if (= (said) 0) (rect 62 42 170 96 'grey))
+(text 147 97 "200" 'centre 'big 'bold)
+(if (= (said) 1) (text 160 208 "322: a bit more than 200" 'centre 'body))
+(if (>= (said) 2) (text 160 208 "less than 200? look again" 'centre 'body 'bold))
+```
+
+---
+
+## In short
+
+To multiply two two-digit numbers, cut both into tens and ones.
+
+That makes 4 parts. Each part is a piece of the top times a piece of the side.
+
+Add all 4 parts. Next, you will practice.
+
+```figure
+(still
+  (frame 70 40 160 80 'ink 1.5) (frame 230 40 60 80 'ink 1.5)
+  (frame 70 120 160 40 'ink 1.5) (frame 230 120 60 40 'ink 1.5)
+  (text 150 32 "20" 'centre 'body 'bold) (text 260 32 "3" 'centre 'body 'bold)
+  (text 62 85 "10" 'right 'body 'bold) (text 62 145 "4" 'right 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 150 85 "200" 'centre 'body 'bold) (text 260 85 "30" 'centre 'body 'bold)
+    (text 150 145 "80" 'centre 'body 'bold) (text 260 145 "12" 'centre 'body 'bold)))
+(if (>= (said) 2) (text 160 195 "add all 4 parts" 'centre 'big 'bold))
+```
