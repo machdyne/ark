@@ -122,3 +122,211 @@ A box 5 by 2 by 3: on the 5 by 2 face, $V = 10 * 3$. On the 2 by 3 face, $V = 6 
 ```
 
 V = b × h, with b the area of the base, gives the same volume as V = l × w × h.
+
+# Lecture
+
+## Grouping it a new way
+
+Last time, you used V equals l times w times h. Now you group the same
+numbers a new way.
+
+Length times width is the area of the bottom. Call that area b. Then
+the volume is b times h.
+
+```figure
+(still (math 160 75 "V = l * w * h" 28))
+(if (>= (said) 1)
+  (begin
+    (text 160 120 "l x w: the area of the bottom" 'centre 'small)
+    (math 160 175 "V = b * h" 28)))
+```
+
+---
+
+## The base
+
+The base of a prism is the face it stands on. Here, the base is the
+bottom: five by three units.
+
+The height is the edge that meets the base at a right angle. Here it
+goes straight up: four units.
+
+The area of the base is five times three: fifteen square units. We
+call it b. Some books write a capital B instead.
+
+```figure
+(still (m5p4-boxo 100 190 5 3 4 26))
+(path '(100 190 230 190 265.1 162.7 135.1 162.7 100 190) 'warm 3)
+(text 165 212 "base: 5 by 3" 'centre 'small 'bold)
+(if (>= (said) 1)
+  (begin
+    (line 100 190 100 86 'warm 4)
+    (text 92 140 "height 4" 'right 'small 'bold)))
+(if (>= (said) 2) (text 160 35 "b = 5 x 3 = 15 square units" 'centre 'body 'bold))
+```
+
+---
+
+## Why b times h works
+
+Why does this work? Cover the base with unit cubes. Fifteen square
+units of base hold fifteen cubes: one layer.
+
+The height says how many layers fit. Here, four.
+
+So the volume is fifteen times four: sixty cubic units.
+
+```figure
+(define n (cond ((= (said) 0) 1) ((= (said) 1) (+ 1 (modulo (floor (/ (seconds) 1.2)) 4))) (else 4)))
+(m5p4-boxo 100 190 5 3 4 26)
+(m5p4-box 100 190 5 3 n 26)
+(text 160 30 (string-append "15 cubes a layer, " (fmt n 0) (if (= n 1) " layer" " layers")) 'centre 'small)
+(if (>= (said) 2) (text 160 215 "15 x 4 = 60 cubic units" 'centre 'body 'bold))
+```
+
+---
+
+## The same formula
+
+The base is a rectangle, l by w. So its area, b, is l times w.
+
+Put that into b times h, and you get l times w times h. It is the same
+formula, grouped another way.
+
+For this box: fifteen times four, or five times three times four. Both
+give sixty.
+
+```figure
+(still (math 160 55 "V = b * h" 24))
+(math 160 105 "b = l * w" 22)
+(if (>= (said) 1) (math 160 155 "V = (l * w) * h" 22))
+(if (>= (said) 2) (text 160 205 "15 x 4 = 5 x 3 x 4 = 60" 'centre 'body 'bold))
+```
+
+---
+
+## Any face can be the base
+
+A box can stand on any face. Whatever face it stands on is the base.
+
+Stand this box on its end. The base is three by four, which is twelve,
+and the height is five. Twelve times five is sixty.
+
+Lay it on its big side. The base is five by four, which is twenty, and
+the height is three. Twenty times three is sixty again.
+
+The volume does not change. Only the way you group the numbers does.
+
+```figure
+(still
+  (m5p4-boxo 25 150 5 3 4 12)
+  (text 60 175 "15 x 4" 'centre 'small)
+  (text 60 195 "= 60" 'centre 'small))
+(if (>= (said) 1)
+  (begin
+    (m5p4-boxo 125 150 3 4 5 12)
+    (text 150 175 "12 x 5" 'centre 'small)
+    (text 150 195 "= 60" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (m5p4-boxo 210 150 5 4 3 12)
+    (text 250 175 "20 x 3" 'centre 'small)
+    (text 250 195 "= 60" 'centre 'small)))
+(if (>= (said) 3) (text 160 40 "always 60 cubic units" 'centre 'body 'bold))
+```
+
+---
+
+## Which edge is the height?
+
+A common slip is to pick the wrong edge for the height.
+
+Lay the box on its five by four face. The base is twenty. The edges five
+and four are both in the base.
+
+The height is the edge left over: three. Twenty times four would be
+eighty, and that is not the volume.
+
+```figure
+(still (m5p4-boxo 80 180 5 4 3 26))
+(if (>= (said) 1)
+  (begin
+    (path '(80 180 210 180 256.8 143.6 126.8 143.6 80 180) 'warm 3)
+    (text 160 40 "base: 5 x 4 = 20" 'centre 'body)))
+(if (>= (said) 2)
+  (begin
+    (line 80 180 80 102 'warm 4)
+    (text 72 145 "3" 'right 'body 'bold)
+    (text 160 212 "20 x 3 = 60, not 20 x 4" 'centre 'body 'bold)))
+```
+
+---
+
+## When you know the base area
+
+Sometimes you know the area of the base, but not its sides. That is
+when b times h is handy.
+
+Say the bottom of a box covers forty-eight square inches. The box is
+ten inches tall.
+
+Then the volume is forty-eight times ten: four hundred eighty cubic
+inches. You never needed the length or the width.
+
+```figure
+(still
+  (m5p4-boxo 100 185 4 3 5 20)
+  (path '(100 185 180 185 207 164 127 164 100 185) 'warm 3))
+(if (>= (said) 1)
+  (begin
+    (text 160 30 "b = 48 square inches" 'centre 'small)
+    (text 92 135 "10 in" 'right 'small 'bold)))
+(if (>= (said) 2) (text 160 212 "V = 48 x 10 = 480 cubic inches" 'centre 'body 'bold))
+```
+
+---
+
+## One example, slowly
+
+A sandbox is six feet long and four feet wide. Sand fills it two feet
+deep. How much sand is that?
+
+The base is the bottom: six by four, which is twenty-four square feet.
+
+The height is how deep the sand is: two feet.
+
+Twenty-four times two is forty-eight. There are forty-eight cubic feet
+of sand.
+
+Check with length times width times height. Six times four times two is
+also forty-eight.
+
+```figure
+(still
+  (m5p4-box 60 180 6 4 2 25)
+  (text 135 198 "6 ft" 'centre 'small)
+  (text 262 170 "4 ft" 'left 'small)
+  (text 52 160 "2 ft" 'right 'small))
+(if (>= (said) 1) (text 160 30 "b = 6 x 4 = 24 square feet" 'centre 'small))
+(if (>= (said) 2) (text 160 52 "h = 2 feet" 'centre 'small))
+(if (>= (said) 3) (text 160 215 "V = 24 x 2 = 48 cubic feet" 'centre 'body 'bold))
+(if (>= (said) 4) (text 160 74 "check: 6 x 4 x 2 = 48" 'centre 'small 'bold))
+```
+
+---
+
+## In short
+
+The base is the face a prism stands on. Its area is b.
+
+The volume is b times h: the cubes in one layer, times the number of
+layers.
+
+It is the same as l times w times h, and any face can be the base. Next,
+you will try some yourself.
+
+```figure
+(still (math 160 60 "V = b * h" 28))
+(if (>= (said) 1) (text 160 115 "one layer x the number of layers" 'centre 'small))
+(if (>= (said) 2) (math 160 180 "V = l * w * h" 22))
+```

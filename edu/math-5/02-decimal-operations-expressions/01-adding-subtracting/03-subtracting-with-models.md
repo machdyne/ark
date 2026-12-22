@@ -179,3 +179,253 @@ the rest, 0.15. You land on 0.85.
 ```
 
 So: to subtract decimals, take away place by place, breaking a tenth or a whole when there are not enough, or jump back on a number line.
+
+# Lecture
+
+## Ribbon left over
+
+Maya has 1.2 meters of ribbon. Maya cuts off 0.35 meters to wrap a gift.
+How much ribbon is left?
+
+That is 1.2 minus 0.35.
+
+You have added decimals with squares and on paper. Now you will take
+away, with squares and with a number line.
+
+```figure
+(still
+  (rect 40 70 240 14 'warm)
+  (frame 40 70 240 14 'ink 1.5)
+  (text 160 60 "1.2 m of ribbon" 'centre 'small)
+  (line 210 64 210 90 'ink 2)
+  (text 245 105 "0.35 m" 'centre 'small))
+(if (>= (said) 1) (text 160 150 "1.2 - 0.35 = ?" 'centre 'big 'bold))
+(if (>= (said) 2) (text 160 195 "squares and a number line" 'centre 'small))
+```
+
+---
+
+## Take away on a square
+
+Start with a simpler one: 0.76 minus 0.42. Shade 76 hundredths: 7
+columns and 6 more squares.
+
+Now take away 0.42. That is 42 hundredths, so cross out 42 of the
+shaded squares.
+
+What is left? 34 shaded squares, which is 0.34.
+
+You can also go place by place. Tenths: 7 take away 4 is 3. Hundredths:
+6 take away 2 is 4.
+
+```figure
+(if (>= (said) 1)
+  (m5p2-hund2 30 30 13 34 42 'warm 'bad)
+  (m5p2-hund 30 30 13 76 'warm))
+(text 230 50 "0.76" 'centre 'big 'bold)
+(if (>= (said) 1)
+  (begin
+    (rect 185 75 14 14 'bad)
+    (frame 185 75 14 14 'ink 1)
+    (text 205 87 "taken: 0.42" 'left 'small)))
+(if (>= (said) 2)
+  (begin
+    (rect 185 105 14 14 'warm)
+    (frame 185 105 14 14 'ink 1)
+    (text 205 117 "left: 0.34" 'left 'small)))
+(if (>= (said) 3)
+  (begin
+    (text 160 185 "tenths: 7 - 4 = 3" 'centre 'small)
+    (text 160 207 "hundredths: 6 - 2 = 4" 'centre 'small)))
+```
+
+---
+
+## Not enough hundredths
+
+Now try 0.52 minus 0.17. You must take away 7 hundredths, but only 2
+are there.
+
+So break 1 tenth into 10 hundredths. One full column becomes 10 small
+squares.
+
+Now there are 4 tenths and 12 hundredths. That is still 0.52, the same
+amount as before.
+
+Take away: 12 minus 7 is 5 hundredths, and 4 minus 1 is 3 tenths. So
+the answer is 0.35.
+
+```figure
+(define p (min 3 (said)))
+(if (>= p 3)
+  (m5p2-hund2 30 30 13 35 17 'warm 'bad)
+  (m5p2-hund 30 30 13 52 'warm))
+(if (and (>= p 1) (< p 3)) (frame 82 30 13 130 'ink 3))
+(text 230 60 "0.52 - 0.17" 'centre 'body 'bold)
+(text 230 85 "only 2 hundredths" 'centre 'small)
+(if (>= p 1)
+  (begin
+    (text 230 110 "1 tenth =" 'centre 'small)
+    (text 230 126 "10 hundredths" 'centre 'small)))
+(if (>= p 2)
+  (begin
+    (text 230 150 "4 tenths and" 'centre 'small)
+    (text 230 166 "12 hundredths" 'centre 'small)))
+(if (>= p 3) (text 160 205 "0.52 - 0.17 = 0.35" 'centre 'big 'bold))
+```
+
+---
+
+## Taking from a whole
+
+Back to the ribbon: 1.2 minus 0.35. Show 1.2 as one whole square and 2
+more tenths.
+
+Take the 0.35 from the whole square. That leaves 65 hundredths there.
+
+The 2 tenths are still there too. That is 20 hundredths.
+
+Together, 65 and 20 make 85 hundredths. So 1.2 minus 0.35 is 0.85.
+
+```figure
+(if (>= (said) 1)
+  (m5p2-hund2 20 30 12 65 35 'warm 'bad)
+  (m5p2-hund 20 30 12 100 'warm))
+(m5p2-hund 170 30 12 20 'warm)
+(text 80 172 (if (>= (said) 1) "0.65 left" "1") 'centre 'body 'bold)
+(text 230 172 (if (>= (said) 2) "0.2 = 20 hundredths" "0.2") 'centre 'small 'bold)
+(if (>= (said) 3)
+  (begin
+    (text 160 192 "65 + 20 = 85 hundredths" 'centre 'small)
+    (text 160 212 "1.2 - 0.35 = 0.85" 'centre 'body 'bold)))
+```
+
+---
+
+## Jump back
+
+A number line shows the same take-away. Start at 1.2.
+
+First jump back 0.2. That lands on 1, a whole number. Whole numbers are
+easy to jump from.
+
+You still have 0.15 to jump, because 0.35 is 0.2 and 0.15.
+
+Jump back 0.15 more. You land on 0.85, the same answer as the squares.
+
+```figure
+(m5p2-line 30 290 110 0.8 1.2 40 10)
+(nl-mark 1.2 'ink)
+(if (>= (said) 1) (nl-jump 1.2 1 'warm "-0.2"))
+(if (>= (said) 2) (text 160 190 "0.35 = 0.2 + 0.15" 'centre 'body))
+(if (>= (said) 3)
+  (begin
+    (nl-jump 1 0.85 'cool "-0.15")
+    (nl-mark 0.85 'ink)
+    (text (nl-x 0.85) 150 "0.85" 'centre 'body 'bold)
+    (text 160 212 "1.2 - 0.35 = 0.85" 'centre 'body 'bold)))
+```
+
+---
+
+## A common slip
+
+Here is a slip to watch for. Someone finds 0.61 minus 0.28 and
+writes 0.47.
+
+In the hundredths, they took 1 from 8. But you must take 8 from 1. The
+order matters.
+
+Break a tenth instead. Now there are 5 tenths and 11 hundredths. Then
+11 minus 8 is 3, and 5 minus 2 is 3. The answer is 0.33.
+
+Check by adding: 0.33 plus 0.28 is 0.61. It works.
+
+```figure
+(text 160 45 "0.61 - 0.28 = 0.47 ?" 'centre 'big)
+(if (>= (said) 1) (text 160 75 "hundredths: 1 - 8, not 8 - 1" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (text 160 110 "5 tenths and 11 hundredths" 'centre 'body)
+    (text 160 135 "11 - 8 = 3,   5 - 2 = 3" 'centre 'body)
+    (text 160 170 "0.61 - 0.28 = 0.33" 'centre 'big 'bold)))
+(if (>= (said) 3) (text 160 205 "check: 0.33 + 0.28 = 0.61" 'centre 'body))
+```
+
+---
+
+## An example, slowly
+
+Let us find 1.5 minus 0.72 on a number line. Start at 1.5.
+
+First jump back 0.5, to land on 1.
+
+How much is left to jump? 0.72 minus 0.5 is 0.22.
+
+Now jump back 0.22 from 1. One whole is 100 hundredths, and 100 minus
+22 is 78. You land on 0.78.
+
+```figure
+(m5p2-line 30 290 110 0.5 1.5 100 50)
+(nl-mark 1.5 'ink)
+(if (>= (said) 1) (nl-jump 1.5 1 'warm "-0.5"))
+(if (>= (said) 2) (text 160 180 "0.72 - 0.5 = 0.22 left" 'centre 'body))
+(if (>= (said) 3)
+  (begin
+    (nl-jump 1 0.78 'cool "-0.22")
+    (nl-mark 0.78 'ink)
+    (text (nl-x 0.78) 150 "0.78" 'centre 'body 'bold)
+    (text 160 208 "1.5 - 0.72 = 0.78" 'centre 'body 'bold)))
+```
+
+---
+
+## Check by adding
+
+So Maya has 0.85 meters of ribbon left.
+
+Check by adding the piece back: 0.85 plus 0.35 is 1.2. That is where
+you started.
+
+Adding undoes subtracting. Next, you will subtract some decimals
+yourself.
+
+```figure
+(still
+  (rect 40 70 170 14 'warm)
+  (frame 40 70 170 14 'ink 1.5)
+  (text 125 60 "0.85 m left" 'centre 'small)
+  (rect 220 95 70 14 'grey)
+  (frame 220 95 70 14 'ink 1)
+  (text 255 125 "0.35 m" 'centre 'small))
+(if (>= (said) 1) (text 160 165 "check: 0.85 + 0.35 = 1.2" 'centre 'body 'bold))
+(if (>= (said) 2) (text 160 195 "adding undoes subtracting" 'centre 'small))
+```
+
+---
+
+## In short
+
+To subtract decimals, take tenths from tenths and hundredths from
+hundredths.
+
+If there are not enough, break a tenth into 10 hundredths, or take from
+a whole square.
+
+On a number line, jump back to a whole number first. Then jump the
+rest.
+
+```figure
+(still (m5p2-hund2 30 30 12 34 42 'warm 'bad))
+(text 230 60 "tenths from tenths," 'centre 'small)
+(text 230 78 "hundredths from" 'centre 'small)
+(text 230 94 "hundredths" 'centre 'small)
+(if (>= (said) 1)
+  (begin
+    (text 230 125 "not enough? break" 'centre 'small)
+    (text 230 141 "a tenth or a whole" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (text 160 190 "number line: jump back to a whole," 'centre 'small)
+    (text 160 208 "then jump the rest" 'centre 'small)))
+```

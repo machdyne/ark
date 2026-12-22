@@ -123,3 +123,299 @@ reads the byte, sets just that bit with OR, and stores it back. For bit
 
 So: a pixel's byte is y x 80 + x / 8 into the framebuffer, and its bit
 is x mod 8, with bit 0 the leftmost.
+
+# Lecture
+
+## Down to one bit
+
+In the last lesson, you found the byte that holds a pixel: the start of
+its row, plus the byte along the row.
+
+But at 1 bit per pixel, that byte holds eight pixels side by side. To
+light just one of them, you need to know which bit is yours.
+
+```figure
+(still
+  (frame 40 40 240 60 'ink 1.5)
+  (text 160 30 "a row of the screen" 'centre 'tiny))
+(define k (modulo (floor (/ (seconds) 1.2)) 8))
+(frame 120 50 80 40 'warm 2.5)
+(if (= (said) 0) (text 160 130 "its byte: found" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (for-range 0 8
+      (lambda (i)
+        (if (= i k) (rect (+ 40 (* 30 i)) 120 30 30 'ink))
+        (frame (+ 40 (* 30 i)) 120 30 30 'ink 1)))
+    (line 120 90 40 120 'grey 1)
+    (line 200 90 280 120 'grey 1)
+    (text 160 185 "8 pixels: which bit?" 'centre 'body 'bold)))
+```
+
+---
+
+## The leftmost pixel is bit 0
+
+In Zeitlos, the leftmost of a byte's eight pixels is bit 0, the least
+significant bit. The next pixel to the right is bit 1, and the
+rightmost is bit 7.
+
+That is the opposite of how you write a byte, with bit 0 on the right.
+So the byte 0x01 lights the leftmost pixel, not the rightmost.
+
+And 0x0F, with its four low bits set, lights the left four pixels.
+
+```figure
+(define v (cond ((>= (said) 2) 15) ((>= (said) 1) 1) (else 0)))
+(still
+  (text 40 50 "left" 'left 'tiny)
+  (text 280 50 "right" 'right 'tiny)
+  (for-range 0 8
+    (lambda (i)
+      (text (+ 55 (* 30 i)) 106 (string-append "bit " (fmt i 0)) 'centre 'tiny))))
+(for-range 0 8
+  (lambda (i)
+    (if (= 1 (sy1-bit v i)) (rect (+ 40 (* 30 i)) 60 30 30 'ink))
+    (frame (+ 40 (* 30 i)) 60 30 30 'ink 1)))
+(if (>= (said) 1)
+  (begin
+    (text 160 150 (string-append "0x0" (sy1-hex v 1) " = " (sy1-bin v 8)) 'centre 'body 'bold)
+    (text 160 172 "written with bit 7 first" 'centre 'small)))
+(if (>= (said) 2) (text 160 205 "low bits: left pixels" 'centre 'small 'bold))
+```
+
+---
+
+## Byte and bit from x
+
+Here is the rule for column x. Divide x by 8 and drop the remainder:
+that is the byte along the row. The remainder, x mod 8, is the bit.
+
+Take x equal to 13. 13 divided by 8 is 1, with 5 left over. So the
+pixel is in byte 1 of the row, at bit 5.
+
+Check it by counting. Byte 0 holds pixels 0 to 7. Byte 1 holds 8 to
+15, and 13 is the sixth of those: bit 5.
+
+```figure
+(still
+  (for-range 0 16
+    (lambda (i) (frame (+ 32 (* 16 i)) 70 16 24 'ink 1)))
+  (frame 32 68 128 28 'ink 2.5)
+  (frame 160 68 128 28 'ink 2.5)
+  (text 96 60 "byte 0" 'centre 'small)
+  (text 224 60 "byte 1" 'centre 'small)
+  (text 40 112 "0" 'centre 'tiny)
+  (text 168 112 "8" 'centre 'tiny)
+  (text 280 112 "15" 'centre 'tiny))
+(if (>= (said) 1)
+  (begin
+    (rect 241 71 14 22 'ink)
+    (text 248 112 "13" 'centre 'tiny)
+    (text 160 150 "13 / 8 = 1, 5 left over" 'centre 'body)
+    (text 160 175 "byte 1, bit 5" 'centre 'body 'bold)))
+(if (>= (said) 2) (text 160 205 "8, 9, 10, 11, 12, 13: the sixth" 'centre 'small))
+```
+
+---
+
+## Dividing by 8 in binary
+
+There is a neat shortcut, because 8 is two to the three. Write x in
+binary. The lowest three bits are the remainder, and the bits above
+them are the quotient.
+
+Take x equal to 100, which is 0110 0100. The lowest three bits, one
+zero zero, make 4: the bit. The bits above them make 12: the byte.
+
+Dropping three bits is sliding right three places, halving three
+times. So a program can find both numbers with a slide and an AND,
+without dividing at all.
+
+```figure
+(still (text 160 40 "x = 100" 'centre 'body 'bold))
+(sy1-bits 28 70 8 (if (>= (said) 1) 100 0) 32 #t)
+(if (>= (said) 1)
+  (begin
+    (frame 25 66 167 40 'warm 2)
+    (frame 193 66 99 40 'warm 2)
+    (text 108 130 "01100 = 12: byte" 'centre 'small 'bold)
+    (text 243 130 "100 = 4: bit" 'centre 'small 'bold)))
+(if (= (said) 0) (text 160 130 "8 = 2 x 2 x 2" 'centre 'body))
+(if (>= (said) 2)
+  (begin
+    (text 160 170 "slide right 3: the byte" 'centre 'small)
+    (text 160 192 "AND with 0000 0111: the bit" 'centre 'small)))
+```
+
+---
+
+## A pixel, slowly
+
+Now a whole pixel: x equals 100, in row 50.
+
+The rows before it are 50 rows of 80 bytes: 4,000 bytes.
+
+Along the row, 100 divided by 8 is 12, with 4 left over. So it is
+byte 12 of the row, and bit 4.
+
+So the byte is 4,000 plus 12, which is 4,012 bytes in. In hex that is
+0xFAC, so the address is 0x2000_0FAC. The pixel is its bit 4, which
+is worth 16.
+
+```figure
+(still (text 160 40 "x = 100, y = 50" 'centre 'body 'bold))
+(if (>= (said) 1) (text 160 76 "rows before: 50 x 80 = 4,000" 'centre 'small))
+(if (>= (said) 2) (text 160 102 "100 / 8 = 12, 4 left over" 'centre 'small))
+(if (>= (said) 3)
+  (begin
+    (text 160 132 "4,000 + 12 = 4,012 = 0xFAC" 'centre 'small)
+    (text 160 168 "0x2000_0FAC" 'centre 'big 'bold)
+    (text 160 196 "bit 4, worth 16" 'centre 'body 'bold)))
+```
+
+---
+
+## Every pixel in a line
+
+There is another way to see all this. Number every pixel of the screen
+in reading order: along row 0, then along row 1, and so on.
+
+The pixel at column x of row y is number y times 640, plus x. Each
+pixel is one bit, so its byte is that number divided by 8, and its bit
+is the remainder.
+
+For x equal to 100 and y equal to 50, the number is 32,100. Divided by
+8, that is 4,012, with 4 left over: the same answer. Zeitlos's own
+drawing code counts pixels this way.
+
+```figure
+(define n (modulo (floor (* 3 (seconds))) 24))
+(still
+  (frame 60 40 200 60 'ink 1.5)
+  (for-range 1 3 (lambda (r) (line 60 (+ 40 (* 20 r)) 260 (+ 40 (* 20 r)) 'grey 1))))
+(rect (+ 61 (* 25 (modulo n 8))) (+ 41 (* 20 (floor (/ n 8)))) 23 18 'grey)
+(if (= (said) 0) (text 160 125 "reading order: row 0, row 1, ..." 'centre 'small))
+(if (>= (said) 1)
+  (begin
+    (text 160 125 "pixel number = y x 640 + x" 'centre 'body 'bold)
+    (text 160 150 "byte = number / 8   bit = the rest" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (text 160 180 "50 x 640 + 100 = 32,100" 'centre 'small)
+    (text 160 202 "32,100 / 8 = 4,012, 4 left over" 'centre 'small 'bold)))
+```
+
+---
+
+## Lighting one pixel
+
+Now light the pixel. Storing a whole byte would set all eight pixels,
+and wipe out the other seven.
+
+So the program reads the byte, ORs it with a number that has only its
+bit set, and stores it back. OR turns that one bit on, and leaves the
+rest as they were.
+
+Say the pixel is at x equal to 9, in row 0. That is byte 1, bit 1, so
+the number is 0000 0010: 0x02. If the byte held 0x81, then it holds
+0x83 afterwards.
+
+```figure
+(still (text 160 34 "read, OR, store" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (sy1-bits 30 50 8 129 26 #f)
+    (text 250 68 "0x81" 'left 'tiny)
+    (sy1-bits 30 84 8 2 26 #f)
+    (text 250 102 "OR 0x02" 'left 'tiny)
+    (line 30 116 244 116 'ink 1.5)))
+(if (>= (said) 2)
+  (begin
+    (sy1-bits 30 122 8 131 26 #f)
+    (text 250 140 "0x83" 'left 'tiny 'bold)
+    (text 160 175 "x = 9: byte 1, bit 1" 'centre 'small)
+    (text 160 198 "the other 7 bits unchanged" 'centre 'small 'bold)))
+```
+
+---
+
+## Darkening one pixel
+
+To darken one pixel, do the opposite. AND the byte with a number that
+has every bit set except yours.
+
+For bit 1, that number is 1111 1101: 0xFD. And 0x83 AND 0xFD is 0x81.
+Bit 1 is now 0, and the other seven pixels have not changed.
+
+```figure
+(still (text 160 34 "read, AND, store" 'centre 'body 'bold))
+(sy1-bits 30 50 8 131 26 #f)
+(text 250 68 "0x83" 'left 'tiny)
+(if (>= (said) 1)
+  (begin
+    (sy1-bits 30 84 8 253 26 #f)
+    (text 250 102 "AND 0xFD" 'left 'tiny)
+    (line 30 116 244 116 'ink 1.5)
+    (sy1-bits 30 122 8 129 26 #f)
+    (text 250 140 "0x81" 'left 'tiny 'bold)
+    (text 160 185 "bit 1 off, the rest kept" 'centre 'small 'bold)))
+```
+
+---
+
+## The usual slips
+
+A common slip is to count the bits from the left, the way they are
+written. For x equal to 9, that gives bit 6 and the number 0x40: the
+wrong pixel.
+
+Another is the right edge. The rightmost column, x equal to 639, is
+at 639 mod 8: bit 7, not bit 0.
+
+And do not skip the read. A plain store of 0x02 would light your
+pixel, but darken the other seven.
+
+```figure
+(text 160 44 "x = 9: 0x40?" 'centre 'body)
+(line 100 40 220 40 'bad 2)
+(text 160 68 "9 mod 8 = 1: bit 1, 0x02" 'centre 'small 'bold)
+(if (>= (said) 1) (text 160 110 "x = 639: 639 mod 8 = 7, bit 7" 'centre 'small 'bold))
+(if (>= (said) 2)
+  (begin
+    (text 160 150 "store 0x02 alone?" 'centre 'small)
+    (line 100 146 220 146 'bad 2)
+    (text 160 175 "read, OR, store" 'centre 'body 'bold)))
+```
+
+---
+
+## In short
+
+A pixel's byte is its row times 80, plus x divided by 8. Its bit is x
+mod 8.
+
+In Zeitlos, bit 0 is the leftmost pixel of the byte.
+
+To light a pixel, OR its bit in. To darken it, AND with every other bit.
+Either way, read the byte first and store it back.
+
+Next, the practice: bytes, bits and masks.
+
+```figure
+(define x (list-ref '(13 100 9 639) (modulo (floor (/ (seconds) 2.5)) 4)))
+(define b (modulo x 8))
+(text 160 40 (string-append "x = " (fmt x 0)) 'centre 'body 'bold)
+(for-range 0 8
+  (lambda (i)
+    (if (= i b) (rect (+ 40 (* 30 i)) 60 30 30 'ink))
+    (frame (+ 40 (* 30 i)) 60 30 30 'ink 1)))
+(text 160 120 (string-append "byte " (fmt (floor (/ x 8)) 0) " of the row, bit " (fmt b 0)) 'centre 'small 'bold)
+(if (>= (said) 1) (text 160 155 "bit 0: the leftmost pixel" 'centre 'small))
+(if (>= (said) 2) (text 160 185 "light: OR    darken: AND" 'centre 'body))
+```
+
+```sources
+(source "docs/gpu_blitter.md (the leftmost pixel in the least significant bit)")
+(source "Zeitlos source, sw/common/zgfx.c: z_fb_set_pixel() (bit index y * 640 + x)")
+```

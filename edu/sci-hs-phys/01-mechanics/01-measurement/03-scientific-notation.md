@@ -177,3 +177,292 @@ Now you finish one.
 ---
 
 So scientific notation writes a number as a first part from 1 to 10 times 10 with an exponent, and a result keeps only as many significant figures as its least exact measurement.
+
+# Lecture
+
+## Too many zeros
+
+Here is the mass of the Earth in kilograms, written out in full.
+
+How many zeros is that? Counting them is slow, and one slip makes the
+number ten times too big or too small.
+
+Scientists write 5.97 times 10 to the 24 kilograms. The 24 says how
+many places the decimal point moves to the right, from just after the
+first digit.
+
+That is scientific notation: short, and easy to read.
+
+```figure
+(still
+  (text 160 30 "the mass of the Earth" 'centre 'body 'bold)
+  (text 160 70 "5,970,000,000,000,000,000,000,000 kg" 'centre 'small))
+(define k (if (>= (said) 2) (min 24 (floor (mc-mod (* 3 (seconds)) 30))) 0))
+(define idx (if (= k 0) 0 (+ 2 (* 4 (floor (/ (- k 1) 3))) (mc-mod (- k 1) 3))))
+(if (= (said) 1) (text 160 104 "how many zeros?" 'centre 'small 'bold))
+(if (>= (said) 2)
+  (begin
+    (dot (+ 34 (* 7 (+ idx 1))) 80 'warm)
+    (text 160 104 (string-append "places moved: " (fmt k 0)) 'centre 'small)
+    (math 160 152 "5.97 * 10^24" 28)
+    (text 160 180 "kilograms" 'centre 'small)))
+(if (>= (said) 3) (text 160 210 "short, and easy to read" 'centre 'small 'bold))
+```
+
+---
+
+## Moving the point
+
+The first part is at least 1 and less than 10. Then comes 10 with an
+exponent.
+
+Take 4,500,000 meters. Put the point after the 4, to get 4.5, and count
+the places from there to the end: six.
+
+So it is 4.5 times 10 to the 6, which is 4.5 million.
+
+A common slip is to count the digits. There are seven, but the point
+starts after the first one, so it moves only six places.
+
+```figure
+(still
+  (text 160 30 "4,500,000 m" 'centre 'big 'bold)
+  (for-range 0 7
+    (lambda (i) (text (+ 76 (* 28 i)) 90 (if (= i 0) "4" (if (= i 1) "5" "0")) 'centre 'big))))
+(define k (if (= (said) 1) (min 6 (floor (mc-mod (* 1.5 (seconds)) 8))) (if (>= (said) 2) 6 0)))
+(circle (+ 90 (* 28 k)) 89 3 'warm)
+(if (>= (said) 1) (text 160 126 (string-append "places moved: " (fmt k 0)) 'centre 'small))
+(if (>= (said) 2) (math 160 172 "4.5 * 10^6" 24))
+(if (>= (said) 3) (text 160 210 "7 digits, but only 6 places" 'centre 'small 'bold))
+```
+
+---
+
+## Small numbers
+
+For a number smaller than 1, the point moves the other way, to the
+left. Then the exponent is negative.
+
+Take 0.00032. From 3.2, the point moves four places to the left, so it
+is 3.2 times 10 to the minus 4.
+
+That means 3.2 divided by ten, four times. Negative does not mean below
+zero here: the number is still positive, just small.
+
+```figure
+(still
+  (text 160 30 "less than 1: the point moves left" 'centre 'small 'bold)
+  (for-range 0 6
+    (lambda (i) (text (+ 90 (* 28 i)) 80 (if (= i 4) "3" (if (= i 5) "2" "0")) 'centre 'big))))
+(define k (if (= (said) 1) (min 4 (floor (mc-mod (* 1.5 (seconds)) 6))) (if (>= (said) 2) 4 0)))
+(circle (- 216 (* 28 k)) 79 3 'warm)
+(if (>= (said) 1)
+  (begin
+    (text 160 112 (string-append "places left: " (fmt k 0)) 'centre 'small)
+    (math 160 152 "3.2 * 10^-4" 24)))
+(if (>= (said) 2)
+  (begin
+    (text 160 184 "10^-4: divide by 10 four times" 'centre 'small)
+    (text 160 206 "small, not below zero" 'centre 'small 'bold)))
+```
+
+---
+
+## Prefixes are powers of ten
+
+The prefixes you know are powers of ten too. Kilo is 10 to the 3, and
+mega is 10 to the 6.
+
+Milli is 10 to the minus 3, and micro is 10 to the minus 6. So a
+micrometer is 1 times 10 to the minus 6 meters.
+
+```figure
+(define (row y p e)
+  (text 70 y p 'body)
+  (math 210 y e 18))
+(still
+  (text 160 30 "prefixes are powers of ten" 'centre 'body 'bold)
+  (row 70 "mega" "10^6")
+  (row 96 "kilo" "10^3"))
+(if (>= (said) 1)
+  (begin
+    (row 130 "milli" "10^-3")
+    (row 156 "micro" "10^-6")
+    (text 160 200 "1 micrometer = 1 x 10^-6 m" 'centre 'small 'bold)))
+```
+
+---
+
+## Multiplying and dividing
+
+To multiply, multiply the first parts and add the exponents. So 3 times
+10 to the 4, times 2 times 10 to the 5, is 6 times 10 to the 9.
+
+Why add? Ten to the 4 is four tens multiplied together, and ten to the
+5 is five more: nine tens in all.
+
+To divide, divide the first parts and subtract the exponents. 8 times
+10 to the 6, divided by 2 times 10 to the 2, is 4 times 10 to the 4.
+
+```figure
+(still
+  (math 160 56 "(3 * 10^4) * (2 * 10^5)" 20)
+  (math 160 92 "= 6 * 10^9" 20)
+  (text 160 118 "3 x 2 = 6      4 + 5 = 9" 'centre 'small))
+(if (= (said) 1)
+  (begin
+    (for-range 0 9
+      (lambda (i)
+        (rect (+ 25 (* 30 i)) 136 26 20 (if (< i 4) 'grey 'paper))
+        (frame (+ 25 (* 30 i)) 136 26 20 'ink 1)
+        (text (+ 38 (* 30 i)) 151 "10" 'centre 'tiny)))
+    (text 160 182 "4 tens and 5 tens: 9 tens" 'centre 'small 'bold)))
+(if (>= (said) 2)
+  (begin
+    (math 160 168 "(8 * 10^6)/(2 * 10^2) = 4 * 10^4" 20)
+    (text 160 210 "divide: subtract, 6 - 2 = 4" 'centre 'small 'bold)))
+```
+
+---
+
+## Tidying up
+
+Sometimes the first part comes out too big. 4 times 10 to the 3, times
+5 times 10 to the 6, gives 20 times 10 to the 9.
+
+But 20 is not less than 10. Move the point one place left and add one
+to the exponent: 2.0 times 10 to the 10. The first part is ten times
+smaller and the power ten times bigger, so the value is the same.
+
+And never multiply the exponents: 18 is a common wrong exponent here.
+
+```figure
+(still
+  (math 160 50 "(4 * 10^3) * (5 * 10^6)" 20)
+  (math 160 84 "= 20 * 10^9" 20))
+(if (>= (said) 1)
+  (begin
+    (math 160 120 "= 2.0 * 10^10" 20)
+    (text 160 148 "20 is not less than 10" 'centre 'small)
+    (text 160 176 "first part / 10, power x 10" 'centre 'small 'bold)))
+(if (>= (said) 2) (text 160 208 "add 3 + 6, not 3 x 6 = 18" 'centre 'small 'bold))
+```
+
+---
+
+## How many digits to believe
+
+A measurement is only as exact as the tool that made it. Its
+significant figures are the digits that carry real information.
+
+A balance that reads to a hundredth of a gram shows 2.50 grams. That
+last zero was measured, so 2.50 has three significant figures.
+
+Zeros between digits count too: 305 has three. But zeros at the start
+do not. In 0.0045 there are only two. Those zeros just place the point,
+and in scientific notation they vanish.
+
+```figure
+(still (text 160 30 "which digits count?" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (frame 100 46 120 36 'ink 1.5)
+    (text 160 72 "2.50 g" 'centre 'big 'bold)
+    (text 160 104 "2.50: 3 figures, the 0 measured" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (text 160 132 "4.56: 3        305: 3" 'centre 'small)
+    (text 160 160 "0.0045: 2, the first zeros place the point" 'centre 'tiny)
+    (math 160 200 "0.0045 = 4.5 * 10^-3" 20)))
+```
+
+---
+
+## Rounding a result
+
+A room is 3.2 meters by 4.56 meters. The calculator says its area is
+14.592 square meters.
+
+But 3.2 only tells you the width is somewhere from 3.15 to 3.25 meters.
+Then the area is anywhere from about 14.4 to 14.8. The digits after
+the 14 are not known at all.
+
+So when you multiply or divide, round to the fewest significant
+figures among the numbers you used. 3.2 has only two, so the area is
+15 square meters.
+
+```figure
+(still
+  (frame 30 56 137 96 'ink 1.5)
+  (text 98 48 "4.56 m" 'centre 'small)
+  (text 98 108 "3.2 m" 'centre 'small)
+  (text 240 70 "calculator:" 'centre 'small)
+  (text 240 88 "14.592 m^2" 'centre 'small 'bold))
+(define w (+ 3.2 (* 0.05 (sin (* 2.5 (seconds))))))
+(if (>= (said) 1)
+  (begin
+    (text 240 116 "width 3.15 to 3.25" 'centre 'tiny)
+    (text 240 140 (string-append "area " (fmt (* 4.56 w) 3)) 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (text 160 184 "fewest figures: 3.2 has 2" 'centre 'small)
+    (text 160 208 "area = 15 m^2" 'centre 'body 'bold)))
+```
+
+---
+
+## An example, slowly
+
+The Moon is about 3.84 times 10 to the 8 meters from Earth. A probe
+flies at 1.0 times 10 to the 4 meters per second. How long does the
+trip take?
+
+Time is distance divided by speed. Divide the first parts: 3.84 over
+1.0 is 3.84. Subtract the exponents: 8 minus 4 is 4.
+
+So the time is 3.84 times 10 to the 4 seconds. Meters divided by
+meters per second leaves seconds, as it should.
+
+But the speed, 1.0, has only two significant figures. So round the
+time to 3.8 times 10 to the 4 seconds.
+
+Is that sensible? It is 38,000 seconds. Divided by 3,600 seconds in an
+hour, that is about 11 hours.
+
+```figure
+(still
+  (circle 40 50 14 'grey)
+  (ring 40 50 14 'ink 1.5)
+  (text 40 80 "Earth" 'centre 'tiny)
+  (circle 280 50 6 'grey)
+  (ring 280 50 6 'ink 1)
+  (text 280 80 "Moon" 'centre 'tiny)
+  (text 24 104 "d = 3.84 x 10^8 m" 'small)
+  (text 24 122 "v = 1.0 x 10^4 m/s" 'small))
+(define f (/ (mc-mod (seconds) 8) 8))
+(rect (+ 54 (* 216 f)) 47 8 6 'ink)
+(if (>= (said) 1) (text 24 148 "t = d / v: 3.84 / 1.0, and 8 - 4" 'small))
+(if (>= (said) 2) (text 24 168 "t = 3.84 x 10^4 s" 'small))
+(if (>= (said) 3) (text 24 190 "2 figures: t = 3.8 x 10^4 s" 'small 'bold))
+(if (>= (said) 4) (text 24 210 "38,000 s / 3,600 = about 11 h" 'small))
+```
+
+---
+
+## In short
+
+Scientific notation writes a number as a first part from 1 up to 10,
+times 10 with an exponent. A negative exponent means a small number.
+
+To multiply, add the exponents. To divide, subtract them. And keep only
+as many significant figures as the least exact measurement. Next, you
+practice.
+
+```figure
+(still (math 160 60 "5.97 * 10^24" 26))
+(if (>= (said) 1)
+  (begin
+    (text 160 112 "multiply: add exponents" 'centre 'body)
+    (text 160 136 "divide: subtract them" 'centre 'body)
+    (text 160 182 "keep the fewest figures" 'centre 'body 'bold)))
+```

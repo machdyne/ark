@@ -137,3 +137,257 @@ shows another way: letting the device call for attention.
 
 So: a status register's bits report a device's state, and polling reads
 it again and again until the device is ready.
+
+# Lecture
+
+## Too fast for the wire
+
+In the last lesson, the UART sent each byte as ten bit times on the
+wire. At the Zeitlos console's million baud, that is 10 microseconds
+for every byte.
+
+The CPU can store a byte far faster than that. And the UART can hold
+only 16 bytes waiting to be sent.
+
+So a program that stores bytes as fast as it can soon fills the UART
+up. The bytes after that have nowhere to go, and are lost.
+
+The cure is simple: before sending, ask whether the UART is ready.
+
+```figure
+(define t (seconds))
+(define n (if (>= (said) 2) (floor (* 8 (modulo t 4))) 3))
+(still
+  (sy1-box 20 60 70 50 "CPU" 'cool)
+  (text 174 54 "UART: 16 waiting" 'centre 'small 'bold)
+  (line 240 85 290 85 'ink 2)
+  (arrow 92 85 108 85 'ink 1.5))
+(for-range 0 16
+  (lambda (k)
+    (if (< k (min n 16)) (rect (+ 110 (* 8 k)) 75 8 20 'grey))
+    (frame (+ 110 (* 8 k)) 75 8 20 'ink 1)))
+(text 160 125 "the wire: 10 microseconds a byte" 'centre 'small)
+(if (>= (said) 1) (text 160 148 "the CPU stores far faster" 'centre 'small))
+(if (and (>= (said) 2) (> n 16)) (text 160 175 "full: bytes lost!" 'centre 'small 'bold))
+(if (>= (said) 3) (text 160 205 "ask first: is it ready?" 'centre 'body 'bold))
+```
+
+---
+
+## The status register
+
+The UART answers at several addresses. A store to 0xF000_0000 sends a
+byte, and a load from it reads a byte that has arrived.
+
+At 0xF000_0014 is the line status register. A status register is a
+device register whose bits report how the device is doing.
+
+Two of its bits matter here. Bit 0 is 1 when a byte has arrived and is
+waiting to be read. Bit 5 is 1 when nothing is waiting to be sent, so
+a new byte can go.
+
+```figure
+(still
+  (text 120 44 "0xF000_0000" 'right 'small)
+  (text 130 44 "data: send or receive" 'left 'small))
+(if (>= (said) 1)
+  (begin
+    (text 120 68 "0xF000_0014" 'right 'small 'bold)
+    (text 130 68 "line status" 'left 'small 'bold)
+    (sy1-bits 28 100 8 33 32 '("7" "6" "5" "4" "3" "2" "1" "0"))))
+(if (>= (said) 2)
+  (begin
+    (frame 90 98 36 36 'warm 3)
+    (frame 256 98 36 36 'warm 3)
+    (text 108 160 "bit 5: ready" 'centre 'small 'bold)
+    (text 108 176 "to send" 'centre 'small)
+    (text 250 160 "bit 0: byte" 'centre 'small 'bold)
+    (text 250 176 "arrived" 'centre 'small)))
+```
+
+---
+
+## Bit 5
+
+Bits are counted from 0, at the right. So bit 5 is the sixth bit from
+the right, and it is worth 32. In hex, 32 is 0x20.
+
+Say the status register reads 0x60. In binary that is 0110 0000. Bit
+5 is 1, so the UART is ready, even though bit 6 is 1 as well.
+
+```figure
+(still
+  (for-range 0 8
+    (lambda (k)
+      (text (+ 44 (* 32 k) (* 6 (floor (/ k 4)))) 60 (fmt (- 7 k) 0) 'centre 'small)
+      (text (+ 44 (* 32 k) (* 6 (floor (/ k 4)))) 44 (fmt (expt 2 (- 7 k)) 0) 'centre 'tiny))))
+(sy1-bits 28 70 8 (if (>= (said) 1) 96 32) 32 #f)
+(frame 90 68 36 36 'warm 3)
+(text 160 140 (if (>= (said) 1) "0x60 = 0110 0000" "bit 5 = 32 = 0x20") 'centre 'body 'bold)
+(if (>= (said) 1) (text 160 170 "bit 5 is 1: ready" 'centre 'small))
+```
+
+---
+
+## One bit, with AND
+
+How does a program look at one bit and ignore the rest? It ANDs the
+register with a number that has only that bit set. Such a number is
+often called a mask.
+
+AND works bit by bit. Where the mask has a 0, the answer is 0. Where
+it has its single 1, the register's bit comes through.
+
+So 0x60 AND 0x20 is 0x20: not zero, so the UART is ready. But 0x01 AND
+0x20 is 0: not ready yet.
+
+```figure
+(define v (if (and (>= (said) 2) (= 1 (modulo (floor (/ (seconds) 2.5)) 2))) 1 96))
+(sy1-bits 30 40 8 v 28 #f)
+(text 266 60 (if (= v 1) "0x01" "0x60") 'left 'small)
+(if (>= (said) 0)
+  (begin
+    (sy1-bits 30 84 8 32 28 #f)
+    (text 266 104 "0x20" 'left 'small)
+    (text 160 130 "mask: only bit 5" 'centre 'tiny)))
+(if (>= (said) 1)
+  (begin
+    (line 30 140 262 140 'ink 1.5)
+    (sy1-bits 30 148 8 (if (= v 1) 0 32) 28 #f)
+    (text 266 168 (if (= v 1) "0" "0x20") 'left 'small 'bold)))
+(if (>= (said) 2) (text 160 205 (if (= v 1) "zero: not ready" "not zero: ready") 'centre 'body 'bold))
+```
+
+---
+
+## The loop
+
+Asking a device again and again, until its status changes, is called
+polling. The Zeitlos BIOS sends every character this way.
+
+Here is the loop in RISC-V assembly. First, lui puts the UART's
+address, 0xF000_0000, into x7.
+
+Then lbu loads the status byte from 0x14 past that address, and andi
+keeps only bit 5.
+
+If the result equals x0, which is zero, beq jumps back to ask again.
+Once bit 5 is 1, the loop falls through, and sb sends the byte in x5.
+
+```figure
+(define code '("lui  x7, 0xF0000" "lbu  x6, 0x14(x7)" "andi x6, x6, 0x20" "beq  x6, x0, wait" "sb   x5, 0(x7)"))
+(define hi (cond ((= (said) 1) '(0)) ((= (said) 2) '(1 2)) ((>= (said) 3) '(3 4)) (else '())))
+(for-each (lambda (i) (frame 84 (+ 36 (* 26 i)) 136 20 'warm 2)) hi)
+(still
+  (text 78 77 "wait:" 'right 'small)
+  (for-range 0 5
+    (lambda (i) (text 90 (+ 50 (* 26 i)) (list-ref code i) 'left 'small))))
+(if (= (said) 0) (text 160 200 "polling: ask, again and again" 'centre 'small 'bold))
+(if (>= (said) 3)
+  (begin
+    (path '(226 124 250 124 250 72) 'ink 1.5)
+    (arrow 250 72 226 72 'ink 1.5)
+    (text 160 200 "0: ask again   not 0: send" 'centre 'small 'bold)))
+```
+
+---
+
+## Round and round, slowly
+
+Follow it slowly. The UART is still sending, so the status reads 0x00.
+AND 0x20 gives 0. beq sees a zero, and jumps back.
+
+Again the status is 0x00, and back it goes. Again, and again. Each
+trip round the loop takes only a few clock cycles.
+
+Then the UART runs out of bytes to send. Bit 5 turns on, and the
+status reads 0x60. AND 0x20 gives 0x20, which is not zero. beq does
+not jump, and sb sends the next byte.
+
+```figure
+(define ready (>= (said) 2))
+(define trips (if (= (said) 1) (floor (* 4 (seconds))) 1))
+(sy1-regs 70 40 '("status" "x6") (if ready '("0x60" "0x20") '("0x00" "0x00")) (if ready 1 -1))
+(if (not ready)
+  (text 160 120 "x6 = 0: jump back" 'centre 'body))
+(if (= (said) 1) (text 160 150 (string-append "trips round: " (fmt trips 0)) 'centre 'small 'bold))
+(if ready
+  (begin
+    (text 160 120 "x6 is not 0: fall through" 'centre 'body)
+    (text 160 160 "sb: the byte goes out" 'centre 'body 'bold)))
+```
+
+---
+
+## The cost
+
+Polling is simple, and it works. But look at what the CPU does while
+it waits: nothing useful at all.
+
+The CPU runs at 48 megahertz: 48 clock cycles every microsecond. A
+byte takes 10 microseconds, so the CPU spends about 480 cycles asking,
+for every character.
+
+A line of 80 characters costs 80 times 480: 38,400 cycles of asking.
+The next lesson shows another way, in which the device calls for
+attention.
+
+```figure
+(define t (seconds))
+(still (text 160 40 "48 cycles a microsecond" 'centre 'small))
+(if (>= (said) 0)
+  (begin
+    (frame 40 60 240 20 'ink 1)
+    (rect 41 61 (* 238 (/ (modulo t 2) 2)) 18 'grey)
+    (text 160 98 "asking, asking, asking ..." 'centre 'tiny)))
+(if (>= (said) 1) (text 160 130 "48 x 10 = 480 cycles a byte" 'centre 'body 'bold))
+(if (>= (said) 2)
+  (begin
+    (text 160 165 "80 x 480 = 38,400 cycles a line" 'centre 'small)
+    (text 160 195 "next: the device calls" 'centre 'small 'bold)))
+```
+
+---
+
+## The usual slips
+
+A common slip is to test whether the status equals 0x20. When the
+status is 0x60, it does not, so the program waits forever, although
+the UART is ready.
+
+Another slip is to count bits from 1. Bit 5 is counted from 0 at the
+right, so it is worth 32, not 16.
+
+```figure
+(text 160 44 "status == 0x20 ?" 'centre 'body)
+(text 160 70 "0x60: no match, waits forever" 'centre 'small)
+(line 90 40 230 40 'bad 2)
+(text 160 100 "(status AND 0x20) != 0" 'centre 'body 'bold)
+(if (>= (said) 1)
+  (begin
+    (text 160 150 "bit 5 = 16?" 'centre 'small)
+    (line 110 146 210 146 'bad 2)
+    (text 160 178 "from 0: bit 5 = 32 = 0x20" 'centre 'body 'bold)))
+```
+
+---
+
+## In short
+
+A status register's bits report how a device is doing.
+
+To test one bit, AND with a mask that has only that bit set. For the
+UART's bit 5, the mask is 0x20.
+
+Polling reads the status again and again until the device is ready.
+It is simple, but meanwhile the CPU can do nothing else.
+
+Next, the practice: status bits and the polling loop.
+
+```figure
+(define ready (= 1 (modulo (floor (/ (seconds) 2)) 2)))
+(sy1-regs 70 40 '("status") (list (if ready "0x60" "0x00")) -1)
+(text 160 100 (if ready "AND 0x20 = 0x20: send" "AND 0x20 = 0: ask again") 'centre 'small 'bold)
+(if (>= (said) 1) (text 160 140 "mask 0x20 = bit 5" 'centre 'small))
+(if (>= (said) 2) (text 160 175 "polling: simple, but busy" 'centre 'body))
+```

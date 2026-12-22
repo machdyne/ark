@@ -144,3 +144,291 @@ So (3, 2) and (-3, -2) are related by reflections across both axes, one after th
 ```
 
 When two points differ only in the signs of their coordinates, they are reflections across the x-axis, the y-axis, or both.
+
+# Lecture
+
+## Fold the plane
+
+Last time, you plotted points in all four quadrants. Now look at two
+points: 3, 2 and 3, negative 2.
+
+The first is 2 above the x-axis. The second is 2 below it, straight
+under the first.
+
+Fold the plane along the x-axis, and the two points land on each
+other. Each one is the mirror image of the other.
+
+```figure
+(define f (min 1 (/ (modulo (seconds) 3) 2)))
+(m6p2-plane4 20 24 20 4 #f)
+(text 245 50 "(3, 2)" 'centre 'small 'bold)
+(if (>= (said) 1)
+  (begin
+    (line (gx 3) (gy 2) (gx 3) (gy -2) 'grey 1)
+    (plot-point 3 -2 'cool)
+    (text 245 70 "(3, -2)" 'centre 'small 'bold)
+    (text 245 110 "2 above," 'centre 'small)
+    (text 245 126 "2 below" 'centre 'small)))
+(plot-point 3 2 'warm)
+(if (>= (said) 2)
+  (begin
+    (line (gx -4) (gy 0) (gx 4) (gy 0) 'warm 3)
+    (ring (gx 3) (gy (- 2 (* 4 f))) 6 'warm 2)
+    (text 245 170 "fold here" 'centre 'small 'bold)))
+```
+
+---
+
+## A reflection
+
+Moving a point like this has a name. A reflection across a line moves
+each point straight across the line, to the same distance on the other
+side.
+
+So 3, negative 2 is the reflection of 3, 2 across the x-axis. And 3, 2
+is the reflection of 3, negative 2.
+
+It is like a mirror. Your mirror image seems as far behind the glass
+as you are in front of it.
+
+```figure
+(m6p2-plane4 20 24 20 4 #f)
+(line (gx 3) (gy 2) (gx 3) (gy -2) 'grey 1)
+(plot-point 3 2 'warm)
+(plot-point 3 -2 'cool)
+(text 245 50 "reflection:" 'centre 'small 'bold)
+(text 245 68 "straight across" 'centre 'small)
+(text 245 84 "same distance" 'centre 'small)
+(if (>= (said) 1)
+  (begin
+    (text 245 130 "(3, -2) is the" 'centre 'small)
+    (text 245 146 "reflection" 'centre 'small)
+    (text 245 162 "of (3, 2)" 'centre 'small)))
+```
+
+---
+
+## Across the x-axis
+
+Look at what happens to the coordinates. Across the x-axis, 3, 2 goes
+to 3, negative 2.
+
+The x-coordinate stays the same. The y-coordinate changes to its
+opposite.
+
+It works for every point. Negative 2, 3 goes to negative 2,
+negative 3. And 1.5, negative 1 goes to 1.5, 1.
+
+```figure
+(define pairs '((3 2 "(3, 2)" "(3, -2)") (-2 3 "(-2, 3)" "(-2, -3)") (1.5 -1 "(1.5, -1)" "(1.5, 1)")))
+(define p (list-ref pairs (if (>= (said) 2) (modulo (floor (/ (seconds) 2)) 3) 0)))
+(m6p2-plane4 20 24 20 4 #f)
+(line (gx (car p)) (gy (cadr p)) (gx (car p)) (gy (- (cadr p))) 'grey 1)
+(plot-point (car p) (cadr p) 'warm)
+(plot-point (car p) (- (cadr p)) 'cool)
+(text 245 50 (caddr p) 'centre 'small 'bold)
+(text 245 70 (cadddr p) 'centre 'small 'bold)
+(if (>= (said) 1)
+  (begin
+    (text 245 120 "x stays," 'centre 'small)
+    (text 245 136 "y changes sign" 'centre 'small 'bold)))
+```
+
+---
+
+## Across the y-axis
+
+Now fold along the y-axis instead. The point 3, 2 lands on
+negative 3, 2.
+
+Across the y-axis, left and right swap. The y-coordinate stays, and
+the x-coordinate changes to its opposite.
+
+The two points are each 3 units from the y-axis, on its two sides.
+
+```figure
+(m6p2-plane4 20 24 20 4 #f)
+(line (gx 0) (gy -4) (gx 0) (gy 4) 'warm 3)
+(line (gx 3) (gy 2) (gx -3) (gy 2) 'grey 1)
+(plot-point 3 2 'warm)
+(plot-point -3 2 'cool)
+(text 245 50 "(3, 2)" 'centre 'small 'bold)
+(text 245 70 "(-3, 2)" 'centre 'small 'bold)
+(if (>= (said) 1)
+  (begin
+    (text 245 120 "y stays," 'centre 'small)
+    (text 245 136 "x changes sign" 'centre 'small 'bold)))
+(if (>= (said) 2) (text 245 176 "3 units each" 'centre 'small))
+```
+
+---
+
+## Which one changes?
+
+Here is a slip that catches many people. Across the x-axis, the
+x-coordinate does not change!
+
+The point crosses the x-axis by moving up or down. So the up-and-down
+number, y, is the one that changes.
+
+Across the y-axis, the point moves left or right. So x is the one that
+changes.
+
+```figure
+(text 160 40 "across the x-axis:" 'centre 'body 'bold)
+(text 160 62 "x does not change!" 'centre 'small)
+(if (>= (said) 1)
+  (begin
+    (text 160 90 "the point moves up or down," 'centre 'small)
+    (text 160 108 "so y changes sign" 'centre 'small 'bold)))
+(if (>= (said) 2)
+  (begin
+    (text 160 150 "across the y-axis:" 'centre 'body 'bold)
+    (text 160 174 "the point moves left or right," 'centre 'small)
+    (text 160 192 "so x changes sign" 'centre 'small 'bold)))
+```
+
+---
+
+## Across both axes
+
+Now reflect 3, 2 across the y-axis, to negative 3, 2. Then reflect that
+point across the x-axis, to negative 3, negative 2.
+
+Both signs changed. The point went from Quadrant I to Quadrant III.
+
+The order does not matter. Across the x-axis first gives 3, negative 2.
+Then the y-axis gives negative 3, negative 2 again.
+
+```figure
+(m6p2-plane4 20 24 20 4 #f)
+(path (list (gx 3) (gy 2) (gx -3) (gy 2) (gx -3) (gy -2)) 'cool 2)
+(if (>= (said) 2) (path (list (gx 3) (gy 2) (gx 3) (gy -2) (gx -3) (gy -2)) 'warm 2))
+(plot-point 3 2 'warm)
+(plot-point -3 -2 'cool)
+(text 245 50 "(3, 2)" 'centre 'small 'bold)
+(text 245 70 "(-3, 2)" 'centre 'small)
+(text 245 90 "(-3, -2)" 'centre 'small 'bold)
+(if (>= (said) 1) (text 245 130 "I to III" 'centre 'small 'bold))
+(if (>= (said) 2)
+  (begin
+    (text 245 166 "or by (3, -2):" 'centre 'small)
+    (text 245 182 "the same end" 'centre 'small)))
+```
+
+---
+
+## The same distance
+
+In every reflection across an axis, the two points are the same
+distance from that axis.
+
+Negative 2, 4 and negative 2, negative 4 are both 4 units from the
+x-axis. The absolute values of 4 and negative 4 are both 4.
+
+So a reflection does not change how far a point is from the axis. It
+only changes the side.
+
+```figure
+(m6p2-plane4 20 24 20 4 #f)
+(line (gx -2) (gy 0) (gx -2) (gy 4) 'warm 3)
+(line (gx -2) (gy 0) (gx -2) (gy -4) 'cool 3)
+(plot-point -2 4 'warm)
+(plot-point -2 -4 'cool)
+(text 245 50 "(-2, 4)" 'centre 'small 'bold)
+(text 245 70 "(-2, -4)" 'centre 'small 'bold)
+(if (>= (said) 1)
+  (begin
+    (text 245 120 "both 4 units" 'centre 'small)
+    (text 245 136 "|4| = |-4| = 4" 'centre 'small 'bold)))
+(if (>= (said) 2) (text 245 180 "only the side" 'centre 'small))
+```
+
+---
+
+## Not a reflection
+
+Not every pair of points is a reflection across an axis. Look at 1, 4
+and 4, 1.
+
+The numbers swapped places, but no sign changed. Fold along either
+axis, and the two points do not meet.
+
+In a reflection across an axis, the numbers stay in their places. Only
+signs change.
+
+```figure
+(m6p2-plane4 20 24 20 4 #f)
+(plot-point 1 4 'warm)
+(plot-point 4 1 'cool)
+(text 245 50 "(1, 4)" 'centre 'small 'bold)
+(text 245 70 "(4, 1)" 'centre 'small 'bold)
+(if (>= (said) 1)
+  (begin
+    (text 245 120 "swapped:" 'centre 'small)
+    (text 245 136 "no reflection" 'centre 'small 'bold)))
+(if (>= (said) 2) (text 245 180 "signs only" 'centre 'small))
+```
+
+---
+
+## One more, slowly
+
+Here is one slowly. Start at negative 4, 1, in Quadrant II. Reflect it
+across the y-axis.
+
+Across the y-axis, x changes sign. Negative 4 becomes 4. The point is
+now 4, 1, in Quadrant I.
+
+Now reflect 4, 1 across the x-axis. This time y changes sign: 1 becomes
+negative 1. The point is 4, negative 1, in Quadrant IV.
+
+Compare the start and the end: negative 4, 1 and 4, negative 1. Both
+signs changed, so they are reflections across both axes.
+
+```figure
+(m6p2-plane4 20 24 20 4 #f)
+(if (>= (said) 1) (arrow (gx -4) (gy 1) (gx 3.7) (gy 1) 'cool 2))
+(if (>= (said) 2) (arrow (gx 4) (gy 1) (gx 4) (gy -0.7) 'cool 2))
+(plot-point -4 1 'warm)
+(text 245 50 "(-4, 1)  II" 'centre 'small 'bold)
+(if (>= (said) 1)
+  (begin
+    (plot-point 4 1 'cool)
+    (text 245 76 "(4, 1)  I" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (plot-point 4 -1 'warm)
+    (text 245 102 "(4, -1)  IV" 'centre 'small 'bold)))
+(if (>= (said) 3)
+  (begin
+    (text 245 150 "both signs:" 'centre 'small)
+    (text 245 166 "both axes" 'centre 'small 'bold)))
+```
+
+---
+
+## In short
+
+A reflection across a line moves each point straight across, to the
+same distance on the other side.
+
+Across the x-axis, y changes sign. Across the y-axis, x changes sign.
+
+Across both axes, both signs change.
+
+```figure
+(m6p2-plane4 20 24 20 4 #f)
+(plot-point 3 2 'warm)
+(text 245 50 "(3, 2)" 'centre 'small 'bold)
+(if (>= (said) 1)
+  (begin
+    (plot-point 3 -2 'cool)
+    (plot-point -3 2 'cool)
+    (text 245 80 "x-axis: (3, -2)" 'centre 'small)
+    (text 245 100 "y-axis: (-3, 2)" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (plot-point -3 -2 'cool)
+    (text 245 130 "both: (-3, -2)" 'centre 'small 'bold)))
+```

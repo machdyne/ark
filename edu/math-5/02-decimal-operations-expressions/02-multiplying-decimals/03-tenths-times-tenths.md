@@ -159,3 +159,254 @@ number less than 1 takes only part of the other number.
 ```
 
 So: tenths times tenths is a count of hundredths, because a tenth of a tenth is a hundredth.
+
+# Lecture
+
+## A carrot patch
+
+Pia's garden is a square, 1 meter on each side. In one corner, Pia
+plants carrots in a patch 0.3 meters wide and 0.4 meters long.
+
+What is the area of the carrot patch? For a rectangle, you multiply the
+side lengths. So you need 0.3 times 0.4.
+
+So far, one factor was always a whole number. Now both factors are
+tenths.
+
+```figure
+(still
+  (frame 50 40 150 150 'ink 2)
+  (text 125 32 "1 m" 'centre 'small)
+  (text 44 120 "1 m" 'right 'small)
+  (rect 50 40 45 60 'cool)
+  (frame 50 40 45 60 'ink 1.5)
+  (text 215 70 "carrots:" 'left 'small)
+  (text 215 90 "0.3 m wide" 'left 'small)
+  (text 215 110 "0.4 m long" 'left 'small))
+(if (>= (said) 1)
+  (begin
+    (text 215 150 "area =" 'left 'small)
+    (text 215 172 "0.3 × 0.4" 'left 'body 'bold)))
+(if (>= (said) 2) (text 160 212 "both factors are tenths" 'centre 'small))
+```
+
+---
+
+## The whole square
+
+Draw the garden as a 10 by 10 square. Each side is 1 meter, cut into 10
+tenths.
+
+So each small square is one tenth long and one tenth wide. It takes 100
+of them to fill the whole square. Each one is a hundredth of the square.
+
+```figure
+(still
+  (m5p2-times 30 30 15 0 0)
+  (text 105 202 "1 whole: 10 by 10" 'centre 'small)
+  (text 245 70 "each side:" 'centre 'small)
+  (text 245 88 "10 tenths" 'centre 'body))
+(if (>= (said) 1)
+  (begin
+    (frame 30 30 15 15 'ink 3)
+    (text 245 130 "1 small square" 'centre 'small)
+    (text 245 152 "= 0.01" 'centre 'big 'bold)))
+```
+
+---
+
+## Shade both ways
+
+Now shade 3 columns. That is 0.3 of the width.
+
+Then shade 4 rows. That is 0.4 of the height.
+
+Where the two shadings cross is the carrot patch. It is 3 columns wide
+and 4 rows tall.
+
+Count the small squares in it. 3 times 4 is 12 small squares.
+
+```figure
+(m5p2-times 30 30 15 3 (if (>= (said) 1) 4 0))
+(text 190 60 "3 columns: 0.3" 'left 'small)
+(if (>= (said) 1) (text 190 85 "4 rows: 0.4" 'left 'small))
+(if (>= (said) 2)
+  (begin
+    (frame 30 30 45 60 'ink 3)
+    (text 190 120 "the crossing" 'left 'small)))
+(if (>= (said) 3)
+  (begin
+    (text 190 160 "3 × 4 = 12" 'left 'body 'bold)
+    (text 190 180 "small squares" 'left 'small)))
+```
+
+---
+
+## Twelve hundredths
+
+Each small square is a hundredth of the whole square. So the patch is
+12 hundredths.
+
+As a decimal, 12 hundredths is 0.12. So 0.3 times 0.4 is 0.12.
+
+The carrot patch covers 0.12 square meters.
+
+```figure
+(still (m5p2-times 30 30 15 3 4))
+(text 190 70 "12 hundredths" 'left 'small)
+(if (>= (said) 1)
+  (begin
+    (text 190 110 "= 0.12" 'left 'big 'bold)
+    (text 160 212 "0.3 × 0.4 = 0.12" 'centre 'big 'bold)))
+(if (>= (said) 2)
+  (begin
+    (text 190 145 "0.12 square" 'left 'small)
+    (text 190 161 "meters" 'left 'small)))
+```
+
+---
+
+## A tenth of a tenth
+
+Why does the answer come out in hundredths? Look at one column. It is a
+tenth of the square.
+
+Now take a tenth of that column. That is just one small square.
+
+And one small square is a hundredth. So a tenth of a tenth is a
+hundredth. That is why tenths times tenths gives hundredths.
+
+```figure
+(m5p2-times 30 30 15 1 0)
+(text 190 70 "1 column:" 'left 'small)
+(text 190 90 "a tenth" 'left 'body)
+(if (>= (said) 1)
+  (begin
+    (rect 31 31 13 13 'warm)
+    (frame 30 30 15 15 'ink 2)
+    (text 190 125 "a tenth of it:" 'left 'small)
+    (text 190 145 "1 small square" 'left 'small)))
+(if (>= (said) 2) (text 160 212 "0.1 × 0.1 = 0.01" 'centre 'big 'bold))
+```
+
+---
+
+## Smaller than both
+
+Here is something surprising. The product, 0.12, is less than 0.3. It
+is also less than 0.4.
+
+With whole numbers greater than 1, multiplying makes more. But here you
+take only part of a part.
+
+The patch is only part of the 4 shaded rows. It is also only part of
+the 3 shaded columns. So it is smaller than both.
+
+```figure
+(still (m5p2-times 30 30 12 3 4))
+(text 235 60 "0.12 < 0.3" 'centre 'body 'bold)
+(text 235 85 "0.12 < 0.4" 'centre 'body 'bold)
+(if (>= (said) 1) (text 160 200 "part of a part" 'centre 'body))
+(if (>= (said) 2)
+  (begin
+    (frame 30 30 120 48 'ink 3)
+    (frame 30 30 36 120 'ink 3)
+    (text 235 130 "part of the rows" 'centre 'small)
+    (text 235 148 "and of the columns" 'centre 'small)))
+```
+
+---
+
+## A common slip
+
+Here is a slip to watch for. Someone finds 0.2 times 0.4 and
+writes 0.8.
+
+They multiplied 2 by 4 and got 8. But 8 of what? On the square, 2
+columns and 4 rows cross in 8 small squares.
+
+Those are hundredths, not tenths. So the answer is 8 hundredths, which
+is 0.08.
+
+```figure
+(still (m5p2-times 30 30 12 2 4))
+(text 235 60 "0.2 × 0.4 = 0.8 ?" 'centre 'small)
+(if (>= (said) 1) (text 235 95 "8 small squares" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (text 235 130 "8 hundredths" 'centre 'body 'bold)
+    (text 235 160 "= 0.08" 'centre 'big 'bold)))
+```
+
+---
+
+## An example, slowly
+
+Let us find 0.7 times 0.5 on the square.
+
+Shade 7 columns for 0.7, and 5 rows for 0.5.
+
+They cross in 7 times 5, or 35, small squares. That is 35 hundredths,
+so the product is 0.35.
+
+Does it make sense? Taking 0.5 of something is taking one half. And
+half of 0.7 is 0.35, so it fits.
+
+```figure
+(define a (if (>= (said) 1) 7 0))
+(define b (if (>= (said) 1) 5 0))
+(m5p2-times 30 30 12 a b)
+(text 235 50 "0.7 × 0.5" 'centre 'body 'bold)
+(if (>= (said) 1) (text 235 80 "7 columns, 5 rows" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (text 235 110 "7 × 5 = 35" 'centre 'body)
+    (text 235 130 "35 hundredths" 'centre 'small)
+    (text 235 160 "= 0.35" 'centre 'big 'bold)))
+(if (>= (said) 3) (text 160 200 "half of 0.7 is 0.35" 'centre 'body 'bold))
+```
+
+---
+
+## Full columns
+
+Sometimes the hundredths make whole tenths. Try 0.4 times 0.5.
+
+4 times 5 is 20, so the crossing is 20 small squares.
+
+But 20 hundredths fill exactly 2 columns. So 20 hundredths is 2 tenths,
+and 0.4 times 0.5 is 0.2.
+
+```figure
+(m5p2-times 20 30 12 4 5)
+(if (< (said) 2) (text 230 90 "0.4 × 0.5" 'centre 'big 'bold))
+(if (>= (said) 1) (text 80 172 "4 × 5 = 20" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (m5p2-hund 170 30 12 20 'warm)
+    (text 230 172 "2 columns: 0.2" 'centre 'small)
+    (text 160 205 "0.4 × 0.5 = 0.2" 'centre 'big 'bold)))
+```
+
+---
+
+## In short
+
+To multiply tenths by tenths, shade columns for one factor and rows for
+the other.
+
+Count the small squares where they cross. Each one is a hundredth.
+
+A tenth of a tenth is a hundredth, so the product is in hundredths.
+Next, you will try it yourself.
+
+```figure
+(still (m5p2-times 30 30 12 3 4))
+(text 235 60 "columns and rows:" 'centre 'small)
+(text 235 78 "the two factors" 'centre 'small)
+(if (>= (said) 1)
+  (begin
+    (text 235 110 "count the overlap:" 'centre 'small)
+    (text 235 128 "hundredths" 'centre 'small)))
+(if (>= (said) 2) (text 160 200 "a tenth of a tenth is a hundredth" 'centre 'small 'bold))
+```

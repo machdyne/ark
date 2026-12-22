@@ -159,3 +159,306 @@ kitchen, but not by itself: it needs a supply of work to do so.
 So: heat flows from hot to cold until thermal equilibrium, heat lost
 equals heat gained, and by the second law it never flows the other way
 by itself.
+
+# Lecture
+
+## Meeting in between
+
+Put a hot block against a cold block of the same metal and size. Heat
+flows from the hot block into the cold one. The hot one cools, and the
+cold one warms.
+
+The flow slows as the two temperatures get closer, and when they are
+equal, it stops. Objects at the same temperature, with no net heat
+flowing between them, are in thermal equilibrium.
+
+Notice where they meet: somewhere in between. The hot one does not
+cool all the way to the cold one's start, and the cold one does not
+warm all the way up.
+
+```figure
+(still
+  (graph 50 100 240 90 0 10 0 100)
+  (graph-axes 2 20 "time" "T (°C)")
+  (plot (lambda (t) (+ 50 (* 30 (exp (/ t -2))))) 'warm 2)
+  (plot (lambda (t) (- 50 (* 30 (exp (/ t -2))))) 'cool 2))
+(graph 50 100 240 90 0 10 0 100)
+(define t (min 10 (mc-mod (seconds) 12)))
+(define e (exp (/ t -2)))
+(define th (+ 50 (* 30 e)))
+(define tc (- 50 (* 30 e)))
+(rect 70 40 50 40 'warm)
+(frame 70 40 50 40 'ink 1.5)
+(rect 200 40 50 40 'cool)
+(frame 200 40 50 40 'ink 1.5)
+(text 95 34 (string-append (fmt th 0) " °C") 'centre 'small)
+(text 225 34 (string-append (fmt tc 0) " °C") 'centre 'small)
+(if (> e 0.05) (arrow 125 60 (+ 125 (* 70 e)) 60 'ink 2))
+(plot-point t th 'warm)
+(plot-point t tc 'cool)
+(if (>= (said) 1)
+  (begin
+    (line (gx 0) (gy 50) (gx 10) (gy 50) 'grey 1)
+    (text (gx 10) (- (gy 50) 6) "equilibrium" 'right 'tiny)))
+(if (>= (said) 2) (text 160 94 "they meet in between" 'centre 'small 'bold))
+```
+
+---
+
+## The particles
+
+Look closer, at the particles. Temperature measures their average
+kinetic energy. In the hot object they jiggle fast. In the cold one,
+slowly.
+
+Where the two touch, particles collide. In a collision, a fast
+particle usually gives energy to a slow one. So on average, energy
+passes from hot to cold.
+
+At equilibrium the collisions go on. But now energy passes each way
+equally, so there is no net flow, and the averages stay the same.
+
+```figure
+(still
+  (frame 40 60 120 100 'ink 1.5)
+  (frame 160 60 120 100 'ink 1.5))
+(define t (seconds))
+(define f (if (>= (said) 2) 1 (if (= (said) 1) (min 1 (/ t 8)) 0)))
+(define (dots x0 a role)
+  (for-range 0 4
+    (lambda (i)
+      (for-range 0 3
+        (lambda (j)
+          (let ((ph (+ (* 1.7 i) (* 2.3 j))))
+            (circle (+ x0 15 (* 30 i) (* a (sin (+ (* 9 t) ph))))
+                    (+ 80 (* 30 j) (* a (cos (+ (* 7 t) (* 1.3 ph))))) 4 role)))))))
+(dots 40 (- 7 (* 3 f)) 'warm)
+(dots 160 (+ 1 (* 3 f)) 'cool)
+(if (< (said) 2)
+  (begin
+    (text 100 50 "hot: fast" 'centre 'small)
+    (text 220 50 "cold: slow" 'centre 'small))
+  (text 160 50 "the same average" 'centre 'small))
+(if (= (said) 1) (text 160 190 "fast gives to slow" 'centre 'small 'bold))
+(if (>= (said) 2) (text 160 190 "equal: no net flow" 'centre 'small 'bold))
+```
+
+---
+
+## Heat lost, heat gained
+
+Now count the energy. Put the pair in a well-closed foam cup, so no
+heat gets in or out.
+
+Then energy is conserved. Every joule the hot object loses, the cold
+object gains: heat lost equals heat gained.
+
+Each side is m c times a temperature change:
+$m_1 c_1 (T_1 - T) = m_2 c_2 (T - T_2)$, where T is the final
+temperature.
+
+```say
+(say "Each side is m c times a temperature change: m one c one, times T one minus T, equals m two c two, times T minus T two. Here T is the final temperature.")
+```
+
+Write each change as a positive number: the hot object's start minus
+the end, and the cold object's end minus the start.
+
+```figure
+(still
+  (path '(90 80 110 190 210 190 230 80) 'ink 2)
+  (line 86 78 234 78 'ink 3)
+  (line 100 112 220 112 'cool 1)
+  (rect 112 100 8 70 'grey))
+(if (>= (said) 1) (text 160 40 "heat lost = heat gained" 'centre 'small 'bold))
+(if (>= (said) 2) (math 160 66 "m_1 c_1 (T_1 - T) = m_2 c_2 (T - T_2)" 16))
+(text 160 214 (if (>= (said) 3) "changes: T1 - T and T - T2" "closed: no heat in or out") 'centre 'small)
+```
+
+---
+
+## Where in between?
+
+If the two are the same material and the same mass, they meet exactly
+halfway. A kilogram of water at 80 degrees and a kilogram at 20 end at
+50.
+
+If not, the end is pulled toward the one with more m c. Two kilograms
+of water at 70 degrees and half a kilogram at 20 end at 60, much
+nearer the bigger one.
+
+It works like a balance. The final temperature is an average of the
+two starting temperatures, weighted by m c.
+
+```figure
+(still (number-line 40 280 170 0 100 10 20))
+(define (tx v) (+ 40 (* 2.4 v)))
+(define (blk v s lab)
+  (rect (- (tx v) (/ s 2)) (- 120 s) s s 'grey)
+  (frame (- (tx v) (/ s 2)) (- 120 s) s s 'ink 1.5)
+  (text (tx v) (- 114 s) lab 'centre 'tiny))
+(define (pivot v)
+  (poly (list (tx v) 122 (- (tx v) 8) 138 (+ (tx v) 8) 138) 'ink)
+  (text (tx v) 154 "T" 'centre 'small 'bold))
+(if (= (said) 0)
+  (begin
+    (line (tx 20) 121 (tx 80) 121 'ink 3)
+    (blk 20 20 "1 kg")
+    (blk 80 20 "1 kg")
+    (pivot 50)
+    (text 160 44 "same mass, same material: halfway" 'centre 'small)))
+(if (>= (said) 1)
+  (begin
+    (line (tx 20) 121 (tx 70) 121 'ink 3)
+    (blk 20 14 "0.5 kg")
+    (blk 70 28 "2 kg")
+    (pivot 60)
+    (text 160 44 "more m c pulls T its way" 'centre 'small)))
+(if (>= (said) 2) (text 160 212 "T: an average weighted by m c" 'centre 'small 'bold))
+```
+
+---
+
+## Iron into water
+
+Now drop half a kilogram of iron at 90 degrees into 1 kilogram of
+water at 20.
+
+Iron's c is 452, and water's is 4,186. So the iron's m c is only 226,
+against the water's 4,186. The water wins the balance by far.
+
+The end is about 23.6 degrees. The iron falls about 66 degrees, while
+the water rises less than 4. Yet each change is the same energy, about
+15,000 joules.
+
+```figure
+(still
+  (frame 90 40 20 150 'ink 1.5)
+  (frame 210 40 20 150 'ink 1.5)
+  (text 100 206 "iron, 0.5 kg" 'centre 'small)
+  (text 220 206 "water, 1 kg" 'centre 'small))
+(define t (if (>= (said) 2) (min 10 (mc-mod (seconds) 12)) 0))
+(define e (exp (/ t -2)))
+(define ti (+ 23.6 (* 66.4 e)))
+(define tw (- 23.6 (* 3.6 e)))
+(rect 92 (- 190 (* 1.5 ti)) 16 (* 1.5 ti) 'warm)
+(rect 212 (- 190 (* 1.5 tw)) 16 (* 1.5 tw) 'cool)
+(text 116 (- 194 (* 1.5 ti)) (string-append (fmt ti 1) " °C") 'small)
+(text 236 (- 194 (* 1.5 tw)) (string-append (fmt tw 1) " °C") 'small)
+(if (>= (said) 1) (text 300 40 "m c: 226 vs 4,186" 'right 'small 'bold))
+(if (>= (said) 2) (text 300 60 "about 15,000 J each" 'right 'small))
+```
+
+---
+
+## An example, slowly
+
+You pour 0.5 kilograms of water at 90 degrees into 1.0 kilogram of
+water at 20, in a foam cup. What is the final temperature?
+
+Both are water, so c cancels. Heat lost equals heat gained: 0.5 times
+90 minus T, equals 1.0 times T minus 20.
+
+Multiply out: 45 minus 0.5 T equals T minus 20. Add 0.5 T and 20 to
+both sides: 65 equals 1.5 T.
+
+So T is 65 over 1.5, about 43.3 degrees. Check it: that is between 20
+and 90, and nearer 20, where there is more water.
+
+```figure
+(still
+  (number-line 40 280 196 0 100 10 20)
+  (nl-mark 20 'cool "20")
+  (nl-mark 90 'warm "90"))
+(text 24 34 "0.5 kg at 90 °C + 1.0 kg at 20 °C" 'small)
+(if (>= (said) 1) (text 24 62 "0.5 (90 - T) = 1.0 (T - 20)" 'body))
+(if (>= (said) 2)
+  (begin
+    (text 24 90 "45 - 0.5 T = T - 20" 'body)
+    (text 24 114 "65 = 1.5 T" 'body)))
+(if (>= (said) 3)
+  (begin
+    (text 24 144 "T = 65 / 1.5 = 43.3 °C" 'body 'bold)
+    (nl-mark 43.3 'ink "T")))
+```
+
+---
+
+## Only one way
+
+Every time, heat flowed from hot to cold. Nobody has ever seen it go
+the other way by itself: a cool spoon in hot soup getting colder,
+while the soup gets hotter.
+
+This is a law of nature, the second law of thermodynamics: heat never
+flows by itself from a colder object to a hotter one.
+
+Energy would be conserved either way. The second law is a separate
+rule. It says which way things go.
+
+```figure
+(still
+  (rect 40 80 70 50 'warm)
+  (frame 40 80 70 50 'ink 1.5)
+  (text 75 150 "hot" 'centre 'small)
+  (rect 210 80 70 50 'cool)
+  (frame 210 80 70 50 'ink 1.5)
+  (text 245 150 "cold" 'centre 'small)
+  (arrow 115 92 205 92 'ink 2.5)
+  (text 160 84 "by itself" 'centre 'small))
+(arrow 205 120 115 120 'grey 2)
+(line 150 110 170 130 'bad 2.5)
+(line 150 130 170 110 'bad 2.5)
+(text 160 146 "never by itself" 'centre 'small 'bold)
+(if (>= (said) 1) (text 160 190 "second law of thermodynamics" 'centre 'small 'bold))
+(if (>= (said) 2) (text 160 212 "energy is conserved either way" 'centre 'small))
+```
+
+---
+
+## The refrigerator
+
+A refrigerator does move energy from its cold inside to the warmer
+kitchen. But not by itself: it uses work, from electricity, to pump
+the energy out.
+
+That is why the back of a refrigerator feels warm. It gives the
+kitchen the energy taken from inside, plus the work it used.
+
+So leaving its door open does not cool the kitchen. Over time, it
+warms it a little.
+
+```figure
+(still
+  (frame 60 50 90 150 'ink 2)
+  (line 60 110 150 110 'ink 1)
+  (text 105 84 "cold" 'centre 'small)
+  (path '(158 60 168 75 158 90 168 105 158 120 168 135 158 150 168 165) 'ink 1.5))
+(define p (mc-mod (* 40 (seconds)) 60))
+(arrow (+ 110 (* 0.5 p)) 84 (+ 130 (* 0.5 p)) 84 'cool 2)
+(arrow (+ 175 p) 120 (+ 195 p) 120 'warm 2.5)
+(text 205 106 "heat out" 'centre 'small)
+(arrow 260 184 155 184 'ink 1.5)
+(text 300 176 "work in" 'right 'small)
+(if (>= (said) 1) (text 300 40 "the back: warm" 'right 'small 'bold))
+(if (>= (said) 2) (text 160 214 "door open: the kitchen warms" 'centre 'small 'bold))
+```
+
+---
+
+## In short
+
+Heat flows from hot to cold until the two reach the same temperature:
+thermal equilibrium.
+
+In a closed cup, heat lost equals heat gained, so the final temperature
+is an average weighted by m c.
+
+And by the second law, heat never flows by itself from colder to
+hotter. Next, you practice.
+
+```figure
+(still (text 160 50 "hot to cold, until equal" 'centre 'body 'bold))
+(if (>= (said) 1) (text 160 110 "heat lost = heat gained" 'centre 'body))
+(if (>= (said) 2) (text 160 170 "never cold to hot by itself" 'centre 'body 'bold))
+```

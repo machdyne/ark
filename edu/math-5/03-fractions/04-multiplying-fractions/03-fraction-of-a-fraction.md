@@ -152,3 +152,230 @@ $$ (2/3) * (4/5) = 8/15 $$
 
 To find a fraction of a fraction, cut a square both ways: the product
 is the parts where they cross, out of all the parts.
+
+# Lecture
+
+## Half of a third
+
+Last time, you found a fraction of a whole number, like three fourths
+of ten. Now the number you start with is a fraction too.
+
+A square pan of cornbread is cut into three equal rows. One row is
+left. That is one third of the pan.
+
+You eat half of that row. What part of the whole pan do you eat?
+
+```figure
+(still
+  (m5p3-area 70 40 140 140 0 1 1 3)
+  (math 45 70 "1/3" 18))
+(if (>= (said) 1) (text 258 68 "1 row left" 'centre 'small))
+(if (>= (said) 2) (text 160 210 "half of 1/3 of the pan?" 'centre 'body 'bold))
+```
+
+---
+
+## Cut the other way
+
+Cut the pan into two equal columns. Now the row of one third is split in
+half.
+
+Half of the row is one small part. It is where the shaded column and
+the shaded row cross.
+
+Count all the small parts in the pan. Two columns times three rows
+makes six parts.
+
+So half of one third is one sixth of the pan.
+
+```figure
+(still
+  (m5p3-area 70 40 140 140 1 2 1 3)
+  (math 45 70 "1/3" 18)
+  (math 105 32 "1/2" 18))
+(if (>= (said) 1) (text 265 68 "1 part" 'centre 'small 'bold))
+(if (>= (said) 2) (text 265 120 "2 x 3 = 6" 'centre 'small))
+(if (>= (said) 3) (math 160 210 "(1/2) * (1/3) = 1/6" 18))
+```
+
+---
+
+## "Of" still means times
+
+You know that "of" with a fraction means times. That stays true here.
+
+So half of one third is one half times one third. It equals one sixth.
+
+Look at the answer. One sixth is smaller than one third. Half of a
+piece is always less than the piece.
+
+```figure
+(still (math 160 60 "(1/2) * (1/3) = 1/6" 24))
+(if (>= (said) 2)
+  (begin
+    (frac-bar-at 80 110 200 22 3 1 'cool)
+    (math 50 126 "1/3" 18)
+    (frac-bar-at 80 150 200 22 6 1 'warm)
+    (math 50 166 "1/6" 18)
+    (text 160 210 "half of a piece is less" 'centre 'body 'bold)))
+```
+
+---
+
+## More than one part
+
+Now find two thirds of four fifths. Start with the second fraction. Cut
+the square into five rows, and shade four of them.
+
+Now take two thirds of that. Cut the square into three columns, and
+take two of them.
+
+The columns and the rows cross in two times four parts. That is eight
+parts.
+
+The whole square has three times five parts. That is fifteen.
+
+So two thirds of four fifths is eight fifteenths.
+
+```figure
+(define a (if (>= (said) 1) 2 0))
+(define b (if (>= (said) 1) 3 1))
+(m5p3-area 70 40 140 140 a b 4 5)
+(math 45 100 "4/5" 18)
+(if (>= (said) 1) (math 117 32 "2/3" 18))
+(if (>= (said) 2) (text 258 90 "2 x 4 = 8" 'centre 'small))
+(if (>= (said) 3) (text 258 120 "3 x 5 = 15" 'centre 'small))
+(if (>= (said) 4) (math 160 210 "(2/3) * (4/5) = 8/15" 18))
+```
+
+---
+
+## One column at a time
+
+Watch what happens as you take more columns. Each column crosses four
+shaded parts.
+
+One column gives four fifteenths. Two columns give eight fifteenths.
+All three give twelve fifteenths.
+
+Twelve fifteenths is just four fifths. Three thirds of something is all
+of it.
+
+```figure
+(define a (cond ((= (said) 0) 1) ((= (said) 1) (+ 1 (modulo (floor (/ (seconds) 1.5)) 3))) (else 3)))
+(m5p3-area 70 40 140 140 a 3 4 5)
+(math 45 100 "4/5" 18)
+(text 265 90 (string-append (fmt (* 4 a) 0) " of 15") 'centre 'body 'bold)
+(math 160 210 (string-append "(" (m5p3-s a 3) ") * (4/5) = " (m5p3-s (* 4 a) 15)) 18)
+(if (>= (said) 2) (math 258 140 "12/15 = 4/5" 16))
+```
+
+---
+
+## Do not add
+
+A common slip is to add the tops and the bottoms. Then half of one
+fourth would be two sixths.
+
+But two sixths is one third. That is more than one fourth! Half of a
+piece cannot be bigger than the piece.
+
+Count the parts instead. Two columns and four rows make eight parts,
+and they cross in one. Half of one fourth is one eighth.
+
+```figure
+(still
+  (math 160 40 "(1/2) * (1/4)" 20)
+  (math 90 110 "2/6" 26)
+  (line 65 80 115 125 'bad 2)
+  (line 65 125 115 80 'bad 2))
+(if (>= (said) 1)
+  (begin
+    (math 90 170 "2/6 = 1/3" 18)
+    (text 90 200 "more than 1/4!" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (m5p3-area 190 60 100 100 1 2 1 4)
+    (math 240 195 "1/8" 22)))
+```
+
+---
+
+## One example, slowly
+
+Two fifths of a garden grows vegetables. Carrots fill three fourths of
+the vegetable part. What part of the whole garden is carrots?
+
+Carrots are three fourths of two fifths. So find three fourths times
+two fifths.
+
+Cut the square into five rows, and shade two. That is the vegetable
+part.
+
+Cut it into four columns, and take three. They cross in three times
+two parts: six parts.
+
+The square has four times five parts: twenty. So carrots fill six
+twentieths of the garden.
+
+Check: carrots are only part of the vegetables. Six twentieths is less
+than two fifths, which is eight twentieths.
+
+```figure
+(define c (if (>= (said) 2) 2 0))
+(define d (if (>= (said) 2) 5 1))
+(define a (if (>= (said) 3) 3 0))
+(define b (if (>= (said) 3) 4 1))
+(m5p3-area 60 30 140 140 a b c d)
+(if (>= (said) 2) (math 36 62 "2/5" 18))
+(if (>= (said) 3) (text 255 80 "3 x 2 = 6" 'centre 'small))
+(if (>= (said) 4) (text 255 110 "4 x 5 = 20" 'centre 'small))
+(if (>= (said) 5) (math 255 150 "6/20 < 8/20" 16))
+(if (>= (said) 1)
+  (math 160 206 (if (>= (said) 4) "(3/4) * (2/5) = 6/20" "(3/4) * (2/5)") 18))
+```
+
+---
+
+## In the kitchen
+
+You use this when you make less of a recipe. Say a recipe needs one
+half cup of milk.
+
+You make only half of the recipe. So you need one half of one half cup.
+
+Two columns and two rows make four parts. They cross in one. You need
+one fourth of a cup.
+
+```figure
+(still (text 160 30 "1/2 cup of milk" 'centre 'body))
+(define a (if (>= (said) 1) 1 0))
+(define b (if (>= (said) 1) 2 1))
+(m5p3-area 100 45 120 120 a b 1 2)
+(if (>= (said) 1) (text 160 185 "half of the recipe" 'centre 'small))
+(if (>= (said) 2) (math 160 210 "(1/2) * (1/2) = 1/4" 18))
+```
+
+---
+
+## In short
+
+To find a fraction of a fraction, draw a square. Show one fraction with
+rows, and the other with columns.
+
+Count the parts where they cross. That is the numerator.
+
+Count all the parts in the square. That is the denominator. Next, you
+will try some yourself.
+
+```figure
+(still
+  (m5p3-area 70 40 140 140 2 3 4 5)
+  (math 45 100 "4/5" 18)
+  (math 117 32 "2/3" 18))
+(if (>= (said) 1) (text 265 90 "cross: 8" 'centre 'small 'bold))
+(if (>= (said) 2)
+  (begin
+    (text 265 120 "all: 15" 'centre 'small)
+    (math 160 210 "(2/3) * (4/5) = 8/15" 18)))
+```

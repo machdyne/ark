@@ -162,3 +162,309 @@ Now you finish one.
 ---
 
 So by Newton's first law, an object in equilibrium, with no net force, keeps its velocity, at rest or moving, and its inertia resists any change.
+
+# Lecture
+
+## Push, then let go
+
+Push a heavy box across the floor, and it moves. Stop pushing, and it
+soon stops.
+
+So it seems that moving things need a force to keep them going. For a
+long time, many people believed exactly that.
+
+But look again. The box does not stop by itself. The floor rubs
+against it as it slides. That rubbing is friction, a force, and it
+points backward.
+
+```figure
+(still (line 20 150 300 150 'ink 2))
+(define t (mc-mod (seconds) 7))
+(define s (min 1.5 (- t 3)))
+(define x (if (< t 3) (+ 40 (* 30 t)) (+ 130 (* 30 s) (* -10 s s))))
+(rect x 118 32 32 'paper)
+(frame x 118 32 32 'ink 2)
+(if (< t 3)
+  (begin
+    (arrow (- x 40) 134 x 134 'ink 2.5)
+    (text (- x 20) 126 "push" 'centre 'tiny)))
+(text 160 50
+  (if (= (said) 0) "push, then let go"
+    (if (= (said) 1) "motion needs a force?" "no: friction stops it"))
+  'centre 'body 'bold)
+(if (and (>= (said) 2) (>= t 3) (< t 4.5))
+  (begin
+    (arrow (+ x 24) 162 (- x 6) 162 'warm 2.5)
+    (text (+ x 9) 180 "friction" 'centre 'small)))
+```
+
+---
+
+## Take the friction away
+
+Now slide three things off with the same speed: a box on carpet, a box
+on a smooth floor, and a puck on ice.
+
+The less friction, the farther each one goes before it stops. The puck
+glides a long way.
+
+Now imagine a surface with no friction at all, and no air. What would
+stop the puck? Nothing. It would slide on and on, at the same speed.
+
+```figure
+(still
+  (line 20 80 300 80 'ink 1.5)
+  (line 20 140 300 140 'ink 1.5)
+  (line 20 200 300 200 'ink 1.5)
+  (text 24 58 "carpet" 'small)
+  (text 24 118 "smooth floor" 'small)
+  (text 24 178 "ice" 'small))
+(define t (mc-mod (seconds) 8))
+(define (slide y a)
+  (let* ((tc (min t (/ 60 a))) (x (+ 40 (* 60 tc) (* -0.5 a tc tc))))
+    (rect x (- y 16) 16 16 'grey)
+    (frame x (- y 16) 16 16 'ink 1)))
+(slide 80 60)
+(slide 140 20)
+(if (>= (said) 2)
+  (let ((x (+ 40 (mc-mod (* 60 (seconds)) 240))))
+    (rect x 184 16 16 'grey)
+    (frame x 184 16 16 'ink 1)
+    (text 296 178 "no friction: on and on" 'right 'small 'bold))
+  (slide 200 8))
+(if (>= (said) 1) (text 160 36 "less friction: farther" 'centre 'small 'bold))
+```
+
+---
+
+## Galileo's ramps
+
+In the 1600s, Galileo Galilei reasoned about this with ramps.
+Let a ball roll down one ramp and up another. Without friction, it
+climbs back to the height it started from.
+
+Make the second ramp less steep. The ball still climbs to the same
+height, but it rolls farther to get there.
+
+Now lay the second ramp flat. The ball can never get back up to its
+starting height. So, Galileo argued, it would roll on forever.
+
+```figure
+(still
+  (line 30 60 110 180 'ink 2)
+  (line 20 60 300 60 'grey 1)
+  (text 160 52 "start height" 'centre 'tiny))
+(define ph (if (>= (said) 2) 2 (if (>= (said) 1) 1 0)))
+(define ex (if (= ph 0) 190 (if (= ph 1) 290 300)))
+(define ey (if (= ph 2) 180 60))
+(define T2 (if (= ph 0) 1.5 2.25))
+(define cyc (if (= ph 2) 2.45 (+ 2.5 T2)))
+(define t (mc-mod (seconds) cyc))
+(define t2 (- t 1.5))
+(define f (- 1 (min 1 (/ t2 T2))))
+(define u (if (< t 1.5) (* (/ t 1.5) (/ t 1.5)) (- 1 (* f f))))
+(define bx (if (< t 1.5) (lerp 30 110 u) (if (= ph 2) (min 290 (+ 110 (* 192 t2))) (lerp 110 ex u))))
+(define by (if (< t 1.5) (lerp 60 180 u) (if (= ph 2) 180 (lerp 180 ey u))))
+(line 110 180 ex ey 'ink 2)
+(circle bx (- by 6) 6 'warm)
+(ring bx (- by 6) 6 'ink 1)
+(text 160 36
+  (if (= ph 0) "down, then up to the same height"
+    (if (= ph 1) "gentler: farther, same height" "flat: it never stops"))
+  'centre 'small 'bold)
+```
+
+---
+
+## Newton's first law
+
+In 1687, Isaac Newton made this the first of his laws of motion.
+
+An object at rest stays at rest, and a moving object keeps moving at
+the same speed in a straight line, unless a net force acts on it.
+
+So a force is not needed to keep something moving. A force is needed
+to change its velocity: to start it, stop it, speed it up, slow it
+down, or turn it.
+
+```figure
+(still
+  (text 160 40 "Newton's first law, 1687" 'centre 'body 'bold)
+  (line 20 205 300 205 'ink 1.5))
+(define x (+ 40 (mc-mod (* 50 (seconds)) 240)))
+(rect x 193 20 12 'ink)
+(if (>= (said) 1)
+  (begin
+    (text 160 74 "at rest: stays at rest" 'centre 'small)
+    (text 160 94 "moving: same speed, straight line" 'centre 'small)
+    (text 160 114 "unless a net force acts" 'centre 'small 'bold)))
+(if (>= (said) 2)
+  (begin
+    (text 160 148 "a force changes velocity:" 'centre 'small)
+    (text 160 168 "start, stop, faster, slower, turn" 'centre 'small 'bold)))
+```
+
+---
+
+## Turning is a change too
+
+Velocity has a direction. So a change of direction is a change of
+velocity, even at a steady speed.
+
+Swing a puck around on a string, on smooth ice. The string pulls it
+toward the middle, and that pull keeps it turning.
+
+Now cut the string. With no net force left, the puck goes straight on,
+in the direction it was moving at that moment. It does not keep
+curving.
+
+```figure
+(still
+  (ring 120 120 60 'grey 1)
+  (circle 120 120 3 'ink))
+(define t (if (>= (said) 2) (mc-mod (seconds) 6.5) (seconds)))
+(define cut (and (>= (said) 2) (>= t 4)))
+(define th (if (>= (said) 2) (+ (/ pi -2) (* 1.5 (- (min t 4) 4))) (* 1.5 t)))
+(define px (if cut (+ 120 (* 90 (- t 4))) (+ 120 (* 60 (cos th)))))
+(define py (if cut 180 (- 120 (* 60 (sin th)))))
+(if (not cut) (line 120 120 px py 'ink 1))
+(if (and (>= (said) 1) (not cut))
+  (arrow px py (+ px (* 0.4 (- 120 px))) (+ py (* 0.4 (- 120 py))) 'warm 2))
+(if (< px 290)
+  (begin
+    (circle px py 7 'grey)
+    (ring px py 7 'ink 1)))
+(text 300 40 (if (= (said) 0) "turning: velocity changes" "the string pulls inward") 'right 'small)
+(if (>= (said) 2) (text 300 60 "cut: straight on" 'right 'small 'bold))
+```
+
+---
+
+## Inertia
+
+The tendency of an object to keep its velocity has a name: inertia.
+The more mass something has, the more inertia it has, and the harder
+its velocity is to change.
+
+You feel your own inertia in a car. When the car brakes hard, it slows
+down, but your body keeps moving forward, until the seat belt pulls on
+you.
+
+That is what a seat belt is for. Without one, you would keep going
+until something else stopped you, like the dashboard or the
+windshield. Always wear it.
+
+```figure
+(still
+  (line 20 170 300 170 'ink 1.5)
+  (text 160 50 "inertia: it keeps its velocity" 'centre 'small 'bold))
+(define t (mc-mod (seconds) 5))
+(define tau (clamp (- t 2) 0 1))
+(define cx (if (< t 2) (+ 40 (* 60 t)) (+ 160 (* 60 tau) (* -30 tau tau))))
+(define off (if (< t 2) 0 (min 8 (* 30 tau tau))))
+(rect cx 130 90 28 'paper)
+(frame cx 130 90 28 'ink 2)
+(frame (+ cx 10) 112 50 18 'ink 1.5)
+(circle (+ cx 18) 162 8 'ink)
+(circle (+ cx 72) 162 8 'ink)
+(circle (+ cx 32 off) 121 5 'grey)
+(text 160 70 (if (= (said) 0) "more mass: more inertia" "the car brakes; you keep going") 'centre 'small)
+(if (>= (said) 2)
+  (begin
+    (line (+ cx 26) 116 (+ cx 44) 134 'warm 2)
+    (text 160 204 "the belt stops you: wear it" 'centre 'small 'bold)))
+```
+
+---
+
+## Equilibrium
+
+When the net force on an object is zero, we say it is in equilibrium.
+By the first law, its velocity does not change.
+
+A book resting on a table is in equilibrium. So is a car driving at a
+steady 25 meters per second, on a straight, level road.
+
+The road pushes the car forward through its wheels. The air pushes
+back just as hard. If the forward push were bigger, the car would
+speed up.
+
+A common mistake is to think a moving car needs a net forward force to
+keep going. It does not. A net force would change its speed.
+
+```figure
+(still
+  (mc-fbd 160 95 1.6 '((270 30 "Earth") (90 30 "road: up") (0 22 "road: forward") (180 22 "air")))
+  (line 20 205 300 205 'ink 1.5))
+(text 24 40 "net force 0" 'small 'bold)
+(if (>= (said) 1)
+  (begin
+    (mc-cart (+ 40 (mc-mod (* 50 (seconds)) 220)) 205 'grey)
+    (text 300 176 "steady 25 m/s" 'right 'small)))
+(if (>= (said) 2) (text 24 60 "forward = back" 'small))
+(if (>= (said) 3) (text 24 176 "no net force needed" 'small 'bold))
+```
+
+---
+
+## An example, slowly
+
+A sled is pulled across snow at a steady 3 meters per second. The rope
+pulls forward with 80 newtons. How big is the friction from the snow?
+
+A steady speed in a straight line means equilibrium. So the net force
+is zero, and the forces along the snow must balance.
+
+So friction is 80 newtons, backward. Not zero: with no friction, the
+80 newton pull would make the sled speed up.
+
+Now pull with 100 newtons, and say friction stays at 80. The net force
+is 20 newtons forward, and the sled speeds up. Newton's second law will
+tell you by how much.
+
+```figure
+(still (line 20 150 300 150 'ink 2))
+(define t (seconds))
+(define x (if (>= (said) 3)
+  (let ((u (mc-mod t 4))) (+ 40 (* 20 u) (* 5 u u)))
+  (+ 40 (mc-mod (* 40 t) 150))))
+(rect x 126 40 16 'grey)
+(frame x 126 40 16 'ink 1.5)
+(line x 146 (+ x 44) 146 'ink 2)
+(arrow (+ x 44) 110 (+ x 84) 110 'ink 2.5)
+(text (+ x 64) 102 (if (>= (said) 3) "100 N" "80 N") 'centre 'small)
+(arrow (+ x 20) 166 (- x 20) 166 'warm 2.5)
+(text x 184 (if (>= (said) 2) "friction: 80 N" "friction: ?") 'left 'small)
+(text 24 40 "steady 3 m/s, rope 80 N" 'small)
+(if (>= (said) 1) (text 24 60 "steady: net force 0" 'small))
+(if (= (said) 2) (text 24 80 "friction = 80 N, backward" 'small 'bold))
+(if (>= (said) 3) (text 24 80 "pull 100 N: net 20 N forward" 'small 'bold))
+```
+
+---
+
+## In short
+
+With no net force, an object keeps its velocity: at rest, or moving
+at a steady speed in a straight line.
+
+A force is needed to change velocity, not to keep it. Inertia is the
+tendency to keep it, and it grows with mass.
+
+When the forces balance, the object is in equilibrium. Next, you
+practice.
+
+```figure
+(still (text 160 50 "no net force:" 'centre 'big 'bold))
+(text 160 80 "velocity stays the same" 'centre 'body)
+(if (>= (said) 1)
+  (begin
+    (text 160 120 "a force changes velocity" 'centre 'body)
+    (text 160 144 "inertia grows with mass" 'centre 'body)))
+(if (>= (said) 2) (text 160 190 "balanced: equilibrium" 'centre 'body 'bold))
+```
+
+```sources
+(source "Isaac Newton, Principia (1687), Axioms, or Laws of Motion: Law I")
+(source "Galileo Galilei, Dialogue Concerning the Two Chief World Systems (1632)")
+```

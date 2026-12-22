@@ -150,3 +150,263 @@ Inside any pair, use the order of operations as usual. In
 ```
 
 So: work from the innermost pair outward, parentheses, then brackets, then braces, with the usual order inside each pair.
+
+# Lecture
+
+## Pairs inside pairs
+
+In the last lesson, parentheses told you what to do first. But
+sometimes one group sits inside another group.
+
+Then you get one pair of parentheses inside another. At the end, two
+closing marks stand side by side. It is hard to see which marks belong
+together.
+
+So the outer pair gets a new shape.
+
+```figure
+(still (text 160 60 "2 × (3 + (4 - 1))" 'centre 'big 'bold))
+(if (>= (said) 1)
+  (begin
+    (frame 223 40 24 28 'ink 2)
+    (text 160 100 "which pairs go together?" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (text 160 160 "2 × [3 + (4 - 1)]" 'centre 'big 'bold)
+    (text 160 185 "the outer pair: a new shape" 'centre 'small)))
+```
+
+---
+
+## Brackets
+
+The new shape is square brackets. They group numbers just as
+parentheses do.
+
+Now the expression reads 2 times a group in brackets. Inside the
+brackets is 3 plus another group in parentheses: 4 minus 1.
+
+You can see at once which marks belong together. The small pair sits
+inside the big pair.
+
+```figure
+(still
+  (text 100 60 "[  ]" 'centre 'big 'bold)
+  (text 100 85 "brackets" 'centre 'small)
+  (text 220 60 "(  )" 'centre 'big 'bold)
+  (text 220 85 "parentheses" 'centre 'small))
+(if (>= (said) 1) (text 160 140 "2 × [3 + (4 - 1)]" 'centre 'big 'bold))
+(if (>= (said) 2)
+  (begin
+    (frame 163 120 74 26 'ink 2)
+    (frame 110 116 140 34 'ink 2)
+    (text 160 185 "a small pair inside a big pair" 'centre 'small)))
+```
+
+---
+
+## From the inside out
+
+To evaluate it, start with the innermost pair. That is the pair with
+no other pair inside it: the parentheses.
+
+Inside them, 4 minus 1 is 3. Now the brackets hold 3 plus 3.
+
+Next, work the brackets: 3 plus 3 is 6.
+
+Last, 2 times 6 is 12. The value is 12.
+
+```figure
+(still (text 160 45 "2 × [3 + (4 - 1)]" 'centre 'big 'bold))
+(if (= (said) 0) (frame 163 25 74 26 'ink 2))
+(if (>= (said) 1)
+  (begin
+    (arrow 160 55 160 75 'ink 1)
+    (text 160 95 "2 × [3 + 3]" 'centre 'big)))
+(if (>= (said) 2)
+  (begin
+    (arrow 160 105 160 125 'ink 1)
+    (text 160 145 "2 × 6" 'centre 'big)))
+(if (>= (said) 3)
+  (begin
+    (arrow 160 155 160 175 'ink 1)
+    (text 160 195 "12" 'centre 'big 'bold)))
+```
+
+---
+
+## Braces
+
+Sometimes there is a third layer. Then the outside pair gets curly
+braces.
+
+The usual order, from inside to outside, is parentheses, then brackets,
+then braces.
+
+All three group in the same way. Their shapes just make the layers easy
+to see.
+
+```figure
+(still
+  (text 60 70 "( )" 'centre 'big 'bold)
+  (text 160 70 "[ ]" 'centre 'big 'bold)
+  (text 260 70 "{ }" 'centre 'big 'bold)
+  (text 60 95 "parentheses" 'centre 'small)
+  (text 160 95 "brackets" 'centre 'small)
+  (text 260 95 "braces" 'centre 'small 'bold))
+(if (>= (said) 1)
+  (begin
+    (arrow 60 130 260 130 'ink 1.5)
+    (text 60 150 "inside" 'centre 'small)
+    (text 260 150 "outside" 'centre 'small)))
+(if (>= (said) 2) (text 160 195 "all three group the same way" 'centre 'small 'bold))
+```
+
+---
+
+## Three layers
+
+Here is an expression with all three layers. After the braces, it
+divides by 3.
+
+Parentheses first: 3 plus 4 is 7.
+
+Then the brackets: 2 times 7 is 14.
+
+Then the braces: 20 minus 14 is 6.
+
+Last, divide: 6 divided by 3 is 2.
+
+```figure
+(still (text 160 40 "{20 - [2 × (3 + 4)]} ÷ 3" 'centre 'big 'bold))
+(if (>= (said) 1) (text 160 80 "{20 - [2 × 7]} ÷ 3" 'centre 'big))
+(if (>= (said) 2) (text 160 120 "{20 - 14} ÷ 3" 'centre 'big))
+(if (>= (said) 3) (text 160 160 "6 ÷ 3" 'centre 'big))
+(if (>= (said) 4) (text 160 200 "2" 'centre 'big 'bold))
+```
+
+---
+
+## The usual order inside
+
+Inside any pair, the usual order of operations still holds.
+
+Look at 8 plus 2 times 3, in brackets, then divided by 7. Inside the
+brackets, multiply first: 2 times 3 is 6.
+
+Then add: 8 plus 6 is 14. Last, 14 divided by 7 is 2.
+
+```figure
+(still (text 160 50 "[8 + 2 × 3] ÷ 7" 'centre 'big 'bold))
+(text 160 80 "inside: × and ÷ before + and -" 'centre 'small)
+(if (>= (said) 1) (text 160 115 "[8 + 6] ÷ 7" 'centre 'big))
+(if (>= (said) 2)
+  (begin
+    (text 160 160 "14 ÷ 7" 'centre 'big)
+    (text 160 205 "2" 'centre 'big 'bold)))
+```
+
+---
+
+## A common slip
+
+Here is a slip to watch for. Look at 3 times a group in brackets: 10
+minus the group 2 plus 5.
+
+Some people skip the grouping marks and go left to right. 3 times 10 is
+30, minus 2 is 28, plus 5 is 33.
+
+But the marks come first. 2 plus 5 is 7. Then 10 minus 7 is 3. Then 3
+times 3 is 9.
+
+So always find the innermost pair first.
+
+```figure
+(still (text 160 40 "3 × [10 - (2 + 5)]" 'centre 'big 'bold))
+(if (>= (said) 1) (text 160 80 "30 - 2 + 5 = 33 ?" 'centre 'body))
+(if (>= (said) 2)
+  (begin
+    (line 84 74 236 74 'ink 2)
+    (text 160 115 "2 + 5 = 7" 'centre 'body)
+    (text 160 140 "10 - 7 = 3" 'centre 'body)
+    (text 160 175 "3 × 3 = 9" 'centre 'big 'bold)))
+(if (>= (said) 3) (text 160 210 "innermost pair first" 'centre 'body))
+```
+
+---
+
+## An example, slowly
+
+Let us evaluate this one. It is 2 times a group in braces. Inside the
+braces is 1 plus a group in brackets. Inside the brackets is 3 times
+the group 5 minus 1.
+
+Parentheses: 5 minus 1 is 4.
+
+Brackets: 3 times 4 is 12.
+
+Braces: 1 plus 12 is 13.
+
+Last, 2 times 13 is 26. The value is 26.
+
+```figure
+(still (text 160 40 "2 × {1 + [3 × (5 - 1)]}" 'centre 'big 'bold))
+(if (>= (said) 1) (text 160 80 "2 × {1 + [3 × 4]}" 'centre 'big))
+(if (>= (said) 2) (text 160 120 "2 × {1 + 12}" 'centre 'big))
+(if (>= (said) 3) (text 160 160 "2 × 13" 'centre 'big))
+(if (>= (said) 4) (text 160 200 "26" 'centre 'big 'bold))
+```
+
+---
+
+## Cookies on trays
+
+Layers come from real problems. A baker fills 2 trays. Each tray has 1
+big cookie, plus 3 rows of small ones. Each row had 5 cookies, but 1
+broke.
+
+One row is 5 minus 1: that is the parentheses. Three rows is the
+brackets. One tray, with its big cookie, is the braces.
+
+And 2 trays is 2 times the braces. The value, 26, is the number of
+whole cookies.
+
+```figure
+(still
+  (for-range 0 2 (lambda (t)
+    (let ((x0 (+ 30 (* 140 t))))
+      (frame x0 50 120 90 'ink 1.5)
+      (circle (+ x0 20) 95 10 'grey)
+      (for-range 0 3 (lambda (r)
+        (for-range 0 5 (lambda (j)
+          (if (= j 4)
+            (ring (+ x0 40 (* 15 j)) (+ 70 (* 22 r)) 5 'grey 1)
+            (circle (+ x0 40 (* 15 j)) (+ 70 (* 22 r)) 5 'ink))))))))))
+(if (>= (said) 1)
+  (begin
+    (text 160 165 "row: (5 - 1)   3 rows: [3 × 4]" 'centre 'small)
+    (text 160 185 "1 tray: {1 + 12}" 'centre 'small)))
+(if (>= (said) 2) (text 160 210 "2 trays: 2 × 13 = 26" 'centre 'body 'bold))
+```
+
+---
+
+## In short
+
+Grouping marks can sit inside each other: parentheses, then brackets,
+then braces.
+
+Work from the innermost pair outward.
+
+Inside each pair, use the usual order of operations. Next, you will
+evaluate some yourself.
+
+```figure
+(still (text 160 50 "{  [  (  )  ]  }" 'centre 'big 'bold))
+(text 160 75 "braces, brackets, parentheses" 'centre 'small)
+(if (>= (said) 1)
+  (begin
+    (text 160 120 "innermost pair first," 'centre 'body)
+    (text 160 142 "then outward" 'centre 'body)))
+(if (>= (said) 2) (text 160 190 "inside each pair: the usual order" 'centre 'small 'bold))
+```

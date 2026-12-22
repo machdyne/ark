@@ -134,3 +134,210 @@ Now one for you.
 ```
 
 Surface area is the total area of the faces: add the faces of the net, or use $6s^2$ for a cube.
+
+# Lecture
+
+## Covering a box
+
+You want to cover a box in paper, with no paper wasted. How much paper
+covers it exactly?
+
+You need the area of every face, added up. That total is called the
+surface area of the solid.
+
+Surface area is an area, so it is measured in square units, such as
+square inches.
+
+```figure
+(still
+  (text 160 40 "how much paper?" 'centre 'body 'bold)
+  (m6p4-boxo 70 170 4 3 2 30))
+(if (>= (said) 1) (text 160 195 "surface area: all the faces" 'centre 'small 'bold))
+(if (>= (said) 2) (text 160 214 "in square units" 'centre 'small))
+```
+
+---
+
+## The net shows every face
+
+Earlier, you saw a net of a box 4 by 3 by 2. The net shows every
+face, flat.
+
+Find the area of each face. The 4 by 3 faces are 12 square units. The
+4 by 2 faces are 8. The 3 by 2 faces are 6.
+
+Add all 6 faces: 12 plus 12, plus 8 plus 8, plus 6 plus 6. That is 52.
+The surface area is 52 square units.
+
+```figure
+(still
+  (m6p4-face 88 30 64 32 #f)
+  (m6p4-face 88 62 64 48 #f)
+  (m6p4-face 88 110 64 32 #f)
+  (m6p4-face 88 142 64 48 #f)
+  (m6p4-face 40 110 48 32 #f)
+  (m6p4-face 152 110 48 32 #f))
+(if (>= (said) 1)
+  (begin
+    (text 120 51 "8" 'centre 'small 'bold)
+    (text 120 91 "12" 'centre 'small 'bold)
+    (text 120 131 "8" 'centre 'small 'bold)
+    (text 120 171 "12" 'centre 'small 'bold)
+    (text 64 131 "6" 'centre 'small 'bold)
+    (text 176 131 "6" 'centre 'small 'bold)))
+(if (>= (said) 2)
+  (begin
+    (text 260 80 "total:" 'centre 'small)
+    (text 260 100 "52 square" 'centre 'small 'bold)
+    (text 260 116 "units" 'centre 'small 'bold)))
+```
+
+---
+
+## In pairs
+
+There is a shortcut. Opposite faces of a box match, so the faces come
+in 3 pairs.
+
+Find one face from each pair: 12, 8 and 6. They add up to 26.
+
+Then double it. 2 times 26 is 52, the same as before.
+
+A common slip is to stop at 26. That covers only half of the box.
+
+```figure
+(still (text 160 40 "3 pairs of matching faces" 'centre 'body 'bold))
+(if (>= (said) 1) (math 160 90 "12 + 8 + 6 = 26"))
+(if (>= (said) 2) (math 160 135 "2 * 26 = 52" 24))
+(if (>= (said) 3) (text 160 195 "26: only half the box" 'centre 'body))
+```
+
+---
+
+## Area, not volume
+
+Do not mix up surface area and volume. The volume of this box is 4
+times 3 times 2, which is 24 cubic units.
+
+Volume fills the inside, with cubes. Surface area covers the outside,
+with squares.
+
+So 24 cubic units and 52 square units measure different things. Paint
+needs surface area. Sand needs volume.
+
+```figure
+(still
+  (m6p4-boxo 40 170 4 3 2 24)
+  (text 238 70 "volume: 24" 'centre 'small 'bold)
+  (text 238 86 "cubic units" 'centre 'small))
+(if (>= (said) 1)
+  (begin
+    (text 238 120 "inside: cubes" 'centre 'small)
+    (text 238 138 "outside: squares" 'centre 'small)))
+(if (>= (said) 2) (text 160 205 "paint: surface area   sand: volume" 'centre 'small 'bold))
+```
+
+---
+
+## A cube
+
+A cube is easier. All 6 of its faces are matching squares.
+
+If each edge is s, one face has an area of s squared. So, with S for
+the surface area, S equals 6 times s squared.
+
+Try s equal to 4. One face is 4 squared, which is 16. Six faces are 6
+times 16, which is 96 square units.
+
+Square first, then multiply by 6. Taking 6 times 4 and then squaring
+gives 576, which is far too big.
+
+```figure
+(still
+  (m6p4-face 50 60 30 30 #f)
+  (m6p4-face 20 90 30 30 #f)
+  (m6p4-face 50 90 30 30 #f)
+  (m6p4-face 80 90 30 30 #f)
+  (m6p4-face 110 90 30 30 #f)
+  (m6p4-face 50 120 30 30 #f)
+  (text 80 180 "6 squares" 'centre 'small))
+(if (>= (said) 1) (math 230 60 "S = 6s^2" 24))
+(if (>= (said) 2)
+  (begin
+    (for-range 0 4 (lambda (i) (text (+ 35 (* 30 i)) 110 "16" 'centre 'small)))
+    (text 65 80 "16" 'centre 'small)
+    (text 65 140 "16" 'centre 'small)
+    (math 230 110 "6 * 4^2 = 96")))
+(if (>= (said) 3)
+  (begin
+    (math 230 165 "(6 * 4)^2 = 576" 18)
+    (text 230 200 "too big" 'centre 'small)))
+```
+
+---
+
+## An example, slowly
+
+Here is one to do slowly: a box 6 inches by 4 inches by 2.5 inches.
+
+The top and the bottom are 6 by 4. Each is 24 square inches.
+
+The front and the back are 6 by 2.5. Each is 15. The two ends are 4
+by 2.5. Each is 10.
+
+One of each is 24 plus 15 plus 10, which is 49. Double it: 98 square
+inches.
+
+```figure
+(still
+  (m6p4-boxo 80 180 6 4 2.5 22)
+  (text 146 198 "6 in" 'centre 'small)
+  (text 72 155 "2.5 in" 'right 'small)
+  (text 236 192 "4 in" 'left 'small))
+(if (>= (said) 1) (text 160 30 "top, bottom: 24" 'centre 'small))
+(if (>= (said) 2)
+  (begin
+    (text 160 48 "front, back: 15" 'centre 'small)
+    (text 160 66 "2 ends: 10" 'centre 'small)))
+(if (>= (said) 3) (text 160 214 "2 · 49 = 98 square inches" 'centre 'small 'bold))
+```
+
+---
+
+## Wrapping a gift
+
+Back to wrapping. A gift box is 10 inches long, 8 inches wide and 2
+inches tall.
+
+The faces are 10 by 8, which is 80; 10 by 2, which is 20; and 8 by 2,
+which is 16.
+
+That is 116 for one of each. Double it: 232 square inches of paper, if
+nothing overlaps.
+
+```figure
+(still
+  (m6p4-boxo 70 170 10 8 2 14)
+  (text 140 188 "10 in" 'centre 'small)
+  (text 62 160 "2 in" 'right 'small)
+  (text 247 160 "8 in" 'left 'small))
+(if (>= (said) 1) (text 160 40 "faces: 80, 20, 16" 'centre 'body))
+(if (>= (said) 2) (text 160 70 "2 · 116 = 232 square inches" 'centre 'small 'bold))
+```
+
+---
+
+## In short
+
+Surface area is the total area of all the faces of a solid. It is
+measured in square units.
+
+For a box, find the 3 different faces, add them, and double.
+
+For a cube, S equals 6 times s squared.
+
+```figure
+(still (text 160 50 "the area of all the faces" 'centre 'body 'bold))
+(if (>= (said) 1) (math 160 110 "2 * (12 + 8 + 6) = 52"))
+(if (>= (said) 2) (math 160 170 "S = 6s^2" 24))
+```

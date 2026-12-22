@@ -131,3 +131,228 @@ Now you finish one: is 9.99 a solution of $n < 10$?
 ```
 
 So: an inequality such as $x > 3$ has infinitely many solutions, fractions and decimals too, and 3 itself is not one of them.
+
+# Lecture
+
+## How many work?
+
+Last time, you wrote inequalities from words. For a ride, h is greater
+than 48, and you saw that many heights work.
+
+Now a closer look, with a simpler one: x is greater than 3. How many
+solutions does it have?
+
+Start with whole numbers. 4 works, and so do 5 and 6. So do 10
+and 1,000.
+
+```figure
+(still (math 160 50 "x > 3" 28))
+(if (>= (said) 1) (m6p3-ineq 30 290 130 0 8 1 3 1))
+(if (>= (said) 2)
+  (begin
+    (circle (nl-x 4) 110 4 'ink)
+    (circle (nl-x 5) 110 4 'ink)
+    (circle (nl-x 6) 110 4 'ink)
+    (text 280 92 "10, 1,000 ..." 'right 'small)))
+```
+
+---
+
+## Between the whole numbers
+
+But the whole numbers are only the start. Look between 3 and 4.
+
+3 and a half, or 3.5, is greater than 3, so it is a solution. So
+are 3.1 and 3.9.
+
+Solutions do not have to be whole numbers. Any number to the right of
+3 works, fractions and decimals too.
+
+```figure
+(still
+  (text 160 40 "between 3 and 4" 'centre 'body 'bold)
+  (number-line 30 290 130 3 4 0.1 0.5)
+  (circle (nl-x 3) 130 5 'paper)
+  (ring (nl-x 3) 130 5 'ink 2))
+(if (>= (said) 1)
+  (begin
+    (circle 56 130 4 'ink)
+    (circle 160 130 4 'ink)
+    (circle 264 130 4 'ink)
+    (text 56 112 "3.1" 'centre 'small)
+    (text 160 112 "3 1/2" 'centre 'small)
+    (text 264 112 "3.9" 'centre 'small)))
+(if (>= (said) 2) (text 160 200 "fractions and decimals too" 'centre 'body 'bold))
+```
+
+---
+
+## Closer and closer
+
+Now move closer to 3. 3.1 works. 3.01 is closer, and it works too.
+
+3.001 is closer still, and then 3.0001. You can always put in another
+0 and get a new solution.
+
+So there is no smallest solution. However close you get to 3, there is
+another one closer.
+
+```figure
+(still
+  (text 160 40 "closer to 3" 'centre 'body 'bold)
+  (text 160 75 "3.1 > 3" 'centre 'body)
+  (text 160 100 "3.01 > 3" 'centre 'body))
+(if (>= (said) 1)
+  (begin
+    (text 160 125 "3.001 > 3" 'centre 'body)
+    (text 160 150 "3.0001 > 3 ..." 'centre 'body)))
+(if (>= (said) 2) (text 160 200 "no smallest solution" 'centre 'body 'bold))
+```
+
+---
+
+## No end
+
+There is no largest solution either. 1,000 works, and so do 1,001 and
+a million.
+
+So you could never list them all. Toward 3 or away from it, there is
+no end.
+
+We say that x greater than 3 has infinitely many solutions: more than
+you could ever list, with no end.
+
+```figure
+(still
+  (m6p3-ineq 30 290 130 0 8 1 3 1)
+  (text 280 100 "1,000, 1,001 ..." 'right 'small))
+(if (>= (said) 1) (text 160 185 "you can never list them all" 'centre 'body))
+(if (>= (said) 2) (text 160 60 "infinitely many" 'centre 'big 'bold))
+```
+
+---
+
+## 3 is not one
+
+What about 3 itself? Put 3 in place of x: 3 is greater than 3.
+
+That is false. 3 is equal to 3, not greater. So 3 is not a solution.
+
+That is why the circle at 3 is open. The solutions start just after 3,
+but 3 is left out.
+
+```figure
+(still (math 160 55 "3 > 3" 28))
+(if (>= (said) 1) (text 160 95 "false: 3 is equal to 3" 'centre 'body 'bold))
+(if (>= (said) 2)
+  (begin
+    (m6p3-ineq 30 290 145 0 8 1 3 1)
+    (text 160 200 "open circle: 3 is left out" 'centre 'small 'bold)))
+```
+
+---
+
+## Less than works the same
+
+Less than works the same way. Take y is less than 2.
+
+1 works, and so does 0. One half works too: a fraction can be a
+solution.
+
+But 2 does not work: 2 is not less than 2. Close to 2, there is
+1.9, then 1.99, then 1.999, with no greatest one.
+
+```figure
+(still
+  (math 160 50 "y < 2" 28)
+  (m6p3-ineq 30 290 130 0 6 1 2 -1))
+(if (>= (said) 1)
+  (begin
+    (circle 30 110 4 'ink)
+    (circle 52 110 4 'ink)
+    (circle 73 110 4 'ink)
+    (text 52 96 "1/2" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (text 160 180 "1.9, 1.99, 1.999 ..." 'centre 'body)
+    (text 160 205 "2 is left out" 'centre 'small 'bold)))
+```
+
+---
+
+## When values are counts
+
+Sometimes the values are counts. A game is for more than 2 players.
+
+You cannot have 2 and a half players. So here the solutions are only
+whole numbers: 3, 4, 5, and so on.
+
+Even so, the first one is 3, not 2. 2 players is not more than 2.
+
+```figure
+(still
+  (math 160 55 "p > 2" 28)
+  (number-line 30 290 130 0 8 1 1))
+(if (>= (said) 1)
+  (begin
+    (for-range 3 9 (lambda (i) (circle (+ 30 (* 32.5 i)) 130 5 'ink)))
+    (text 160 180 "whole numbers only" 'centre 'body)))
+(if (>= (said) 2)
+  (begin
+    (circle 95 130 5 'paper)
+    (ring 95 130 5 'ink 2)
+    (text 160 205 "the first is 3" 'centre 'small 'bold)))
+```
+
+---
+
+## An example, slowly
+
+Here is one to do slowly. Give three solutions of t greater than 1.5,
+and say whether 1.5 is one.
+
+2 is greater than 1.5, so 2 works. So does 1.6, which is just a little
+more.
+
+For a fraction, try 1 and 3 quarters. That is 1.75, which is greater
+than 1.5. It works.
+
+And 1.5 itself? 1.5 is greater than 1.5 is false. So 1.5 is not a
+solution.
+
+```figure
+(still
+  (math 160 50 "t > 1.5" 24)
+  (m6p3-ineq 30 290 150 0 4 1 1.5 1))
+(if (>= (said) 1)
+  (begin
+    (text 160 82 "2 and 1.6" 'centre 'body)
+    (circle 160 132 4 'ink)
+    (circle 134 132 4 'ink)))
+(if (>= (said) 2)
+  (begin
+    (text 160 104 "1 3/4 = 1.75" 'centre 'body)
+    (circle 144 132 4 'ink)))
+(if (>= (said) 3) (text 160 205 "1.5 > 1.5 is false" 'centre 'body 'bold))
+```
+
+---
+
+## In short
+
+x greater than 3 has infinitely many solutions. Every number to the
+right of 3 works, with no end.
+
+Fractions and decimals work too, such as 3.1 and 3 and a half, unless
+the values are counts.
+
+And 3 itself is not a solution, because 3 is not greater than 3. The
+open circle shows it.
+
+```figure
+(still
+  (math 160 50 "x > 3" 28)
+  (m6p3-ineq 30 290 120 0 8 1 3 1))
+(if (>= (said) 1) (text 160 170 "3.1, 3 1/2, 4, 100 ..." 'centre 'body))
+(if (>= (said) 2) (text 160 205 "3 is left out" 'centre 'small 'bold))
+```

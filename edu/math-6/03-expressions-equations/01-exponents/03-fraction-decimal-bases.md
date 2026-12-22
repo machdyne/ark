@@ -148,3 +148,229 @@ give $2 * 2 * 2 = 8$.
 ```
 
 So: a power of a fraction or a decimal multiplies the base by itself, and for a base between 0 and 1 the power is smaller than the base.
+
+# Lecture
+
+## A smaller square
+
+Last time, a square with side length 5 had an area of 5 squared. Now
+make the side length a fraction: two thirds of a unit.
+
+Cut a unit square into 3 rows and 3 columns. That makes 9 small
+squares. The square with side two thirds covers 2 rows of 2: 4 of
+the 9.
+
+So two thirds squared is four ninths.
+
+```figure
+(still
+  (text 160 30 "a unit square, cut into 9" 'centre 'small 'bold)
+  (frame 92 38 135 135 'ink 2))
+(if (>= (said) 1)
+  (begin
+    (rect 92 38 90 90 'cool)
+    (text 84 88 "2/3" 'right 'small 'bold)))
+(grid 92 38 3 3 45)
+(frame 92 38 135 135 'ink 2)
+(if (>= (said) 2) (math 160 204 "(2/3)^2 = 4/9" 22))
+```
+
+---
+
+## Multiply across
+
+You can also just multiply. Two thirds squared is two thirds times two
+thirds.
+
+To multiply fractions, multiply the numerators and multiply the
+denominators. 2 times 2 is 4, and 3 times 3 is 9. So the answer is
+four ninths again.
+
+Notice the parentheses around two thirds. They show that the whole
+fraction is the base. So the 2 and the 3 both get squared.
+
+```figure
+(math 160 54 "(2/3)^2 = (2/3) * (2/3)" 22)
+(if (>= (said) 1)
+  (begin
+    (text 120 106 "numerators:" 'right 'small)
+    (math 170 110 "2 * 2 = 4" 20)
+    (text 120 140 "denominators:" 'right 'small)
+    (math 170 144 "3 * 3 = 9" 20)))
+(if (>= (said) 2)
+  (begin
+    (text 160 182 "parentheses: the whole fraction" 'centre 'small 'bold)
+    (text 160 202 "is the base" 'centre 'small 'bold)))
+```
+
+---
+
+## Smaller than the base
+
+Four ninths is less than two thirds. Two thirds is six ninths, so
+squaring made the number smaller.
+
+That seems odd at first. 5 squared is 25, which is much more than 5.
+
+But two thirds of two thirds is a part of a part. Any base between 0
+and 1 gets smaller when you square it.
+
+```figure
+(number-line 30 290 110 0 1 (/ 1 9) 1)
+(nl-mark (/ 2 3) 'cool)
+(nl-mark (/ 4 9) 'warm)
+(math (nl-x (/ 4 9)) 156 "4/9" 18)
+(math (nl-x (/ 2 3)) 156 "2/3" 18)
+(if (>= (said) 1) (text 160 200 "but 5 squared = 25, more than 5" 'centre 'small))
+(if (>= (said) 2) (text 160 60 "a part of a part: smaller" 'centre 'body 'bold))
+```
+
+---
+
+## A fraction cubed
+
+Cubes work the same way. Take a cube with edge length one half of a
+unit.
+
+Cut a unit cube in half every way. You get 2 layers of 2 rows of 2: 8
+small cubes. Each one has edge one half.
+
+So one half cubed is one eighth. The numerators give 1. The
+denominators give 2 times 2 times 2, which is 8.
+
+```figure
+(still (m6p3-cube 70 205 2 50))
+(if (>= (said) 1)
+  (begin
+    (rect 70 155 50 50 'warm)
+    (frame 70 155 50 50 'ink 1.5)
+    (text 265 140 "1 of 8" 'centre 'small 'bold)))
+(if (>= (said) 2) (math 160 50 "(1/2)^3 = 1/8" 20))
+```
+
+---
+
+## Decimal bases
+
+Decimal bases work the same way. Find 0.4 squared: 0.4 times 0.4.
+
+Multiply as whole numbers: 4 times 4 is 16. Tenths times tenths make
+hundredths, so the answer is 0.16.
+
+You can see it on a hundred square. 4 tenths across and 4 tenths down
+cover 16 of the 100 small squares.
+
+```figure
+(if (>= (said) 2) (rect 90 38 56 56 'cool))
+(grid 90 38 10 10 14)
+(frame 90 38 140 140 'ink 2)
+(text 118 32 "0.4" 'centre 'small 'bold)
+(text 84 70 "0.4" 'right 'small 'bold)
+(if (>= (said) 1) (math 160 206 "0.4^2 = 0.4 * 0.4 = 0.16" 20))
+(if (>= (said) 2) (text 236 70 "16 of 100" 'left 'small))
+```
+
+---
+
+## Zeros in front
+
+Now try 0.2 cubed. That is 0.2 times 0.2 times 0.2.
+
+As whole numbers, 2 times 2 times 2 is 8. Each factor has 1 decimal
+place, so the answer needs 3 places.
+
+8 has only 1 digit, so write zeros in front: 0.008. That is 8
+thousandths.
+
+A common slip is 0.6, which is 0.2 times 3. The exponent counts the
+factors. It is not a factor itself.
+
+```figure
+(math 160 46 "0.2^3 = 0.2 * 0.2 * 0.2" 22)
+(if (>= (said) 1)
+  (begin
+    (math 160 92 "2 * 2 * 2 = 8" 20)
+    (text 160 122 "1 + 1 + 1 = 3 decimal places" 'centre 'small)))
+(if (>= (said) 2) (math 160 164 "0.2^3 = 0.008" 22))
+(if (>= (said) 3) (text 160 206 "not 0.6: the 3 counts factors" 'centre 'small 'bold))
+```
+
+---
+
+## Bases greater than 1
+
+What if the base is greater than 1? Take 1.5 squared.
+
+15 times 15 is 225, and two decimal places give 2.25. In the picture,
+1 whole, two strips of 0.5 and a corner of 0.25 make 2.25.
+
+This time the power is bigger than the base: 2.25 is more than 1.5.
+Bases greater than 1 grow when you square them. Bases between 0 and 1
+shrink.
+
+```figure
+(still
+  (frame 50 40 120 120 'ink 2)
+  (line 130 40 130 160 'ink 1)
+  (line 50 120 170 120 'ink 1)
+  (text 110 32 "1.5" 'centre 'small 'bold)
+  (text 42 104 "1.5" 'right 'small 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 90 85 "1" 'centre 'body 'bold)
+    (text 150 85 "0.5" 'centre 'small)
+    (text 90 145 "0.5" 'centre 'small)
+    (text 150 145 "0.25" 'centre 'small)
+    (text 240 80 "1 + 0.5 + 0.5" 'centre 'small)
+    (text 240 100 "+ 0.25 = 2.25" 'centre 'small 'bold)
+    (math 160 200 "1.5^2 = 2.25" 22)))
+(if (>= (said) 2) (text 240 140 "bigger than 1.5" 'centre 'small))
+```
+
+---
+
+## One more, slowly
+
+Here is one slowly: three fourths cubed.
+
+Write the three factors: three fourths times three fourths times three
+fourths.
+
+Multiply the numerators: 3 times 3 times 3 is 27.
+
+Multiply the denominators: 4 times 4 times 4 is 64. So the answer is
+27 sixty-fourths.
+
+Check: three fourths is between 0 and 1, so its cube should be
+smaller. 27 sixty-fourths is less than half, much less than three
+fourths. It fits.
+
+```figure
+(math 160 54 "(3/4)^3" 22)
+(if (>= (said) 1) (math 160 96 "(3/4) * (3/4) * (3/4)" 20))
+(if (>= (said) 2) (math 160 136 "3 * 3 * 3 = 27" 20))
+(if (>= (said) 3) (math 160 172 "4 * 4 * 4 = 64" 20))
+(if (>= (said) 4) (text 160 208 "27/64: less than 1/2, less than 3/4" 'centre 'small 'bold))
+```
+
+---
+
+## In short
+
+A power of a fraction or a decimal works like any power: multiply the
+base by itself.
+
+For a fraction, multiply the numerators and the denominators. For a
+decimal, count the places, and write zeros in front if you need them.
+
+A base between 0 and 1 gets smaller. A base greater than 1 gets
+bigger.
+
+```figure
+(still (math 160 56 "(2/3)^2 = 4/9" 22))
+(if (>= (said) 1) (math 160 110 "0.2^3 = 0.008" 22))
+(if (>= (said) 2)
+  (begin
+    (text 160 160 "between 0 and 1: smaller" 'centre 'body)
+    (text 160 186 "greater than 1: bigger" 'centre 'body)))
+```

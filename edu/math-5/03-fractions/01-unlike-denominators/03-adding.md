@@ -148,3 +148,220 @@ its marks.
 
 To add with unlike denominators, write equivalent fractions with a
 common denominator, then add the numerators.
+
+# Lecture
+
+## To the park and on
+
+Lena walks two thirds of a mile to the park. Then Lena walks one fourth
+of a mile more, to the shop. How far is that in all?
+
+Thirds and fourths are unlike denominators. You already know the two
+ideas you need: parts of the same size, and a common denominator.
+
+Now you put them together, in three steps.
+
+```figure
+(still
+  (math 160 70 "2/3 + 1/4" 26)
+  (line 40 150 280 150 'ink 2)
+  (dot 40 150 'ink)
+  (dot 200 150 'ink)
+  (dot 260 150 'ink)
+  (text 120 140 "2/3 mile" 'centre 'small)
+  (text 230 140 "1/4" 'centre 'small)
+  (text 40 170 "home" 'centre 'small)
+  (text 200 170 "park" 'centre 'small)
+  (text 260 170 "shop" 'centre 'small))
+(if (>= (said) 1) (text 160 195 "unlike denominators" 'centre 'body 'bold))
+(if (>= (said) 2) (text 160 215 "three steps" 'centre 'small))
+```
+
+---
+
+## Step one: a common denominator
+
+First, find a common denominator. Count by 4s: 4, 8, 12. Is 12 a
+multiple of 3? Yes, since 3 times 4 is 12.
+
+So 12 works. Here it is also the product of the denominators. Twelfths
+fit both thirds and fourths.
+
+```figure
+(still (text 160 40 "step 1: a common denominator" 'centre 'body 'bold))
+(text 160 80 "multiples of 4: 4, 8, 12" 'centre 'body)
+(ring 259 75 13 'ink 1.5)
+(text 160 110 "3 × 4 = 12" 'centre 'body)
+(if (>= (said) 1) (text 160 160 "use twelfths" 'centre 'big 'bold))
+```
+
+---
+
+## Step two: equivalent fractions
+
+Next, write each fraction in twelfths. For thirds, 3 times 4 is 12. So
+multiply the top by 4 as well: 2 times 4 is 8. Two thirds is 8 twelfths.
+
+For fourths, 4 times 3 is 12. So multiply the top by 3: 1 times 3 is 3.
+One fourth is 3 twelfths.
+
+The bars show it. The shaded amounts stay the same. Only the cuts
+change.
+
+```figure
+(frac-bar 0 12 8 'cool "8/12")
+(if (>= (said) 1)
+  (frac-bar 1 12 3 'warm "3/12")
+  (frac-bar 1 4 1 'warm "1/4"))
+(text 160 140 "step 2: equivalent fractions" 'centre 'body 'bold)
+(math 90 180 "2/3 = 8/12" 22)
+(if (>= (said) 1) (math 230 180 "1/4 = 3/12" 22))
+(if (>= (said) 2) (text 160 214 "the same amounts, new cuts" 'centre 'small 'bold))
+```
+
+---
+
+## Step three: add the numerators
+
+Now both fractions are twelfths, so you can count them. 8 twelfths plus
+3 twelfths is 11 twelfths.
+
+Keep the denominator, 12. The parts are still twelfths.
+
+So Lena walks eleven twelfths of a mile. That is a little less than 1
+mile.
+
+```figure
+(still
+  (frac-bar 0 12 8 'cool "8/12")
+  (frac-bar 1 12 3 'warm "3/12"))
+(m5p3-sum 80 132 216 30 12 8 3)
+(math 40 153 "11/12" 22)
+(text 160 190 "8 + 3 = 11 twelfths" 'centre 'body 'bold)
+(if (= (said) 1) (text 160 212 "keep the denominator: 12" 'centre 'small))
+(if (>= (said) 2) (text 160 212 "a little less than 1 mile" 'centre 'small))
+```
+
+---
+
+## More than one whole
+
+A sum can be more than 1. Try two thirds plus five fourths.
+
+Use twelfths again. Two thirds is 8 twelfths. Five fourths is 15
+twelfths, since 5 times 3 is 15.
+
+Add the numerators: 8 plus 15 is 23. So the sum is 23 twelfths.
+
+Twelve twelfths make 1 whole. So 23 twelfths is 1 whole and 11 more
+twelfths: 1 and 11 twelfths.
+
+```figure
+(define s (min 3 (said)))
+(math 160 50 (list-ref '("2/3 + 5/4" "8/12 + 15/12" "23/12" "23/12 = 1 11/12") s) 24)
+(m5p3-line 30 290 180 2 12 'whole)
+(if (>= s 1)
+  (begin
+    (nl-jump 0 (/ 8 12) 'cool "8/12")
+    (nl-jump (/ 8 12) (/ 23 12) 'warm "15/12")))
+(if (>= s 2) (nl-mark (/ 23 12) 'ink))
+```
+
+---
+
+## A common slip
+
+Here is a slip to watch for. Someone adds two thirds and four fifths.
+They add the tops and the bottoms, and get six eighths.
+
+Check it with sense. Four fifths alone is almost 1. Adding two thirds
+must give more than 1. But six eighths is less than 1.
+
+Use fifteenths instead. Two thirds is 10 fifteenths, and four fifths is
+12 fifteenths. The sum is 22 fifteenths, which is more than 1.
+
+```figure
+(math 150 55 "2/3 + 4/5 = 6/8" 24)
+(text 250 55 "?" 'centre 'big 'bold)
+(if (>= (said) 1)
+  (begin
+    (text 160 100 "4/5 is almost 1: the sum must pass 1" 'centre 'small)
+    (text 160 122 "but 6/8 is less than 1" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (math 160 165 "10/15 + 12/15 = 22/15" 22)
+    (text 160 205 "more than 1: it makes sense" 'centre 'small 'bold)))
+```
+
+---
+
+## An example, slowly
+
+Let us add five sixths and three fourths.
+
+Count by 6s: 6, 12. And 12 is a multiple of 4. So use 12. It is
+smaller than the product, 24.
+
+Five sixths: 6 times 2 is 12, so 5 times 2 is 10. That is 10 twelfths.
+
+Three fourths: 4 times 3 is 12, so 3 times 3 is 9. That is 9 twelfths.
+
+Add: 10 plus 9 is 19 twelfths. That is 1 whole and 7 twelfths.
+
+```figure
+(frac-bar 0 (if (>= (said) 2) 12 6) (if (>= (said) 2) 10 5) 'cool (if (>= (said) 2) "10/12" "5/6"))
+(frac-bar 1 (if (>= (said) 3) 12 4) (if (>= (said) 3) 9 3) 'warm (if (>= (said) 3) "9/12" "3/4"))
+(if (= (said) 1)
+  (begin
+    (text 160 145 "6, 12: and 12 = 4 × 3" 'centre 'body)
+    (text 160 170 "use 12, not 24" 'centre 'small)))
+(if (>= (said) 4)
+  (begin
+    (math 160 160 "10/12 + 9/12 = 19/12" 22)
+    (math 160 200 "19/12 = 1 7/12" 22)))
+```
+
+---
+
+## Does it make sense?
+
+Does 1 and 7 twelfths make sense? Here it is on a number line.
+
+Five sixths is close to 1. Three fourths is a bit less than 1.
+
+So the sum should be a bit less than 2. And 1 and 7 twelfths is a bit
+less than 2. It fits.
+
+```figure
+(m5p3-line 30 290 150 2 12 'whole)
+(nl-mark (/ 19 12) 'warm)
+(text (nl-x (/ 19 12)) 130 "1 7/12" 'centre 'small 'bold)
+(if (>= (said) 1)
+  (begin
+    (text 160 60 "5/6: close to 1" 'centre 'body)
+    (text 160 85 "3/4: a bit less than 1" 'centre 'body)))
+(if (>= (said) 2) (text 160 210 "a bit less than 2: it fits" 'centre 'body 'bold))
+```
+
+---
+
+## In short
+
+To add fractions with unlike denominators, first find a common
+denominator.
+
+Then write each fraction as an equivalent fraction with that
+denominator.
+
+Last, add the numerators and keep the denominator. Check that the sum
+makes sense. Next, you will try it yourself.
+
+```figure
+(still (text 160 50 "2/3 + 1/4 = 8/12 + 3/12 = 11/12" 'centre 'small 'bold))
+(text 160 100 "find a common denominator" 'centre 'body)
+(if (>= (said) 1) (text 160 135 "write equivalent fractions" 'centre 'body))
+(if (>= (said) 2)
+  (begin
+    (text 160 170 "add the numerators," 'centre 'body)
+    (text 160 192 "keep the denominator" 'centre 'body)))
+```

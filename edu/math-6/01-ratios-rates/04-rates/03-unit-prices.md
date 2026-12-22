@@ -125,3 +125,248 @@ Now one to finish: 8 batteries for 6.00 dollars, or 20 batteries for 14.00 dolla
 ```
 
 So: the unit price is the price of 1 unit; find it by dividing the price by the number of units, and the lower unit price is the better buy.
+
+# Lecture
+
+## Two boxes
+
+At the store, cereal comes in two sizes. A small box has 12 ounces
+for 3 dollars. A large box has 20 ounces for 4 dollars 40 cents.
+
+The large box costs more. But you get more cereal, too. So which one
+is the better buy?
+
+You can't tell from the prices alone. You need to compare the price
+of the same amount in each.
+
+```figure
+(still
+  (frame 60 70 50 70 'ink 2)
+  (frame 190 40 70 100 'ink 2)
+  (text 85 160 "12 oz" 'centre 'small)
+  (text 85 180 "3.00 dollars" 'centre 'small 'bold)
+  (text 225 160 "20 oz" 'centre 'small)
+  (text 225 180 "4.40 dollars" 'centre 'small 'bold))
+(if (>= (said) 1) (text 160 30 "the better buy?" 'centre 'body 'bold))
+(if (>= (said) 2) (text 160 210 "compare the same amount" 'centre 'small))
+```
+
+---
+
+## The price of 1
+
+In the last lesson, you found unit rates: an amount for exactly 1 of
+something.
+
+A unit rate in dollars or cents per unit has its own name: the unit
+price. It is the price of 1 unit, such as 1 ounce, 1 pound or 1 item.
+
+For the small box, divide the price by the ounces. 3 dollars divided
+by 12 is 0.25 dollar per ounce. That is 25 cents per ounce.
+
+```figure
+(text 160 30 (if (>= (said) 1) "unit price: the price of 1 unit" "unit rate: an amount for 1") 'centre 'small 'bold)
+(if (>= (said) 2)
+  (begin
+    (m6p1-table 40 80 90 70 '(("dollars" "3.00" "0.25") ("ounces" "12" "1")))
+    (m6p1-hop 40 80 90 70 0 1 -1 "÷ 12")
+    (m6p1-hop 40 132 90 70 0 1 1 "÷ 12")
+    (text 160 200 "0.25 dollar = 25 cents" 'centre 'body 'bold)))
+```
+
+---
+
+## Which way to divide
+
+Divide the price by the number of units. The unit comes after the word
+per, so you divide by it.
+
+12 divided by 3 is 4. That is 4 ounces per dollar. It is a true unit
+rate, but it is not a price.
+
+And 3 times 12 is 36, which is no help at all. One ounce must cost
+less than the whole box, not more.
+
+```figure
+(still (text 160 34 "price ÷ units" 'centre 'big 'bold))
+(text 160 66 "3.00 ÷ 12 = 0.25 dollar per ounce" 'centre 'small)
+(if (>= (said) 1)
+  (begin
+    (text 160 110 "12 ÷ 3 = 4 ounces per dollar" 'centre 'small)
+    (text 160 130 "not a price" 'centre 'small 'bold)))
+(if (>= (said) 2)
+  (begin
+    (text 160 174 "3 x 12 = 36?" 'centre 'small)
+    (text 160 194 "1 ounce costs less than the box" 'centre 'small 'bold)))
+```
+
+---
+
+## Cents make it easy
+
+Now the large box: 4 dollars 40 cents for 20 ounces.
+
+Here is a trick. Write the price in cents: 440 cents. Then 440
+divided by 20 is 22.
+
+So the large box costs 22 cents per ounce. In dollars, that is 0.22
+dollar per ounce.
+
+```figure
+(text 20 40 "4.40 dollars for 20 ounces" 'body 'bold)
+(if (>= (said) 1)
+  (begin
+    (text 20 84 "4.40 dollars = 440 cents" 'body)
+    (text 20 116 "440 ÷ 20 = 22" 'body 'bold)))
+(if (>= (said) 2)
+  (begin
+    (text 20 160 "22 cents per ounce" 'body 'bold)
+    (text 20 184 "= 0.22 dollar per ounce" 'body)))
+```
+
+---
+
+## The better buy
+
+Now compare the price of 1 ounce. The small box is 25 cents. The large
+box is 22 cents.
+
+The lower unit price is the better buy, because you pay less for each
+ounce. So the large box is the better buy, even though it costs more
+in all.
+
+Of course, it is only a good deal if you will eat 20 ounces of
+cereal!
+
+```figure
+(still
+  (text 160 26 "cents per ounce" 'centre 'small 'bold)
+  (bar-chart '(("small box" 25) ("large box" 22)) 'cool 30))
+(if (>= (said) 1) (text 226 52 "lower: better" 'centre 'small 'bold))
+```
+
+---
+
+## Another way to check
+
+You can check another way: buy the same amount of cereal both ways.
+60 ounces works, because 60 is the least common multiple of 12
+and 20.
+
+60 ounces is 5 small boxes. 5 times 3 dollars is 15 dollars.
+
+60 ounces is also 3 large boxes. 3 times 4 dollars 40 cents is 13
+dollars 20 cents.
+
+The large boxes cost less for the same cereal. Both ways agree.
+
+```figure
+(still (text 160 34 "60 ounces both ways" 'centre 'body 'bold))
+(frac-bar-at 70 60 220 26 5 0 'cool)
+(for-range 0 5 (lambda (i) (text (+ 92 (* 44 i)) 78 "12" 'centre 'small)))
+(text 62 78 "small" 'right 'small)
+(frac-bar-at 70 110 220 26 3 0 'cool)
+(for-range 0 3 (lambda (i) (text (+ 106.7 (* 73.3 i)) 128 "20" 'centre 'small)))
+(text 62 128 "large" 'right 'small)
+(if (>= (said) 1) (text 160 165 "5 x 3.00 = 15.00 dollars" 'centre 'small))
+(if (>= (said) 2) (text 160 189 "3 x 4.40 = 13.20 dollars" 'centre 'small))
+(if (>= (said) 3) (text 160 213 "the large boxes cost less" 'centre 'small 'bold))
+```
+
+---
+
+## Bigger is not always better
+
+Bigger is not always the better buy. Juice comes 4 bottles for 6
+dollars, or 6 bottles for 9 dollars 60 cents.
+
+For the 4-pack, 6 dollars divided by 4 is 1 dollar 50 cents a bottle.
+
+For the 6-pack, 960 cents divided by 6 is 160 cents. That is 1 dollar
+60 cents a bottle.
+
+Here the smaller pack wins. So find the unit prices every time. Don't
+just grab the biggest pack.
+
+```figure
+(still (text 160 34 "juice" 'centre 'body 'bold))
+(text 160 66 "4 for 6.00   or   6 for 9.60" 'centre 'small)
+(if (>= (said) 1) (text 160 106 "6.00 ÷ 4 = 1.50 dollars a bottle" 'centre 'small))
+(if (>= (said) 2) (text 160 136 "960 ÷ 6 = 160 cents = 1.60 dollars" 'centre 'small))
+(if (>= (said) 3) (text 160 186 "the smaller pack wins here" 'centre 'body 'bold))
+```
+
+---
+
+## Using a unit price
+
+A unit price also tells you what any amount costs. Grapes cost 4
+dollars 50 cents for 3 pounds.
+
+The unit price is 4 dollars 50 cents divided by 3. That is 1 dollar
+50 cents per pound.
+
+So 7 pounds cost 7 times 1 dollar 50 cents. That is 10 dollars 50
+cents.
+
+```figure
+(still (text 160 34 "grapes" 'centre 'body 'bold))
+(m6p1-table 30 80 70 60
+  (cond ((>= (said) 2) '(("dollars" "4.50" "1.50" "10.50") ("pounds" "3" "1" "7")))
+        ((>= (said) 1) '(("dollars" "4.50" "1.50" "?") ("pounds" "3" "1" "7")))
+        (else '(("dollars" "4.50" "" "?") ("pounds" "3" "" "7")))))
+(if (>= (said) 1)
+  (begin
+    (m6p1-hop 30 80 70 60 0 1 -1 "÷ 3")
+    (m6p1-hop 30 132 70 60 0 1 1 "÷ 3")))
+(if (>= (said) 2)
+  (begin
+    (m6p1-hop 30 80 70 60 1 2 -1 "x 7")
+    (m6p1-hop 30 132 70 60 1 2 1 "x 7")
+    (text 160 200 "7 x 1.50 = 10.50 dollars" 'centre 'small 'bold)))
+```
+
+---
+
+## One more, slowly
+
+Which is the better buy: a 2-pound box of pasta for 3 dollars 20
+cents, or a 5-pound bag for 7 dollars 50 cents?
+
+The box: 320 cents divided by 2 is 160 cents. That is 1 dollar 60
+cents per pound.
+
+The bag: 750 cents divided by 5 is 150 cents. That is 1 dollar 50
+cents per pound.
+
+150 is less than 160, so the bag is the better buy. You save 10 cents
+on every pound.
+
+```figure
+(text 20 34 "3.20 for 2 lb, or 7.50 for 5 lb?" 'small 'bold)
+(if (>= (said) 1) (text 20 74 "box: 320 ÷ 2 = 160 cents a lb" 'body))
+(if (>= (said) 2) (text 20 108 "bag: 750 ÷ 5 = 150 cents a lb" 'body))
+(if (>= (said) 3)
+  (begin
+    (text 20 152 "150 is less than 160" 'body)
+    (text 20 180 "the bag is the better buy" 'body 'bold)))
+```
+
+---
+
+## In short
+
+The unit price is the price of 1 unit. Find it by dividing the price
+by the number of units.
+
+Writing the price in cents can make the dividing easier.
+
+The lower unit price is the better buy, whatever the size of the
+package.
+
+```figure
+(still (text 160 44 "unit price" 'centre 'big 'bold))
+(text 160 84 "price ÷ number of units" 'centre 'body)
+(if (>= (said) 1) (text 160 120 "cents can make it easier" 'centre 'small))
+(if (>= (said) 2) (text 160 166 "lower unit price: better buy" 'centre 'body 'bold))
+```

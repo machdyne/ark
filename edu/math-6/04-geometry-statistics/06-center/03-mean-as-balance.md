@@ -117,3 +117,234 @@ If the distances do not balance, the number is not the mean. The mean moves towa
 ```
 
 The mean is the balance point of the data: the distances below it add up to the distances above it.
+
+# Lecture
+
+## Another picture of the mean
+
+Last time, you found the mean by sharing equally. Add up the values,
+and divide by how many there are.
+
+Here is another way to picture it. Take the values 2, 3, 3, 6 and 11.
+Think of their dot plot as a seesaw, with each dot a small weight, all
+the same.
+
+Where would you put the support, so that the seesaw balances? That
+point is the mean.
+
+```figure
+(still (text 160 45 "the mean: share equally" 'centre 'body))
+(if (>= (said) 1)
+  (begin
+    (number-line 30 290 170 0 12 1 1)
+    (m6p4-dots '(2 3 3 6 11) 'ink)))
+(if (>= (said) 2)
+  (begin
+    (poly '(138 192 129 206 147 206) 'warm)
+    (text 160 90 "where does it balance?" 'centre 'body 'bold)))
+```
+
+---
+
+## Try a support
+
+Put the support at 3. The seesaw tips to the right. The dots on the
+right are far out, so they pull harder.
+
+Move the support to 8. Now it tips to the left.
+
+At 5, it balances. And 5 is the mean: the sum is 25, and 25 divided by
+5 is 5.
+
+```figure
+(define p (cond ((>= (said) 2) 5) ((>= (said) 1) 8) (else 3)))
+(define vals '(2 3 3 6 11))
+(define js '(0 0 1 0 0))
+(define T (let loop ((l vals) (s 0)) (if (pair? l) (loop (cdr l) (+ s (- (car l) p))) s)))
+(define a (clamp (* 0.02 T) -0.25 0.25))
+(define ca (cos a))
+(define sa (sin a))
+(define X0 (+ 40 (* 20 p)))
+(define (bx v) (+ X0 (* (- v p) 20 ca)))
+(define (by v) (+ 150 (* (- v p) 20 sa)))
+(line (bx 0) (by 0) (bx 12) (by 12) 'ink 3)
+(poly (list X0 152 (- X0 10) 172 (+ X0 10) 172) 'grey)
+(for-range 0 5 (lambda (i)
+  (let ((v (list-ref vals i)) (j (list-ref js i)))
+    (circle (+ (bx v) (* sa (+ 10 (* 11 j)))) (- (by v) (* ca (+ 10 (* 11 j)))) 4.5 'ink))))
+(for-range 0 4 (lambda (i)
+  (let ((v (list-ref '(2 3 6 11) i)))
+    (text (bx v) (+ (by v) 16) (fmt v 0) 'centre 'small))))
+(text 160 40 (string-append "support at " (fmt p 0)) 'centre 'body 'bold)
+(text 160 62 (cond ((> T 0) "it tips to the right") ((< T 0) "it tips to the left") (else "it balances")) 'centre 'small)
+(if (>= (said) 2) (text 160 210 "the mean: 25 ÷ 5 = 5" 'centre 'body 'bold))
+```
+
+---
+
+## The distances balance
+
+Why does it balance at 5? Look at how far each value is from 5.
+
+Below 5: 2 is 3 away, and each 3 is 2 away. That is 3 plus 2 plus 2,
+which is 7.
+
+Above 5: 6 is 1 away, and 11 is 6 away. That is 1 plus 6, which is
+also 7.
+
+The distances below the mean always add up to the distances above it.
+That is why the mean is the balance point.
+
+```figure
+(still
+  (number-line 30 290 180 0 12 1 1)
+  (m6p4-dots '(2 3 3 6 11) 'ink)
+  (line 138 128 138 176 'grey 2))
+(if (>= (said) 1)
+  (begin
+    (line 73 120 138 120 'warm 3)
+    (line 95 102 138 102 'warm 3)
+    (line 95 84 138 84 'warm 3)
+    (text 106 116 "3" 'centre 'small 'bold)
+    (text 117 98 "2" 'centre 'small 'bold)
+    (text 117 80 "2" 'centre 'small 'bold)
+    (text 95 50 "below: 3 + 2 + 2 = 7" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (line 138 120 160 120 'cool 3)
+    (line 138 102 268 102 'cool 3)
+    (text 149 116 "1" 'centre 'small 'bold)
+    (text 203 98 "6" 'centre 'small 'bold)
+    (text 230 50 "above: 1 + 6 = 7" 'centre 'small)))
+(if (>= (said) 3) (text 160 214 "7 below, 7 above: balanced" 'centre 'small 'bold))
+```
+
+---
+
+## Testing a guess
+
+You can use this to test a guess. Is 4 the mean of 2, 3, 3, 6 and 11?
+
+Below 4: 2 is 2 away, and each 3 is 1 away. That adds up to 4. Above
+4: 6 is 2 away, and 11 is 7 away. That adds up to 9.
+
+4 and 9 do not balance, so 4 is not the mean. There is more distance
+above, so the mean is to the right of 4.
+
+```figure
+(still
+  (number-line 30 290 180 0 12 1 1)
+  (m6p4-dots '(2 3 3 6 11) 'ink)
+  (line 117 110 117 176 'grey 2)
+  (text 117 100 "4?" 'centre 'body 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 80 60 "below: 4" 'centre 'small)
+    (text 240 60 "above: 9" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (arrow 122 140 160 140 'warm 2)
+    (text 160 214 "not balanced: the mean is right of 4" 'centre 'small 'bold)))
+```
+
+---
+
+## Not the middle of the ends
+
+Here is a common slip. Halfway between the least value, 2, and the
+greatest, 11, is 6.5. But 6.5 is not the mean.
+
+The balance point depends on every dot, not just the two ends. The
+three dots at 2 and 3 pull it to the left.
+
+The median, 3, is not the mean either. The far dot at 11 pulls the
+mean to the right of it.
+
+```figure
+(still
+  (number-line 30 290 180 0 12 1 1)
+  (m6p4-dots '(2 3 3 6 11) 'ink))
+(line 171 94 171 176 'bad 2)
+(text 171 88 "6.5: no" 'centre 'small)
+(if (>= (said) 1)
+  (begin
+    (line 138 114 138 176 'cool 2)
+    (text 138 108 "mean 5" 'centre 'small 'bold)))
+(if (>= (said) 2)
+  (begin
+    (line 95 74 95 145 'grey 2)
+    (text 95 68 "median 3" 'centre 'small)))
+```
+
+---
+
+## An example, slowly
+
+Here is one to do slowly. Show that 14 is the mean of 10, 12, 15
+and 19.
+
+Below 14: 10 is 4 away, and 12 is 2 away. 4 plus 2 is 6.
+
+Above 14: 15 is 1 away, and 19 is 5 away. 1 plus 5 is 6.
+
+The distances balance, so 14 is the balance point. Check: the sum is
+56, and 56 divided by 4 is 14.
+
+```figure
+(still
+  (number-line 30 290 180 8 20 1 1)
+  (m6p4-dots '(10 12 15 19) 'ink)
+  (line 160 120 160 176 'grey 2)
+  (text 160 112 "14?" 'centre 'body 'bold))
+(if (>= (said) 1) (text 85 60 "below: 4 + 2 = 6" 'centre 'small))
+(if (>= (said) 2) (text 235 60 "above: 1 + 5 = 6" 'centre 'small))
+(if (>= (said) 3) (text 160 214 "balanced; 56 ÷ 4 = 14" 'centre 'small 'bold))
+```
+
+---
+
+## A missing value
+
+Balance can also find a missing value. The mean of 4 scores is 10.
+Three of them are 7, 9 and 12. What is the fourth?
+
+Below 10: 7 is 3 away, and 9 is 1 away. That is 4 in all.
+
+Above 10, 12 is only 2 away. So the fourth score must be above 10, and
+2 away, to make 4 on that side too. It is 12.
+
+Check: 7 plus 9 plus 12 plus 12 is 40, and 40 divided by 4 is 10.
+
+```figure
+(still
+  (line 160 120 160 176 'grey 2)
+  (text 160 112 "mean 10" 'centre 'small 'bold))
+(number-line 30 290 180 4 16 1 1)
+(m6p4-dots (if (>= (said) 2) '(7 9 12 12) '(7 9 12)) 'ink)
+(if (>= (said) 1) (text 85 60 "below: 3 + 1 = 4" 'centre 'small))
+(if (>= (said) 2) (text 235 60 "above: 2 + 2 = 4" 'centre 'small))
+(if (>= (said) 3) (text 160 214 "40 ÷ 4 = 10" 'centre 'small 'bold))
+```
+
+---
+
+## In short
+
+The mean is the balance point of a dot plot.
+
+At the mean, the distances of the values below it add up to the
+distances of the values above it.
+
+If the distances do not balance, the mean is on the side with more
+distance.
+
+```figure
+(still
+  (line 40 150 280 150 'ink 3)
+  (poly '(140 152 130 172 150 172) 'grey)
+  (for-range 0 4 (lambda (i) (circle (+ 40 (* 20 (list-ref '(2 3 6 11) i))) 140 4.5 'ink)))
+  (circle 100 129 4.5 'ink)
+  (text 160 45 "the balance point" 'centre 'body 'bold))
+(if (>= (said) 1) (text 160 80 "distances below = distances above" 'centre 'small))
+(if (>= (said) 2) (text 160 205 "not balanced? move toward more" 'centre 'small))
+```

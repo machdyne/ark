@@ -137,3 +137,226 @@ $7 * 123 = 861$, and $959 - 861 = 98$. Bring down 4: 984. $8 * 123 = 984$.
 ```
 
 When the divisor does not fit in a step, write 0 in the quotient and bring down the next digit.
+
+# Lecture
+
+## When nothing fits
+
+Most steps of a long division give a digit from 1 to 9. But
+sometimes a step gives 0. Try 6,328 divided by 7.
+
+7 does not fit in 6, so start with 63. 63 divided by 7 is 9, and
+nothing is left.
+
+Bring down the 2. How many 7s fit in 2? None at all.
+
+```figure
+(m6p2-ldiv 140 40 "7" "6328" (if (>= (said) 1) "9" "") 1
+  (cond ((>= (said) 2) '(("63" 1 #t) ("02" 2 #f)))
+        ((>= (said) 1) '(("63" 1 #t) ("0" 1 #f)))
+        (else '())))
+(if (>= (said) 1) (text 210 104 "63 ÷ 7 = 9" 'left 'small))
+(if (>= (said) 2) (text 210 124 "7 in 2? none" 'left 'small 'bold))
+```
+
+---
+
+## Write the 0
+
+So the next digit of the quotient is 0. Write it over the 2: zero 7s
+fit.
+
+Then do the steps anyway. 0 times 7 is 0, and 2 minus 0 is 2. Bring
+down the 8, and you have 28.
+
+28 divided by 7 is 4. So the quotient is 904. Check: 904 times 7
+is 6,328.
+
+```figure
+(m6p2-ldiv 140 36 "7" "6328" (if (>= (said) 2) "904" "90") (if (>= (said) 2) 3 2)
+  (cond ((>= (said) 2) '(("63" 1 #t) ("02" 2 #f) ("0" 2 #t) ("28" 3 #f) ("28" 3 #t) ("0" 3 #f)))
+        ((>= (said) 1) '(("63" 1 #t) ("02" 2 #f) ("0" 2 #t) ("28" 3 #f)))
+        (else '(("63" 1 #t) ("02" 2 #f)))))
+(text 210 36 (if (>= (said) 2) "" "write 0") 'left 'small 'bold)
+(if (>= (said) 2) (text 160 205 "904 x 7 = 6,328" 'centre 'body 'bold))
+```
+
+---
+
+## Why the 0 matters
+
+Leave out the 0, and you get 94. Check it: 94 times 7 is only 658.
+That is far too small.
+
+The digits of 904 stand for 9 hundreds, 0 tens and 4 ones. The 0 holds
+the tens place, so the 9 stays in the hundreds.
+
+An estimate catches the slip too. 6,328 divided by 7 is about 6,300
+divided by 7, which is 900. So the answer must be in the hundreds.
+
+```figure
+(still
+  (for-range 0 3 (lambda (i) (frame (+ 55 (* 70 i)) 90 70 44 'ink 1.5)))
+  (text 90 82 "hundreds" 'centre 'small)
+  (text 160 82 "tens" 'centre 'small)
+  (text 230 82 "ones" 'centre 'small)
+  (text 90 120 "9" 'centre 'big 'bold)
+  (text 160 120 "0" 'centre 'big 'bold)
+  (text 230 120 "4" 'centre 'big 'bold))
+(text 160 40 "94 x 7 = 658: far too small" 'centre 'small)
+(if (>= (said) 1) (text 160 160 "the 0 holds the tens place" 'centre 'small 'bold))
+(if (>= (said) 2) (text 160 196 "6,300 ÷ 7 = 900: in the hundreds" 'centre 'small))
+```
+
+---
+
+## A 0 at the end
+
+A 0 can come at the end too. Try 4,850 divided by 5.
+
+48 divided by 5 is 9, with 3 left. Bring down the 5: 35. And 35
+divided by 5 is 7, with nothing left.
+
+It is tempting to stop here. But the last 0 has not been brought down
+yet. 5 fits in 0 zero times, so write 0. The quotient is 970.
+
+Check: 970 times 5 is 4,850.
+
+```figure
+(m6p2-ldiv 130 30 "5" "4850"
+  (cond ((>= (said) 2) "970") ((>= (said) 1) "97") (else "")) (if (>= (said) 2) 3 2)
+  (cond ((>= (said) 2) '(("45" 1 #t) ("35" 2 #f) ("35" 2 #t) ("00" 3 #f) ("0" 3 #t) ("0" 3 #f)))
+        ((>= (said) 1) '(("45" 1 #t) ("35" 2 #f) ("35" 2 #t) ("0" 2 #f)))
+        (else '())))
+(if (>= (said) 2) (text 160 194 "one more digit: 0" 'centre 'small 'bold))
+(if (>= (said) 3) (text 160 214 "970 x 5 = 4,850" 'centre 'small 'bold))
+```
+
+---
+
+## Where it starts
+
+Bigger numbers use the same steps. Try 20,604 divided by 34.
+
+34 does not fit in 2, or in 20. So start with 206. The first digit of
+the quotient goes over the 6.
+
+That tells you the size before you begin. The 6, the 0 and the 4 each
+give one digit, so the quotient has 3 digits.
+
+```figure
+(m6p2-ldiv 120 50 "34" "20604" (if (>= (said) 2) "___" "") 4 '())
+(if (>= (said) 1)
+  (begin
+    (frame 126 56 44 22 'grey 2)
+    (text 148 120 "start with 206" 'centre 'small 'bold)))
+(if (>= (said) 2) (text 160 160 "3 digits in the quotient" 'centre 'small))
+```
+
+---
+
+## Finish it
+
+Round 34 to 30. 206 divided by 30 is about 6. 6 times 34 is 204, and
+2 is left.
+
+Bring down the 0, and you have 20. 34 does not fit in 20, so write 0.
+
+Bring down the 4: 204. That is 6 times 34 again. The quotient is 606.
+
+Check: 606 times 34 is 20,604.
+
+```figure
+(m6p2-ldiv 90 30 "34" "20604"
+  (cond ((>= (said) 2) "606") ((>= (said) 1) "60") (else "6")) (cond ((>= (said) 2) 4) ((>= (said) 1) 3) (else 2))
+  (cond ((>= (said) 2) '(("204" 2 #t) ("20" 3 #f) ("0" 3 #t) ("204" 4 #f) ("204" 4 #t) ("0" 4 #f)))
+        ((>= (said) 1) '(("204" 2 #t) ("20" 3 #f) ("0" 3 #t) ("20" 3 #f)))
+        (else '(("204" 2 #t) ("2" 2 #f)))))
+(text 175 72 "206 ÷ 30: about 6" 'left 'small)
+(if (>= (said) 1) (text 175 112 "34 in 20? none: 0" 'left 'small 'bold))
+(if (>= (said) 2) (text 175 152 "204 ÷ 34 = 6" 'left 'small))
+(if (>= (said) 3) (text 160 206 "606 x 34 = 20,604" 'centre 'body 'bold))
+```
+
+---
+
+## Three-digit divisors
+
+A three-digit divisor works the same way. Try 8,856 divided by 123.
+
+123 does not fit in 88, so start with 885. Round 123 to 120. 885
+divided by 120 is about 7.
+
+7 times 123 is 861, and 885 minus 861 is 24. Bring down the 6: 246.
+
+246 divided by 120 is about 2. And 2 times 123 is exactly 246. The
+quotient is 72.
+
+```figure
+(m6p2-ldiv 100 30 "123" "8856" (cond ((>= (said) 3) "72") ((>= (said) 2) "7") (else "")) (if (>= (said) 3) 3 2)
+  (cond ((>= (said) 3) '(("861" 2 #t) ("246" 3 #f) ("246" 3 #t) ("0" 3 #f)))
+        ((>= (said) 2) '(("861" 2 #t) ("246" 3 #f)))
+        (else '())))
+(if (>= (said) 1) (text 172 52 "885 ÷ 120: about 7" 'left 'small))
+(if (>= (said) 2) (text 172 76 "7 x 123 = 861" 'left 'small))
+(if (>= (said) 3)
+  (begin
+    (text 172 100 "2 x 123 = 246" 'left 'small)
+    (text 160 196 "8,856 ÷ 123 = 72" 'centre 'body 'bold)))
+```
+
+---
+
+## One more, slowly
+
+Here is one with both: 25,375 divided by 125.
+
+125 does not fit in 25, so start with 253. 2 times 125 is 250, and 3
+is left.
+
+Bring down the 7: 37. 125 does not fit in 37, so write 0.
+
+Bring down the 5: 375. 3 times 125 is 375, and nothing is left. The
+quotient is 203.
+
+Check with an estimate: 25,000 divided by 125 is 200. And 203 times
+125 is 25,375 exactly.
+
+```figure
+(m6p2-ldiv 120 30 "125" "25375"
+  (cond ((>= (said) 3) "203") ((>= (said) 2) "20") ((>= (said) 1) "2") (else ""))
+  (cond ((>= (said) 3) 4) ((>= (said) 2) 3) (else 2))
+  (cond ((>= (said) 3) '(("250" 2 #t) ("37" 3 #f) ("0" 3 #t) ("375" 4 #f) ("375" 4 #t) ("0" 4 #f)))
+        ((>= (said) 2) '(("250" 2 #t) ("37" 3 #f) ("0" 3 #t) ("375" 4 #f)))
+        ((>= (said) 1) '(("250" 2 #t) ("3" 2 #f)))
+        (else '())))
+(if (>= (said) 2) (text 210 112 "125 in 37? 0" 'left 'small 'bold))
+(if (>= (said) 4)
+  (begin
+    (text 160 196 "25,000 ÷ 125 = 200" 'centre 'small)
+    (text 160 214 "203 x 125 = 25,375" 'centre 'small 'bold)))
+```
+
+---
+
+## In short
+
+The same four steps work for any size of number.
+
+When the divisor does not fit after you bring down a digit, write 0 in
+the quotient. Never skip it.
+
+Every digit you bring down gives one digit of the quotient. An
+estimate tells you how big the answer should be.
+
+```figure
+(still (text 160 50 "the same four steps" 'centre 'big 'bold))
+(if (>= (said) 1)
+  (begin
+    (text 160 100 "it does not fit? write 0" 'centre 'body 'bold)
+    (text 160 124 "never skip it" 'centre 'small)))
+(if (>= (said) 2)
+  (begin
+    (text 160 170 "each digit brought down: one digit" 'centre 'small)
+    (text 160 192 "estimate the size first" 'centre 'small)))
+```
