@@ -36,7 +36,7 @@ The 3 rectangles roll into a tube with triangular ends. The 2 triangles close th
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 6, 6.G.A.4: represent three-dimensional figures using nets made up of rectangles and triangles")
+(source "Common Core State Standards for Mathematics (2010), 6.G.A.4")
 ```
 
 ---

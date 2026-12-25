@@ -54,7 +54,7 @@ You can measure volume with cubes that are all the same size. Count how many cub
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 5, 5.MD.C.3: volume as an attribute of solid figures")
+(source "Common Core State Standards for Mathematics (2010), 5.MD.C.3")
 ```
 
 ---

@@ -33,7 +33,7 @@ Two classes took the same 10-point quiz. Each class has 10 students.
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 6, 6.SP.A.2: a set of data collected to answer a statistical question has a distribution which can be described by its center, spread, and overall shape")
+(source "Common Core State Standards for Mathematics (2010), 6.SP.A.2")
 ```
 
 ---

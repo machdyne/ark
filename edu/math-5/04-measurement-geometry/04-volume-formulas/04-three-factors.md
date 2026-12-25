@@ -63,7 +63,7 @@ This is the associative property: you can group factors in any way.
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 5, 5.MD.C.5a: represent threefold whole-number products as volumes, e.g., to represent the associative property of multiplication")
+(source "Common Core State Standards for Mathematics (2010), 5.MD.C.5a")
 ```
 
 ---

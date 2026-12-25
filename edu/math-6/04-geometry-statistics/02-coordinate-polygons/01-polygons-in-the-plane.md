@@ -34,7 +34,7 @@ Remember the signs: x is negative left of the y-axis, and y is negative below th
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 6, 6.G.A.3: draw polygons in the coordinate plane given coordinates for the vertices")
+(source "Common Core State Standards for Mathematics (2010), 6.G.A.3")
 ```
 
 ---
@@ -345,5 +345,5 @@ parts.
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 6, 6.G.A.3: draw polygons in the coordinate plane given coordinates for the vertices")
+(source "Common Core State Standards for Mathematics (2010), 6.G.A.3")
 ```

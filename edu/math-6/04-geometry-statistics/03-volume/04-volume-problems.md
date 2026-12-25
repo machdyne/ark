@@ -29,7 +29,7 @@ A fish tank is 2 feet long, $1 1/2$ feet wide and $1 1/4$ feet tall.
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 6, 6.G.A.2: apply V = l w h and V = b h in the context of solving real-world and mathematical problems")
+(source "Common Core State Standards for Mathematics (2010), 6.G.A.2")
 ```
 
 ---

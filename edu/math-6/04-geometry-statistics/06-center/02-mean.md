@@ -38,7 +38,7 @@ There are $4 + 7 + 3 + 8 + 8 = 30$ stickers. Shared among 5 friends, each gets $
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 6, 6.SP.A.3 and 6.SP.B.5c: a measure of center summarizes all values with a single number; give quantitative measures of center (median and/or mean)")
+(source "Common Core State Standards for Mathematics (2010), 6.SP.A.3 and 6.SP.B.5c")
 ```
 
 ---

@@ -33,7 +33,7 @@ Squares are a subcategory of rectangles. A square has 4 right angles. So it is a
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 5, 5.G.B.3: all rectangles have four right angles and squares are rectangles, so all squares have four right angles")
+(source "Common Core State Standards for Mathematics (2010), 5.G.B.3")
 ```
 
 ---

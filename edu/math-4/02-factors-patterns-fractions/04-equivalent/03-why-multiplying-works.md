@@ -64,7 +64,7 @@ $$ a/b = (n * a)/(n * b) $$
 For $3/4$ with n = 2: $3/4 = (2 * 3)/(2 * 4) = 6/8$.
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 4, 4.NF.A.1: a/b is equivalent to (n x a)/(n x b), explained with fraction models")
+(source "Common Core State Standards for Mathematics (2010), 4.NF.A.1")
 ```
 
 ```check

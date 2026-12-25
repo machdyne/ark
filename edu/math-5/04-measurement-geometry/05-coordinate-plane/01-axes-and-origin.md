@@ -30,7 +30,7 @@ Each number line is called an **axis**. The two together are the axes.
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 5, 5.G.A.1: a pair of perpendicular number lines, called axes, to define a coordinate system")
+(source "Common Core State Standards for Mathematics (2010), 5.G.A.1")
 ```
 
 ---

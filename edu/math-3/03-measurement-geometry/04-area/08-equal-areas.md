@@ -27,7 +27,7 @@ So the parts have equal areas. Each part is $1/4$ of the whole area.
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 3, 3.G.A.2")
+(source "Common Core State Standards for Mathematics (2010), 3.G.A.2")
 ```
 
 ---

@@ -14,7 +14,7 @@ You compare other fractions with it. The whole numbers 0 and 1 are
 used the same way.
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 4, 4.NF.A.2: comparing with a benchmark fraction such as 1/2")
+(source "Common Core State Standards for Mathematics (2010), 4.NF.A.2")
 ```
 
 Move the point along the line in eighths. Is it before or after $1/2$?

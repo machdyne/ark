@@ -28,7 +28,7 @@ They do not overlap: no cube is in both.
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 5, 5.MD.C.5c: volume is additive; find volumes of solids made of two non-overlapping right rectangular prisms by adding")
+(source "Common Core State Standards for Mathematics (2010), 5.MD.C.5c")
 ```
 
 ---

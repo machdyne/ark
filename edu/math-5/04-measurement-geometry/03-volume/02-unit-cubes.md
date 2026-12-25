@@ -30,7 +30,7 @@ A **unit cube** is a cube whose sides are all 1 unit long. It is like a unit squ
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 5, 5.MD.C.3a: a unit cube has one cubic unit of volume")
+(source "Common Core State Standards for Mathematics (2010), 5.MD.C.3a")
 ```
 
 ---
@@ -70,7 +70,7 @@ To measure volume, pack the unit cubes with no gaps between them and no cubes ov
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 5, 5.MD.C.3b: packed without gaps or overlaps by n unit cubes, a volume of n cubic units")
+(source "Common Core State Standards for Mathematics (2010), 5.MD.C.3b")
 ```
 
 ---

@@ -36,7 +36,7 @@ Fold the 2 small side faces up. Then roll the strip of 4 faces around: front, to
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 6, 6.G.A.4: represent three-dimensional figures using nets made up of rectangles and triangles")
+(source "Common Core State Standards for Mathematics (2010), 6.G.A.4")
 ```
 
 ---
@@ -373,5 +373,5 @@ Not every pattern of 6 faces is a net. Fold it in your mind to check.
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 6, 6.G.A.4: represent three-dimensional figures using nets made up of rectangles and triangles")
+(source "Common Core State Standards for Mathematics (2010), 6.G.A.4")
 ```

@@ -21,7 +21,7 @@ A **measure of center** is one number that sums up all the values of a data set.
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 6, 6.SP.A.3: a measure of center for a numerical data set summarizes all of its values with a single number")
+(source "Common Core State Standards for Mathematics (2010), 6.SP.A.3")
 ```
 
 ---
@@ -320,5 +320,5 @@ Order first. Then find the middle, or cross off pairs from the ends.
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 6, 6.SP.A.3: a measure of center for a numerical data set summarizes all of its values with a single number")
+(source "Common Core State Standards for Mathematics (2010), 6.SP.A.3")
 ```

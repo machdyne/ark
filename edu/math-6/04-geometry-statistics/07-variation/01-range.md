@@ -33,7 +33,7 @@ A **measure of variation** is one number that tells how much the values of a dat
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 6, 6.SP.A.3: a measure of variation describes how its values vary with a single number")
+(source "Common Core State Standards for Mathematics (2010), 6.SP.A.3")
 ```
 
 ---
@@ -322,5 +322,5 @@ a lot.
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 6, 6.SP.A.3: a measure of variation describes how its values vary with a single number")
+(source "Common Core State Standards for Mathematics (2010), 6.SP.A.3")
 ```

@@ -25,7 +25,7 @@ The axes cut a whole plane into parts. Each part is a **quadrant**. This course 
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 5, 5.G.A.2: graph points in the first quadrant and interpret coordinate values in the context of the situation")
+(source "Common Core State Standards for Mathematics (2010), 5.G.A.2")
 ```
 
 ---

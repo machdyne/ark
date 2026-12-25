@@ -35,7 +35,7 @@ This composite figure is a rectangle 8 by 5 with a triangle on top. The triangle
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 6, 6.G.A.1: find the area of polygons by composing into rectangles or decomposing into triangles and other shapes")
+(source "Common Core State Standards for Mathematics (2010), 6.G.A.1")
 ```
 
 ---

@@ -30,7 +30,7 @@ A park map puts the fountain at the origin. Each unit is 1 yard. A garden is a r
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 6, 6.G.A.3: apply these techniques in the context of solving real-world and mathematical problems")
+(source "Common Core State Standards for Mathematics (2010), 6.G.A.3")
 ```
 
 ---

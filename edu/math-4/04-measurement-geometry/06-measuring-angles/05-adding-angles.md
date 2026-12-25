@@ -31,7 +31,7 @@ $$ 30 + 45 = 75 $$
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 4, 4.MD.C.7")
+(source "Common Core State Standards for Mathematics (2010), 4.MD.C.7")
 ```
 
 ---

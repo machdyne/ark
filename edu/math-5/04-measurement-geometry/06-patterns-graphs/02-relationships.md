@@ -24,7 +24,7 @@ Look across each row: 3 and 6, 6 and 12, 9 and 18. Each term of B is 2 times the
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 5, 5.OA.B.3: explain informally why the terms of one sequence are twice the corresponding terms of the other")
+(source "Common Core State Standards for Mathematics (2010), 5.OA.B.3")
 ```
 
 ---

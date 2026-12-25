@@ -26,7 +26,7 @@ A **right triangle** has 1 right angle. Its other 2 angles are acute.
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 4, 4.G.A.2: recognize right triangles as a category")
+(source "Common Core State Standards for Mathematics (2010), 4.G.A.2")
 ```
 
 ---

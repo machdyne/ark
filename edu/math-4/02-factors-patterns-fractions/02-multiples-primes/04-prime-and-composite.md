@@ -85,7 +85,7 @@ is not prime. A composite number has more than 2, so 1 is not
 composite either.
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 4, 4.OA.B.4: whether a whole number from 1 to 100 is prime or composite")
+(source "Common Core State Standards for Mathematics (2010), 4.OA.B.4")
 ```
 
 ```check

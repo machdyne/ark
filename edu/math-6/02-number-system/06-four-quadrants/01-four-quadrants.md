@@ -26,7 +26,7 @@ The quadrants are named with the Roman numerals I, II, III and IV; these are the
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 6, 6.NS.C.6b: signs of numbers in ordered pairs indicate locations in quadrants of the coordinate plane")
+(source "Common Core State Standards for Mathematics (2010), 6.NS.C.6b")
 ```
 
 ---
@@ -364,5 +364,5 @@ And a point with a 0 coordinate is on an axis, in no quadrant.
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 6, 6.NS.C.6b: signs of numbers in ordered pairs indicate locations in quadrants of the coordinate plane")
+(source "Common Core State Standards for Mathematics (2010), 6.NS.C.6b")
 ```

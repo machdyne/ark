@@ -21,7 +21,7 @@ Pattern A: start at 0, add 3. Its terms are 0, 3, 6, 9, 12, ...
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 5, 5.OA.B.3: generate two numerical patterns using two given rules; identify relationships between corresponding terms")
+(source "Common Core State Standards for Mathematics (2010), 5.OA.B.3")
 ```
 
 ---

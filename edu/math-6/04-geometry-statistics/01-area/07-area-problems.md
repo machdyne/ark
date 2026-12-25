@@ -31,7 +31,7 @@ The end wall of a shed is a rectangle 12 feet wide and 8 feet tall, with a trian
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 6, 6.G.A.1: apply these techniques in the context of solving real-world and mathematical problems")
+(source "Common Core State Standards for Mathematics (2010), 6.G.A.1")
 ```
 
 ---

@@ -4,12 +4,12 @@ Part `02-factors-patterns-fractions` of `math-4`, Grade 4 Math: 6 units, 35 less
 
 ## Standards in this part
 
-CCSS grade 4 (codes as the standard numbers them; the meaning in short):
+CCSS grade 4 codes this part covers (topics in our own words; the standard's own wording is not copied here):
 
-- `4.OA.B.4` -- find all factor pairs for a whole number from 1 to 100; know that a whole number is a multiple of each of its factors; tell whether a number from 1 to 100 is a multiple of a given one-digit number; tell whether a number from 1 to 100 is prime or composite.
-- `4.OA.C.5` -- make a number or shape pattern that follows a given rule, and find features of the pattern that the rule does not state (such as terms that alternate odd and even), explaining informally why they continue.
-- `4.NF.A.1` -- explain with fraction models why a/b is equivalent to (n x a)/(n x b), noticing how the number and the size of the parts differ though the fractions are the same size; use this to recognize and make equivalent fractions.
-- `4.NF.A.2` -- compare two fractions with different numerators and different denominators, by making common denominators or numerators or by comparing with a benchmark fraction such as 1/2; know that a comparison holds only when both fractions refer to the same whole; record with >, = or < and justify with a fraction model.
+- `4.OA.B.4` -- factor pairs; multiples; prime and composite numbers to 100
+- `4.OA.C.5` -- number and shape patterns that follow a rule
+- `4.NF.A.1` -- equivalent fractions from models
+- `4.NF.A.2` -- comparing fractions with different tops and bottoms
 
 Grade 4 fractions use the denominators 2, 3, 4, 5, 6, 8, 10, 12 and 100 (the standard's note). This part uses 2, 3, 4, 5, 6, 8, 10 and 12; hundredths are taught in part 3. Factors, multiples and primes stay within 1 to 100.
 

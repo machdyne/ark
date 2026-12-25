@@ -35,7 +35,7 @@ Each triangle has a base of 8 and a height of 3.
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 6, 6.G.A.1: find the area of special quadrilaterals by decomposing into triangles and other shapes")
+(source "Common Core State Standards for Mathematics (2010), 6.G.A.1")
 ```
 
 ---

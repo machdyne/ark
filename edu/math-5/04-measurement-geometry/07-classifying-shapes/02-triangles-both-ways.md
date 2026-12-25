@@ -30,7 +30,7 @@ This triangle has a right angle and 2 sides of the same length. It is a **right 
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 5, 5.G.B.4: classify two-dimensional figures in a hierarchy based on properties")
+(source "Common Core State Standards for Mathematics (2010), 5.G.B.4")
 ```
 
 ---

@@ -31,7 +31,7 @@ A **gap** is a part of the number line with no values between other values. Ther
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 6, 6.SP.A.2 and 6.SP.B.5c: describe a distribution by its overall shape; describe any overall pattern and any striking deviations from the overall pattern")
+(source "Common Core State Standards for Mathematics (2010), 6.SP.A.2 and 6.SP.B.5c")
 ```
 
 ---

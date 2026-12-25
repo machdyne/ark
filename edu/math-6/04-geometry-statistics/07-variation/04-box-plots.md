@@ -23,7 +23,7 @@ For 2, 4, 5, 7, 8, 10, 11, 13, 14, 15, 18, it is: 2, 5, 10, 14, 18.
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 6, 6.SP.B.4: display numerical data in plots on a number line, including box plots")
+(source "Common Core State Standards for Mathematics (2010), 6.SP.B.4")
 ```
 
 ---

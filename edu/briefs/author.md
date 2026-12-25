@@ -108,7 +108,11 @@ of math-3 lost three hours to `rm -rf` in a preview command. So:
 - **Standards.** Each unit's `index.md` and each lesson's `lesson`
   block carry the standard codes it covers, `(standards "3.NF.A.1")`,
   from the framework the map names (CCSS, NGSS, C3, CSTA). Use only
-  codes that exist, with the meaning they have.
+  codes that exist, with the meaning they have. The Ark is CC0 and
+  these frameworks are not: cite a standard by its code only
+  (`(source "Common Core State Standards for Mathematics (2010),
+  5.G.B.4")`), never with its wording, and describe what a code covers
+  in your own words.
 - **Questions**: retrieval over recognition; distractors are real
   misconceptions at that age, each with feedback that answers the
   mistake (2-3 sentences); a ladder of hints; `(from ...)` on every

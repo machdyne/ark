@@ -26,7 +26,7 @@ A statement is:
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 5, 5.G.B.3 and 5.G.B.4: attributes of categories and subcategories; classifying in a hierarchy")
+(source "Common Core State Standards for Mathematics (2010), 5.G.B.3 and 5.G.B.4")
 ```
 
 ---

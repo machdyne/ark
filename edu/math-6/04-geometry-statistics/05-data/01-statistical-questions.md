@@ -25,7 +25,7 @@ A **statistical question** is a question you answer by collecting data that you 
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 6, 6.SP.A.1: recognize a statistical question as one that anticipates variability in the data related to the question and accounts for it in the answers")
+(source "Common Core State Standards for Mathematics (2010), 6.SP.A.1")
 ```
 
 ---
@@ -295,5 +295,5 @@ To test a question, ask: would I expect different answers?
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 6, 6.SP.A.1: recognize a statistical question as one that anticipates variability in the data related to the question and accounts for it in the answers")
+(source "Common Core State Standards for Mathematics (2010), 6.SP.A.1")
 ```

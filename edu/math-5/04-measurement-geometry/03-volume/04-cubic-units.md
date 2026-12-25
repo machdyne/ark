@@ -28,7 +28,7 @@ A solid packed with 30 of these cubes has a volume of 30 cubic centimeters.
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 5, 5.MD.C.4: measure volumes by counting unit cubes, using cubic cm, cubic in, cubic ft, and improvised units")
+(source "Common Core State Standards for Mathematics (2010), 5.MD.C.4")
 ```
 
 ---

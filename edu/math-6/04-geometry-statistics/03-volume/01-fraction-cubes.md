@@ -30,7 +30,7 @@ The front layer is 2 cubes across and 2 cubes up. There are 2 layers, front and 
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 6, 6.G.A.2: find the volume of a right rectangular prism with fractional edge lengths by packing it with unit cubes of the appropriate unit fraction edge lengths")
+(source "Common Core State Standards for Mathematics (2010), 6.G.A.2")
 ```
 
 ---
@@ -291,5 +291,5 @@ To check, multiply the three edges. And count every layer.
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 6, 6.G.A.2: find the volume of a right rectangular prism with fractional edge lengths by packing it with unit cubes of the appropriate unit fraction edge lengths")
+(source "Common Core State Standards for Mathematics (2010), 6.G.A.2")
 ```

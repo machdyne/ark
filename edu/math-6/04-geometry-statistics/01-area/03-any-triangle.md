@@ -36,7 +36,7 @@ The 2 triangles make a parallelogram with base 6 and height 4. Its area is $6 * 
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 6, 6.G.A.1: find the area of triangles by composing into rectangles or decomposing into triangles and other shapes")
+(source "Common Core State Standards for Mathematics (2010), 6.G.A.1")
 ```
 
 ---

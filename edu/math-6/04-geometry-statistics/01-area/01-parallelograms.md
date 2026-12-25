@@ -33,7 +33,7 @@ The base here is 6 units long, and the height is 4 units.
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 6, 6.G.A.1: find the area of special quadrilaterals by composing into rectangles or decomposing into triangles and other shapes")
+(source "Common Core State Standards for Mathematics (2010), 6.G.A.1")
 ```
 
 ---

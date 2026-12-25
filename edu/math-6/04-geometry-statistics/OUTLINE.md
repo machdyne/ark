@@ -6,21 +6,21 @@ The four parts of math-6 are written at the same time by four authors. Parts 1-3
 
 ## Standards in this part
 
-CCSS grade 6 (codes as the standard numbers them; the meaning in short):
+CCSS grade 6 codes this part covers (topics in our own words; the standard's own wording is not copied here):
 
-- `6.G.A.1` -- find the area of right triangles, other triangles, special quadrilaterals and polygons by composing into rectangles or decomposing into triangles and other shapes; apply these techniques to real-world and mathematical problems.
-- `6.G.A.2` -- find the volume of a right rectangular prism with fractional edge lengths by packing it with unit cubes of the appropriate unit fraction edge lengths, and show that the volume is the same as multiplying the edge lengths; apply V = lwh and V = bh to find volumes of right rectangular prisms with fractional edge lengths in real-world and mathematical problems.
-- `6.G.A.3` -- draw polygons in the coordinate plane given coordinates for the vertices; use coordinates to find the length of a side joining points with the same first coordinate or the same second coordinate; apply these techniques to real-world and mathematical problems.
-- `6.G.A.4` -- represent three-dimensional figures using nets made up of rectangles and triangles, and use the nets to find the surface area of these figures; apply these techniques to real-world and mathematical problems.
-- `6.SP.A.1` -- recognize a statistical question as one that anticipates variability in the data related to the question and accounts for it in the answers: "How old am I?" is not a statistical question, but "How old are the students in my school?" is.
-- `6.SP.A.2` -- understand that a set of data collected to answer a statistical question has a distribution which can be described by its center, spread and overall shape.
-- `6.SP.A.3` -- recognize that a measure of center for a numerical data set summarizes all of its values with a single number, while a measure of variation describes how its values vary with a single number.
-- `6.SP.B.4` -- display numerical data in plots on a number line, including dot plots, histograms and box plots.
-- `6.SP.B.5` -- summarize numerical data sets in relation to their context, such as by:
-- `6.SP.B.5a` -- reporting the number of observations;
-- `6.SP.B.5b` -- describing the nature of the attribute under investigation, including how it was measured and its units of measurement;
-- `6.SP.B.5c` -- giving quantitative measures of center (median and/or mean) and variability (interquartile range and/or mean absolute deviation), and describing any overall pattern and any striking deviations from the overall pattern with reference to the context in which the data were gathered;
-- `6.SP.B.5d` -- relating the choice of measures of center and variability to the shape of the data distribution and the context in which the data were gathered.
+- `6.G.A.1` -- area of triangles and four-sided shapes
+- `6.G.A.2` -- volume of boxes with fraction edges
+- `6.G.A.3` -- polygons in the coordinate plane
+- `6.G.A.4` -- nets and surface area
+- `6.SP.A.1` -- statistical questions
+- `6.SP.A.2` -- describing a data set: center, spread, shape
+- `6.SP.A.3` -- a measure of center and a measure of variation
+- `6.SP.B.4` -- dot plots, histograms and box plots
+- `6.SP.B.5` -- summarizing data
+- `6.SP.B.5a` -- how many observations
+- `6.SP.B.5b` -- what was measured and how
+- `6.SP.B.5c` -- median, mean, IQR and MAD; overall pattern
+- `6.SP.B.5d` -- choosing a measure to fit the data
 
 Scope: areas of triangles, parallelograms, other quadrilaterals and polygons made of them, with whole-number, fraction and decimal lengths; no circles (grade 7). Polygons in all four quadrants with integer coordinates (halves allowed in real-world problems); side lengths only along a grid line (same x- or same y-coordinate), never slanted. Volume only of rectangular prisms, with fraction edges in halves, thirds or quarters. Nets only of rectangular prisms (cubes included), triangular prisms and pyramids with a square or triangular base; every length a net needs, including the height of each triangle, is given (no Pythagorean theorem, grade 8). Data sets of 5 to 20 values, whole numbers or one decimal place, in contexts a grade 6 learner knows; means that end within 2 decimal places, or rounded to a stated place.
 

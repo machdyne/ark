@@ -37,7 +37,7 @@ Here is the net of a rectangular prism 4 by 3 by 2 again, with the area of each 
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 6, 6.G.A.4: use the nets to find the surface area of these figures")
+(source "Common Core State Standards for Mathematics (2010), 6.G.A.4")
 ```
 
 ---

@@ -23,7 +23,7 @@ The sum is 74, so the mean is $74 ÷ 10 = 7.4$. The 2 middle values are 7 and 8,
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 6, 6.SP.B.5d: relate the choice of measures of center and variability to the shape of the data distribution and the context in which the data were gathered")
+(source "Common Core State Standards for Mathematics (2010), 6.SP.B.5d")
 ```
 
 ---

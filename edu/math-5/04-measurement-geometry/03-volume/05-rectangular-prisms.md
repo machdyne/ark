@@ -43,7 +43,7 @@ A cube is a rectangular prism too. Its faces are all squares, and a square is a 
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 5, 5.MD.C.5a: right rectangular prisms")
+(source "Common Core State Standards for Mathematics (2010), 5.MD.C.5a")
 ```
 
 ---

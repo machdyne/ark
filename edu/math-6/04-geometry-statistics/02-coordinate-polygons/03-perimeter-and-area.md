@@ -32,7 +32,7 @@ The rectangle with vertices (-3, 2), (4, 2), (4, -1) and (-3, -1) has:
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 6, 6.G.A.3: use coordinates to find the length of a side; apply these techniques to real-world and mathematical problems")
+(source "Common Core State Standards for Mathematics (2010), 6.G.A.3")
 ```
 
 ---

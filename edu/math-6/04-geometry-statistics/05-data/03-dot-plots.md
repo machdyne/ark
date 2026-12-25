@@ -30,7 +30,7 @@ A **dot plot** shows each value as a dot above its place on a number line. Dots 
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 6, 6.SP.B.4: display numerical data in plots on a number line, including dot plots")
+(source "Common Core State Standards for Mathematics (2010), 6.SP.B.4")
 ```
 
 ---

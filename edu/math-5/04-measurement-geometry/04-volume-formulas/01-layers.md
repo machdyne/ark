@@ -28,7 +28,7 @@ The bottom layer has $4 * 3 = 12$ cubes.
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 5, 5.MD.C.5a: find the volume by packing with unit cubes; it is the same as multiplying the edge lengths")
+(source "Common Core State Standards for Mathematics (2010), 5.MD.C.5a")
 ```
 
 ---

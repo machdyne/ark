@@ -6,16 +6,16 @@ The four parts of math-6 are written at the same time by four authors. This part
 
 ## Standards in this part
 
-CCSS grade 6 (codes as the standard numbers them; the meaning in short):
+CCSS grade 6 codes this part covers (topics in our own words; the standard's own wording is not copied here):
 
-- `6.NS.B.4` -- find the greatest common factor of two whole numbers less than or equal to 100 and the least common multiple of two whole numbers less than or equal to 12; use the distributive property to express a sum of two whole numbers 1-100 with a common factor as a multiple of a sum of two whole numbers with no common factor, such as 36 + 8 = 4 x (9 + 2).
-- `6.RP.A.1` -- understand the concept of a ratio and use ratio language to describe a ratio relationship between two quantities ("for every vote candidate A received, candidate C received nearly three votes").
-- `6.RP.A.2` -- understand the concept of a unit rate a/b associated with a ratio a : b with b not 0, and use rate language in the context of a ratio relationship ("3/4 cup of flour for each cup of sugar"; "5 dollars per hamburger"). The standard's note: unit rates in grade 6 are limited to non-complex fractions.
-- `6.RP.A.3` -- use ratio and rate reasoning to solve real-world and mathematical problems, by reasoning about tables of equivalent ratios, tape diagrams, double number line diagrams or equations.
-- `6.RP.A.3a` -- make tables of equivalent ratios relating quantities with whole-number measurements, find missing values in the tables, and plot the pairs of values on the coordinate plane; use tables to compare ratios.
-- `6.RP.A.3b` -- solve unit rate problems, including unit pricing and constant speed ("if it took 7 hours to mow 4 lawns, how many lawns could be mowed in 35 hours? At what rate were lawns being mowed?").
-- `6.RP.A.3c` -- find a percent of a quantity as a rate per 100 (30% of a quantity means 30/100 times the quantity); solve problems that find the whole, given a part and the percent.
-- `6.RP.A.3d` -- use ratio reasoning to convert measurement units; manipulate and transform units appropriately when multiplying or dividing quantities.
+- `6.NS.B.4` -- greatest common factor and least common multiple; factoring out
+- `6.RP.A.1` -- ratios and ratio language
+- `6.RP.A.2` -- unit rates
+- `6.RP.A.3` -- solving ratio and rate problems
+- `6.RP.A.3a` -- tables of equivalent ratios; plotting them
+- `6.RP.A.3b` -- unit rate problems: unit prices, constant speed
+- `6.RP.A.3c` -- percent as a rate per 100; finding the whole
+- `6.RP.A.3d` -- converting units with ratios
 
 Scope: every number in this part is 0 or greater (negative numbers are part 2). The quantities in a ratio are whole numbers, or simple fractions and decimals in unit rates and conversions. A unit rate is a/b with whole numbers a and b (or decimals of money), never a fraction divided by a fraction (dividing fractions by fractions is part 2, 6.NS.A.1; "complex" unit rates are grade 7). Greatest common factors of whole numbers up to 100; least common multiples of whole numbers up to 12 (the standard's limits). Percents from 0% to 100%. Graphs in the first quadrant only (math-5). Converting may cross between US and metric units only with a stated ratio (1 inch = 2.54 centimeters exactly).
 

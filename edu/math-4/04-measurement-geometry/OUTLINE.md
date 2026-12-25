@@ -4,19 +4,19 @@ Part `04-measurement-geometry` of `math-4`, Grade 4 Math: 7 units, 35 lessons. T
 
 ## Standards in this part
 
-CCSS grade 4 (codes as the standard numbers them; the meaning in short):
+CCSS grade 4 codes this part covers (topics in our own words; the standard's own wording is not copied here):
 
-- `4.MD.A.1` -- know the relative sizes of units within one system: km, m, cm; kg, g; lb, oz; l, ml; hr, min, sec. Within one system, express a measurement in a larger unit in terms of a smaller unit (a 4 ft snake is 48 in long), and record equivalent measurements in a two-column table.
-- `4.MD.A.2` -- use the four operations to solve word problems about distances, intervals of time, liquid volumes, masses and money, including simple fractions or decimals and problems that express a larger unit in terms of a smaller one; show the quantities on diagrams such as number lines with a measurement scale.
-- `4.MD.A.3` -- use the area and perimeter formulas for rectangles in real-world and mathematical problems, including finding an unknown side.
-- `4.MD.B.4` -- make a line plot of measurements in fractions of a unit (1/2, 1/4, 1/8), and solve adding and subtracting problems with fractions from the line plot.
-- `4.MD.C.5a` -- an angle is measured against a circle centered at the rays' common endpoint, by the fraction of the circle between the rays; an angle that turns through 1/360 of a circle is a one-degree angle.
-- `4.MD.C.5b` -- an angle that turns through n one-degree angles has a measure of n degrees.
-- `4.MD.C.6` -- measure angles in whole degrees with a protractor, and sketch angles of a given measure.
-- `4.MD.C.7` -- angle measure is additive: the measure of an angle split into parts is the sum of the parts; solve adding and subtracting problems to find unknown angles on a diagram, with an equation and a symbol for the unknown angle.
-- `4.G.A.1` -- draw points, lines, line segments, rays, angles (right, acute, obtuse), and perpendicular and parallel lines, and find them in two-dimensional figures.
-- `4.G.A.2` -- classify two-dimensional figures by whether they have parallel or perpendicular lines and angles of a given size; recognize right triangles as a category and identify them.
-- `4.G.A.3` -- a line of symmetry is a line across a figure along which it folds into matching parts; identify line-symmetric figures and draw their lines of symmetry.
+- `4.MD.A.1` -- sizes of units in one system; conversion tables
+- `4.MD.A.2` -- word problems with measures: distance, time, volume, mass, money
+- `4.MD.A.3` -- area and perimeter of rectangles
+- `4.MD.B.4` -- line plots with fractions of a unit
+- `4.MD.C.5a` -- an angle as a turn; one-degree angles
+- `4.MD.C.5b` -- measuring an angle in degrees
+- `4.MD.C.6` -- measuring and drawing angles with a protractor
+- `4.MD.C.7` -- angles that add; finding a missing angle
+- `4.G.A.1` -- points, lines, segments, rays, angles; perpendicular and parallel
+- `4.G.A.2` -- sorting shapes by sides and angles; right triangles
+- `4.G.A.3` -- lines of symmetry
 
 Converting in this part goes only within one system and from a larger unit to a smaller one (the standard's scope): no converting between metric and US units.
 

@@ -69,7 +69,7 @@ To plot (3, 5): start at the origin, go 3 to the right, then 5 up.
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 5, 5.G.A.1: the first number indicates how far to travel from the origin in the direction of one axis, and the second number in the direction of the second axis")
+(source "Common Core State Standards for Mathematics (2010), 5.G.A.1")
 ```
 
 ---

@@ -29,7 +29,7 @@ Some problems ask how much covers a solid, and some ask how much fills it: you n
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 6, 6.G.A.2 and 6.G.A.4: volume and surface area in the context of solving real-world and mathematical problems")
+(source "Common Core State Standards for Mathematics (2010), 6.G.A.2 and 6.G.A.4")
 ```
 
 ---

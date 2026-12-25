@@ -6,22 +6,22 @@ The four parts of math-6 are written at the same time by four authors. Part 1 is
 
 ## Standards in this part
 
-CCSS grade 6 (codes as the standard numbers them; the meaning in short):
+CCSS grade 6 codes this part covers (topics in our own words; the standard's own wording is not copied here):
 
-- `6.NS.A.1` -- interpret and compute quotients of fractions, and solve word problems involving division of fractions by fractions, with visual fraction models and equations: (2/3) ÷ (3/4) = 8/9 because 3/4 of 8/9 is 2/3; how many 3/4-cup servings are in 2/3 of a cup of yogurt?
-- `6.NS.B.2` -- fluently divide multi-digit numbers using the standard algorithm.
-- `6.NS.B.3` -- fluently add, subtract, multiply and divide multi-digit decimals using the standard algorithm for each operation.
-- `6.NS.C.5` -- understand that positive and negative numbers are used together to describe quantities having opposite directions or values (temperature above or below zero, elevation above or below sea level, credits and debits, positive and negative electric charge); use them to represent quantities in real-world contexts, explaining the meaning of 0 in each situation.
-- `6.NS.C.6` -- understand a rational number as a point on the number line; extend number lines and coordinate axes from earlier grades to show points on the line and in the plane with negative number coordinates.
-- `6.NS.C.6a` -- recognize opposite signs of numbers as indicating locations on opposite sides of 0 on the number line; recognize that the opposite of the opposite of a number is the number itself, -(-3) = 3, and that 0 is its own opposite.
-- `6.NS.C.6b` -- understand signs of numbers in ordered pairs as indicating locations in quadrants of the coordinate plane; recognize that when two ordered pairs differ only by signs, the locations of the points are related by reflections across one or both axes.
-- `6.NS.C.6c` -- find and position integers and other rational numbers on a horizontal or vertical number line; find and position pairs of integers and other rational numbers on a coordinate plane.
-- `6.NS.C.7` -- understand ordering and absolute value of rational numbers.
-- `6.NS.C.7a` -- interpret statements of inequality as statements about the relative position of two numbers on a number line: -3 > -7 says -3 is to the right of -7 on a number line oriented from left to right.
-- `6.NS.C.7b` -- write, interpret and explain statements of order for rational numbers in real-world contexts: -3 °C > -7 °C says -3 °C is warmer than -7 °C.
-- `6.NS.C.7c` -- understand the absolute value of a rational number as its distance from 0 on the number line; interpret absolute value as magnitude for a positive or negative quantity in a real-world situation: for an account balance of -30 dollars, |-30| = 30 describes the size of the debt in dollars.
-- `6.NS.C.7d` -- distinguish comparisons of absolute value from statements about order: an account balance less than -30 dollars represents a debt greater than 30 dollars.
-- `6.NS.C.8` -- solve real-world and mathematical problems by graphing points in all four quadrants of the coordinate plane, including using coordinates and absolute value to find distances between points with the same first coordinate or the same second coordinate.
+- `6.NS.A.1` -- dividing fractions by fractions
+- `6.NS.B.2` -- long division
+- `6.NS.B.3` -- operations with multi-digit decimals
+- `6.NS.C.5` -- positive and negative numbers in context
+- `6.NS.C.6` -- rational numbers on the number line and the coordinate plane
+- `6.NS.C.6a` -- opposites; the opposite of the opposite
+- `6.NS.C.6b` -- signs and quadrants; reflections across the axes
+- `6.NS.C.6c` -- placing numbers and points on lines and planes
+- `6.NS.C.7` -- order and absolute value
+- `6.NS.C.7a` -- inequalities as positions on the number line
+- `6.NS.C.7b` -- order statements in context
+- `6.NS.C.7c` -- absolute value as distance from 0
+- `6.NS.C.7d` -- comparing absolute values and order
+- `6.NS.C.8` -- distances between points in the coordinate plane
 
 Scope: fractions with denominators up to 12 (and 100) and mixed numbers. Dividends of up to 5 digits and divisors of up to 3 digits in 02-long-division (most divisors 1 or 2 digits). Decimals to thousandths in 03-decimal-operations; a quotient either ends within 3 decimal places or the question asks to round it to a stated place. Negative numbers are placed, compared, ordered, used as coordinates and measured with absolute value: **never added, subtracted, multiplied or divided** (grade 7). A distance between two points is found from absolute values (same side of 0: subtract them; opposite sides: add them), never by subtracting a negative number.
 

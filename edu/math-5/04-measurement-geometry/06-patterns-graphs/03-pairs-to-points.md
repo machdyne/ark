@@ -26,7 +26,7 @@ Each row makes an ordered pair: the term of A first, then the term of B. The row
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 5, 5.OA.B.3: form ordered pairs consisting of corresponding terms from the two patterns, and graph them on a coordinate plane")
+(source "Common Core State Standards for Mathematics (2010), 5.OA.B.3")
 ```
 
 ---

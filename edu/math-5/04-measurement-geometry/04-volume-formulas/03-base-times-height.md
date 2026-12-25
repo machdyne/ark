@@ -51,7 +51,7 @@ b is the area of the base. Some books write B for it.
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 5, 5.MD.C.5b: apply the formulas V = l x w x h and V = b x h")
+(source "Common Core State Standards for Mathematics (2010), 5.MD.C.5b")
 ```
 
 ---

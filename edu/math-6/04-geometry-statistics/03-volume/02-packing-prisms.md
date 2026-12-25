@@ -33,7 +33,7 @@ This rectangular prism is $2 1/2$ units long, 1 unit wide and $1 1/2$ units tall
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 6, 6.G.A.2: find the volume by packing it with unit cubes of the appropriate unit fraction edge lengths, and show that the volume is the same as would be found by multiplying the edge lengths")
+(source "Common Core State Standards for Mathematics (2010), 6.G.A.2")
 ```
 
 ---

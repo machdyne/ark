@@ -12,7 +12,7 @@ By the end of grade 3, you should know these facts from memory. That
 means you just know the answer, without counting.
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 3, standard 3.OA.C.7")
+(source "Common Core State Standards for Mathematics (2010), 3.OA.C.7")
 ```
 
 If you get stuck, use a strategy:

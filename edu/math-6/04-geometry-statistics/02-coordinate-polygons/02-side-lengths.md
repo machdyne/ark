@@ -35,7 +35,7 @@ They are on opposite sides of the y-axis, so add: $3 + 4 = 7$ units.
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 6, 6.G.A.3: use coordinates to find the length of a side joining points with the same first coordinate or the same second coordinate")
+(source "Common Core State Standards for Mathematics (2010), 6.G.A.3")
 ```
 
 ---

@@ -6,19 +6,19 @@ The four parts of math-5 are written at the same time by four authors. Parts 1 a
 
 ## Standards in this part
 
-CCSS grade 5 (codes as the standard numbers them; the meaning in short):
+CCSS grade 5 codes this part covers (topics in our own words; the standard's own wording is not copied here):
 
-- `5.NF.A.1` -- add and subtract fractions with unlike denominators (including mixed numbers) by replacing them with equivalent fractions with like denominators: 2/3 + 5/4 = 8/12 + 15/12 = 23/12.
-- `5.NF.A.2` -- solve word problems that add and subtract fractions of the same whole, including unlike denominators, with fraction models or equations; use benchmark fractions and number sense to estimate mentally and to judge whether answers are reasonable (2/5 + 1/2 = 3/7 cannot be right, because 3/7 < 1/2).
-- `5.NF.B.3` -- understand a fraction as the numerator divided by the denominator (a/b = a ÷ b); solve word problems that divide whole numbers with answers that are fractions or mixed numbers (3 wholes shared by 4 people: 3/4 each).
-- `5.NF.B.4a` -- read (a/b) x q as a parts of a partition of q into b equal parts, or as a x q ÷ b: (2/3) x 4 = 8/3; and (2/3) x (4/5) = 8/15.
-- `5.NF.B.4b` -- find the area of a rectangle with fraction side lengths by tiling it with unit squares of unit-fraction side lengths, show it equals the product of the side lengths, and show fraction products as rectangle areas.
-- `5.NF.B.5a` -- multiplying is scaling (resizing): compare the size of a product with one factor from the size of the other factor, without multiplying.
-- `5.NF.B.5b` -- explain why multiplying a number by a fraction greater than 1 gives a product greater than the number, by a fraction less than 1 a product less than it, and relate a/b = (n x a)/(n x b) to multiplying a/b by 1.
-- `5.NF.B.6` -- solve real-world problems that multiply fractions and mixed numbers.
-- `5.NF.B.7a` -- divide a unit fraction by a whole number (not 0), with a model, and link it to multiplying: (1/3) ÷ 4 = 1/12 because (1/12) x 4 = 1/3.
-- `5.NF.B.7b` -- divide a whole number by a unit fraction, with a model, and link it to multiplying: 4 ÷ (1/5) = 20 because 20 x (1/5) = 4.
-- `5.NF.B.7c` -- solve real-world problems that divide a unit fraction by a whole number or a whole number by a unit fraction.
+- `5.NF.A.1` -- adding and subtracting fractions with unlike denominators
+- `5.NF.A.2` -- word problems with unlike fractions; checking with benchmarks
+- `5.NF.B.3` -- a fraction as a division
+- `5.NF.B.4a` -- a fraction times a fraction or whole number
+- `5.NF.B.4b` -- area of rectangles with fraction side lengths
+- `5.NF.B.5a` -- multiplying as scaling
+- `5.NF.B.5b` -- why multiplying by more or less than 1 makes a bigger or smaller product
+- `5.NF.B.6` -- word problems multiplying fractions and mixed numbers
+- `5.NF.B.7a` -- a unit fraction divided by a whole number
+- `5.NF.B.7b` -- a whole number divided by a unit fraction
+- `5.NF.B.7c` -- word problems dividing with unit fractions
 
 Scope: denominators 2 to 12 (and 100 where tenths and hundredths meet); a common denominator of at most 60. Dividing only a unit fraction by a whole number or a whole number by a unit fraction (5.NF.B.7): never a fraction by a fraction in general, a mixed number by anything, or a whole number by a non-unit fraction (that is grade 6, 6.NS.A.1). Numbers in this part are 0 or greater.
 

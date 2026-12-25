@@ -50,7 +50,7 @@ For the box above: $V = 5 * 3 * 2 = 30$. Its volume is 30 cubic centimeters.
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 5, 5.MD.C.5b: apply the formula V = l x w x h")
+(source "Common Core State Standards for Mathematics (2010), 5.MD.C.5b")
 ```
 
 ---

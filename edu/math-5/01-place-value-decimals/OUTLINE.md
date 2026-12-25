@@ -6,16 +6,16 @@ The four parts of math-5 are written at the same time by four authors. This part
 
 ## Standards in this part
 
-CCSS grade 5 (codes as the standard numbers them; the meaning in short):
+CCSS grade 5 codes this part covers (topics in our own words; the standard's own wording is not copied here):
 
-- `5.NBT.A.1` -- in a multi-digit number, a digit in one place is worth 10 times what it is worth in the place to its right and 1/10 of what it is worth in the place to its left.
-- `5.NBT.A.2` -- explain patterns in the number of zeros of the product when multiplying a number by powers of 10, and in the placement of the decimal point when a decimal is multiplied or divided by a power of 10; use whole-number exponents to write powers of 10.
-- `5.NBT.A.3` -- read, write and compare decimals to thousandths.
-- `5.NBT.A.3a` -- read and write decimals to thousandths with base-ten numerals, number names and expanded form, such as 347.392 = 3 x 100 + 4 x 10 + 7 x 1 + 3 x (1/10) + 9 x (1/100) + 2 x (1/1000).
-- `5.NBT.A.3b` -- compare two decimals to thousandths by the meaning of the digits in each place, recording with >, = and <.
-- `5.NBT.A.4` -- use place value to round decimals to any place.
-- `5.NBT.B.5` -- fluently multiply multi-digit whole numbers with the standard algorithm.
-- `5.NBT.B.6` -- find whole-number quotients of whole numbers with up to 4-digit dividends and 2-digit divisors, with strategies based on place value, the properties of operations and the link between multiplying and dividing; explain with equations, rectangular arrays and area models.
+- `5.NBT.A.1` -- each place is ten times the place to its right and a tenth of the place to its left
+- `5.NBT.A.2` -- powers of ten; zeros and moving the decimal point
+- `5.NBT.A.3` -- reading, writing and comparing decimals to thousandths
+- `5.NBT.A.3a` -- decimals in numerals, words and expanded form
+- `5.NBT.A.3b` -- comparing decimals to thousandths
+- `5.NBT.A.4` -- rounding decimals
+- `5.NBT.B.5` -- multiplying multi-digit whole numbers with the standard method
+- `5.NBT.B.6` -- dividing by two-digit numbers
 
 Scope: whole numbers in this part stay below 10,000,000 (the place-value chart goes from millions to thousandths). Decimals go to thousandths and no further: no ten-thousandths, not even as the answer to a division by a power of ten. Exponents are whole numbers from 1 to 6, on 10 only (no 10 to the 0, no other bases).
 

@@ -27,7 +27,7 @@ The two numbers of a point's ordered pair are its **coordinates**. Each one is a
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 5, 5.G.A.1: a given point is located by an ordered pair of numbers, called its coordinates")
+(source "Common Core State Standards for Mathematics (2010), 5.G.A.1")
 ```
 
 ---

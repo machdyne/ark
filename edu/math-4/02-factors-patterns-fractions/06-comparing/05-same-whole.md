@@ -43,7 +43,7 @@ is. So $1/2 > 1/4$ means: half of a whole is more than a quarter of the
 same whole. With strips of the same length, $1/2$ is more.
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 4, 4.NF.A.2: comparisons are valid only when the two fractions refer to the same whole")
+(source "Common Core State Standards for Mathematics (2010), 4.NF.A.2")
 ```
 
 ```check

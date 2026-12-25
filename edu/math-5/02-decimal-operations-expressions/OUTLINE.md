@@ -6,12 +6,12 @@ The four parts of math-5 are written at the same time by four authors. Part 1 is
 
 ## Standards in this part
 
-CCSS grade 5 (codes as the standard numbers them; the meaning in short):
+CCSS grade 5 codes this part covers (topics in our own words; the standard's own wording is not copied here):
 
-- `5.NBT.B.7` -- add, subtract, multiply and divide decimals to hundredths, using concrete models or drawings and strategies based on place value, the properties of operations and the link between adding and subtracting; relate the strategy to a written method and explain the reasoning.
-- `5.NBT.A.2` -- explain the patterns in the placement of the decimal point when a decimal is multiplied or divided by a power of 10 (used here for multiplying by 0.1 and 0.01 and for dividing by a decimal).
-- `5.OA.A.1` -- use parentheses, brackets or braces in numerical expressions, and evaluate expressions with these symbols.
-- `5.OA.A.2` -- write simple expressions that record calculations with numbers, and interpret numerical expressions without evaluating them: write "add 8 and 7, then multiply by 2" as 2 x (8 + 7); see that 3 x (18932 + 921) is 3 times as large as 18932 + 921 without working out the sum or the product.
+- `5.NBT.B.7` -- adding, subtracting, multiplying and dividing decimals to hundredths
+- `5.NBT.A.2` -- powers of ten; zeros and moving the decimal point
+- `5.OA.A.1` -- parentheses, brackets and braces in expressions
+- `5.OA.A.2` -- writing and reading simple expressions
 
 Scope (the standard says "to hundredths"): the numbers you add, subtract, multiply and divide have at most 2 decimal places. A product may reach thousandths (tenths x hundredths), never ten-thousandths: do not multiply hundredths by hundredths. Every quotient ends (no repeating decimals) and has at most 2 decimal places, unless the question asks for rounding to a stated place. Divisors are whole numbers up to 2 digits, or decimals in tenths or hundredths (such as 0.5, 0.3, 0.04).
 

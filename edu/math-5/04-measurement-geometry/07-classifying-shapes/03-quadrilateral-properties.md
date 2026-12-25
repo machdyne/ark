@@ -26,7 +26,7 @@ A parallelogram has 2 pairs of parallel sides: top and bottom, left and right. T
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 5, 5.G.B.3: attributes belonging to a category of two-dimensional figures belong to all subcategories of that category")
+(source "Common Core State Standards for Mathematics (2010), 5.G.B.3")
 ```
 
 ---

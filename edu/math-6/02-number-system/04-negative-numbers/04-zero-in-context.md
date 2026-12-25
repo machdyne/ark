@@ -78,7 +78,7 @@ Scientists also use positive and negative numbers for electric charge. Rub a bal
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 6, 6.NS.C.5: positive and negative numbers for temperature, elevation, credits and debits, and positive and negative electric charge")
+(source "Common Core State Standards for Mathematics (2010), 6.NS.C.5")
 ```
 
 ---

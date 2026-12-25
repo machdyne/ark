@@ -31,7 +31,7 @@ Draw a rectangle 6 units by 4 units. A line from one corner to the opposite corn
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 6, 6.G.A.1: find the area of right triangles by composing into rectangles")
+(source "Common Core State Standards for Mathematics (2010), 6.G.A.1")
 ```
 
 ---

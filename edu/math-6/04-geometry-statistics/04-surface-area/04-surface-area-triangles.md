@@ -36,7 +36,7 @@ This square pyramid has a base 4 by 4. Each triangle has a base of 4 and a heigh
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 6, 6.G.A.4: use the nets to find the surface area of these figures")
+(source "Common Core State Standards for Mathematics (2010), 6.G.A.4")
 ```
 
 ---

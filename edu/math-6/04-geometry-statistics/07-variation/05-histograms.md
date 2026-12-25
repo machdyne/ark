@@ -25,7 +25,7 @@ The **frequency** of an interval is how many values fall in it. In 60-69 there a
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 6, 6.SP.B.4: display numerical data in plots on a number line, including histograms")
+(source "Common Core State Standards for Mathematics (2010), 6.SP.B.4")
 ```
 
 ---

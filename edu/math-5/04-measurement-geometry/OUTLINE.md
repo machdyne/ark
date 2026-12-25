@@ -6,22 +6,22 @@ The four parts of math-5 are written at the same time by four authors. Parts 1-3
 
 ## Standards in this part
 
-CCSS grade 5 (codes as the standard numbers them; the meaning in short):
+CCSS grade 5 codes this part covers (topics in our own words; the standard's own wording is not copied here):
 
-- `5.MD.A.1` -- convert among different-sized standard units within one measurement system (such as 5 cm to 0.05 m), and use these conversions in multi-step real-world problems.
-- `5.MD.B.2` -- make a line plot of measurements in fractions of a unit (1/2, 1/4, 1/8), and use grade 5 operations on fractions to solve problems from it, such as finding how much liquid each of several identical beakers would hold if the total were shared out equally.
-- `5.MD.C.3` -- recognize volume as an attribute of solid figures and understand how volume is measured.
-- `5.MD.C.3a` -- a cube with side length 1 unit, a "unit cube", has "one cubic unit" of volume and can be used to measure volume.
-- `5.MD.C.3b` -- a solid figure that can be packed without gaps or overlaps by n unit cubes has a volume of n cubic units.
-- `5.MD.C.4` -- measure volumes by counting unit cubes, using cubic cm, cubic in, cubic ft and improvised units.
-- `5.MD.C.5a` -- find the volume of a right rectangular prism with whole-number side lengths by packing it with unit cubes, and show it equals the product of the edge lengths, or the height times the area of the base; show three-factor products as volumes, for example to show the associative property.
-- `5.MD.C.5b` -- apply V = l x w x h and V = b x h to find volumes of right rectangular prisms with whole-number edge lengths in real-world and mathematical problems.
-- `5.MD.C.5c` -- volume is additive: find the volume of a solid made of two non-overlapping right rectangular prisms by adding their volumes.
-- `5.OA.B.3` -- make two number patterns from two given rules, find relationships between corresponding terms, form ordered pairs from corresponding terms, and graph them on a coordinate plane.
-- `5.G.A.1` -- a pair of perpendicular number lines, the axes, defines a coordinate system, with their crossing (the origin) at 0 on each line; a point is located by an ordered pair of numbers, its coordinates: the first says how far to go from the origin along the x-axis, the second how far along the y-axis.
-- `5.G.A.2` -- represent real-world and mathematical problems by graphing points in the first quadrant, and interpret the coordinates of points in the situation.
-- `5.G.B.3` -- attributes of a category of two-dimensional figures belong to all its subcategories: all rectangles have four right angles and squares are rectangles, so all squares have four right angles.
-- `5.G.B.4` -- classify two-dimensional figures in a hierarchy based on their properties.
+- `5.MD.A.1` -- converting units in one system
+- `5.MD.B.2` -- line plots with fractions; totals and fair shares
+- `5.MD.C.3` -- volume as filling with unit cubes
+- `5.MD.C.3a` -- the unit cube
+- `5.MD.C.3b` -- volume as a count of unit cubes
+- `5.MD.C.4` -- measuring volume by counting cubes
+- `5.MD.C.5a` -- volume of a box by packing and by multiplying
+- `5.MD.C.5b` -- the volume formulas for a box
+- `5.MD.C.5c` -- volume of shapes made of two boxes
+- `5.OA.B.3` -- two number patterns; ordered pairs from them; graphing
+- `5.G.A.1` -- the coordinate plane: axes, origin, ordered pairs
+- `5.G.A.2` -- graphing points to solve problems (first quadrant)
+- `5.G.B.3` -- shapes in a family share its properties
+- `5.G.B.4` -- sorting two-dimensional shapes into a hierarchy
 
 Scope: volume only of rectangular prisms with whole-number edge lengths and of solids made of two of them. The coordinate plane only in the first quadrant (both coordinates 0 or more); coordinates are whole numbers, except that a real-world graph may use halves. Converting within one system only (metric with metric, US with US): never between metric and US units.
 

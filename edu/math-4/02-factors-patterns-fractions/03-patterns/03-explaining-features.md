@@ -68,7 +68,7 @@ odd, even, odd, even ... The rule adds 3 every time. So it switches
 every time, forever.
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 4, 4.OA.C.5: the rule \"Add 3\" from 1, and why its terms alternate odd and even")
+(source "Common Core State Standards for Mathematics (2010), 4.OA.C.5")
 ```
 
 ```check

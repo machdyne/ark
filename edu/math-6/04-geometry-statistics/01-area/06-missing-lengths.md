@@ -25,7 +25,7 @@ This is an equation like $px = q$. Divide both sides by 9: $h = 36 ÷ 9 = 4$.
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 6, 6.G.A.1 and 6.EE.B.7: area of triangles and quadrilaterals; solve equations of the form px = q")
+(source "Common Core State Standards for Mathematics (2010), 6.G.A.1 and 6.EE.B.7")
 ```
 
 ---

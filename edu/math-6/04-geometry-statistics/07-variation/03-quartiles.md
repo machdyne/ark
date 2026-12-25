@@ -27,7 +27,7 @@ This course leaves out the median when it makes the halves, if the count is odd.
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 6, 6.SP.B.5c: give quantitative measures of variability (interquartile range and/or mean absolute deviation)")
+(source "Common Core State Standards for Mathematics (2010), 6.SP.B.5c")
 ```
 
 ---

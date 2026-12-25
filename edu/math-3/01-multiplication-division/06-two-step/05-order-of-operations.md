@@ -23,7 +23,7 @@ choice everyone shares. The **order of operations** says:
 So 3 + 4 × 2 = 3 + 8 = 11.
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 3, standard 3.OA.D.8 and its note on the order of operations")
+(source "Common Core State Standards for Mathematics (2010), 3.OA.D.8")
 ```
 
 ```check

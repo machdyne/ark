@@ -27,7 +27,7 @@ $$ V = (5/2) * 1 * (3/2) = 15/4 = 3 3/4 $$
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 6, 6.G.A.2: apply the formulas V = l w h and V = b h to find volumes of right rectangular prisms with fractional edge lengths")
+(source "Common Core State Standards for Mathematics (2010), 6.G.A.2")
 ```
 
 ---

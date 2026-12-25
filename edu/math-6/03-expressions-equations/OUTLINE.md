@@ -6,20 +6,20 @@ The four parts of math-6 are written at the same time by four authors. Parts 1 a
 
 ## Standards in this part
 
-CCSS grade 6 (codes as the standard numbers them; the meaning in short):
+CCSS grade 6 codes this part covers (topics in our own words; the standard's own wording is not copied here):
 
-- `6.EE.A.1` -- write and evaluate numerical expressions involving whole-number exponents.
-- `6.EE.A.2` -- write, read and evaluate expressions in which letters stand for numbers.
-- `6.EE.A.2a` -- write expressions that record operations with numbers and with letters standing for numbers: "subtract y from 5" as 5 - y.
-- `6.EE.A.2b` -- identify parts of an expression using mathematical terms (sum, term, product, factor, quotient, coefficient); view one or more parts of an expression as a single entity: 2(8 + 7) is a product of two factors, and (8 + 7) is both a single entity and a sum of two terms.
-- `6.EE.A.2c` -- evaluate expressions at specific values of their variables, including expressions from formulas used in real-world problems; perform arithmetic, including whole-number exponents, in the conventional order when there are no parentheses (order of operations): use V = s^3 to find the volume of a cube with sides of length s = 1/2.
-- `6.EE.A.3` -- apply the properties of operations to generate equivalent expressions: 3(2 + x) = 6 + 3x; 24x + 18y = 6(4x + 3y); y + y + y = 3y.
-- `6.EE.A.4` -- identify when two expressions are equivalent, that is, when they name the same number whatever value is substituted into them: y + y + y and 3y.
-- `6.EE.B.5` -- understand solving an equation or inequality as answering a question: which values from a specified set, if any, make it true? Use substitution to decide whether a given number in a set makes an equation or inequality true.
-- `6.EE.B.6` -- use variables to represent numbers and write expressions when solving a real-world or mathematical problem; understand that a variable can represent an unknown number or, depending on the purpose, any number in a specified set.
-- `6.EE.B.7` -- solve real-world and mathematical problems by writing and solving equations of the form x + p = q and px = q in which p, q and x are all nonnegative rational numbers.
-- `6.EE.B.8` -- write an inequality of the form x > c or x < c to represent a constraint or condition in a real-world or mathematical problem; recognize that such inequalities have infinitely many solutions, and represent the solutions on number line diagrams.
-- `6.EE.C.9` -- use variables for two quantities in a real-world problem that change in relationship to one another; write an equation that expresses one quantity, the dependent variable, in terms of the other, the independent variable; analyze the relationship with graphs and tables and relate them to the equation: d = 65t for distance and time at constant speed.
+- `6.EE.A.1` -- whole-number exponents
+- `6.EE.A.2` -- expressions with letters
+- `6.EE.A.2a` -- writing expressions
+- `6.EE.A.2b` -- parts of an expression: terms, factors, coefficients
+- `6.EE.A.2c` -- evaluating expressions; order of operations
+- `6.EE.A.3` -- equivalent expressions; the distributive property
+- `6.EE.A.4` -- telling when two expressions are equivalent
+- `6.EE.B.5` -- a solution makes an equation or inequality true
+- `6.EE.B.6` -- letters for unknown numbers in problems
+- `6.EE.B.7` -- one-step equations x + p = q and px = q
+- `6.EE.B.8` -- inequalities x > c and x < c; many solutions
+- `6.EE.C.9` -- two quantities that change together; tables, graphs, equations
 
 Scope: exponents are whole numbers from 1 to 6 (no exponent 0, no negative exponents); bases are whole numbers, fractions or decimals, never negative. Expressions and equations use numbers 0 or greater: no operations on negative numbers (grade 7). Equations have only the forms x + p = q and px = q (also written q = x + p, p + x = q, q = px), with p, q and x 0 or greater; p may be a fraction or a decimal. Negative numbers appear only in 05-inequalities, as the c of x > c or x < c and on number lines (part 2 teaches them). Inequalities use only > and <. Graphs in 06-two-variables are in the first quadrant.
 

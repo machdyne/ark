@@ -29,7 +29,7 @@ A **line of symmetry** is a line across a figure that folds it into 2 matching p
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 4, 4.G.A.3")
+(source "Common Core State Standards for Mathematics (2010), 4.G.A.3")
 ```
 
 ---

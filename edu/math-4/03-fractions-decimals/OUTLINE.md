@@ -4,18 +4,18 @@ Part `03-fractions-decimals` of `math-4`, Grade 4 Math: 6 units, 35 lessons. Thi
 
 ## Standards in this part
 
-CCSS grade 4 (codes as the standard numbers them; the meaning in short):
+CCSS grade 4 codes this part covers (topics in our own words; the standard's own wording is not copied here):
 
-- `4.NF.B.3a` -- adding and subtracting fractions is joining and separating parts that refer to the same whole.
-- `4.NF.B.3b` -- decompose a fraction into a sum of fractions with the same denominator in more than one way, recording each with an equation and justifying it with a model: 3/8 = 1/8 + 1/8 + 1/8; 3/8 = 1/8 + 2/8; 2 1/8 = 1 + 1 + 1/8 = 8/8 + 8/8 + 1/8.
-- `4.NF.B.3c` -- add and subtract mixed numbers with like denominators, for example by replacing each mixed number with an equivalent fraction, or by using properties of operations and the relation between adding and subtracting.
-- `4.NF.B.3d` -- solve word problems that add and subtract fractions referring to the same whole and having like denominators.
-- `4.NF.B.4a` -- understand a fraction a/b as a multiple of 1/b: 5/4 = 5 x (1/4).
-- `4.NF.B.4b` -- understand a multiple of a/b as a multiple of 1/b, and use this to multiply a fraction by a whole number: 3 x (2/5) = 6 x (1/5) = 6/5; n x (a/b) = (n x a)/b.
-- `4.NF.B.4c` -- solve word problems that multiply a fraction by a whole number, and say between which two whole numbers the answer lies.
-- `4.NF.C.5` -- write a fraction with denominator 10 as an equivalent fraction with denominator 100, and use this to add two fractions with denominators 10 and 100: 3/10 + 4/100 = 34/100.
-- `4.NF.C.6` -- use decimal notation for fractions with denominators 10 or 100: 0.62 = 62/100; a length of 0.62 meters; 0.62 on a number line.
-- `4.NF.C.7` -- compare two decimals to hundredths by reasoning about their size; a comparison holds only when both refer to the same whole; record with >, = or < and justify with a model.
+- `4.NF.B.3a` -- adding and subtracting fractions as joining and taking apart
+- `4.NF.B.3b` -- breaking a fraction into a sum of smaller fractions
+- `4.NF.B.3c` -- adding and subtracting mixed numbers with like denominators
+- `4.NF.B.3d` -- word problems adding and subtracting like fractions
+- `4.NF.B.4a` -- a fraction as a multiple of a unit fraction
+- `4.NF.B.4b` -- multiplying a fraction by a whole number
+- `4.NF.B.4c` -- word problems multiplying a fraction by a whole number
+- `4.NF.C.5` -- tenths as hundredths; adding tenths and hundredths
+- `4.NF.C.6` -- decimals for tenths and hundredths
+- `4.NF.C.7` -- comparing decimals to hundredths
 
 Denominators in this part: 2, 3, 4, 5, 6, 8, 10, 12 and 100 (the standard's note). Adding and subtracting only with like denominators, except tenths plus hundredths (4.NF.C.5). Multiplying only a whole number times a fraction. Decimals only to hundredths; no adding or subtracting of decimals written as decimals (that is grade 5).
 

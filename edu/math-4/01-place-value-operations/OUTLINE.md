@@ -4,17 +4,17 @@ Part `01-place-value-operations` of `math-4`, Grade 4 Math: 6 units, 35 lessons.
 
 ## Standards in this part
 
-CCSS grade 4 (codes as the standard numbers them; the meaning in short):
+CCSS grade 4 codes this part covers (topics in our own words; the standard's own wording is not copied here):
 
-- `4.NBT.A.1` -- in a multi-digit whole number, a digit in one place is worth 10 times what it is worth in the place to its right.
-- `4.NBT.A.2` -- read and write multi-digit whole numbers in base-ten numerals (standard form), number names (word form) and expanded form; compare two of them with >, = and <.
-- `4.NBT.A.3` -- round multi-digit whole numbers to any place.
-- `4.NBT.B.4` -- add and subtract multi-digit whole numbers fluently with the standard algorithm.
-- `4.NBT.B.5` -- multiply a whole number of up to 4 digits by a 1-digit number, and two 2-digit numbers, with strategies based on place value and the properties; explain with equations, rectangular arrays and area models.
-- `4.NBT.B.6` -- find whole-number quotients and remainders with up to 4-digit dividends and 1-digit divisors, with strategies based on place value, the properties and the link between multiplying and dividing; explain with equations, arrays and area models.
-- `4.OA.A.1` -- read a multiplication equation as a comparison: 35 = 5 x 7 says 35 is 5 times as many as 7.
-- `4.OA.A.2` -- multiply or divide to solve word problems with multiplicative comparison, using drawings and equations with a symbol for the unknown, and tell it apart from additive comparison.
-- `4.OA.A.3` -- solve multi-step word problems with whole numbers and the four operations, including problems where remainders must be interpreted; write equations with a letter for the unknown; check that answers are reasonable with mental math and estimation, including rounding.
+- `4.NBT.A.1` -- each place is ten times the place to its right
+- `4.NBT.A.2` -- reading, writing and comparing whole numbers
+- `4.NBT.A.3` -- rounding whole numbers to any place
+- `4.NBT.B.4` -- adding and subtracting with the standard method
+- `4.NBT.B.5` -- multiplying up to 4 digits by 1 digit, and 2 digits by 2 digits
+- `4.NBT.B.6` -- dividing up to 4 digits by 1 digit, with remainders
+- `4.OA.A.1` -- multiplying as comparing (times as many)
+- `4.OA.A.2` -- word problems that compare by multiplying or dividing
+- `4.OA.A.3` -- multi-step word problems; remainders; checking by estimating
 
 All numbers in this part are whole numbers up to 1,000,000 (the standard's limit).
 

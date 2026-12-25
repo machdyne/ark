@@ -33,7 +33,7 @@ A **hierarchy** is an order of categories, from the most general at the top to t
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 5, 5.G.B.4: classify two-dimensional figures in a hierarchy based on properties")
+(source "Common Core State Standards for Mathematics (2010), 5.G.B.4")
 ```
 
 ---

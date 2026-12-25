@@ -34,7 +34,7 @@ To measure area, you need a unit. A **unit square** is a square whose sides are 
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 3, 3.MD.C.5")
+(source "Common Core State Standards for Mathematics (2010), 3.MD.C.5")
 ```
 
 ---

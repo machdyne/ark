@@ -25,7 +25,7 @@ Each value in a data set is an **observation**. Here each student's answer is on
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 6, 6.SP.B.5a and 6.SP.B.5b: report the number of observations; describe the nature of the attribute under investigation, including how it was measured and its units of measurement")
+(source "Common Core State Standards for Mathematics (2010), 6.SP.B.5a and 6.SP.B.5b")
 ```
 
 ---

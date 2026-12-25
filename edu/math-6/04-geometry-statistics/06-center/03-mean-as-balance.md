@@ -35,7 +35,7 @@ Move the slider. The figure adds up how far the values below the line are from i
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 6, 6.SP.B.5c: give quantitative measures of center (median and/or mean)")
+(source "Common Core State Standards for Mathematics (2010), 6.SP.B.5c")
 ```
 
 ---

@@ -26,7 +26,7 @@ For roughly symmetric data, use the mean and the MAD. For skewed data or data wi
 ```
 
 ```sources
-(source "Common Core State Standards for Mathematics (2010), Grade 6, 6.SP.B.5c and 6.SP.B.5d: summarize numerical data sets in relation to their context; relate the choice of measures of center and variability to the shape of the data distribution")
+(source "Common Core State Standards for Mathematics (2010), 6.SP.B.5c and 6.SP.B.5d")
 ```
 
 ---
